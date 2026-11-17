@@ -174,6 +174,10 @@ Anywhere else it is a finding, including in a pattern, an instance, a
 `-0.5` needs a name. 0, 1 and 2 need none, so a midpoint, a count and a
 halving stay as they are.
 
+This is the most this skill allows. A project may be stricter, and its
+own rules take precedence: a project whose lint permits only 0 and 1
+names its 2s too.
+
 ```purescript
 secondsPerHour = 3600.0
 
