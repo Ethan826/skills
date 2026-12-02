@@ -59,7 +59,7 @@ expect() {
   fi
 }
 
-ok_re='^effect-v4 check: OK \(10 \+ 2 blocks, 8 must-fail errors, runtime claim holds\)$'
+ok_re='^effect-v4 check: OK \(11 \+ 4 blocks, 8 must-fail errors, runtime claim holds\)$'
 skill=skills/effect-v4/SKILL.md
 tsmd=skills/readable-functional-code/typescript.md
 
@@ -73,25 +73,25 @@ setup clean-deps
 expect 0 "$ok_re" "clean (reused deps)" "$c/run.sh" --repo "$r" --deps "$scratch/deps"
 
 setup v3-name
-line=$(ts_fence "$r/$skill" 1)
+line=$(ts_fence "$r/$skill" 2)
 sed -i.bak "${line}a\\
 Effect.catchAll
 " "$r/$skill"
-expect fail 'blocks/effect-v4-01\.ts\([0-9]+,[0-9]+\): error TS2339' \
-  "v3 name in block 01" "$c/run.sh" --repo "$r" --deps "$scratch/deps"
+expect fail 'blocks/effect-v4-02\.ts\([0-9]+,[0-9]+\): error TS2339' \
+  "v3 name in block 02" "$c/run.sh" --repo "$r" --deps "$scratch/deps"
 
 setup block-removed
-open=$(ts_fence "$r/$skill" 10)
+open=$(ts_fence "$r/$skill" 11)
 close=$(awk -v s="$open" 'NR > s && /^```$/ { print NR; exit }' "$r/$skill")
 sed -i.bak "${open},${close}d" "$r/$skill"
-expect fail 'expected 10 effect-v4 blocks, found 9' \
+expect fail 'expected 11 effect-v4 blocks, found 10' \
   "last effect-v4 block removed" "$c/run.sh" --repo "$r" --deps "$scratch/deps"
 
 setup ts-md-block-removed
-open=$(ts_fence "$r/$tsmd" 2)
+open=$(ts_fence "$r/$tsmd" 4)
 close=$(awk -v s="$open" 'NR > s && /^```$/ { print NR; exit }' "$r/$tsmd")
 sed -i.bak "${open},${close}d" "$r/$tsmd"
-expect fail 'expected 2 typescript blocks, found 1' \
+expect fail 'expected 4 typescript blocks, found 3' \
   "typescript.md block removed" "$c/run.sh" --repo "$r" --deps "$scratch/deps"
 
 setup typescript-fence
@@ -112,8 +112,8 @@ expect fail 'unterminated fence' \
   "unterminated fence" "$c/run.sh" --repo "$r" --deps "$scratch/deps"
 
 setup orphan-prelude
-cp "$c/preludes/effect-v4-10.ts" "$c/preludes/effect-v4-11.ts"
-expect fail 'orphan prelude: preludes/effect-v4-11\.ts' \
+cp "$c/preludes/effect-v4-11.ts" "$c/preludes/effect-v4-12.ts"
+expect fail 'orphan prelude: preludes/effect-v4-12\.ts' \
   "orphan prelude" "$c/run.sh" --repo "$r" --deps "$scratch/deps"
 
 setup mustfail-fixed
