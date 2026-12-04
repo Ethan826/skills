@@ -201,7 +201,7 @@ CASES = {
         "THIRD_PARTY_MISMATCH", "forky"),
     "unknown_key": (
         None, lambda r: edit_anchors(
-            r, lambda d: anchor(d, "tooly/widget").update(colour="red")),
+            r, lambda d: anchor(d, "tooly/widget").update(color="red")),
         "SCHEMA", "tooly/widget"),
     "duplicate_id": (
         None, lambda r: edit_anchors(

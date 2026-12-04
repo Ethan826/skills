@@ -168,7 +168,7 @@ A rule with no check behind it drifts. A rule checked in one place
 drifts everywhere else: in the second package of a monorepo, in the
 front end, in the new directory the gate's glob does not match. Enforce
 Rules 1 and 2 with a gate that runs in the build, in every package the
-rules cover. Rule 4 is a judgement about reading and is
+rules cover. Rule 4 is a judgment about reading and is
 better left to review. Follow gate-integrity for the general method.
 What follows is specific to this gate.
 

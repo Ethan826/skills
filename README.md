@@ -7,7 +7,7 @@ a particular model or harness.
 
 Usefulness varies. Some are general habits any coding agent benefits
 from; others hold opinions from specific projects and only pay off in
-that kind of work. Each skill below is labelled:
+that kind of work. Each skill below is labeled:
 
 - Broad: useful in most agent work.
 - Situational: pays off in the right kind of task.
@@ -227,7 +227,11 @@ Six GitHub Actions workflows run the gate and the checks:
   under `scripts/`, and the checker tests of `humanized-prose-review` and
   `agent-baseline` on every push and pull request. The gate fails when a
   skill has no entry, or when a `NOTICE.md`, a `THIRD_PARTY.md` row or a
-  skill's Versions table disagrees with `anchors.json`.
+  skill's Versions table disagrees with `anchors.json`. It also runs
+  `scripts/spelling_gate.py`, which fails on any British spelling in a
+  tracked text file, identifiers included. The word list is the one the
+  `british-spelling` rule of `humanized-prose-review` uses, so a prose
+  review in any project flags the same words.
 - `check-effect-v4.yml` and `check-purescript-gotchas.yml` run the check
   harnesses under `checks/` when their skill, their check or
   `anchors.json` changes. `checks/effect-v4` compiles the TypeScript examples in `effect-v4` and

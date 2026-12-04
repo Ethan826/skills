@@ -30,7 +30,7 @@ For each theorem: the witness or instance showing the intended cases inhabit the
 Command, committed file, theorem list (every public theorem in the sources; the gate checks it against the prover), gate (check-axioms.sh or equivalent). Per theorem: axioms used and why.
 
 ## Oracles
-Grammar and bounds, fixed before running; results; any change after a run, labelled, with both results.
+Grammar and bounds, fixed before running; results; any change after a run, labeled, with both results.
 
 ## Model-to-implementation gap
 Link chosen (translation / refinement / differential), the test that exercises it, and what stays unproved.

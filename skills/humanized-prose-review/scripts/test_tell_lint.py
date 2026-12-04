@@ -575,5 +575,41 @@ class CheckerMutant(unittest.TestCase):
                 self.assertRegex(done.stderr, r"FAILED \(")
 
 
+class BritishSpelling(unittest.TestCase):
+    """A11: British spelling. The British forms come from the rule's own
+    word list, so this file names none and passes the repository's
+    spelling gate."""
+
+    def setUp(self):
+        self.rule = next(r for r in lint.load_rules()
+                         if r["id"] == "british-spelling")
+        self.british = {w["american"]: w["british"] for w in self.rule["words"]}
+
+    def test_the_pattern_is_exactly_the_word_list(self):
+        listed = sorted(w["british"] for w in self.rule["words"])
+        inside = self.rule["pattern"][len(r"\b(?:"):-len(r")\b")]
+        self.assertEqual(sorted(inside.split("|")), listed)
+        self.assertGreaterEqual(len(listed), 70)
+
+    def test_each_word_blocks_and_its_american_form_passes(self):
+        for word in self.rule["words"]:
+            with self.subTest(word=word["british"]):
+                bad = lint.scan("The %s is here." % word["british"])
+                self.assertIn("british-spelling", [f["rule"] for f in bad["blocking"]])
+                good = lint.scan("The %s is here." % word["american"])
+                self.assertNotIn("british-spelling", ids(good))
+
+    def test_the_verbatim_example_fails_and_the_rewrite_passes(self):
+        example = "Each gap's label is %s in the room the gap leaves." % (
+            self.british["centered"])
+        rewrite = "Each gap's label is centered in the room the gap leaves."
+        self.assertIn("british-spelling", ids(lint.scan(example)))
+        self.assertEqual(ids(lint.scan(rewrite)), [])
+
+    def test_a_quoted_british_form_does_not_block(self):
+        quoted = 'Fowler wrote "%s" for it.' % self.british["color"]
+        self.assertEqual(lint.scan(quoted)["blocking"], [])
+
+
 if __name__ == "__main__":
     unittest.main()

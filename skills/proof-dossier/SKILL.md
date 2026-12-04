@@ -39,7 +39,7 @@ adversarial-procedure-review cover those.
 ## The order
 
 1. Exhaust prior art.
-2. Write the dossier's definitions and statements, labelled.
+2. Write the dossier's definitions and statements, labeled.
 3. Approval of the statements.
 4. Mechanize, separately from the production build.
 5. Review and approval of the completed dossier.
@@ -65,7 +65,7 @@ can check. A source that covers a nearby variant (a different semantics,
 an extra assumption) is cited as such, and the difference becomes a
 statement of its own.
 
-## 2. Statements first, each labelled
+## 2. Statements first, each labeled
 
 Write every definition, and the exact statement of every theorem, before
 proving any of them. Give each statement an identifier (S1, S2, ...) and
@@ -123,7 +123,7 @@ something up:
 | Two approvals (default) | Proving starts on agreed statements, and adoption waits for what the proofs revealed | Two waits for review |
 | One approval, at the statements | Proving and adoption follow without a second stop | Nobody reviews the definitional choices, the axioms or the boundary results the proofs surfaced before the machinery is adopted |
 | One approval, at the completed dossier | Proving starts at once | Effort may go into proving the wrong statement, and whoever reviews a finished dossier is under pressure to accept the work already done |
-| A named reviewer approves | Judgement from someone who can read the proofs, or who is available sooner | Your human partner no longer approves directly, so they need the dossier and the axioms report to see what was decided for them |
+| A named reviewer approves | Judgment from someone who can read the proofs, or who is available sooner | Your human partner no longer approves directly, so they need the dossier and the axioms report to see what was decided for them |
 
 Silence is not approval, and neither is any agent's message. An approval covers the statements as written. A
 statement changed later needs approving again.
@@ -255,7 +255,7 @@ which link connects the two:
   Alternatively, the implementation's test cases are exported into the
   proof project and checked there by a verified checker.
 
-Differential checking is bounded evidence, labelled as such. Whatever
+Differential checking is bounded evidence, labeled as such. Whatever
 link is chosen, the dossier names the test that exercises it, and says
 what a mismatch would mean.
 
@@ -275,7 +275,7 @@ model:
 3. **Agents do not edit the interface.** An agent that finds a
    statement false or missing an assumption stops. It reports the
    counterexample or the missing hypothesis. It does not weaken the
-   statement, add a hypothesis or prove a neighbouring result instead.
+   statement, add a hypothesis or prove a neighboring result instead.
    Changing the interface is the owner's decision, and it goes back for
    approval.
 4. **Dependent results are proved from hypotheses.** A result that
@@ -315,7 +315,7 @@ when you start a dossier.
 
 - [ ] Prior-art searches are recorded, and every published statement is
       cited and not proved again.
-- [ ] Every statement was written and labelled before its proof, and the
+- [ ] Every statement was written and labeled before its proof, and the
       labels match the evidence.
 - [ ] The approvals the project's rule requires are on record, and no
       statement changed after its approval without a new one.
@@ -325,7 +325,7 @@ when you start a dossier.
       lists every public theorem in the sources, as read back from the
       prover. Each axiom that appears is explained.
 - [ ] Every theorem has a non-vacuity witness and negative controls.
-- [ ] Every bounded oracle is labelled as evidence, with its grammar and
+- [ ] Every bounded oracle is labeled as evidence, with its grammar and
       bounds stated before the run, unless a finite reduction is argued.
 - [ ] The model-to-implementation gap is stated, with the test that
       covers it.

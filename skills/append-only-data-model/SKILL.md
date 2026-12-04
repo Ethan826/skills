@@ -151,7 +151,7 @@ therefore a decision about erasure. Classify each one:
 
 Cascading an actor key deletes other people's records, and deletes rows
 from ledgers meant to be permanent. Copying `CASCADE` from the
-neighbouring column is how that happens.
+neighboring column is how that happens.
 
 Keep the classification in a table beside the schema, one row per key:
 the column, its kind, what survives and why. Add a row with every new

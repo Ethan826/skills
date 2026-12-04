@@ -66,7 +66,7 @@ the deferred and the undecided ones. A decision that sits only in a
 product document or a conversation is one nobody can link to, assign or
 close.
 
-- Epics. Group related issues under a parent issue labelled `epic`.
+- Epics. Group related issues under a parent issue labeled `epic`.
   Use the tracker's sub-issue feature where it has one. Where it does
   not, the epic's body keeps a task list linking each child.
 - Tiers. Label each issue with when it ships, such as `tier: 1` to
@@ -256,7 +256,7 @@ issue with one row per finding, and follow three rules:
    captured.
 2. **Rows leave only by being shipped or dropped.** A shipped row names
    what shipped it (the issue, commit or artifact). A dropped row gives
-   the owner's reason. Your own judgement that something is not worth
+   the owner's reason. Your own judgment that something is not worth
    doing makes it a proposal to drop. It is not yet a drop.
 3. **Never delete the ledger.** Not even when its first batch has
    shipped. Its value is the history of what was found and decided.

@@ -9,7 +9,7 @@ tell an extension from a new pattern.
 
 **Watch for:** *carry* in any form used figuratively ("the word carries the
 number", "this example carries the section", "the types carry the
-architecture", "the colour carries information"); *seam* for a boundary
+architecture", "the color carries information"); *seam* for a boundary
 ("the seam between the two layers", "decoded at the seam"); the stock
 phrases "worth being precise about", "it's worth seeing why", "the part
 worth being honest about", and *precisely* or *exactly this* used as an
@@ -158,3 +158,16 @@ wants an instruction or a fact. Say what to do with the thing. *Weak alone.*
 **After:**
 > You can skip the detector. If you use one, run it once after the loop ends
 > clean.
+
+### A11. British spelling
+
+**Watch for:** a British form of a word whose American spelling differs:
+*-our* where American writes *-or*, *-re* for *-er*, *-ise* and *-yse*
+for *-ize* and *-yze*, a doubled *l* before *-ed* and *-ing*, and a few
+single words. The rule's `words` list in `scripts/tell_rules.json`
+pairs each British form with its American one, and its probes are the
+examples.
+**Problem:** The owner writes American English, and a model drifts into
+British forms in comments, identifiers and prose alike. One British form
+marks the text as not the writer's own. Use the American form; a quoted
+British source keeps its spelling. *Strong.*

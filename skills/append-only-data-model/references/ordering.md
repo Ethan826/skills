@@ -49,7 +49,7 @@ CREATE TABLE order_status_events (
   id       uuid PRIMARY KEY,
   order_id uuid NOT NULL REFERENCES order_identities (id) ON DELETE CASCADE,
   version  bigint NOT NULL CHECK (version > 0),
-  status   text NOT NULL CHECK (status IN ('open', 'shipped', 'cancelled')),
+  status   text NOT NULL CHECK (status IN ('open', 'shipped', 'canceled')),
   UNIQUE (order_id, version)
 );
 

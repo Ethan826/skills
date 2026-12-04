@@ -1,6 +1,6 @@
 ---
 name: dependency-intake
-description: Decides whether to take on a dependency and how, and reviews upgrades to existing ones. It covers libraries, frameworks, vendored files, installed agent skills and hosted services. It asks four questions of every candidate (what it drags in, what the import says, how much of it is wanted, whose release cycle it puts you on), prefers taking the ideas and leaving the code, writes a short review record, and sets rules for vendoring, gateways, exact pins, lockfiles and license compatibility. Use it whenever you are about to add a package, copy in third-party code or documentation, install an agent skill, wire in an external API, or bump a version, and whenever a library looks like a quick win because its types happen to fit. Use it too when asked to "just upgrade" something, because an upgrade is a review of behaviour changes as well as a version bump.
+description: Decides whether to take on a dependency and how, and reviews upgrades to existing ones. It covers libraries, frameworks, vendored files, installed agent skills and hosted services. It asks four questions of every candidate (what it drags in, what the import says, how much of it is wanted, whose release cycle it puts you on), prefers taking the ideas and leaving the code, writes a short review record, and sets rules for vendoring, gateways, exact pins, lockfiles and license compatibility. Use it whenever you are about to add a package, copy in third-party code or documentation, install an agent skill, wire in an external API, or bump a version, and whenever a library looks like a quick win because its types happen to fit. Use it too when asked to "just upgrade" something, because an upgrade is a review of behavior changes as well as a version bump.
 license: MIT
 ---
 
@@ -9,7 +9,7 @@ license: MIT
 Adding a dependency is an architectural decision. It settles what your code
 imports, which release schedule you follow, which licenses apply to you, and
 for an agent skill, what your agent is told to do. Make the decision on
-purpose, write it down, and review each upgrade as a change in behaviour.
+purpose, write it down, and review each upgrade as a change in behavior.
 
 This applies to anything you did not write and do not fully control: a
 package from a registry, a framework, a file copied from another
@@ -175,7 +175,7 @@ caller.
 ## Upgrades
 
 When the request is "bump the versions", the deliverable is the bumped
-versions plus a reviewed account of what changed in behaviour. It is not
+versions plus a reviewed account of what changed in behavior. It is not
 an integrity audit of the package manager. For each package that moved:
 
 1. Run the package manager's own upgrade command and commit what it
@@ -196,7 +196,7 @@ For a major upgrade, three more rules apply.
   dependency tree itself and have nothing to do with your migration. Without this baseline
   you will "fix" them as migration bugs, or blame the migration for
   them.
-- A passing type check does not show that runtime behaviour held. An
+- A passing type check does not show that runtime behavior held. An
   upgrade can keep a name and tighten what it accepts, so a rename table
   lists it as a plain rename when it is not. Read the semantics of
   anything the guide calls a rename, and run the tests that exercise
@@ -294,7 +294,7 @@ roster when a major dependency version changes.
 - [ ] Version-locked families are pinned to one exact version.
 - [ ] The lockfile written by the tool is in the same commit as the
       manifest change, and nobody re-derived its contents.
-- [ ] An upgrade lists the behaviour changes found as well as the new
+- [ ] An upgrade lists the behavior changes found as well as the new
       versions.
 - [ ] A major upgrade set its baseline on the main branch under the new
       install, counted suppression comments before and after, and did
