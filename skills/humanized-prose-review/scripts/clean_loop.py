@@ -1,16 +1,48 @@
 #!/usr/bin/env python3
-"""Keep the record of a review loop and decide when it ends.
+"""Size a review loop, keep its record and decide when it ends.
 
-The agent runs the audits and rewrites. This script refuses audits it cannot
-tie to the current text or to a new auditor, reruns the lint, compares facts
-with the round-0 source, and states the verdict, so a loop cannot end on the
-writer's own say-so.
-Exit codes: 0 CLEAN, 1 CONTINUE, 2 could not record, 3 stopped without CLEAN.
+The agent runs the audits and rewrites. This script picks the review size,
+refuses audits it cannot tie to the current text or to a new auditor, reruns
+the lint, compares facts with the round-0 source, and states the verdict, so a
+loop cannot end on the writer's own say-so.
+Exit codes: 0 CLEAN or a printed plan, 1 CONTINUE, 2 could not record,
+3 stopped without CLEAN.
+
+Sizes. `plan` counts the prose words, leaving out fenced code and front
+matter, and picks S under 300 words, M under 1,500, L under 5,000 and XL
+from 5,000. Each of these moves the size one step, and the moves add up:
+audience "reply" down and "reused" up, --public up, appetite "quick" down
+and "thorough" up. The size sets the default round cap (S runs no loop, M 2,
+L 3, XL 3) and what one round must hold: at M a general audit, at L a
+general and a targeted audit, at XL general audits whose line ranges cover
+the whole text plus a targeted audit. A cap above the size's needs the
+owner's approval, which the state records.
+
+Sections. At XL the text is split before a heading near every 1,500 words,
+within half that distance either way. With no heading in that window, the
+split falls before a paragraph. A heading or a paragraph inside a fenced
+block never starts a section.
+
+Token estimate, rough and for input only. Each auditor costs
+1.3 x (catalog words + words of text it reads) + 2,000 for its brief and
+reply. A general auditor's catalog is GENERAL_CATALOGS; a targeted auditor's
+is the catalog entries for the tells in review_families.json; an M auditor
+reads both. At XL each general auditor reads its own section, and the
+targeted auditor reads the whole text. A round costs the sum over its
+auditors. The estimate leaves out tool calls, retries and the rewrite.
+
+Density. At every size that runs a loop, CLEAN also requires that no one
+pattern has too many weak findings across the round's audits: a pattern
+fails when it has at least min_findings weak findings and more than
+per_1000_words for each 1,000 words of text (defaults 3 and 3). The same
+pattern and span reported by two auditors counts once.
 
 Blind spots: the fact floor sees numbers, URLs, code spans and mid-sentence
 capitalized words, not changed meaning, so an auditor still compares the
-claims. Auditor names are self-reported, so the script can catch a reused
-name but cannot prove the agent behind a new name had no context.
+claims. Auditor names, kinds and line ranges are self-reported, so the
+script can catch a reused name or an uncovered line range but cannot prove
+that a new name means an agent with no context, or that an auditor read the
+lines it reported.
 """
 import argparse
 import hashlib
@@ -18,12 +50,29 @@ import json
 import os
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tell_lint  # noqa: E402
 
+HERE = Path(__file__).resolve().parent
+REFERENCES = HERE.parent / "references"
+FAMILIES_PATH = HERE / "review_families.json"
+GENERAL_CATALOGS = ("humanizer-4.0.0.md", "additional-tells.md", "researched-tells.md")
 RECURRENCE_LIMIT = 3
+SIZES = ("S", "M", "L", "XL")
+WORD_LIMITS = (300, 1500, 5000)
+CAPS = {"S": 0, "M": 2, "L": 3, "XL": 3}
+SECTION_WORDS = 1500
+TOKENS_PER_WORD = 1.3
+TOKENS_PER_AUDITOR = 2000
+DENSITY = {"per_1000_words": 3, "min_findings": 3}
+KINDS = ("general", "targeted")
+MOVES = {
+    "audience": {"reply": -1, "others": 0, "reused": 1},
+    "appetite": {"quick": -1, "standard": 0, "thorough": 1},
+}
 
 
 class LoopError(Exception):
@@ -34,9 +83,147 @@ def sha(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def new_state(source, max_rounds=5, keep=(), plain=False):
-    return {"source": source, "max_rounds": max_rounds, "keep": list(keep),
-            "plain": plain, "rounds": [], "ended": None}
+def word_count(text, plain=False):
+    """Prose words: fenced code, front matter and URLs left out."""
+    return len(re.findall(r"\S+", tell_lint.mask(text, plain, spans=False)))
+
+
+def choose_size(words, audience="others", public=False, appetite="standard"):
+    """The review size and the reasons for it."""
+    base = sum(words >= limit for limit in WORD_LIMITS)
+    reasons = ["%s words: %s by length" % (format(words, ","), SIZES[base])]
+    moves = [("audience %s" % audience, MOVES["audience"][audience]),
+             ("public or under the owner's name", 1 if public else 0),
+             ("appetite %s" % appetite, MOVES["appetite"][appetite])]
+    step = 0
+    for reason, move in moves:
+        if move:
+            reasons.append("%s: one size %s" % (reason, "up" if move > 0 else "down"))
+            step += move
+    size = SIZES[min(max(base + step, 0), len(SIZES) - 1)]
+    if not 0 <= base + step < len(SIZES):
+        reasons.append("%s is the %s size" % (size, "largest" if step > 0 else "smallest"))
+    return size, reasons
+
+
+def fenced_lines(lines):
+    """Index of every line inside a fenced block, fence lines included."""
+    inside, marker = set(), None
+    for number, line in enumerate(lines):
+        opening = re.match(r"(```|~~~)", line)
+        if marker is None and opening:
+            marker = opening.group(1)
+            inside.add(number)
+        elif marker is not None:
+            inside.add(number)
+            if line.startswith(marker) and not line[len(marker):].strip():
+                marker = None
+    return inside
+
+
+def split_sections(text, plain=False, target=SECTION_WORDS):
+    """Line ranges [start, end], counted from 1, for the XL general audits."""
+    lines = text.splitlines()
+    masked = tell_lint.mask(text, plain, spans=False).splitlines()
+    fenced = fenced_lines(lines)
+    before = [0]
+    for line in masked:
+        before.append(before[-1] + len(line.split()))
+    headings = [n for n in range(1, len(lines))
+                if n not in fenced and re.match(r"#{1,6}\s", lines[n])]
+    paragraphs = [n for n in range(1, len(lines)) if n not in fenced
+                  and n - 1 not in fenced and not lines[n - 1].strip()
+                  and lines[n].strip()]
+    sections, start = [], 0
+    while before[-1] - before[start] > target * 1.5:
+        def nearest(candidates):
+            window = [n for n in candidates if n > start
+                      and target / 2 <= before[n] - before[start] <= target * 1.5]
+            return min(window, key=lambda n: abs(before[n] - before[start] - target),
+                       default=None)
+        cut = nearest(headings)
+        if cut is None:
+            cut = nearest(paragraphs)
+        if cut is None:
+            break
+        sections.append([start + 1, cut])
+        start = cut
+    sections.append([start + 1, len(lines)])
+    return sections
+
+
+def load_families(path=FAMILIES_PATH):
+    try:
+        families = json.loads(Path(path).read_text(encoding="utf-8"))["families"]
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        raise LoopError("cannot read the review families in %s: %s" % (path, error))
+    if not families or not all(f.get("id") and f.get("tells") and f.get("checklist")
+                                for f in families):
+        raise LoopError("each review family needs id, tells and checklist")
+    return families
+
+
+def entry_words(tell):
+    """Words in a tell's catalog entry, from its heading to the next one."""
+    for path in sorted(REFERENCES.glob("*-tells.md")):
+        found = re.search(r"(?ms)^### %s\. .*?(?=^##)" % re.escape(tell),
+                          path.read_text(encoding="utf-8") + "\n##")
+        if found:
+            return word_count(found.group(0))
+    raise LoopError("tell %s has no catalog entry" % tell)
+
+
+def tokens(*word_counts):
+    return round(TOKENS_PER_WORD * sum(word_counts)) + TOKENS_PER_AUDITOR
+
+
+def plan(text, audience="others", public=False, appetite="standard", plain=False):
+    words = word_count(text, plain)
+    size, reasons = choose_size(words, audience, public, appetite)
+    families = load_families()
+    sections = split_sections(text, plain) if size == "XL" else []
+    general = sum(word_count((REFERENCES / name).read_text(encoding="utf-8"))
+                  for name in GENERAL_CATALOGS)
+    targeted = sum(entry_words(tell) for family in families for tell in family["tells"])
+    lines = text.splitlines()
+    if size == "S":
+        costs = []
+    elif size == "M":
+        costs = [tokens(general, targeted, words)]
+    elif size == "L":
+        costs = [tokens(general, words), tokens(targeted, words)]
+    else:
+        costs = [tokens(general, word_count("\n".join(lines[start - 1:end]), plain))
+                 for start, end in sections] + [tokens(targeted, words)]
+    return {"words": words, "size": size, "reasons": reasons, "cap": CAPS[size],
+            "sections": sections, "families": [f["id"] for f in families],
+            "family_tells": {f["id"]: f["tells"] for f in families},
+            "auditors": len(costs), "tokens_per_round": sum(costs)}
+
+
+def new_state(source, max_rounds=None, keep=(), plain=False, size="M",
+              owner_approved=False):
+    if size not in SIZES:
+        raise LoopError("unknown size %s" % size)
+    if size == "S":
+        raise LoopError("size S takes no loop: run the lint and audit the text yourself")
+    cap = CAPS[size]
+    max_rounds = cap if max_rounds is None else max_rounds
+    if max_rounds < 1:
+        raise LoopError("the round cap must be at least 1")
+    cap_raised = None
+    if max_rounds > cap:
+        if not owner_approved:
+            raise LoopError("a cap of %d rounds is above size %s's cap of %d and needs "
+                            "the owner's approval (--owner-approved)"
+                            % (max_rounds, size, cap))
+        cap_raised = {"from": cap, "to": max_rounds, "owner_approved": True}
+    return {"source": source, "size": size, "cap": cap, "max_rounds": max_rounds,
+            "cap_raised": cap_raised,
+            "sections": split_sections(source, plain) if size == "XL" else [],
+            "families": [f["id"] for f in load_families()],
+            "density": dict(DENSITY), "keep": list(keep), "plain": plain,
+            "rounds": [], "ended": None}
 
 
 def facts(text):
@@ -62,15 +249,31 @@ def locate(text, span):
     return match.start() if match else None
 
 
-def check_audit(state, text, audit):
+def auditors_of(this_round):
+    return this_round.get("auditors") or [this_round["auditor"]]
+
+
+def check_audit(state, text, audit, named):
     if not isinstance(audit, dict) or not all(
             key in audit for key in ("text_sha256", "auditor", "findings")):
         raise LoopError("audit needs text_sha256, auditor and findings")
     if audit["text_sha256"] != sha(text):
         raise LoopError("audit is of another text")
-    if any(r["auditor"] == audit["auditor"] for r in state["rounds"]):
+    if any(audit["auditor"] in auditors_of(r) for r in state["rounds"]):
         raise LoopError("auditor %s already read this loop; use a fresh one"
                         % audit["auditor"])
+    if audit["auditor"] in named:
+        raise LoopError("auditor %s appears twice in this round" % audit["auditor"])
+    if audit.get("kind", "general") not in KINDS:
+        raise LoopError("audit kind must be general or targeted: %s" % audit["kind"])
+    if "lines" in audit:
+        lines = audit["lines"]
+        last = len(text.splitlines())
+        if not (isinstance(lines, list) and len(lines) == 2
+                and all(isinstance(n, int) for n in lines)
+                and 1 <= lines[0] <= lines[1] <= last):
+            raise LoopError("lines must be [start, end] within the text's %d lines: %s"
+                            % (last, json.dumps(lines)))
     for finding in audit["findings"]:
         if not isinstance(finding, dict):
             raise LoopError("finding must be an object: %s" % json.dumps(finding))
@@ -85,6 +288,53 @@ def check_audit(state, text, audit):
             raise LoopError("accepted loss needs item and reason: %s" % json.dumps(loss))
 
 
+def uncovered(last, ranges):
+    """Line ranges from 1 to last that no range covers, as text."""
+    covered = set()
+    for start, end in ranges:
+        covered.update(range(start, end + 1))
+    gaps, number = [], 1
+    while number <= last:
+        if number in covered:
+            number += 1
+            continue
+        end = number
+        while end + 1 <= last and end + 1 not in covered:
+            end += 1
+        gaps.append(str(number) if end == number else "%d-%d" % (number, end))
+        number = end + 1
+    return gaps
+
+
+def check_round(state, text, audits):
+    """What a round must hold at this size."""
+    size = state.get("size", "M")
+    kinds = [audit.get("kind", "general") for audit in audits]
+    if "general" not in kinds:
+        raise LoopError("a round needs a general audit")
+    if size in ("L", "XL") and "targeted" not in kinds:
+        raise LoopError("a size %s round needs a targeted audit" % size)
+    if size == "XL":
+        general = [a for a, kind in zip(audits, kinds) if kind == "general"]
+        if any("lines" not in audit for audit in general):
+            raise LoopError("at size XL each general audit needs lines [start, end]")
+        gaps = uncovered(len(text.splitlines()), [a["lines"] for a in general])
+        if gaps:
+            raise LoopError("general audits leave lines uncovered: %s" % ", ".join(gaps))
+
+
+def merge_findings(audits):
+    """Every audit's findings, a pattern and span reported twice kept once,
+    as strong if either report is strong."""
+    merged = {}
+    for audit in audits:
+        for finding in audit["findings"]:
+            key = (finding["pattern"], " ".join(finding["span"].split()))
+            if key not in merged or finding["tier"] == "strong":
+                merged[key] = finding
+    return list(merged.values())
+
+
 def blocking_audit(text, findings):
     """The lint's rule, applied to the auditor's findings."""
     company = {}
@@ -95,10 +345,17 @@ def blocking_audit(text, findings):
         company[tell_lint.paragraph_of(text, locate(text, f["span"]))]) > 1]
 
 
+def dense_patterns(counts, words, density):
+    """Patterns with too many weak findings for the length of the text."""
+    return [pattern for pattern, count in counts.items()
+            if count >= density["min_findings"]
+            and count > density["per_1000_words"] * words / 1000]
+
+
 def decide(state, this_round):
     earlier = state["rounds"]
     if not (this_round["lint_blocking"] or this_round["audit_blocking"]
-            or this_round["lost"]):
+            or this_round["lost"] or this_round["dense"]):
         return "CLEAN"
     if any(r["text_sha256"] == this_round["text_sha256"] for r in earlier):
         return "STOP_OSCILLATION"
@@ -121,23 +378,40 @@ def reopen(state):
     state["max_rounds"] = max(state["max_rounds"], len(state["rounds"]) + 1)
 
 
-def record(state, text, audit, keep=None):
+def record(state, text, audits, keep=None):
+    """Record one round. audits is one audit, or a list of them that together
+    make the round."""
     if state["ended"]:
         raise LoopError("loop already ended: %s; use reopen after CLEAN" % state["ended"])
-    check_audit(state, text, audit)
+    audits = [audits] if isinstance(audits, dict) else list(audits)
+    if not audits:
+        raise LoopError("a round needs at least one audit")
+    named = []
+    for audit in audits:
+        check_audit(state, text, audit, named)
+        named.append(audit["auditor"])
+    check_round(state, text, audits)
     if keep is not None:
         state["keep"] = keep
     lint = tell_lint.scan(text, state["plain"], state["keep"])
+    losses = [loss for audit in audits for loss in audit.get("accepted_losses", [])]
     accepted = {loss["item"] for r in state["rounds"] for loss in r["accepted_losses"]}
-    accepted |= {loss["item"] for loss in audit.get("accepted_losses", [])}
-    blocking = blocking_audit(text, audit["findings"])
+    accepted |= {loss["item"] for loss in losses}
+    findings = merge_findings(audits)
+    blocking = blocking_audit(text, findings)
+    counts = dict(Counter(f["pattern"] for f in findings if f["tier"] == "weak"))
+    density = state.get("density", DENSITY)
     this_round = {
-        "round": len(state["rounds"]) + 1, "auditor": audit["auditor"],
-        "text_sha256": sha(text), "findings": audit["findings"],
-        "accepted_losses": audit.get("accepted_losses", []),
+        "round": len(state["rounds"]) + 1, "auditors": named,
+        "audits": [{"auditor": a["auditor"], "kind": a.get("kind", "general"),
+                    "lines": a.get("lines")} for a in audits],
+        "text_sha256": sha(text), "findings": findings,
+        "accepted_losses": losses,
         "lint_blocking": [f["rule"] for f in lint["blocking"]],
         "audit_blocking": blocking,
         "audit_keys": [[f["pattern"], f["span"]] for f in blocking],
+        "pattern_counts": counts,
+        "dense": dense_patterns(counts, word_count(text, state["plain"]), density),
         "lost": [item for item in fact_floor(state["source"], text)
                  if item not in accepted],
     }
@@ -155,29 +429,73 @@ def load_json(path, label):
         raise LoopError("cannot read %s %s: %s" % (label, path, error))
 
 
-def report(this_round):
-    print("round %d: %s" % (this_round["round"], this_round["verdict"]))
-    for rule in this_round["lint_blocking"]:
-        print("  lint: %s" % rule)
-    for finding in this_round["audit_blocking"]:
-        print("  audit: %s: %s" % (finding["pattern"], finding["span"]))
-    for item in this_round["lost"]:
-        print("  lost from source: %s" % item)
+def render(this_round, state):
+    lines = ["round %d: %s" % (this_round["round"], this_round["verdict"])]
+    lines += ["  lint: %s" % rule for rule in this_round["lint_blocking"]]
+    lines += ["  audit: %s: %s" % (f["pattern"], f["span"])
+              for f in this_round["audit_blocking"]]
+    lines += ["  lost from source: %s" % item for item in this_round["lost"]]
+    lines += ["  weak %s: %d" % item for item in sorted(this_round["pattern_counts"].items())]
+    density = state.get("density", DENSITY)
+    lines += ["  too dense: %s has %d weak findings; the limit is %s per 1,000 words, "
+              "and a pattern needs at least %d to fail"
+              % (pattern, this_round["pattern_counts"][pattern],
+                 density["per_1000_words"], density["min_findings"])
+              for pattern in this_round["dense"]]
+    return "\n".join(lines)
+
+
+def render_plan(result):
+    lines = ["size: %s" % result["size"]]
+    lines += ["  %s" % reason for reason in result["reasons"]]
+    if result["size"] == "S":
+        lines.append("review: the lint and your own audit; dispatch no auditor "
+                     "and run no loop")
+        return "\n".join(lines)
+    lines.append("round cap: %d (a higher cap needs the owner's OK)" % result["cap"])
+    if result["size"] == "M":
+        lines.append("auditors per round: 1 general, who also runs the targeted checklist")
+    else:
+        general = len(result["sections"]) or 1
+        lines.append("auditors per round: %d general, 1 targeted" % general)
+    if result["sections"]:
+        lines.append("sections, one general auditor each: " + ", ".join(
+            "%d-%d" % tuple(section) for section in result["sections"]))
+    lines.append("targeted families: " + "; ".join(
+        "%s (%s)" % (family, ", ".join(result["family_tells"][family]))
+        for family in result["families"]))
+    lines.append("tokens per round: about %s (rough: input only, 1.3 tokens a word "
+                 "for catalogs and text, plus %s per auditor)"
+                 % (format(round(result["tokens_per_round"], -3), ","),
+                    format(TOKENS_PER_AUDITOR, ",")))
+    return "\n".join(lines)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     commands = parser.add_subparsers(dest="command", required=True)
+    sizing = commands.add_parser("plan", help="choose the review size before any audit")
+    sizing.add_argument("--text", required=True)
+    sizing.add_argument("--audience", choices=sorted(MOVES["audience"]), default="others")
+    sizing.add_argument("--public", action="store_true",
+                        help="published, or under the owner's name")
+    sizing.add_argument("--appetite", choices=sorted(MOVES["appetite"]),
+                        default="standard")
+    sizing.add_argument("--plain", action="store_true")
     init = commands.add_parser("init", help="snapshot the source before any rewrite")
     init.add_argument("--state", required=True)
     init.add_argument("--text", required=True)
-    init.add_argument("--max-rounds", type=int, default=5)
+    init.add_argument("--size", choices=SIZES, help="default: the plan's choice")
+    init.add_argument("--max-rounds", type=int, help="default: the size's cap")
+    init.add_argument("--owner-approved", action="store_true",
+                      help="the owner approved a cap above the size's")
     init.add_argument("--keep")
     init.add_argument("--plain", action="store_true")
-    step = commands.add_parser("record", help="record one audit and print the verdict")
+    step = commands.add_parser("record", help="record one round and print the verdict")
     step.add_argument("--state", required=True)
     step.add_argument("--text", required=True)
-    step.add_argument("--audit", required=True)
+    step.add_argument("--audit", required=True, action="append",
+                      help="an audit file; repeat it for each audit in the round")
     step.add_argument("--keep", help="the user's reviewed keep list, replacing any earlier one")
     again = commands.add_parser("reopen", help="allow one more round after CLEAN")
     again.add_argument("--state", required=True)
@@ -190,22 +508,34 @@ def main(argv=None):
             print("loop reopened at round %d" % (len(state["rounds"]) + 1))
             return 0
         text = tell_lint.read_text(args.text)
+        if args.command == "plan":
+            print(render_plan(plan(text, args.audience, args.public, args.appetite,
+                                   args.plain)))
+            return 0
         if args.command == "init":
             if Path(args.state).exists():
                 raise LoopError("state already exists: %s" % args.state)
+            size = args.size
+            if size is None:
+                size = plan(text, plain=args.plain)["size"]
+                if size == "S":
+                    print("the plan chose S, which runs no loop; this loop runs at M")
+                    size = "M"
             state = new_state(text, args.max_rounds, tell_lint.read_keep(args.keep),
-                              args.plain)
+                              args.plain, size, args.owner_approved)
             Path(args.state).write_text(json.dumps(state, indent=2), encoding="utf-8")
-            print("loop started; text sha256 %s" % sha(text))
+            print("loop started at size %s, cap %d; text sha256 %s"
+                  % (size, state["max_rounds"], sha(text)))
             return 0
         state = load_json(args.state, "state")
         keep = tell_lint.read_keep(args.keep) if args.keep else None
-        this_round = record(state, text, load_json(args.audit, "audit"), keep)
+        audits = [load_json(path, "audit") for path in args.audit]
+        this_round = record(state, text, audits, keep)
         Path(args.state).write_text(json.dumps(state, indent=2), encoding="utf-8")
     except (LoopError, tell_lint.LintError) as error:
         print("clean_loop: %s" % error, file=sys.stderr)
         return 2
-    report(this_round)
+    print(render(this_round, state))
     verdict = this_round["verdict"]
     return 0 if verdict == "CLEAN" else 1 if verdict == "CONTINUE" else 3
 
