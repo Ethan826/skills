@@ -241,6 +241,14 @@ second..." rising. Each of the last five is *weak alone*. tropes.fyi calls
 Wh-headings a serious tell on their own; this catalog does not, because
 "What changed" and "Why" are ordinary headings in human docs and READMEs.
 **Fix:** State the point. Give a heading the subject's name.
+**Limits:** Point Made (chapters on numbering the path to victory and on
+opening paragraphs with numbered reasons; titles verified) recommends counting
+the reasons of an argument, Gopen and Swan's own revision opens with "First"
+and "Second" (verified), and the Federal Plain Language Guidelines (III.b.4,
+verified) number items when order or later reference matters. Announcing a
+count is sourced practice when the items are separate and the reader will
+refer back to them; the tell is a count announced for a short passage whose
+items are visible at a glance.
 **Lint:** `faux-reveal`, `actually-lives`. The rest needs a reader.
 
 ## Significance and sources
@@ -286,7 +294,10 @@ no local knowledge, no criticism of any view, relentless positivity.
 Wikipedia's editors, citing Geng and Trotta and Reinhart et al., list forms
 people use more: *there
 is a*, *wrote*, *died*, *very*, *perhaps*, *tends to*, *in order to*, *the
-fact that*. Leave these alone.
+fact that*. Do not count these as tells.
+**Limits:** Strunk (rule 13, verified) and digital.gov (verified) say to cut
+"the fact that", "very" and similar words that do no work. Cutting them is
+good editing; their presence is still no evidence of machine writing.
 **Lint:** none
 
 ### R20. Saying a subject is minor, then praising it
@@ -327,6 +338,11 @@ items up 85 percent.
 *Overall*, *In summary* or *In short*, a first sentence that repeats the
 request, bullets where two sentences would do.
 **Fix:** End on the last new fact. Let paragraphs run as long as their point.
+**Limits:** Point Made (chapter on recasting the main points in a separate
+conclusion; title verified) recommends a conclusion for a brief, and
+digital.gov (verified) asks a long document to summarize itself at the top.
+A summary or separate conclusion belongs in a long brief or document; in
+commits, replies, PR descriptions and short docs, end on the last new fact.
 **Lint:** `conclusion-opener`
 
 ### R17. The edit-summary formula
