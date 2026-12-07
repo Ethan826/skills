@@ -25,7 +25,7 @@ position. Three shapes let a wrong call compile:
   somewhere the call site cannot see, so a call made without it still
   compiles.
 
-The examples are TypeScript, as illustration. The rules hold in any
+The examples are TypeScript, as illustration. The rules apply in any
 language with a static type checker. In a dynamic language the same
 shapes are worth adopting, but only tests can enforce them.
 

@@ -8,7 +8,7 @@ license: MIT
 
 A gate is a check that can stop work: a lint rule, a test suite, a
 coverage threshold, a drift check, a script in the check command. It
-claims that a rule holds. The claim is worth something only if the gate
+claims that a rule is followed. The claim is worth something only if the gate
 fails when the rule breaks. A green gate that cannot fail is worse than
 a red one, because it tells everyone to stop looking.
 

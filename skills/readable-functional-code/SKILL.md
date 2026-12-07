@@ -274,7 +274,7 @@ Enforce this with a denylist. A minimum length fails, because the
 same letter is a placeholder in one function and a terse concept in the next: `x` means
 any value in `square x = x * x` and a position elsewhere. No length
 threshold separates those, so deciding which short names stand for a
-concept takes a reader. The list holds what a lint can catch, for
+concept takes a reader. The list includes what a lint can catch, for
 example:
 
 `acc`, `sofar`, `lo`, `hi`, `expr`, `decl`, `env`, `dir`, `pts`
