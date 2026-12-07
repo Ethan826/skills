@@ -125,7 +125,7 @@ them.
 
 | Name | 4.1.4 | 4.2.1 |
 |---|---|---|
-| `String.replace`, `startsWith`, `padStart`, `repeat` and the other string helpers 4.2.0 lists | data-last only | dual, so a direct call with the string first runs at once. Pass a unary wrapper as a callback, `(n) => String.repeat(n)`, not the helper itself |
+| `String.replace`, `startsWith`, `padStart`, `repeat` and the other string helpers 4.2.0 lists | data-last only | dual, so a direct call with the string first runs at once. To pass one as a callback, wrap it in a unary function: `(n) => String.repeat(n)` |
 | `Yaml.parse` | returns the value and throws on bad input | returns a `Result` that fails with an `EncodingError`, and resolves scalars by YAML 1.2 core rules; quote a value that must stay text |
 | a `Result.Success` in `JSON.stringify` or `toJSON` | the value under `value` | the value under `success` (from 4.1.5) |
 | `ConfigProvider.fromEnv()` | reads the environment when called | reads it at the first lookup (from 4.1.5); snapshot with `ConfigProvider.fromEnvRecord({ ...process.env })` |
