@@ -52,9 +52,9 @@ scoped re-review of the fix wave
 path, from the working tree you're executing in, over the fix range,
 [re-review-prompt.md](../re-review-prompt.md)). Adjudicate any residual
 findings as in the fix loop's breaker ([fix-loop.md](fix-loop.md)): park
-them with rulings, or rule on the load-bearing ones and ledger what you
+them with rulings, or rule on the blocking ones and ledger what you
 decided. Only the stop conditions at the top of SKILL.md stop you here.
-There is no second fix wave; residual load-bearing findings reach your
+There is no second fix wave; residual blocking findings reach your
 human partner when landing-a-branch presents the options.
 
 ## Finish

@@ -69,7 +69,7 @@ plan and the cross-task context the reviewer lacks:
   review sees both sides.
 - **Real, but nothing downstream builds on it:** park it the same way,
   with a ruling that says it is real and deferred.
-- **Real and load-bearing** (a later task builds on it, or it reveals a
+- **Real and blocking** (a later task builds on it, or it reveals a
   plan defect): rule on the smallest change that unblocks the dependent
   work, ledger it as
   `Task <N>: Ruling: <finding> — <what you decided and why>`, and carry it
