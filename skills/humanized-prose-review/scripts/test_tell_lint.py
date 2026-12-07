@@ -343,6 +343,107 @@ class ReviewNearMisses(unittest.TestCase):
                 self.assertEqual(ids(lint.scan(text)).count(rule), count)
 
 
+class PlainLanguageRules(unittest.TestCase):
+    """A12 and A13: plain-language rules from FPLG and Garner, not AI tells.
+
+    Each case gives the number of findings its rule must report. Removing
+    either rule, or one of its guards, fails this class (see RuleMutant).
+    """
+
+    CASES = [
+        ("shall-requirement", "The client shall retry the request.", 1),
+        ("shall-requirement", "Each reviewer shall not approve their own change.", 1),
+        ("shall-requirement", "The service\nshall log every failure.", 1),
+        ("shall-requirement", "The job, once queued, shall run to the end.", 1),
+        ("shall-requirement", "Shall we start?", 0),
+        ("shall-requirement", "Shall I open the issue?", 0),
+        ("shall-requirement", "When shall the team meet?", 0),
+        ("shall-requirement",
+         'The license says "the above notice shall be included in all copies".', 0),
+        ("shall-requirement", "The client SHALL retry, in the sense RFC 2119 defines.", 0),
+        ("shall-requirement", "We shall see whether the cache holds.", 0),
+        ("shall-requirement", "The client must retry the request.", 0),
+        ("heavy-connective-opener", "However, the cache is cold.", 1),
+        ("heavy-connective-opener", "The test passed. Furthermore, the build is green.", 1),
+        ("heavy-connective-opener", "Consequently the job stopped.", 1),
+        ("heavy-connective-opener", "Nevertheless, we shipped it.", 1),
+        ("heavy-connective-opener", "This, however, fails.", 0),
+        ("heavy-connective-opener", "However you configure it, the cache stays cold.", 0),
+        ("heavy-connective-opener", "But the cache is cold.", 0),
+        ("heavy-connective-opener", "Additionally, the cache is warm.", 0),
+        ("ai-word", "Additionally, the cache is warm.", 1),
+        ("heavy-connective-opener", "Moreover, the cache is warm.", 0),
+        ("research-word", "Moreover, the cache is warm.", 1),
+    ]
+
+    def test_both_rules_are_present_with_their_tiers(self):
+        tiers = {r["id"]: r["tier"] for r in lint.load_rules()}
+        self.assertEqual(tiers.get("shall-requirement"), "weak")
+        self.assertEqual(tiers.get("heavy-connective-opener"), "note")
+
+    def test_each_case_finds_its_rule_the_stated_number_of_times(self):
+        for rule, text, count in self.CASES:
+            with self.subTest(rule=rule, text=text):
+                self.assertEqual(ids(lint.scan(text)).count(rule), count)
+
+    def test_a_heavy_opener_never_blocks(self):
+        result = lint.scan("However, the job is not just fast. Consequently it ships.")
+        self.assertNotIn("heavy-connective-opener",
+                         [f["rule"] for f in result["blocking"]])
+
+    def test_a_shall_requirement_blocks_only_beside_another_tell(self):
+        alone = lint.scan("The client shall retry the request.")
+        self.assertEqual(alone["blocking"], [])
+        beside = lint.scan("The client shall retry, rather than fail.")
+        self.assertIn("shall-requirement", [f["rule"] for f in beside["blocking"]])
+
+
+class RuleMutant(unittest.TestCase):
+    """Block item 7 for rules: a rules file missing a rule, or a guard
+    of one, must fail this suite."""
+
+    @staticmethod
+    def drop(rules, rule_id):
+        return [r for r in rules if r["id"] != rule_id]
+
+    @staticmethod
+    def change(rules, rule_id, old, new):
+        out = []
+        for rule in rules:
+            rule = dict(rule)
+            if rule["id"] == rule_id:
+                assert old in rule["pattern"], (rule_id, old)
+                rule["pattern"] = rule["pattern"].replace(old, new)
+            out.append(rule)
+        return out
+
+    @staticmethod
+    def uncase(rules, rule_id):
+        return [dict(r, case=False) if r["id"] == rule_id else r for r in rules]
+
+    @unittest.skipIf("TELL_LINT_PATH" in os.environ, "already running a mutant")
+    def test_each_rule_mutant_fails_the_suite(self):
+        rules = json.loads(RULES.read_text(encoding="utf-8"))
+        mutants = [
+            ("no shall-requirement", self.drop(rules, "shall-requirement")),
+            ("no heavy-connective-opener", self.drop(rules, "heavy-connective-opener")),
+            ("shall inside quotation marks counts",
+             self.change(rules, "shall-requirement", '(?![^"', '(?!X[^"')),
+            ("lowercase however counts", self.uncase(rules, "heavy-connective-opener")),
+        ]
+        for name, mutated in mutants:
+            with self.subTest(mutant=name), tempfile.TemporaryDirectory() as room:
+                shutil.copy(HERE / "tell_lint.py", room)
+                Path(room, "tell_rules.json").write_text(
+                    json.dumps(mutated), encoding="utf-8")
+                done = subprocess.run(
+                    [sys.executable, "-m", "unittest", "test_tell_lint"],
+                    cwd=HERE, capture_output=True, text=True,
+                    env={**os.environ, "TELL_LINT_PATH": str(Path(room, "tell_lint.py"))})
+                self.assertNotEqual(done.returncode, 0)
+                self.assertRegex(done.stderr, r"FAILED \(")
+
+
 class Tiers(unittest.TestCase):
     def test_one_strong_hit_blocks(self):
         result = lint.scan("Here's the thing about caching in this service.")
