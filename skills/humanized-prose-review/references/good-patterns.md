@@ -1,6 +1,7 @@
 # Good patterns
 
-When an audit removes a tell, a sentence has to go in its place. This
+When you remove a tell in an audit, you have to put a sentence in its
+place. This
 page lists the habits of clear technical and argumentative writing to
 use there. The habits are grouped by level: words, sentences,
 paragraphs, the shape of a document, argument, and evidence.
@@ -31,8 +32,7 @@ verified" means only the book's table of contents was read, and the
 title of the cited section states the principle. Every citation of
 Garner's *Legal Writing in Plain English* and Guberman's *Point Made* is
 title verified. "Known" means the source is widely reported to say this
-but its text was not read; when a known citation relies on a particular
-summary, it says "as summarized in" and gives the summary's title.
+but its text was not read; when a known citation comes from a particular summary, it says "as summarized in" and gives the summary's title.
 Every source is paraphrased. Full citations are listed under
 Sources, before the index.
 
@@ -115,8 +115,8 @@ Better:
 Replaces: §3, A1, A5, R6, R25.
 
 Limits: Orwell objects to worn figures, so a fresh one passes his test.
-Google's guide asks for no metaphors in documentation, and a published
-guide outranks this skill's catalogs, so in documentation use none.
+Google's guide asks for no metaphors in documentation, and this skill follows a published guide over its own catalogs, so in
+documentation use none.
 Outside documentation, a figure the author wrote on purpose stays (A5).
 A comparison that explains a mechanism is an analogy; see habit 32.
 
@@ -209,8 +209,8 @@ Source: Federal Plain Language Guidelines, section III.a.1.iv
 (verified); Garner, *Legal Writing in Plain English*, section 35, on
 replacing "shall" (title verified).
 
-"Shall" and "it is expected that" leave the reader unsure whether the
-rule binds. "Must" does not.
+"Shall" and "it is expected that" leave the reader unsure whether the rule binds, and "must" makes clear
+that it does.
 
 Weaker:
 
@@ -384,9 +384,8 @@ Replaces: A10.
 
 Limits: The Federal guidelines put a long condition with several parts
 after the main clause, or in a list or a table (habit 27); Google's
-advice is about short goals in instructions. A short condition goes
-first. A long one goes after the main clause or into a table, so the
-reader does not hold every clause before learning what to do.
+advice is about short goals in instructions. Either way, the reader learns what to do before reading every clause
+of the condition.
 
 ### 14. Begin with what the reader already has, and end with what is new
 
@@ -533,8 +532,7 @@ Replaces: §6, §24, R16.
 Limits: The Federal guidelines suggest about 150 words or fewer and
 varied lengths, and they allow an occasional paragraph of one sentence.
 Such a paragraph is fine when it adds a fact; §2 flags one that
-restates. Strunk asks a paragraph to end in keeping with its opening
-topic, which is no license for a closing summary.
+restates. Strunk asks a paragraph to end in keeping with its opening topic.
 
 ### 19. Say how each sentence follows from the one before
 
@@ -694,8 +692,7 @@ Replaces: §20, §24, R27.
 
 Limits: The Federal guidelines rank question headings as the most
 useful. R27 reports a trope list that treats headings opening with
-What, Why or Where as a tell on their own; R27 itself does not treat
-them so, since "What changed" is an ordinary heading. Google starts a task heading with a
+What, Why or Where as a tell on their own; R27 itself does not treat them as tells, since "What changed" is an ordinary heading. Google starts a task heading with a
 bare verb and Microsoft with "To", so follow the house guide. Do not
 repeat the heading in the first sentence (§24).
 
@@ -802,8 +799,7 @@ Source: Federal Plain Language Guidelines, section III.d.3 (verified);
 digital.gov plain language guide, "Design" (verified); Guberman, *Point
 Made*, chapter 47 (title verified).
 
-When the outcome depends on two or more conditions, a sentence makes
-the reader hold every branch at once. In a table each reader finds the
+When the outcome depends on two or more conditions, a sentence makes the reader keep track of every branch at once. In a table each reader finds the
 one row that applies.
 
 Weaker:
@@ -843,8 +839,7 @@ Better:
 
 Replaces: §19, A2.
 
-Limits: A2 already exempts forms, changelogs and lists whose format
-calls for labels, and severity labels in code review such as "Nit:"
+Limits: A2 already exempts forms, changelogs and lists whose format requires labels, and severity labels in code review such as "Nit:"
 are labels by design (habit 44). Bold on the label of every item in a
 list is §19.
 
@@ -1027,7 +1022,7 @@ flag word "both" (verified); Federal Plain Language Guidelines, section
 III.b.4 (verified).
 
 When a passage has a fixed number of reasons and the reader will refer
-back to them, a number on each lets the reader hold the structure.
+back to them, a number on each lets the reader keep track of them.
 
 Better:
 
@@ -1249,8 +1244,9 @@ Better:
 > The storage service returns 503 when it sheds load, and the upload
 > client treats that as a permanent failure, so users see an error for
 > a request that would succeed a second later. Retry up to three times
-> after a random delay of 1 to 4 seconds. Other server errors still
-> fail at once, since the service does not ask for a retry on them.
+> after a random delay of 1 to 4 seconds. Uploads that get any other
+> server error still fail at once, since the service does not ask
+> clients to retry those.
 
 Replaces: §25, A9, R15, R17.
 
@@ -1266,8 +1262,8 @@ Source: Google engineering practices, "Writing good CL descriptions"
 (verified).
 
 The first line says exactly what the change does and stands alone in
-the history. The body gives the problem, why this approach, and what
-it does not do. Links break over time, so include the context a reader needs, plus
+the history. The body gives the problem, why this approach, and what the
+change does not do. Links break over time, so include the context a reader needs, plus
 bug numbers and benchmark results. Reread the description before
 merging, because reviewers often ask for changes that leave the
 description out of date.
@@ -1287,7 +1283,7 @@ Better:
 > memory and reloaded when the file's modification time changes. In a
 > local benchmark, median request time fell from 45 ms to 16 ms. A
 > config change now takes effect on the next request after the file is
-> saved, which is how it behaved before. The first request after a
+> saved, which is how the server behaved before this change. The first request after a
 > server restart still parses the file.
 
 Replaces: §13, §25, R17.
@@ -1406,8 +1402,7 @@ before code exists. Give them:
 
 - the context and scope: a short, factual account of the setting and
   what is being built;
-- goals, and non-goals (reasonable options a reader might expect that
-  the design leaves out on purpose);
+- goals, and non-goals (reasonable options a reader might expect that the authors leave out on purpose);
 - the design, overview first, with the trade-off behind each decision;
 - the alternatives considered, each with the reason it was rejected;
 - cross-cutting concerns such as security, privacy and monitoring.
@@ -1563,8 +1558,8 @@ two changes and the test.
 
 Unsourced.
 
-Related source: PRISMA 2020, checklist items 6 and 16a, asks a
-systematic review to list every source it searched and to report the
+Related source: PRISMA 2020, checklist items 6 and 16a, asks the authors of a systematic review to list every source they
+searched and to report the
 counts from the records identified to the studies included (verified).
 No item asks the authors to say where they did not search.
 
@@ -1649,7 +1644,8 @@ give your best estimate with its size (habit 37).
 - Joseph M. Williams and Joseph Bizup, *Style: Lessons in Clarity and
   Grace*, 13th edition (Pearson, 2021). Only the lesson titles were
   read, and no title states the habit it is cited for, so each citation
-  is based on the lessons' widely reported content and is marked known.
+  is marked known: this page relies on secondhand accounts of the
+  lessons, which it does not name.
 - Google developer documentation style guide.
   https://developers.google.com/style
 - Microsoft Writing Style Guide.
@@ -1689,7 +1685,7 @@ give your best estimate with its size (habit 37).
 
 ## Index
 
-Each row lists a tell and the habits that replace it. No habit here
+ No habit here
 replaces §10 (hyphenated pairs), §21 (curly quotation marks) or R13
 (default names): each is fixed by changing the characters or the name,
 and no habit of writing applies.
