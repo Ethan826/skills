@@ -118,10 +118,12 @@ Result").
 Code written against effect 4.1.4 can stop compiling under 4.2.1, or
 compile and do something else. The rows come from the effect changelog
 for 4.1.5 through 4.2.1. Each was confirmed by reading the 4.1.4 and
-4.2.1 source; the runtime rows (`Result` serialization,
-`ConfigProvider.fromEnv`, zoneless `DateTime` strings and the `-0`
-encoding) were also run under both versions. The check compiles none of
-them.
+4.2.1 source, and the runtime rows were also run under both versions.
+The check holds every row to 4.2.1: it compiles the 4.2.1 form, requires
+the 4.1.4 form to fail to compile where the row says it no longer does,
+and runs the behavior rows. It does not check the 4.1.4 column, which
+release each change came in, or string helpers other than the four
+named.
 
 | Name | 4.1.4 | 4.2.1 |
 |---|---|---|
@@ -132,7 +134,7 @@ them.
 | `DateTime.make` on a zoneless string such as `"2024-1-15"` | local time | UTC (from 4.1.5) |
 | `Schema.NumberFromString` encoding `-0` | `"0"` | `"-0"` (from 4.1.5) |
 | `Cookies.cookies` | a record keyed by name | a `ReadonlyArray<Cookie>`; read with `Cookies.get` or `Cookies.getValue` |
-| `FileSystem.glob` | a pattern string and options | a `PathFilter.Input` and options |
+| `FileSystem.glob` | a pattern string and options `root`, `exclude` and `dot` | a `PathFilter.Input` and only `root`: write an exclusion as a `!` pattern, and pass `PathFilter.select(patterns, { dot: true })` for `dot` |
 | `RpcServer.layerProtocolStdio`, `RpcServer.makeProtocolStdio` | values | functions: write `RpcServer.layerProtocolStdio()` |
 | `HttpClient.withRateLimiter` | no `failsWith` option | without `failsWith: "RateLimiterError"`, the inferred error type also has `HttpClientError` |
 | `Pool.Stats`, `Toolkit.HandlerContext`, a custom `ChildProcessSpawner.makeHandle` | no such fields | each needs a new field: `acquiring`, `modelOutput`, `exitStatus` |

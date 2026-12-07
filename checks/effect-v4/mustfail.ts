@@ -17,14 +17,13 @@ if (want.length !== expected.mustFailErrors) {
   process.exit(1)
 }
 const errorLines = readFileSync(outputPath, "utf8").split("\n").filter((l) => l.includes("error TS"))
-if (errorLines.length !== want.length) {
-  console.error(`expected ${want.length} must-fail errors, found ${errorLines.length}`)
-  process.exit(1)
-}
 const got = errorLines.map((l) => {
   const m = /^mustfail-raw\/must-fail\.ts\((\d+),\d+\): error (TS\d+):/.exec(l)
   return m === null ? `unparsed: ${l}` : `${m[1]}:${m[2]}`
 }).sort()
+if (errorLines.length !== want.length) {
+  console.error(`expected ${want.length} must-fail errors, found ${errorLines.length}`)
+}
 if (got.join("\n") !== want.join("\n")) {
   const missing = want.filter((w) => !got.includes(w))
   const unexpected = got.filter((g) => !want.includes(g))

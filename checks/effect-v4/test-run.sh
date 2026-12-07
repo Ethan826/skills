@@ -59,7 +59,7 @@ expect() {
   fi
 }
 
-ok_re='^effect-v4 check: OK \(11 \+ 4 blocks, 8 must-fail errors, runtime claim holds\)$'
+ok_re='^effect-v4 check: OK \(11 \+ 4 blocks, 21 must-fail errors, 11 runtime claims hold\)$'
 skill=skills/effect-v4/SKILL.md
 tsmd=skills/readable-functional-code/typescript.md
 
@@ -118,11 +118,11 @@ expect fail 'orphan prelude: preludes/effect-v4-12\.ts' \
 
 setup mustfail-fixed
 sed -i.bak 's/^Effect\.catchAll$/Effect.catch/' "$c/mustfail-raw/must-fail.ts"
-expect fail 'expected 8 must-fail errors, found 7' \
+expect fail 'expected 21 must-fail errors, found 20' \
   "must-fail control stops failing" "$c/run.sh" --repo "$r" --deps "$scratch/deps"
 
 setup mustfail-moved
-# Same eight errors, each one line lower: a count-only check would pass.
+# The same errors, each moved down: a count-only check would pass.
 awk '{ print } /^import / { print "" }' "$c/mustfail-raw/must-fail.ts" >"$c/mf.ts"
 mv "$c/mf.ts" "$c/mustfail-raw/must-fail.ts"
 expect fail 'must-fail errors differ' \
@@ -131,8 +131,80 @@ expect fail 'must-fail errors differ' \
 setup runtime-claim
 sed -i.bak 's/^const viaPromise = await Effect.runPromiseExit(Effect.promise(rejecting))$/const viaPromise = await Effect.runPromiseExit(Effect.tryPromise({ try: rejecting, catch: (reason) => new FetchFailed({ reason }) }))/' \
   "$c/runtime/promise-rejection.ts"
-expect fail 'CLAIM FAILS' \
+expect fail 'FAILS: a rejection in Effect\.promise is a defect' \
   "runtime claim broken" "$c/run.sh" --repo "$r" --deps "$scratch/deps"
+
+# swap FILE OLD NEW: replace the one occurrence of the fixed string OLD in
+# FILE with NEW. Fails, without editing, when OLD occurs zero or several
+# times, so a planted defect that matches nothing cannot pass as a case.
+swap() {
+  SWAP_FILE=$1 SWAP_OLD=$2 SWAP_NEW=$3 bun -e '
+    const fs = require("node:fs")
+    const { SWAP_FILE: file, SWAP_OLD: old, SWAP_NEW: replacement } = process.env
+    const text = fs.readFileSync(file, "utf8")
+    const count = text.split(old).length - 1
+    if (count !== 1) { console.error(`swap: ${old} occurs ${count} times in ${file}`); process.exit(1) }
+    fs.writeFileSync(file, text.replace(old, () => replacement))'
+}
+
+# mutant NAME FILE OLD NEW REGEX: in a fresh setup, swap OLD for NEW in FILE
+# (relative to the check copy) and require run.sh to fail matching REGEX.
+mutant() {
+  local name=$1 file=$2 old=$3 new=$4 re=$5
+  setup "$name"
+  if ! swap "$c/$file" "$old" "$new" >"$scratch/out" 2>&1; then
+    echo "FAIL  $name (planted defect did not apply)"
+    sed 's/^/      /' "$scratch/out"
+    failed=$((failed + 1))
+    return
+  fi
+  expect fail "$re" "$name" "$c/run.sh" --repo "$r" --deps "$scratch/deps"
+}
+
+# The "Names that changed from 4.1.4 to 4.2.1" rows. Must-fail cases: each
+# 4.1.4 form, rewritten in its 4.2.1 form, stops failing, and no other error
+# appears, so each line fails for its own reason.
+mf=mustfail-raw/must-fail.ts
+gone() { printf 'must-fail errors differ: missing \\[%s\\], unexpected \\[\\]' "$1"; }
+mutant mf-string-callback "$mf" 'counts.map(String.repeat)' 'counts.map((n) => String.repeat(n))' "$(gone 42:TS2345)"
+mutant mf-glob-exclude "$mf" '{ exclude: ["dist/**"] }' '{ root: "." }' "$(gone 43:TS2353)"
+mutant mf-glob-dot "$mf" '{ dot: true }' '{ root: "." }' "$(gone 44:TS2353)"
+mutant mf-cookies-record "$mf" 'cookies.cookies["session"]' 'cookies.cookies[0]' "$(gone 45:TS7015)"
+mutant mf-stdio-layer "$mf" '= RpcServer.layerProtocolStdio' '= RpcServer.layerProtocolStdio()' "$(gone 46:TS2322)"
+mutant mf-stdio-make "$mf" 'yield* RpcServer.makeProtocolStdio }' 'yield* RpcServer.makeProtocolStdio() }' "$(gone 47:TS2488)"
+mutant mf-rate-limiter "$mf" 'withRateLimiter(client, limits)' 'withRateLimiter(client, { ...limits, failsWith: "RateLimiterError" })' "$(gone 48:TS2322)"
+mutant mf-pool-stats "$mf" '{ idle: 0, used: 0, pending: 0' '{ idle: 0, used: 0, acquiring: 0, pending: 0' "$(gone 49:TS2741)"
+mutant mf-handler-context "$mf" '{ preliminary: () => Effect.void }' '{ preliminary: () => Effect.void, modelOutput: () => Effect.void }' "$(gone 50:TS2741)"
+mutant mf-make-handle "$mf" 'makeHandle(withoutExitStatus)' 'makeHandle({ ...withoutExitStatus, exitStatus: Effect.never })' "$(gone 51:TS2741)"
+mutant mf-system-error-tag "$mf" '= { AlreadyExists: "",' '= { AlreadyExists: "", DirectoryNotEmpty: "",' "$(gone 52:TS2741)"
+mutant mf-shared-owner "$mf" 'Component.SharedOwner<' 'Component.SharedProvider<' "$(gone 53:TS2694)"
+mutant mf-shared-owner-name "$mf" 'Component.Shared.Owner' 'Component.Shared.Provider' "$(gone 54:TS2694)"
+
+# Compile cases: controls/names-4.2.ts stops compiling when a 4.2.1 form is
+# swapped back to its 4.1.4 form or a pinned type is changed.
+names=controls/names-4.2.ts
+names_err() { printf 'controls/names-4\\.2\\.ts\\([0-9]+,[0-9]+\\): error %s' "$1"; }
+mutant names-shared-provider "$names" 'Component.SharedProvider<' 'Component.SharedOwner<' "$(names_err TS2694)"
+mutant names-stdio-layer "$names" 'RpcServer.layerProtocolStdio()' 'RpcServer.layerProtocolStdio' "$(names_err TS2322)"
+mutant names-pool-stats "$names" 'acquiring: 0' 'acquired: 0' "$(names_err TS2353)"
+mutant names-rate-limiter-plain "$names" 'With<HttpClientError.HttpClientError | RateLimiter.RateLimiterError>' 'With<RateLimiter.RateLimiterError>' "$(names_err TS2345)"
+mutant names-rate-limiter-narrowed "$names" '...limits, failsWith: "RateLimiterError"' '...limits, failsWith: "HttpClientError"' "$(names_err TS2345)"
+
+# Runtime cases: each claim in runtime/names-4.2.ts fails when the value it
+# expects is changed, and the claim count catches a deleted claim.
+rt=runtime/names-4.2.ts
+mutant rt-string-dual "$rt" '=== "abab"' '=== "ab"' 'FAILS: String\.repeat, startsWith, replace and padStart run at once'
+mutant rt-string-callback "$rt" '=== "x,xx"' '=== "x,x"' 'FAILS: a unary wrapper around String\.repeat'
+mutant rt-yaml-result "$rt" 'bad.failure._tag === "EncodingError"' 'bad.failure._tag === "SyntaxError"' 'FAILS: Yaml\.parse returns a Result'
+mutant rt-yaml-core "$rt" '{ a: "yes", b: "on", c: 17,' '{ a: true, b: true, c: 15,' 'FAILS: Yaml\.parse resolves scalars by YAML 1\.2 core rules'
+mutant rt-result-json "$rt" '_tag: "Success", success: 1 }' '_tag: "Success", value: 1 }' 'FAILS: JSON\.stringify of a Result\.Success'
+mutant rt-from-env-lazy "$rt" 'JSON.stringify(lookup(lazy))' 'JSON.stringify(lookup(snapshot))' 'FAILS: ConfigProvider\.fromEnv\(\) sees a variable'
+mutant rt-from-env-record "$rt" 'lookup(snapshot) === undefined' 'lookup(lazy) === undefined' 'FAILS: ConfigProvider\.fromEnvRecord'
+mutant rt-datetime-utc "$rt" '=== Date.UTC(2024, 0, 15))' '=== new Date(2024, 0, 15).getTime())' 'FAILS: DateTime\.make reads a zoneless string as UTC'
+mutant rt-number-negative-zero "$rt" '(-0) === "-0"' '(-0) === "0"' 'FAILS: Schema\.NumberFromString encodes -0'
+mutant rt-cookies-array "$rt" '=== "abc")' '=== "dark")' 'FAILS: Cookies\.cookies is an array'
+mutant rt-claim-deleted "$rt" 'claim("Schema.NumberFromString' 'void ("Schema.NumberFromString' 'expected 11 runtime claims to hold, found 10'
+mutant rt-utc-zone run.sh 'TZ=America/New_York bun' 'TZ=UTC bun' 'FAILS: DateTime\.make reads a zoneless string as UTC'
 
 # The effect pin, read from package.json so these cases follow a version bump,
 # and another published version to move it to (4.1.2, or 4.1.3 if the pin is

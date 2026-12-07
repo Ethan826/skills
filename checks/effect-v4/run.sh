@@ -79,12 +79,22 @@ bun "$tsc" --noEmit -p tsconfig.mustfail.json >mustfail.out 2>&1
 bun mustfail.ts mustfail.out expected.json || fail "must-fail control"
 n_mustfail=$(bun --print "require('./expected.json').mustFailErrors")
 
-# 6. The runtime claim about Effect.promise.
-bun runtime/promise-rejection.ts >runtime.out 2>&1
-status=$?
-cat runtime.out
-if [ "$status" -ne 0 ] || ! grep -qx 'CLAIM HOLDS' runtime.out; then
-  fail "runtime claim (exit $status)"
-fi
+# 6. The runtime claims. Each file in runtime/ prints "holds: <claim>" or
+# "FAILS: <claim>" per claim and ends with CLAIM HOLDS; the number of claims
+# that held must equal runtimeClaims, so a deleted claim fails too. TZ is a
+# zone with a nonzero UTC offset, so the zoneless DateTime claim can tell UTC
+# from local time.
+n_held=0
+for r in runtime/*.ts; do
+  TZ=America/New_York bun "$r" >runtime.out 2>&1
+  status=$?
+  cat runtime.out
+  if [ "$status" -ne 0 ] || grep -q '^FAILS: ' runtime.out || [ "$(tail -n 1 runtime.out)" != 'CLAIM HOLDS' ]; then
+    fail "runtime claim in $r (exit $status)"
+  fi
+  n_held=$((n_held + $(grep -c '^holds: ' runtime.out)))
+done
+expect_held=$(bun --print "require('./expected.json').runtimeClaims")
+[ "$n_held" = "$expect_held" ] || fail "expected $expect_held runtime claims to hold, found $n_held"
 
-echo "effect-v4 check: OK ($n_effect + $n_ts blocks, $n_mustfail must-fail errors, runtime claim holds)"
+echo "effect-v4 check: OK ($n_effect + $n_ts blocks, $n_mustfail must-fail errors, $n_held runtime claims hold)"
