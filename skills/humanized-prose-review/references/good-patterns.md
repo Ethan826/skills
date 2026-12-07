@@ -6,7 +6,7 @@ use there. The habits are grouped by level: words, sentences,
 paragraphs, the shape of a document, argument, and evidence.
 After those come the six genres that this skill reviews: the commit
 message, the pull request description, the README, the code review comment, the reply in
-a thread, and the plan or design doc. A last section holds habits that
+a thread, and the plan or design doc. The last section lists habits that
 no published source states. The index at the end lists each
 tell except §10, §21 and R13 by its ID (§1 to §26 in the [Humanizer
 catalog](humanizer-4.0.0.md), A1 to A11 in the [additional
@@ -31,7 +31,7 @@ verified" means only the book's table of contents was read, and the
 title of the cited section states the principle. Every citation of
 Garner's *Legal Writing in Plain English* and Guberman's *Point Made* is
 title verified. "Known" means the source is widely reported to say this
-but its text was not read; when a known citation rests on a particular
+but its text was not read; when a known citation relies on a particular
 summary, it says "as summarized in" and gives the summary's title.
 Every source is paraphrased. Full citations are listed under
 Sources, before the index.
@@ -128,7 +128,8 @@ Garner, *Legal Writing in Plain English*, sections 5 and 16 (title
 verified); Zinsser, *On Writing Well*, chapter "Clutter", as summarized
 in LitCharts (known).
 
-Each extra word costs reading time and weakens the words around it.
+The reader spends time on each extra word, and the words that matter
+stand out less among them.
 
 Weaker:
 
@@ -468,7 +469,7 @@ keep rule in §1: a contrast stays when it corrects a belief the reader
 holds (habit 47) or when both halves give information. The non-goals
 of a design doc are negatives on purpose (habit 46).
 
-### 17. Fit each sentence's length to what it holds
+### 17. Fit each sentence's length to what it says
 
 Source: Garner, *Legal Writing in Plain English*, section 6 (title
 verified); Gopen and Swan, on long sentences (verified); Strunk, rule 14
@@ -666,7 +667,7 @@ short sentences. Microsoft and Google put the most useful information
 first in documentation, where the reader arrives with a task. Frame the
 problem in a sentence or two; a long run-up is §4.
 
-### 23. Write headings that say what the section holds
+### 23. Write headings that state the section's point
 
 Source: Federal Plain Language Guidelines, section II.c (verified);
 digital.gov plain language guide, "Headings" (verified); Garner, *Legal
@@ -919,7 +920,7 @@ guide, "Style" (verified); Guberman, *Point Made*, chapter 6, "Show,
 Not Tell" (title verified).
 
 A case with numbers lets the reader check the general claim, and
-stating the cause lets them see why the claim holds.
+stating the cause lets them see why the claim is true.
 
 Weaker:
 
@@ -1481,7 +1482,7 @@ the facts once the form is valid (verified). It says nothing about
 how to write the reply.
 
 When someone argues from a premise you think is false, agree that
-their conclusion would hold if the premise were true, then give the
+their conclusion would follow if the premise were true, then give the
 evidence against the premise. The reader then knows which fact you and
 the other side disagree about.
 
@@ -1647,7 +1648,7 @@ give your best estimate with its size (habit 37).
 - Joseph M. Williams and Joseph Bizup, *Style: Lessons in Clarity and
   Grace*, 13th edition (Pearson, 2021). Only the lesson titles were
   read, and no title states the habit it is cited for, so each citation
-  rests on the lessons' widely reported content and is marked known.
+  is based on the lessons' widely reported content and is marked known.
 - Google developer documentation style guide.
   https://developers.google.com/style
 - Microsoft Writing Style Guide.
