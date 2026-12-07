@@ -229,6 +229,28 @@ class ObservedExamples(unittest.TestCase):
         self.assertNotIn("container-hold", ids(lint.scan(text)))
 
 
+class ParticipialSeries(unittest.TestCase):
+    """R1: an -ing noun that ends a comma list is a list item, not a clause."""
+
+    def count(self, text):
+        return ids(lint.scan(text)).count("participial-clause")
+
+    def test_a_gerund_item_at_the_end_of_a_noun_list_is_not_a_clause(self):
+        text = ("Each record keeps the question type, difficulty, position,"
+                " reasoning pattern.")
+        self.assertEqual(self.count(text), 0)
+
+    def test_a_gerund_item_inside_a_list_is_not_a_clause(self):
+        self.assertEqual(self.count("Sort by owner, size, loading time, age."), 0)
+
+    def test_a_clause_after_a_long_first_item_still_fires(self):
+        text = "In 2020, the job finished, leaving the queue empty for a day."
+        self.assertEqual(self.count(text), 1)
+
+    def test_a_clause_after_one_comma_still_fires(self):
+        self.assertEqual(self.count("The job finished, leaving it."), 1)
+
+
 class Tiers(unittest.TestCase):
     def test_one_strong_hit_blocks(self):
         result = lint.scan("Here's the thing about caching in this service.")
@@ -556,6 +578,9 @@ class CheckerMutant(unittest.TestCase):
         ("notes block like weak tells",
          'live = [f for f in findings if not f["quoted"] and f["tier"] != "note"]',
          'live = [f for f in findings if not f["quoted"]]'),
+        ("list items count as clauses",
+         'if rule.get("series") and in_series(source, start):',
+         "if False:"),
     ]
 
     @unittest.skipIf("TELL_LINT_PATH" in os.environ, "already running a mutant")

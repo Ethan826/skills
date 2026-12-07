@@ -22,6 +22,12 @@ REQUIRED = ("id", "tier", "ref", "pattern", "probes", "near_misses")
 PARTICIPIAL = re.compile(
     r",\s+(?!including\b|according\b|during\b|following\b|regarding\b"
     r"|concerning\b|pending\b)[a-z]+ing\b(?!,| and\b| or\b)")
+# A "series" rule skips a match that is one short item of a comma list:
+# a short item and a comma stand before it, and its own item is short.
+SHORT_ITEM = r"[^\s,.;:!?()]+(?:\s+[^\s,.;:!?()]+){0,2}"
+SERIES_BEFORE = re.compile(r",\s+(?:and\s+|or\s+)?" + SHORT_ITEM + r"\s*$")
+SERIES_ITEM = re.compile(r",\s+(?:and\s+|or\s+)?" + SHORT_ITEM
+                         + r"\s*(?:[,.;:!?)]|\band\b|\bor\b|$)")
 
 
 class LintError(Exception):
@@ -88,6 +94,12 @@ def is_quoted(text, offset):
     return before.lstrip().startswith(">") or len(re.findall("[\"“”]", before)) % 2 == 1
 
 
+def in_series(source, start):
+    """True when the match at start is an item of a comma list of three or more."""
+    return bool(SERIES_BEFORE.search(source, max(0, start - 120), start)
+                and SERIES_ITEM.match(source, start))
+
+
 def find(text, masked, rule, spans_visible=None):
     source = text if rule.get("raw") else masked
     if rule.get("code"):
@@ -96,6 +108,8 @@ def find(text, masked, rule, spans_visible=None):
         if rule.get("kind") == "isbn" and isbn_valid(match.group(1)):
             continue
         start = match.start()
+        if rule.get("series") and in_series(source, start):
+            continue
         line_start = text.rfind("\n", 0, start) + 1
         yield {
             "rule": rule["id"], "tier": rule["tier"], "ref": rule["ref"],

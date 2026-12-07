@@ -27,7 +27,8 @@ the verb: "The job finished early, leaving the queue empty." §15 is limited to
 riders that claim significance.
 **Fix:** Give the second event its own subject and verb, or cut it. Keep a
 participle that says how or when something happened and reads naturally.
-**Lint:** `participial-clause`
+**Lint:** `participial-clause`. It skips a short -ing item inside a comma
+list of three or more, such as "type, difficulty, reasoning pattern".
 
 ### R2. Nominalization chains
 
