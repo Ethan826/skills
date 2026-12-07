@@ -102,10 +102,10 @@ expect fail 'scan minimum above the count' "the scan minimum dropped" run
 
 # Mutants of the check.
 setup anchor-drift
-plant "$r/anchors.json" 's/("id": "readable-functional-code\/typescript \(tsdoc\)", .*?"version": ")5\.9\.3"/${1}5.9.2"/'
-expect fail 'anchors\.json says typescript 5\.9\.2, package\.json pins 5\.9\.3' "anchors.json and the pin disagree" run
+plant "$r/anchors.json" 's/("id": "readable-functional-code\/typescript \(tsdoc\)", .*?"version": ")7\.0\.2"/${1}7.0.1-rc"/'
+expect fail 'anchors\.json says typescript 7\.0\.1-rc, package\.json pins 7\.0\.2' "anchors.json and the pin disagree" run
 setup range-pin
-plant "$c/package.json" 's/"typescript": "5\.9\.3"/"typescript": "^5.9.3"/'
+plant "$c/package.json" 's/"typescript": "7\.0\.2"/"typescript": "^7.0.2"/'
 expect fail 'not an exact version' "range pin in package.json" run
 setup gate-missing
 rm "$r/$gate"
