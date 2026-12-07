@@ -10,12 +10,12 @@ and `Schema.Literal`, and the names of each closed vocabulary outside the
 module that defines it.
 
 It was checked with eslint 10.16.0, @eslint/js 10.0.1, typescript-eslint
-8.74.0, eslint-plugin-functional 10.0.1, TypeScript 5.9.3 and effect 4.2.1;
+8.74.0, eslint-plugin-functional 10.0.1, TypeScript 6.0.3 and effect 4.2.1;
 `checks/effect-v4-lint` in the skills repository lints must-fail fixtures
 with it. Pin the same versions, or rerun that check after moving them.
 typescript-eslint 8.74.0 declares support for TypeScript below 6.1 and
 throws "typescript-eslint does not support TS 7.0." under 7.0.2, so keep
-the lint install on TypeScript 5.9.3 even where the project compiles with 7.
+the lint install on TypeScript 6.0.3 even where the project compiles with 7.
 
 Coming from eslint 9: `js.configs.recommended` in @eslint/js 10 also
 turns on `no-unassigned-vars`, `no-useless-assignment` and

@@ -33,7 +33,7 @@ how to make the enforcing tests in the last section trustworthy.
 | @eslint/js | 10.0.1 |
 | typescript-eslint | 8.74.0 |
 | eslint-plugin-functional | 10.0.1 |
-| typescript (lint) | 5.9.3 |
+| typescript (lint) | 6.0.3 |
 
 Every API name below was checked against effect 4.1.1 by reading
 the package's own source (`node_modules/effect/src`) and the
@@ -52,9 +52,9 @@ The eslint, @eslint/js, typescript-eslint, eslint-plugin-functional and
 typescript (lint) rows are the versions the reference lint config in
 [`lint/`](lint/README.md) was checked with. typescript-eslint 8.74.0
 declares support for TypeScript below 6.1 and refuses to run under 7.0.2,
-so the lint check pins TypeScript 5.9.3 while the code blocks compile with
-7.0.2. The names in "Closed vocabularies" were checked against the 4.2.1
-source.
+so the lint check pins TypeScript 6.0.3, the newest release below 6.1,
+while the code blocks compile with 7.0.2. The names in "Closed
+vocabularies" were checked against the 4.2.1 source.
 
 Before relying on a name here, confirm it in the version you have
 installed: search `node_modules/effect/src/<Module>.ts` for

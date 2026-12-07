@@ -3,11 +3,11 @@
 Lints the fixtures in `fixtures/` with the reference ESLint config,
 `skills/effect-v4/lint/eslint.rules.js`, at the versions in `package.json`
 and `bun.lock` (eslint 10.16.0, @eslint/js 10.0.1, typescript-eslint 8.74.0,
-eslint-plugin-functional 10.0.1, TypeScript 5.9.3, effect 4.2.1).
+eslint-plugin-functional 10.0.1, TypeScript 6.0.3, effect 4.2.1).
 typescript-eslint 8.74.0 declares support for TypeScript below 6.1 and throws
 "typescript-eslint does not support TS 7.0." under 7.0.2, so this check pins
-TypeScript 5.9.3, while `checks/effect-v4` compiles the skill's examples with
-7.0.2.
+TypeScript 6.0.3, the newest release in that range, while `checks/effect-v4`
+compiles the skill's examples with 7.0.2.
 
 ```bash
 checks/effect-v4-lint/run.sh        # the check; needs bun 1.3.6 on PATH
