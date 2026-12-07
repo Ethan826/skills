@@ -495,9 +495,11 @@ Replaces: R4, R16.
 
 Limits: Garner's section 6 asks for an average near 20 words. Gopen and
 Swan defend long sentences that give information in the order readers
-expect, and they say length was neither the problem nor the cure in
-the passage they revise; structure was. This skill's lint,
-scripts/tell_lint.py, reports sentence length as a metric only. A row of fragments is §2.
+expect. In the passage they revise, they find the trouble in its
+structure; sentence length did not cause it, and cutting it would not
+have cured it. This skill's lint, scripts/tell_lint.py, reports
+sentence length as a metric only. A row of short fragments is a
+separate tell, §2.
 
 ## Paragraphs and flow
 
@@ -905,8 +907,9 @@ Better:
 
 Replaces: §5.
 
-Limits: Answer the reason in full. §5 keeps an objection the text
-attributes and answers. It flags an objection raised and dropped.
+Limits: Answer the reason in full. §5 flags an objection that is
+raised and then dropped, and leaves alone one that the text attributes
+and answers.
 
 ### 31. Follow a general claim with one case, and say what causes what
 
@@ -915,8 +918,8 @@ section III.d.1, on examples (verified); digital.gov plain language
 guide, "Style" (verified); Guberman, *Point Made*, chapter 6, "Show,
 Not Tell" (title verified).
 
-A case with numbers lets the reader check the general claim, and stating
-the cause tells them what causes what.
+A case with numbers lets the reader check the general claim, and
+stating the cause lets them see why the claim holds.
 
 Weaker:
 
