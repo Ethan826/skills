@@ -119,7 +119,7 @@ When code cannot meet the rule, change the code, or have the owner
 change the rule openly. **Reviewed and pinned** exemptions are permitted only when the
 owner explicitly chooses that policy for a gate. Under that policy:
 
-- each entry names a file and the exact line or construct, with a
+- each entry gives a file and the exact line or construct, with a
   reason;
 - an entry that matches nothing fails the gate, so the list only
   shrinks;
@@ -229,7 +229,7 @@ drops sharply, treat that as a failure to investigate; it is not progress.
   convenience and can be skipped. Hooks that guard billed pushes serve a
   different purpose; see landing-a-branch and agent-baseline.
 - The routine check always runs in full. Price a check before making
-  it routine. An expensive check may be separate only if it names its
+  it routine. An expensive check may be separate only if it states its
   triggers and the evidence it must produce when triggered: for example,
   "changes to matching, stored state or saved formats run the replay
   corpus and report the diff count".
@@ -244,8 +244,8 @@ drops sharply, treat that as a failure to investigate; it is not progress.
   sleeps.
 - Timing checks stay noisy. A serial phase and a bound set as a
   multiple of the median of several warm runs, or a ratio gate, reduce
-  the noise. They do not make the measurement dependable, so a timing
-  failure is investigated, never rerun until green.
+  the noise but leave some of it, so a timing failure is investigated,
+  never rerun until green.
 - Warnings that never fail are report-only. A rule the project
   requires runs at error level, or the run fails on any warning.
 - Cheap gates close tool gaps: a final newline, width in characters,
@@ -269,7 +269,7 @@ State these where gates are documented, so nobody over-trusts them:
 - Directories a gate does not scan are outside it, including any test
   code that lives there.
 - Timing on shared hosts is noisy. Ratios and serial phases reduce
-  the noise; they do not make a timing measurement dependable.
+  the noise but do not remove it.
 - A drift or contract check is only as good as its inventory. Pin
   the expected sections or names, or an empty inventory passes.
 

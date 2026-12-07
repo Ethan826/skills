@@ -13,7 +13,7 @@ or library in wide use. Then every part can be explained by pointing at
 its source, and the people responsible for the system can account for
 what it does.
 
-This matters most when an agent writes much of the code. An agent can
+The rule is most needed when an agent writes much of the code. An agent can
 produce plausible new machinery quickly, test it extensively, and still
 leave nobody able to say why it is correct, where it breaks, or what it
 was meant to be. Extensive tests of an invented rule show that it passes
