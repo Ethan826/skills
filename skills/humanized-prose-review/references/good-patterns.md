@@ -1025,10 +1025,9 @@ back to them, a number on each lets the reader hold the structure.
 
 Better:
 
-> Three things block the merge, and the reply can answer them by
-> number. First, the migration has no down step. Second, the new
-> endpoint has no rate limit. Third, the new setting has no default
-> for existing installs.
+> Three things block the merge. First, the migration has no down
+> step. Second, the new endpoint has no rate limit. Third, the new
+> setting has no default for existing installs.
 
 Replaces: no catalog tell.
 
