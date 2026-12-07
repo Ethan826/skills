@@ -153,8 +153,8 @@ expect fail 'parse error in src/domain/ok\.ts' \
   "parse error in a fixture" run
 
 setup anchor-bumped
-plant "$r/anchors.json" 's/("id": "effect-v4\/eslint", .*?"version": ")9\.39\.2"/${1}9.39.1"/'
-expect fail 'anchors\.json effect-v4/eslint says 9\.39\.1, package\.json pins 9\.39\.2' \
+plant "$r/anchors.json" 's/("id": "effect-v4\/eslint", .*?"version": ")10\.16\.0"/${1}10.15.0"/'
+expect fail 'anchors\.json effect-v4/eslint says 10\.15\.0, package\.json pins 10\.16\.0' \
   "anchors.json bumped, package.json not" run
 
 setup shared-pin-drift
@@ -163,13 +163,13 @@ expect fail 'package\.json pins effect 4\.2\.1, anchors\.json effect-v4/effect s
   "effect anchor moved without the lint check's pin" run
 
 setup range-pin
-plant "$c/package.json" 's/"eslint": "9\.39\.2"/"eslint": "^9.39.2"/'
-expect fail 'package\.json pins eslint to "\^9\.39\.2", not an exact version' \
+plant "$c/package.json" 's/"eslint": "10\.16\.0"/"eslint": "^10.16.0"/'
+expect fail 'package\.json pins eslint to "\^10\.16\.0", not an exact version' \
   "range pin in package.json" run
 
 setup lockfile-stale
-plant "$c/package.json" 's/"eslint-plugin-functional": "9\.0\.4"/"eslint-plugin-functional": "9.0.3"/'
-plant "$r/anchors.json" 's/("id": "effect-v4\/eslint-plugin-functional", .*?"version": ")9\.0\.4"/${1}9.0.3"/'
+plant "$c/package.json" 's/"eslint-plugin-functional": "10\.0\.1"/"eslint-plugin-functional": "10.0.0"/'
+plant "$r/anchors.json" 's/("id": "effect-v4\/eslint-plugin-functional", .*?"version": ")10\.0\.1"/${1}10.0.0"/'
 expect fail 'bun install --frozen-lockfile failed' \
   "package.json and anchors bumped, bun.lock not (fresh install)" "$c/run.sh" --repo "$r"
 
