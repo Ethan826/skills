@@ -8,7 +8,7 @@ After those come the six genres that this skill reviews: the commit
 message, the pull request description, the README, the code review comment, the reply in
 a thread, and the plan or design doc. A last section holds habits that
 no published source states. The index at the end lists each
-tell by its ID (§1 to §26 in the [Humanizer
+tell except §10, §21 and R13 by its ID (§1 to §26 in the [Humanizer
 catalog](humanizer-4.0.0.md), A1 to A11 in the [additional
 tells](additional-tells.md), R1 to R27 in the [researched
 tells](researched-tells.md)) with the habits that replace it.
@@ -65,7 +65,7 @@ Limits: A technical term the reader shares is the everyday word for that
 reader; "eviction" is fine in a note to engineers who run caches. R19 is
 the opposite mistake: a rare word that fits the dictionary and misses
 the setting. Write a decorative symbol (R14) as words, such as "about 5
-minutes", except in math.
+minutes" for "~5 minutes", except in math.
 
 ### 2. Prefer the specific word to the general one
 
@@ -115,8 +115,9 @@ Better:
 Replaces: §3, A1, A5, R6, R25.
 
 Limits: Orwell objects to worn figures, so a fresh one passes his test.
-Google's guide asks for no metaphors in documentation, so in docs use
-none. A figure the author wrote on purpose stays (A5).
+Google's guide asks for no metaphors in documentation, and a published
+guide outranks this skill's catalogs, so in documentation use none.
+Outside documentation, a figure the author wrote on purpose stays (A5).
 A comparison that explains a mechanism is an analogy; see habit 32.
 
 ### 4. Cut the words the reader would not miss
@@ -150,8 +151,7 @@ presence is no sign of machine writing, so never count them as tells.
 Source: Federal Plain Language Guidelines, section III.a.3.iv
 (verified); Fowler, "elegant variation", in *The King's English* and
 *Modern English Usage*, as summarized in Wikipedia's article "Elegant
-variation" (known); Strunk, rule 17, on keeping one tense in a summary
-(verified).
+variation" (known).
 
 A new word suggests a new thing. If the job, the task and the run are
 one thing, call it the job every time.
@@ -171,8 +171,8 @@ Replaces: R21.
 Limits: Fowler allowed a change of word where repeating one would be
 ambiguous or very monotonous. In technical prose, vary only pronouns
 and pointing words such as "it" or "this file". Never vary the name of
-a component. Strunk asks a summary to keep one tense; his rule is
-about tense in summaries only.
+a component. Strunk's rule 17 makes a related point about tense: a
+summary keeps one tense (verified).
 
 ### 6. Use the verb for the action, and "is" or "has" when nothing happens
 
@@ -252,8 +252,8 @@ Replaces: §11, A10, R18.
 Limits: Google's guide keeps "we" out of instructions, while Pinker
 uses "we" for a writer and reader looking at something together. Use
 "you" in instructions, and "we" in an argument or for your own team.
-Google also notes that speech is wordier than writing, so aim for
-speech after editing.
+Google also notes that speech is wordier than writing, so write a
+sentence as you would say it, then cut the extra words speech adds.
 
 ### 9. Leave out sales talk, forced politeness and cheering
 
@@ -285,7 +285,7 @@ Source: Google developer documentation style guide, "Highlights",
 https://developers.google.com/style/highlights (verified).
 
 One British form in American text reads as a lapse, and it marks the
-text as not the owner's own.
+text as not the author's own.
 
 Better:
 
@@ -294,9 +294,9 @@ Better:
 
 Replaces: A11.
 
-Limits: A quotation from a British source keeps its spelling. This
-repository's spelling gate flags it anyway, so paraphrase such a source
-here.
+Limits: A quotation from a British source keeps its spelling. In this
+skill's own files, paraphrase such a source, because the repository's
+spelling gate flags a British form even inside a quotation.
 
 ## Sentences
 
@@ -318,10 +318,10 @@ Weaker:
 
 Better:
 
-> The build server compiles each branch when someone pushes to it, and
+> The build server compiles each branch when someone pushes to that branch, and
 > it emails the author when a build fails.
 
-Replaces: §11, R2, R3, R25, A5.
+Replaces: §11, A5, R2, R3, R25.
 
 Limits: Use the passive when the actor is unknown or does not matter,
 or when the thing acted on is the topic of the paragraph: "The file is
@@ -441,7 +441,7 @@ sourced way to replace most dashes. No published source backs the ban on
 dashes in §8, which is this skill's own choice: Microsoft's and Google's
 style guides allow dashes.
 
-### 16. Say what a thing is, and save "not" for denying a claim someone holds
+### 16. Say what a thing is, and save "not" for denial and real contrast
 
 Source: Strunk, rule 11 (verified); Federal Plain Language Guidelines,
 section III.b.3 (verified); Garner, *Legal Writing in Plain English*,
@@ -496,8 +496,8 @@ Replaces: R4, R16.
 Limits: Garner's section 6 asks for an average near 20 words. Gopen and
 Swan defend long sentences that give information in the order readers
 expect, and they say length was neither the problem nor the cure in
-the passage they revise; structure was. The lint reports sentence
-length as a metric only. A row of fragments is §2.
+the passage they revise; structure was. This skill's lint,
+scripts/tell_lint.py, reports sentence length as a metric only. A row of fragments is §2.
 
 ## Paragraphs and flow
 
@@ -565,7 +565,7 @@ such as "However" can make a paragraph stilted. Garner prefers the short
 ones, such as "but", "so" and "yet", to "however", "furthermore" and
 "accordingly", and a sentence may begin with "But" or "So".
 
-### 20. Keep one topic across sentences, and vary how each sentence reaches it
+### 20. Keep one topic across sentences, and vary how each sentence opens
 
 Source: Gopen and Swan, on the topic position (verified); Garner, "How
 to Start a Sentence" (verified); Google developer documentation style
@@ -638,7 +638,7 @@ A reader who asked a question wants the answer. A reader who did not
 ask cannot weigh an answer until they know the problem. Either way,
 put your claim and your reason in the first few sentences, so that a
 reader who stops there knows what you think and why. Then say what
-each choice costs, in numbers if you have them.
+each option costs, in numbers if you have them.
 
 Weaker:
 
@@ -690,8 +690,8 @@ Replaces: §20, §24, R27.
 
 Limits: The Federal guidelines rank question headings as the most
 useful. R27 reports a trope list that treats headings opening with
-What, Why or Where as a tell, and the catalog does not, since "What
-changed" is an ordinary heading. Google starts a task heading with a
+What, Why or Where as a tell on their own; R27 itself does not treat
+them so, since "What changed" is an ordinary heading. Google starts a task heading with a
 bare verb and Microsoft with "To", so follow the house guide. Do not
 repeat the heading in the first sentence (§24).
 
@@ -788,8 +788,8 @@ Replaces: §19, R16.
 Limits: Google allows a procedure of one step to be a sentence.
 Microsoft suggests two to seven items, introduced by a sentence or a
 heading, and the digital.gov guide warns that lists lose force when
-overused. Numbering inside a sentence suits reasons outside a procedure
-(habit 34).
+overused. Numbering inside a sentence suits reasons the reader must keep count
+of (habit 34).
 
 ### 27. Put cases that depend on several conditions in a table
 
@@ -851,7 +851,7 @@ Source: Federal Plain Language Guidelines, section III.a.3.iii, on
 definitions (verified); Pinker, "Why Academics Stink at Writing", on
 the curse of knowledge (verified).
 
-If your readers use a word in different senses, each one checks your
+If your readers use a word in different senses, each reader checks your
 argument against their own sense of it. Say which sense you mean
 before the word does any work. For a term the reader may not know, say
 in one plain sentence what the thing does, as in "a load balancer
@@ -916,7 +916,7 @@ guide, "Style" (verified); Guberman, *Point Made*, chapter 6, "Show,
 Not Tell" (title verified).
 
 A case with numbers lets the reader check the general claim, and stating
-the cause tells them how the two things relate.
+the cause tells them what causes what.
 
 Weaker:
 
@@ -966,9 +966,10 @@ Better:
 > A write-ahead log works like the ticket spike in a restaurant
 > kitchen. A cook spikes each order ticket before starting the dish,
 > and the database writes each change to the log before it changes the
-> table. If the cook is called away, the tickets on the spike show
-> which dishes were ordered and not served; if the database crashes, it
-> reads the log and applies each change that never reached the table.
+> table. If the cook is called away, a replacement reads the tickets on
+> the spike and makes each dish that was never served; if the database
+> crashes, it reads the log and applies each change that never reached
+> the table.
 
 Replaces: §3, A1, A5.
 
@@ -1020,8 +1021,7 @@ flag word "both" (verified); Federal Plain Language Guidelines, section
 III.b.4 (verified).
 
 When a passage has a fixed number of reasons and the reader will refer
-back to them, a number on each lets the reader hold the structure and
-answer by number.
+back to them, a number on each lets the reader hold the structure.
 
 Better:
 
@@ -1033,9 +1033,10 @@ Better:
 Replaces: no catalog tell.
 
 Limits: R27 reports prose numbered "The first... The second..." as a
-rising trope, and an opener that announces a count as weak alone. Count
-only when the items are separate and the reader will refer back, as a
-reviewer does when they answer "fixed the first". Do not count two
+rising trope, and marks an opener that announces a count *weak alone*:
+it is a tell only when other tells appear in the same passage. Count
+only when the items are separate and the reader will refer back, as an
+author does when they reply "fixed the first". Do not count two
 items the reader can see at a glance. In a procedure, use a numbered
 list (habit 26).
 
@@ -1079,8 +1080,8 @@ Source: Pinker, "Why Academics Stink at Writing", section on hedging
 (title verified).
 
 If you hedge everything, the reader cannot tell real doubt from habit.
-Give each hedge a size or a reason, such as "roughly 50 MB" or
-"probably, because". Pinker's best case states the size of the effect
+Give each hedge a size or a condition, such as "roughly 50 MB" or
+"on files over 1 GB". Pinker's best case states the size of the effect
 and how sure you are, with no hedge word at all.
 
 Weaker:
@@ -1151,7 +1152,7 @@ conventions:
 - bullet points, if any, marked with a hyphen or an asterisk; agree on
   any other markup with your team.
 
-If the description is too long to write, split the commit.
+If the change takes too long to describe, split the commit.
 
 Weaker:
 
@@ -1174,7 +1175,8 @@ Replaces: §25, A9, R15, R17.
 
 Limits: Beams capitalizes the subject; the git project writes "area:
 description" with a lowercase word after the colon. Follow the
-project's log. Run the lint with `--plain` on a commit message.
+project's log. Run scripts/tell_lint.py with `--plain` on a commit
+message, so that it treats Markdown syntax as a tell.
 
 ### 39. Pull request description: what the change does on the first line, then the problem, the approach and its shortcomings
 
@@ -1204,7 +1206,8 @@ Better:
 > memory and reloaded when the file's modification time changes. In a
 > local benchmark, median request time fell from 45 ms to 16 ms. A
 > config change now takes effect on the next request after the file is
-> saved, which is how it behaved before.
+> saved, which is how it behaved before. The first request after a
+> server restart still parses the file.
 
 Replaces: §13, §25, R17.
 
@@ -1277,7 +1280,8 @@ Replaces: §9, §22, A7.
 
 Limits: Google asks reviewers to praise good work and to say what
 makes it good. A7 flags a stock compliment that opens a reply in place
-of the answer; praise that says what the author did well is neither.
+of the answer; praise that says what the author did well is not that
+tell.
 "Nit:" is a label by design (habit 28).
 
 ### 42. Reply in a thread: answer the question first, then give only what the reader lacks
@@ -1321,8 +1325,8 @@ before code exists. Give them:
 
 - the context and scope: a short, factual account of the setting and
   what is being built;
-- goals, and non-goals: reasonable options a reader might expect that
-  the design leaves out on purpose;
+- goals, and non-goals (reasonable options a reader might expect that
+  the design leaves out on purpose);
 - the design, overview first, with the trade-off behind each decision;
 - the alternatives considered, each with the reason it lost;
 - cross-cutting concerns such as security, privacy and monitoring.
@@ -1355,7 +1359,7 @@ in their own section, attributed and answered (§5).
 ## Habits with no published source
 
 Most habits in this section come from an agent's reading of sample
-documents the owner admires. No published source read for this page
+documents the repository owner admires. No published source read for this page
 states any of them, though an entry may name sources that make a
 related point. They count for less than the sourced entries
 above. Do not flag a draft only because it departs from one of them.
@@ -1508,7 +1512,7 @@ Better:
 
 Replaces: no catalog tell.
 
-Limits: In documentation, skip the analogy (habit 32) and state the
+Limits: In reference documentation, skip the analogy (habit 32) and state the
 two changes and the test.
 
 ### 50. Say how many cases you checked, how many showed the result, and where you did not look
@@ -1620,7 +1624,9 @@ give your best estimate with its size (habit 36).
   his 2015 lecture on the curse of knowledge.
   https://www.psychologicalscience.org/observer/the-curse-of-knowledge-pinker-describes-a-key-cause-of-bad-writing
 - Joseph M. Williams and Joseph Bizup, *Style: Lessons in Clarity and
-  Grace*, 13th edition (Pearson, 2021). Lesson titles only.
+  Grace*, 13th edition (Pearson, 2021). Only the lesson titles were
+  read, and no title states the habit it is cited for, so each citation
+  rests on the lessons' widely reported content and is marked known.
 - Google developer documentation style guide.
   https://developers.google.com/style
 - Microsoft Writing Style Guide.
