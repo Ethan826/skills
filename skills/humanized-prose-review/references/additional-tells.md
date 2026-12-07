@@ -126,7 +126,9 @@ and tells the reader nothing. Start with what happened or what you will do.
 **Watch for:** a sentence that points at the important part instead of giving
 it: "that's the half that decides whether", "this is the part that matters",
 "which is the bit that counts".
-**Problem:** A relative of §3. The writer tells the reader something is
+**Problem:** A relative of §3. Humanizer's §4 lists "the part" stand-ins
+since commit 3e5f816; A8 also covers *the half*, *the bit*, and other
+nouns in that slot. The writer tells the reader something is
 significant, and the fact arrives later or never. State the fact, or the
 condition it depends on.
 **Before:**
