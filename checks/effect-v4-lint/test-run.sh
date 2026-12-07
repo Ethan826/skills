@@ -158,8 +158,8 @@ expect fail 'anchors\.json effect-v4/eslint says 9\.39\.1, package\.json pins 9\
   "anchors.json bumped, package.json not" run
 
 setup shared-pin-drift
-plant "$r/anchors.json" 's/("id": "effect-v4\/effect", .*?"version": ")4\.1\.4"/${1}4.1.3"/'
-expect fail 'package\.json pins effect 4\.1\.4, anchors\.json effect-v4/effect says 4\.1\.3' \
+plant "$r/anchors.json" 's/("id": "effect-v4\/effect", .*?"version": ")4\.2\.1"/${1}4.2.0"/'
+expect fail 'package\.json pins effect 4\.2\.1, anchors\.json effect-v4/effect says 4\.2\.0' \
   "effect anchor moved without the lint check's pin" run
 
 setup range-pin
