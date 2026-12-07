@@ -6,11 +6,11 @@ page lists the habits of clear technical and argumentative writing to
 use there. The habits are grouped by level: words, sentences,
 paragraphs, the shape of a document, argument, and evidence.
 After those come the six genres that this skill reviews: the commit
-message, the pull request description, the README, the code review comment, the reply in
-a thread, and the plan or design doc. The last section lists habits that
-no published source states. The index at the end lists each
-tell except §10, §21 and R13 by its ID (§1 to §26 in the [Humanizer
-catalog](humanizer-4.0.0.md), A1 to A11 in the [additional
+message, the pull request description, the README, the code review
+comment, the reply in a thread, and the plan or design doc. The last
+section lists habits that no published source states. The index at the
+end lists, by ID, each tell except §10, §21 and R13 (§1 to §26 in the
+[Humanizer catalog](humanizer-4.0.0.md), A1 to A11 in the [additional
 tells](additional-tells.md), R1 to R27 in the [researched
 tells](researched-tells.md)) with the habits that replace it.
 
@@ -20,19 +20,21 @@ Under the heading come:
 - a Source line that lists the published works stating the habit, or,
   in the last section only, the mark "Unsourced";
 - what the habit does for the reader;
-- examples marked Weaker and Better, written for this page; the Weaker
-  ones show tells, so never copy them;
+- examples marked Better and, for most habits, Weaker, written for this
+  page; the Weaker ones show tells, so never copy them;
 - the tells the habit replaces;
 - its limits: where it stops applying, and where it comes close to a
   tell.
 
 The Source line ends each citation with how well it was checked.
-"Verified" means the cited text was read and states the habit. "Title
-verified" means only the book's table of contents was read, and the
-title of the cited section states the principle. Every citation of
-Garner's *Legal Writing in Plain English* and Guberman's *Point Made* is
-title verified. "Known" means the source is widely reported to say this
-but its text was not read; when a known citation comes from a particular summary, it says "as summarized in" and gives the summary's title.
+"Verified" means the agent that built this page read the cited text,
+and it states the habit. "Title verified" means the agent read only the
+book's table of contents, and the title of the cited section states the
+principle. Every citation of Garner's *Legal Writing in Plain English*
+and Guberman's *Point Made* is title verified. "Known" means the source
+is widely reported to say this but the agent did not read its text;
+when a known citation comes from a particular summary, it says "as
+summarized in" and gives the summary's title.
 Every source is paraphrased. Full citations are listed under
 Sources, before the index.
 
@@ -63,13 +65,13 @@ Replaces: §12, §16, R7, R11, R14, R19.
 
 Limits: A technical term the reader shares is the everyday word for that
 reader; "eviction" is fine in a note to engineers who run caches. R19 is
-the opposite mistake: a rare word whose dictionary meaning is right but which is wrong for
-the context. Write a decorative symbol (R14) as words, such as "about 5
-minutes" for "~5 minutes", except in math.
+a different mistake: a rare word whose dictionary meaning is right but
+which is wrong for the context. Write a decorative symbol (R14) as
+words, such as "about 5 minutes" for "~5 minutes", except in math.
 
 ### 2. Prefer the specific word to the general one
 
-Source: Strunk, *The Elements of Style*, rule 12 (verified).
+Source: Strunk, *The Elements of Style*, rules 12 and 16 (verified).
 
 A general word such as "issues" or "connected to" leaves the reader to
 guess which thing you mean. A specific word lets the reader check the
@@ -88,7 +90,9 @@ Better:
 Replaces: §14, R5, R12.
 
 Limits: If you do not know how two things relate, keep the vague word
-and ask the writer; §14 forbids inventing the relation.
+and ask the writer; §14 forbids inventing the relation. Likewise, keep
+a modifier next to what it modifies: put "only" next to the word it
+limits.
 
 ### 3. Describe the mechanism in literal words
 
@@ -115,7 +119,8 @@ Better:
 Replaces: §3, A1, A5, R6, R25.
 
 Limits: Orwell objects to worn figures, so a fresh one passes his test.
-Google's guide asks for no metaphors in documentation, and this skill follows a published guide over its own catalogs, so in
+Google's guide says not to use metaphors in documentation, and this
+skill follows a published guide over its own catalogs, so in
 documentation use none.
 Outside documentation, a figure the author wrote on purpose stays (A5).
 A comparison that explains a mechanism is an analogy; see habit 32.
@@ -198,10 +203,10 @@ Better:
 
 Replaces: §18, R2.
 
-Limits: Garner's section 9 asks for strong verbs and few forms of "be",
-especially in the passive; §18 warns against a showy verb where the
-relation is identity or possession. If something happens, use the verb
-for it; if nothing happens, use "is" or "has".
+Limits: In section 9, Garner recommends strong verbs and few forms of
+"be", especially in the passive; §18 warns against a showy verb where
+the relation is identity or possession. If something happens, use the
+verb for it; if nothing happens, use "is" or "has".
 
 ### 7. Write "must" for a requirement
 
@@ -234,7 +239,8 @@ Source: Federal Plain Language Guidelines, sections II.b, III.a.2.ii
 and III.a.1.v (verified); Google developer documentation style guide,
 "Second person" (verified); Microsoft Writing Style Guide, "Write like
 you speak" (verified); Garner, *Legal Writing in Plain English*, section
-20 (title verified).
+20 (title verified); Pinker, "Why Academics Stink at Writing", on "we"
+for a writer and reader looking at something together (verified).
 
 An instruction to "you" says who acts. A sentence you could say aloud
 is one the reader can parse on the first pass.
@@ -251,15 +257,17 @@ Better:
 
 Replaces: §11, A10, R18.
 
-Limits: Google's guide keeps "we" out of instructions, while Pinker
-uses "we" for a writer and reader looking at something together. Use
-"you" in instructions, and "we" in an argument or for your own team.
+Limits: Google's guide says not to use "we" in instructions, while
+Pinker uses "we" for a writer and reader looking at something together.
+Use "you" in instructions, and "we" in an argument or for your own team.
 Google also notes that speech is wordier than writing, so write a
 sentence as you would say it, then cut the extra words speech adds.
 
 ### 9. Leave out sales talk, forced politeness and cheering
 
-Source: Google developer documentation style guide, "Tone" (verified).
+Source: Google developer documentation style guide, "Tone" (verified);
+Microsoft Writing Style Guide, which lists "let's" among the
+contractions it uses (verified).
 
 Words such as "simply", "easy" and "seamless", and an exclamation
 point, tell the reader how to feel about the instruction. They add no
@@ -357,8 +365,7 @@ Better:
 Replaces: R3, R26.
 
 Limits: A short phrase between subject and verb does no harm: "The
-cache, at 2 GB, expires every hour." Put "only" next to the word it
-limits.
+cache, at 2 GB, expires every hour."
 
 ### 13. Put a short condition before the instruction, and the rule before its exceptions
 
@@ -384,8 +391,8 @@ Replaces: A10.
 
 Limits: The Federal guidelines put a long condition with several parts
 after the main clause, or in a list or a table (habit 27); Google's
-advice is about short goals in instructions. Either way, the reader learns what to do before reading every clause
-of the condition.
+advice is about short goals in instructions. Either way, the reader
+never has to keep a long condition in mind before learning what to do.
 
 ### 14. Begin with what the reader already has, and end with what is new
 
@@ -417,7 +424,11 @@ A participle that says how or when something happened can stay (R1).
 
 Source: Gopen and Swan, the section on the stress position (verified);
 Strunk, rule 18 (verified); Garner, *Legal Writing in Plain English*,
-section 11 (title verified).
+section 11 (title verified); Guberman, *Point Made*, chapters 11 and 49,
+on ending a brief (title verified); Microsoft Writing Style Guide, "Top
+10 tips for Microsoft style and voice", and Google developer
+documentation style guide, "Dashes", which both allow dashes
+(verified).
 
 Readers give the most weight to what comes just before a period, and a
 colon or semicolon creates a second place of stress inside a sentence.
@@ -432,7 +443,7 @@ Weaker:
 Better:
 
 > Of the build's twelve minutes, nine go to installing dependencies; a
-> dependency cache would cut that to about one.
+> dependency cache would cut that to about one minute.
 
 Replaces: §2, §8, §15, A6.
 
@@ -460,8 +471,8 @@ Weaker:
 
 Better:
 
-> The check runs only on merges into any branch that is ready for
-> review.
+> The check runs only when a branch that is ready for review is
+> merged.
 
 Replaces: §1, A3, A6, R8, R9.
 
@@ -495,12 +506,13 @@ Better:
 
 Replaces: R4, R16.
 
-Limits: Garner's section 6 asks for an average near 20 words. Gopen and
-Swan defend long sentences that give information in the order readers
-expect. In the passage they revise, they trace the trouble to its
-structure, and shorter sentences would not have fixed it. This skill's lint, scripts/tell_lint.py, reports
-sentence length as a metric only. A row of short fragments is a
-separate tell, §2.
+Limits: In section 6, Garner recommends an average near 20 words. Gopen
+and Swan defend long sentences that give information in the order
+readers expect. The passage they revise was hard to read because its
+sentences put information where readers did not expect it, and shorter
+sentences would not have fixed that. This skill's lint,
+scripts/tell_lint.py, reports sentence length as a metric only. A row of
+short fragments is a separate tell, §2.
 
 ## Paragraphs and flow
 
@@ -532,7 +544,8 @@ Replaces: §6, §24, R16.
 Limits: The Federal guidelines suggest about 150 words or fewer and
 varied lengths, and they allow an occasional paragraph of one sentence.
 Such a paragraph is fine when it adds a fact; §2 flags one that
-restates. Strunk asks a paragraph to end in keeping with its opening topic.
+restates. Strunk says a paragraph should end in keeping with its
+opening topic.
 
 ### 19. Say how each sentence follows from the one before
 
@@ -541,7 +554,8 @@ Plain Language Guidelines, section III.c.2, which credits Garner with
 three kinds of transition (verified); Garner, "How to Start a Sentence"
 (verified); Garner, *Legal Writing in Plain English*, section 25 (title
 verified); Guberman, *Point Made*, chapter 45 and the interlude on
-"because" (title verified).
+"because" (title verified); Google developer documentation style guide,
+"Tone" (verified).
 
 Words such as "so", "because" and "but" tell the reader whether the
 next clause is a cause, a result or an exception. Without them the
@@ -562,10 +576,10 @@ Better:
 Replaces: §8, §12, R4, R11.
 
 Limits: Use a connective only where the relation exists. Google's tone
-page recommends transitions between sentences and notes that a heavy one
-such as "However" can make a paragraph stilted. Garner prefers the short
-ones, such as "but", "so" and "yet", to "however", "furthermore" and
-"accordingly", and a sentence may begin with "But" or "So".
+page notes that some connecting words make writing stiff. Garner
+prefers the short ones, such as "but", "so" and "yet", to "however",
+"furthermore" and "accordingly", and a sentence may begin with "But" or
+"So".
 
 ### 20. Keep one topic across sentences, and vary how each sentence opens
 
@@ -634,6 +648,7 @@ Source: Garner, ABA Journal column on putting the bottom line up front,
 January 2026 (verified); Garner, "How to Frame a Legal Issue: Part II"
 (verified); Microsoft Writing Style Guide, "Get to the point fast"
 (verified); digital.gov plain language guide, "Organize" (verified);
+Google developer documentation style guide, "Tone" (verified);
 Williams and Bizup, *Style*, lesson "Framing Documents" (known).
 
 A reader who asked a question wants the answer. A reader who did not
@@ -691,9 +706,11 @@ Better:
 Replaces: §20, §24, R27.
 
 Limits: The Federal guidelines rank question headings as the most
-useful. R27 reports a trope list that treats headings opening with
-What, Why or Where as a tell on their own; R27 itself does not treat them as tells, since "What changed" is an ordinary heading. Google starts a task heading with a
-bare verb and Microsoft with "To", so follow the house guide. Do not
+useful. R27 reports a trope list that counts headings opening with
+What, Why or Where as a tell on their own; R27 itself does not count
+them as tells, since "What changed" is an ordinary heading. Google
+starts a task heading with a bare verb and Microsoft with "To", so
+follow the house guide. Do not
 repeat the heading in the first sentence (§24).
 
 ### 24. Write about the subject, and describe the document only where the reader cannot see its shape
@@ -750,8 +767,8 @@ Better:
 
 Replaces: §2, §13, A4, R16.
 
-Limits: Guberman's last chapters recommend a parting thought and a
-separate conclusion for a long brief. A separate conclusion suits a
+Limits: In his last chapters, Guberman recommends a parting thought and
+a separate conclusion for a long brief. A separate conclusion suits a
 long document. In commits, replies, pull request descriptions and short
 docs, end on the last fact.
 
@@ -839,8 +856,9 @@ Better:
 
 Replaces: §19, A2.
 
-Limits: A2 already exempts forms, changelogs and lists whose format requires labels, and severity labels in code review such as "Nit:"
-are labels by design (habit 44). Bold on the label of every item in a
+Limits: A2 already exempts forms, changelogs and lists whose format
+requires labels, and severity labels in code review such as "Nit:" are
+meant as labels (habit 44). Bold on the label of every item in a
 list is §19.
 
 ## Arguing a point
@@ -876,12 +894,12 @@ definition the reader has just read is §26.
 
 ### 30. Give the other side's reason in its own terms, then answer it
 
-Source: Garner, *Legal Writing in Plain English*, section 30
-(title verified); Guberman, *Point Made*, chapter 10, on conceding bad
-facts (title verified); Google engineering practices, "Handling
-reviewer comments", which asks an author to understand the reviewer's
-point before disagreeing with it (verified; a loose fit, since it is
-about code review).
+Source: Garner, *Legal Writing in Plain English*, section 30 (title
+verified); Guberman, *Point Made*, chapter 10, on conceding bad facts
+(title verified); Google engineering practices, "Handling reviewer
+comments", which says an author should understand the reviewer's point
+before disagreeing with it (verified; a loose fit, since it is about
+code review).
 
 Someone who favors the other option will not move until you have
 answered the reason they hold. Stating it in their words shows that you
@@ -974,7 +992,7 @@ Better:
 
 Replaces: §3, A1, A5.
 
-Limits: Google's guide asks for no metaphors in documentation. A
+Limits: Google's guide says not to use metaphors in documentation. A
 mapped analogy is safer than a metaphor, but in reference docs describe
 the mechanism and leave the analogy out. Use one in a tutorial or an
 argument, where the reader lacks a model of the new thing.
@@ -1104,8 +1122,8 @@ Source: Pinker, "Why Academics Stink at Writing", section on hedging
 
 If you hedge everything, the reader cannot tell real doubt from habit.
 Give each hedge a size or a condition, such as "roughly 50 MB" or
-"on files over 1 GB". Pinker's best case states the size of the effect
-and how sure you are, with no hedge word at all.
+"on files over 1 GB". The form Pinker prefers states the size of the
+effect and how sure you are, with no hedge word at all.
 
 Weaker:
 
@@ -1132,8 +1150,8 @@ Source: Garner, *Legal Writing in Plain English*, section 29 (title
 verified); Guberman, *Point Made*, chapters 19 and 30 (title verified).
 
 A quotation in the source's terms leaves the reader to work out what
-it means for them. Say it in their terms, and keep the quoted words
-few.
+it means for them. Say it in the reader's terms, and keep the quoted
+words few.
 
 Weaker:
 
@@ -1283,8 +1301,9 @@ Better:
 > memory and reloaded when the file's modification time changes. In a
 > local benchmark, median request time fell from 45 ms to 16 ms. A
 > config change now takes effect on the next request after the file is
-> saved, which is how the server behaved before this change. The first request after a
-> server restart still parses the file.
+> saved, which is how the server behaved before this change. Keeping
+> the parsed config in memory needs no new dependency. The first
+> request after a server restart still parses the file.
 
 Replaces: §13, §25, R17.
 
@@ -1324,7 +1343,7 @@ Better:
 
 Replaces: §13, §16, §20, §25, A10, R16.
 
-Limits: Google's guide treats duplication as a fault: link to the
+Limits: Google's guide calls duplication a fault: link to the
 reference docs and keep the README short.
 
 ### 44. Code review comment: point at the problem in the code, say why, and label how much it matters
@@ -1359,7 +1378,7 @@ Limits: Google asks reviewers to praise good work and to say what
 makes it good. A7 flags a stock compliment that opens a reply in place
 of the answer; praise that says what the author did well is not that
 tell.
-"Nit:" is a label by design (habit 28).
+"Nit:" is meant as a label (habit 28).
 
 ### 45. Reply in a thread: answer the question first, then give only what the reader lacks
 
@@ -1402,7 +1421,8 @@ before code exists. Give them:
 
 - the context and scope: a short, factual account of the setting and
   what is being built;
-- goals, and non-goals (reasonable options a reader might expect that the authors leave out on purpose);
+- goals, and non-goals (reasonable options that the authors leave out
+  on purpose, though a reader might expect them);
 - the design, overview first, with the trade-off behind each decision;
 - the alternatives considered, each with the reason it was rejected;
 - cross-cutting concerns such as security, privacy and monitoring.
@@ -1434,19 +1454,19 @@ in their own section, attributed and answered (§5).
 
 ## Habits with no published source
 
-Most habits in this section come from an agent's reading of sample
-documents the repository owner admires. No published source read for this page
-states any of them, though an entry may name sources that make a
-related point. They count for less than the sourced entries
+The habits in this section come from an agent's reading of sample
+documents the repository owner admires. No published source read for
+this page states any of them, though an entry may name sources that
+make a related point. They count for less than the sourced entries
 above. Do not flag a draft only because it departs from one of them.
 
 ### 47. State the mistaken belief before you correct it
 
 Unsourced.
 
-Related sources: Strunk, rule 11, keeps "not" for denial and contrast
-(verified), and Garner, *Legal Writing in Plain English*, section 30,
-asks writers to deal forthrightly with counterarguments (title
+Related sources: in rule 11, Strunk keeps "not" for denial and contrast
+(verified), and in *Legal Writing in Plain English*, section 30, Garner
+tells writers to deal forthrightly with counterarguments (title
 verified). Neither says to state the belief before you correct it.
 
 If you only deny a belief, the reader has to guess what you are
@@ -1498,8 +1518,9 @@ Better:
 
 Replaces: no catalog tell.
 
-Limits: Use it when the other side's reasoning is sound and only a
-fact is wrong. If a step of the reasoning fails too, say which step.
+Limits: Grant the conclusion and dispute the premise only when the other
+side's reasoning is sound and only a fact is wrong. If a step of the
+reasoning fails too, say which step.
 
 ### 49. Test the opposing rule on one case, then give a condition the reader can apply
 
@@ -1524,7 +1545,7 @@ Better:
 
 Replaces: no catalog tell.
 
-Limits: One case is enough when it follows the rule exactly. If the
+Limits: One case is enough when the rule plainly applies to it. If the
 other side can call your case unusual, pick one from their own
 examples.
 
@@ -1535,8 +1556,8 @@ Unsourced.
 Two changes in the same week cannot be told apart from the result
 alone. Say so, then describe a test that changes one thing at a time.
 An example from another field, where the reader favors neither change,
-can make the confusion plain; say which part of it matches which part
-of your case (habit 32).
+can show that two changes made at once cannot be told apart; say which
+part of it matches which part of your case (habit 32).
 
 Better:
 
@@ -1558,10 +1579,11 @@ two changes and the test.
 
 Unsourced.
 
-Related source: PRISMA 2020, checklist items 6 and 16a, asks the authors of a systematic review to list every source they
-searched and to report the
-counts from the records identified to the studies included (verified).
-No item asks the authors to say where they did not search.
+Related source: PRISMA 2020, checklist items 6 and 16a, requires the
+authors of a systematic review to list every source they searched and to
+report the counts from the records identified to the studies included
+(verified). No item requires the authors to say where they did not
+search.
 
 "I found it in six repositories" means little without the total you
 searched, and the reader cannot tell what your search did not cover unless you say
@@ -1644,8 +1666,8 @@ give your best estimate with its size (habit 37).
 - Joseph M. Williams and Joseph Bizup, *Style: Lessons in Clarity and
   Grace*, 13th edition (Pearson, 2021). Only the lesson titles were
   read, and no title states the habit it is cited for, so each citation
-  is marked known: this page relies on secondhand accounts of the
-  lessons, which it does not name.
+  is marked known: the citations come from secondhand accounts of the
+  lessons, which are not named here.
 - Google developer documentation style guide.
   https://developers.google.com/style
 - Microsoft Writing Style Guide.
@@ -1685,10 +1707,9 @@ give your best estimate with its size (habit 37).
 
 ## Index
 
- No habit here
-replaces §10 (hyphenated pairs), §21 (curly quotation marks) or R13
-(default names): each is fixed by changing the characters or the name,
-and no habit of writing applies.
+No habit here replaces §10 (hyphenated pairs), §21 (curly quotation
+marks) or R13 (default names): each is fixed by changing the characters
+or the name, and no habit of writing applies.
 
 | Tell | Habits |
 |---|---|
