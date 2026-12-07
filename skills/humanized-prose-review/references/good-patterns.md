@@ -198,8 +198,8 @@ Replaces: §18, R2.
 
 Limits: Garner's section 9 asks for strong verbs and few forms of "be",
 especially in the passive; §18 warns against a showy verb where the
-relation is identity or possession. The line between them: if something
-happens, use the verb for it; if nothing happens, use "is" or "has".
+relation is identity or possession. If something happens, use the verb
+for it; if nothing happens, use "is" or "has".
 
 ### 7. Write "must" for a requirement
 
@@ -458,8 +458,8 @@ Weaker:
 
 Better:
 
-> The check runs on merges into any branch that is ready for review,
-> and not on rebases.
+> The check runs only on merges into any branch that is ready for
+> review.
 
 Replaces: §1, A3, A6, R8, R9.
 
@@ -1002,7 +1002,7 @@ Better:
 > against 300), has one settings page in place of four, and moves each
 > device to whichever Wi-Fi band is less busy.
 
-A parallel pair can also teach a distinction, followed by one case that
+A parallel pair can also state a distinction, followed by one case that
 applies it:
 
 > Baking soda needs an acid in the batter, such as buttermilk or
