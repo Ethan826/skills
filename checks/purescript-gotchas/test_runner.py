@@ -60,7 +60,7 @@ def case(**overrides) -> dict:
 
 SKILL_TABLE = runner.versions_table(REPO)
 LOCK_OK = {
-    "workspace": {"package_set": {"address": {"registry": "82.1.1"}}},
+    "workspace": {"package_set": {"address": {"registry": "85.5.0"}}},
     "packages": {
         "prelude": {"type": "registry", "version": "6.0.3"},
         "quickcheck": {"type": "registry", "version": "8.0.2"},
@@ -69,7 +69,7 @@ LOCK_OK = {
         "bigints": {"type": "registry", "version": "7.0.1"},
     },
 }
-TOOLS_OK = {"purs": "0.15.17", "spago": "1.0.5"}
+TOOLS_OK = {"purs": "0.15.17", "spago": "1.0.6"}
 
 
 class CheckCase(unittest.TestCase):
