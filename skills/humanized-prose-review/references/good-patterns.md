@@ -1302,7 +1302,7 @@ Better:
 > local benchmark, median request time fell from 45 ms to 16 ms. A
 > config change now takes effect on the next request after the file is
 > saved, which is how the server behaved before this change. Keeping
-> the parsed config in memory needs no new dependency. The first
+> the parsed config in memory does not need a new dependency. The first
 > request after a server restart still parses the file.
 
 Replaces: §13, §25, R17.
