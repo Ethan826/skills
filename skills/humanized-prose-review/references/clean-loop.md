@@ -231,7 +231,7 @@ text. Never describe a stopped loop as clean.
 
 ## Keeping something on purpose
 
-A keep list holds tells the user reviewed and wants left in. It is the only
+A keep list names the tells the user reviewed and wants left in. It is the only
 exemption for a lint finding outside a quotation. Pass it to `init`, or to
 `record` with `--keep` if the user approves it later.
 

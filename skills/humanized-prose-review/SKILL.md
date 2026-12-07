@@ -46,7 +46,7 @@ patterns](references/good-patterns.md): habits of clear writing, each
 with its published source, examples and limits, and conventions for
 commit messages, PR descriptions, READMEs, review comments, replies and
 design docs. Its index lists the habits that replace each tell. Its last
-section holds habits with no published source; they rank below the
+section lists habits with no published source; they rank below the
 rest and are not grounds on their own for flagging a draft.
 
 `scripts/tell_lint.py` checks the catalog's listed phrases. Run it on
