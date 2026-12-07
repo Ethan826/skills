@@ -34,7 +34,7 @@ nine. So larger texts get targeted auditors as well as general ones.
 | S | commit message, thread reply, under about 300 words | lint plus the writer's own audit; no agents | no loop |
 | M | PR description, short doc, under about 1,500 words | lint plus one new general auditor who also runs the targeted checklist | 2 |
 | L | README, published doc, under about 5,000 words | lint plus one general auditor and one targeted auditor each round | 3 |
-| XL | reference catalog, or a long doc that agents reuse | as L, with the general audit split into sections of about 1,500 words, one auditor each | 3 |
+| XL | reference catalog, or a long doc that agents reuse | as L, with the general audit split into sections of about 4,000 words, one auditor each | 3 |
 
 The word count sets the default size. Three other inputs each move it one
 size, and the moves add up, within S to XL:
@@ -52,16 +52,19 @@ python3 scripts/clean_loop.py plan --text DRAFT.md [--audience reply|others|reus
 ```
 
 It prints the size and the reasons for it, the round cap, the targeted
-families, a rough token estimate for one round, and at XL the line range of
-each section. The estimate counts input only: 1.3 tokens a word for the
-catalogs each auditor reads and the text it audits, plus 2,000 tokens for its
-brief and reply. The formula is in the script's docstring.
+families, a rough token estimate for one round and for the full cap, and at
+XL the line range of each section. The estimate comes from measured runs and
+is rough. Each auditor costs about 60,000 tokens for reading the catalogs,
+its tool calls and its reply, plus 1.3 tokens for each word of text it
+audits. In one session, an auditor that read the catalogs and an
+11,000-word page used 95,000 to 100,000 tokens, and a targeted read of the
+same page about 68,000. The formula is in the script's docstring.
 
 **State the cost before dispatching.** Tell the user, in one line, the size and
-why, the auditors per round, the cap, and the token estimate, for example:
+why, the auditors per round, the cap, and both estimates, for example:
 "Size L (2,100 words, read by others): two auditors a round, at most three
-rounds, about 28,000 tokens a round." If the user wants a different size, pass
-`--size` to `init`.
+rounds, about 125,000 tokens a round and 376,000 for all three." If the user
+wants a different size, pass `--size` to `init`.
 
 A cap above the size's default needs the user's explicit OK. Pass it with
 `--max-rounds N --owner-approved`; the state records the raised cap and the
@@ -72,8 +75,10 @@ describes. There is no loop and no auditor.
 
 ### Splitting an XL text into sections
 
-`plan` splits an XL text before the heading nearest each 1,500-word mark,
-within 750 words either way. Where no heading falls in that range, it splits
+`plan` splits an XL text before the heading nearest each 4,000-word mark,
+within 2,000 words either way, so an 11,000-word page gets three general
+auditors. Each auditor pays the fixed cost of reading the catalogs, so
+fewer, larger sections cost less. Where no heading falls in that range, it splits
 before a paragraph. A line inside a fenced block never starts a section.
 Rewrites move lines, so run `plan` on the current draft before each XL round
 and give each general auditor one range. Together the ranges must cover every
