@@ -131,8 +131,10 @@ Check the shape of each paragraph as well as each sentence:
   the reader, and design-document labels (L1, S7) in prose for readers
   who have not seen the design;
 - participial clauses, nominalization chains, long sentences joined by
-  *and*, Claude's stock phrases and word swaps, the edit-summary formula
-  in commit messages, and absent specifics (see the researched tells).
+  *and*, inanimate subjects given an agent's verb, stacked nouns, Claude's
+  stock phrases and word swaps, claims that a subject drove public debate or
+  drew media coverage, the edit-summary formula in commit messages, and absent
+  specifics (see the researched tells).
 
 At the document level, look for closers or openings repeated across
 sections, a heading restated in its first sentence, narration about the

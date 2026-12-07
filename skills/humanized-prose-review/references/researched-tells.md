@@ -1,7 +1,9 @@
 # Researched tells
 
 These patterns come from a survey of published research and practitioner
-writing in November 2026. Humanizer 4.0.0 and the additional tells do not
+writing in November 2026, and a second survey of sources published or
+changed from November 1 to December 7, 2026, which added R23 to R27 and
+updated R6, R9, R13, R16, R17 and R22. Humanizer 4.0.0 and the additional tells do not
 list them, or list only part of them. Each entry gives its evidence, so you
 can weigh it:
 
@@ -62,18 +64,64 @@ in the lint report.
 that says how the parts relate.
 **Lint:** `and-chain`
 
+### R25. Inanimate subjects with agent verbs
+
+**Evidence:** Measured. Clark, Martin and Mahowald (October 2026) found that
+all nine frontier and near-frontier models they tested put inanimate subjects
+with verbs that normally take a living one more often than people do.
+Editors: on Wikipedia's talk page (November 2026) editors call this
+"agentification", see it mostly in Claude text, and name "hold", "carry" and
+"remember" as the usual verbs. Extends A1 and A5.
+**Watch for:** "A trigger holds only when its condition holds", "the verb
+carries no contract", "Most of the biography now rests on the NDB entry",
+"the cache remembers the last value".
+**Fix:** Make the person or program that acts the subject, or use *is*,
+*has*, or *is in*.
+**Lint:** none. A rule cannot tell this from a literal use such as "the cache
+stores the value"; `figurative-carry` already catches *carry*.
+
+### R26. Compressed syntax
+
+**Evidence:** Measured. Clark et al. also found that most of the models use
+more stacked nouns and longer dependencies than people, and more object
+relative clauses with "that" dropped, in conversation. They tie this to
+training that rewards dense text, and found Opus 5.5 lower than Opus 5 on 19
+of their 21 comparisons. Editors on the same talk page describe crash
+blossoms in Claude text.
+**Watch for:** three or more nouns in a row ("reader-patience budget"),
+headline syntax in running prose ("The skill registry catalogs project and
+installed skills"), and a relative clause whose "that" is gone and whose verb
+comes late.
+**Fix:** Unpack the stack with a preposition or a verb, put "that" back, and
+write a sentence the reader parses once.
+**Lint:** none. Without a part-of-speech tagger a rule cannot tell a noun
+stack from an ordinary compound.
+
 ## Word habits
 
 ### R6. Claude's stock phrases
 
 **Evidence:** Anecdote from Hacker News threads, Claude forums and a Claude
-Code issue. Extends A1 and §12.
+Code issue, for the first list. Measured for the second list, by Graphite, a
+marketing firm that compared 10,000 human articles with model articles on the
+same topics (October 2026, Opus 5.5): "this matters" at 116 times the human
+rate, "is more than a ..., it" at 98, "why ... matters" at 92, "looking ahead"
+at 40, "rather than simply" at 32, "adds another layer" at 27, "dependable" at
+23, and "in practice" at 7. Vendor for what dropped: Pangram (September 2026)
+found that Opus 5.5 used "genuinely" 83 percent less than Opus 5 and never
+wrote "the honest answer". Extends A1 and §12.
 **Watch for:** load-bearing (figurative), worth stating plainly, carry the
 argument, full stop (as a closer), "and the trap", the crux, first-class
 citizen, honest take, the honest answer, sit with that, belt and suspenders,
-smoking gun.
+smoking gun. Of these, "the honest answer" and "genuinely" are now Opus 5
+and older habits; keep checking for them, since older models stay in use.
+From Opus 5.5: "this matters", "why X matters", "is more than a X, it",
+"looking ahead", "adds another layer", "rather than simply", "dependable".
 **Fix:** Say what the thing does. Keep *load-bearing* for walls.
-**Lint:** `claude-phrase`, `load-bearing`, `full-stop`, `claude-idiom`
+**Lint:** `claude-phrase`, `load-bearing`, `full-stop`, `claude-idiom`,
+`rising-phrase`, and `dependable` as a note that never blocks, since
+technical prose often uses the word plainly. "In practice" is too common in
+human text for a rule.
 
 ### R7. Claude's word swaps
 
@@ -95,9 +143,12 @@ Extends A1.
 ### R9. Caveat shapes from 2026
 
 **Evidence:** Editors. Wikipedia's page says these were extremely uncommon
-before mid-2026.
-**Watch for:** "does not establish", "should not be confused with", and
-"rather than" used as a caveat.
+before mid-2026, and in late 2026 added an example of "should be
+distinguished from". Graphite (October 2026) found GPT-6 Astra writes "does
+not establish" 275 times as often as Opus 5.5, so that phrase now points
+mostly at GPT.
+**Watch for:** "does not establish", "should not be confused with", "should
+be distinguished from", and "rather than" used as a caveat.
 **Fix:** State the limit directly, or cut a caveat nobody needs.
 **Lint:** `caveat-shape`, `rather-than`
 
@@ -133,11 +184,16 @@ pleasure, highly recommend, game-changer.
 
 ### R13. Default names
 
-**Evidence:** Vendor, April 2025, with no method and possibly stale. Pangram
-says Emily or Sarah made up 60 to 70 percent of names in AI articles.
-**Watch for:** either name in an invented example.
+**Evidence:** Vendor. In April 2025, with no method, Pangram said Emily or
+Sarah made up 60 to 70 percent of names in AI articles; treat those two as
+older-model defaults. Pangram's November 2026 model posts give newer ones:
+in 418 stories, GPT-6.1 Sol named a woman "Mara" or "Maya" in at least 65,
+favored the surname "Vale" and named men "Daniel"; Claude Haiku 5.5 favored
+"Maya", "Ruth" and "Mara".
+**Watch for:** any of these names in an invented example.
 **Fix:** Use a less obvious name, or a real example.
-**Lint:** `default-name`
+**Lint:** `default-name` (Emily, Sarah, Mara, Maya). Daniel and Ruth are too
+common in real text for a rule.
 
 ### R18. Stiff waffle
 
@@ -161,6 +217,55 @@ contingency": *parsimonious* for lean staffing, *facile* for simple.
 a word.
 **Fix:** Repeat the word. A reader takes a new name for a new thing.
 **Lint:** none
+
+### R27. Trope lists from late 2026
+
+**Evidence:** Anecdote. tropes.fyi tags a set of entries as new (read
+December 2026, with no dates given), and FeedHive published a list of 120
+patterns under the MIT license in October 2026. Neither gives counts.
+Extends §4 and A8.
+**Watch for:** faux reveals ("here's the kicker",
+"this is where it gets interesting", "what nobody tells you",
+"the part most people miss"); an opener that announces the answer
+("Two constraints shape the design.");
+"where the complexity actually lives"; a line written to be quoted alone; a
+conclusion that keeps adding clauses; a sentence that reuses an earlier
+phrase of its own as a payoff; headings that open with Where, What or Why by
+default; prose numbered as "The first... The second...". Each of the last five
+is *weak alone*.
+**Fix:** State the point. Give a heading the subject's name.
+**Lint:** `faux-reveal`, `actually-lives`. The rest needs a reader.
+
+## Significance and sources
+
+### R23. Shaping debate and forming part of the wider
+
+**Evidence:** Editors. In November 2026 Wikipedia added a subsection
+(WP:ITSHAPESDISCUSSIONS) on claims that a subject influenced discussions
+about other topics, with examples from 2025 and 2026, and added
+"forms part of the wider" to its list of significance phrases. Extends §13.
+**Watch for:** "generated debate about",
+"shaped emerging policy discussions about", "prompted broader reflection",
+"raising philosophical questions about", "remained part of debates about",
+"contributed to wider discussions about", often followed by three topics;
+"forms part of the wider history".
+**Fix:** Name who debated what, with a source, or cut the sentence.
+**Lint:** `shaped-debate`, `wider-part`
+
+### R24. Notability claims and primary sources
+
+**Evidence:** Editors. Wikipedia says text from tools released between
+mid-2025 and mid-2026 tries to prove a subject notable by naming its sources
+and the kinds of source they are, and that text from 2026 on stresses how a
+primary source identifies the subject. Extends §17.
+**Watch for:** "independent coverage", "trade publications",
+"local, regional or national media outlets",
+"extensively documented across major national and regional media";
+"His personal website identifies him as",
+"His parliamentary biography records that",
+"His institutional record also lists".
+**Fix:** Give the fact and cite the source, and say what the outlet reported.
+**Lint:** `notability-claim`, `source-identifies`
 
 ## What is missing
 
@@ -207,21 +312,37 @@ commit message, email or other plain-text target.
 
 ### R16. The template essay
 
-**Evidence:** Vendor (Pangram's guide to AI writing patterns).
+**Evidence:** Vendor (Pangram's guide to AI writing patterns). Pangram's
+September 2026 comparison of Opus 5.5 with Opus 5 found "in short" up from 9
+uses to 100, summary markers up about tenfold per 1,000 words, and bullet
+items up 85 percent.
 **Watch for:** paragraphs of near-equal length, a long conclusion opening
-*Overall* or *In summary*, a first sentence that repeats the request.
+*Overall*, *In summary* or *In short*, a first sentence that repeats the
+request, bullets where two sentences would do.
 **Fix:** End on the last new fact. Let paragraphs run as long as their point.
 **Lint:** `conclusion-opener`
 
 ### R17. The edit-summary formula
 
 **Evidence:** Editors, about Wikipedia edit summaries; it applies directly to
-commit messages and PR descriptions.
-**Watch for:** stacked assurances ("for clarity and compliance"), "preserving
-the original meaning", service tone ("carefully reviewed", "apologize for any
-inconvenience").
-**Fix:** Say what changed and why.
-**Lint:** `commit-formula`
+commit messages and PR descriptions. The page's edit-summary section, expanded
+through 2026, says the more assurances one summary stacks, the stronger the
+sign, and that human summaries are short. Anecdote for the commit-specific
+items: ai-slop-linter (MIT) adapts commit rules from another MIT-licensed
+style package, and drops the phrases and rules that matched human commit
+messages in its own samples.
+**Watch for:** stacked assurances ("for clarity and compliance", "improved
+clarity, flow, and readability"), "preserving the original meaning" and other
+notes on what was kept or avoided, service tone ("carefully reviewed",
+"apologize for any inconvenience"), an itemized inventory of the work ("added
+inline citations, internal links", parameter names), stress on sourcing
+("added sourced content"), and "addressed reviewer feedback". In commits,
+also: hedging about the change itself, a long explanation of a small change,
+marketing words, a trailing clause that justifies the change in general
+terms, and a performance claim with no number.
+**Fix:** Say what changed and why. Give the number behind a performance
+claim, or drop the claim.
+**Lint:** `commit-formula`, `assurance-stack`
 
 ### R22. Citation and template residue
 
@@ -230,17 +351,43 @@ inconvenience").
 **Watch for:** invalid ISBNs; DOIs that fail to resolve or lead elsewhere;
 `utm_source=openai`, `utm_source=chatgpt.com`, `utm_source=copilot.com`,
 `referrer=grok.com`; placeholders such as `2026-xx-xx`,
-`INSERT_SOURCE_URL_HERE`, `[Describe the section here]`.
+`INSERT_SOURCE_URL_HERE`, `[Describe the section here]`; and a chat
+interface's writing-block markup left in the text, such as
+`:::writing{variant="document" id="68427"}`. Wikipedia's markup page has
+seen the "document" form since June 2026 and a "standard" form since
+mid-November, and lists a `chat_message` form with a title.
 **Fix:** Check every citation against its source, and remove what fails. The
 lint checks ISBNs and strings only, so an auditor must resolve DOIs.
-**Lint:** `url-residue`, `placeholder`, `isbn-checksum`
+**Lint:** `url-residue`, `placeholder`, `isbn-checksum`, `writing-markup`
 
 ## Reading the evidence
 
-- Em dashes are a Claude signal now. The Economist found only Claude still
-  above the human rate, and Pangram found Gemini 3 Pro below it. §8 still
-  applies as a style rule, but a clean dash count says little about other
-  models.
+- Em dashes no longer point at one lab. In July 2026 The Economist found only
+  Claude still above the human rate, and Pangram found Gemini 3 Pro below it.
+  Since then Wikipedia has moved em dashes to its historical signs (2022 to
+  September 2026), Graphite found Opus 5.5 uses them 99 percent less than
+  Opus 5, and Pangram counted two em dashes in all of Claude Haiku 5.5's
+  benchmark answers but found them in 29.7 percent of GPT-6.1 Sol's. §8 still
+  applies as a style rule; a dash count alone says little about the source.
+- Each lab has habits of its own. Desai, Iyyer and colleagues (November 2026)
+  asked frontier models to name the lab behind a text and recorded the cues
+  they cited when they named it correctly. These are the models' stated
+  reasons; nobody counted them. For GPT: curly quotes, no serial comma in news
+  writing, one-line paragraphs in stories. For Claude: clauses strung on a
+  repeated "and" or with no conjunction, "the way..." phrasing, spaced dashes,
+  and stories that end quietly and return to their opening. For Gemini:
+  mixed curly and straight quotes, scare quotes, stacked adjectives, and
+  italics for emphasis. Pangram measured one of these: GPT-6.1 Sol used curly
+  apostrophes in 73.9 percent of its answers.
+- Wikipedia's word list for GPT-6 (from mid-2026) cites a review that editors
+  tagged as a possibly unreliable source in December 2026, and the page says
+  it has no examples of these words yet. Do not add a word to the lint on that
+  list alone. The lint's "quietly" (§12) and "multifaceted" (R11) come from
+  other sources, and the `dependable` note and "this matters" in
+  `rising-phrase` rest on Graphite's counts; "steady" is not linted.
+- ai-slop-linter adds a note when a text has more than three hyphenated
+  compounds per hundred words. Treat that note as a prompt to check §10; this
+  skill has no rule for it.
 - Sources disagree. Pangram says AI avoids semicolons, while explainx,
 which sells training, lists semicolon antithesis as a Claude habit. WriteHuman found semicolon rates and
   sentence length barely changed by humanizing. Treat rhythm metrics as
@@ -252,7 +399,12 @@ which sells training, lists semicolon antithesis as a Claude habit. WriteHuman f
 - Shaib et al., [Measuring AI "Slop" in Text](https://arxiv.org/html/2509.19163)
 - The Economist, ["How to spot AI writing"](https://www.economist.com/culture/2026/07/30/how-to-spot-ai-writing), read through [an excerpt](https://daringfireball.net/linked/2026/08/11/economist-ai-writing)
 - Pangram, [9 Signs of AI Writing](https://www.pangram.com/signs-of-ai-writing), [spotting patterns](https://www.pangram.com/blog/comprehensive-guide-to-spotting-ai-writing-patterns), [overused phrases](https://www.pangram.com/blog/walking-through-ai-phrases)
-- [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)
+- [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), its [markup page](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing/Markup) and its [talk page](https://en.wikipedia.org/wiki/Wikipedia_talk:Signs_of_AI_writing) (agentification thread, November 26 to 28, 2026)
+- Clark, Martin and Mahowald, [Why is AI-generated language so hard to understand?](https://arxiv.org/abs/2610.29162)
+- Desai et al., [Frontier models need only one text to unmask its human or AI author](https://arxiv.org/abs/2611.26216)
+- Graphite, [AI Tells](https://graphite.io/five-percent/research/ai-tells) and [the Opus 5.5 update](https://graphite.io/research/ai-tells-opus-5-5-update), by a marketing firm
+- Pangram, [Can Pangram detect Opus 5.5?](https://www.pangram.com/blog/can-pangram-detect-opus-5-5), [GPT-6.1 Sol](https://www.pangram.com/blog/can-pangram-detect-gpt-6-1-sol) and [Claude Haiku 5.5](https://www.pangram.com/blog/can-pangram-detect-claude-haiku-5-5)
+- [tropes.fyi](https://tropes.fyi), [FeedHive ai-slop-detector](https://github.com/FeedHive/ai-slop-detector) (MIT) and [ai-slop-linter](https://www.npmjs.com/package/ai-slop-linter) (MIT), all anecdotal and read for ideas only
 - [WriteHuman](https://writehuman.ai/blog/ai-tells-in-2026), which sells a humanizer
 - [Poynter](https://www.poynter.org/reporting-editing/2026/ai-changing-human-writing-editors-em-dash/)
 - [explainx](https://explainx.ai/blog/claude-opus-5-load-bearing-claudisms-writing-tells-2026) and [a Hacker News summary](https://zeli.app/en/story/49461817), both anecdotal

@@ -229,6 +229,57 @@ class ObservedExamples(unittest.TestCase):
         self.assertNotIn("container-hold", ids(lint.scan(text)))
 
 
+class SurveyRules(unittest.TestCase):
+    """Rules from the December 2026 survey: each example fires, its rewrite does not.
+
+    Removing or breaking any of these rules fails this class.
+    """
+
+    CASES = [
+        ("shaped-debate",
+         "Her campaign also contributed to wider discussions about marriage.",
+         "Her campaign argued for legal protection in marriage."),
+        ("wider-part", "The chapel forms part of the wider history of the parish.",
+         "The chapel belongs to the parish."),
+        ("notability-claim",
+         "His work has been extensively documented across major national media.",
+         "Two newspapers reported on his work."),
+        ("source-identifies",
+         "His parliamentary biography records that he served as president.",
+         "He served as president."),
+        ("caveat-shape",
+         "Such readings should be distinguished from peer-reviewed research.",
+         "Peer-reviewed research reaches a different conclusion."),
+        ("assurance-stack",
+         "Improved clarity, flow, and readability of the plot section.",
+         "Shortened the plot section."),
+        ("writing-markup",
+         'writing{variant="standard" id="62841"} Added a short biography.',
+         "Added a short biography."),
+        ("faux-reveal", "What nobody tells you about caching is the cost.",
+         "Caching costs memory."),
+        ("actually-lives", "That is where the complexity actually lives.",
+         "Most of the complexity is in the parser."),
+        ("rising-phrase", "This matters because the cache is shared.",
+         "The cache is shared, so one bad entry reaches every user."),
+        ("dependable", "The queue is dependable.", "The queue has not lost a job."),
+        ("default-name", "Mara Vale opened the door.", "Ines opened the door."),
+        ("conclusion-opener", "In short, the cache works.", "The cache works."),
+    ]
+
+    def test_every_survey_rule_is_present(self):
+        present = {r["id"] for r in lint.load_rules()}
+        for rule, _, _ in self.CASES:
+            with self.subTest(rule=rule):
+                self.assertIn(rule, present)
+
+    def test_example_fires_and_rewrite_does_not(self):
+        for rule, bad, good in self.CASES:
+            with self.subTest(rule=rule):
+                self.assertIn(rule, ids(lint.scan(bad)))
+                self.assertNotIn(rule, ids(lint.scan(good)))
+
+
 class ParticipialSeries(unittest.TestCase):
     """R1: an -ing noun that ends a comma list is a list item, not a clause."""
 
