@@ -1299,9 +1299,9 @@ Better:
 > memory and reloaded when the file's modification time changes. In a
 > local benchmark, median request time fell from 45 ms to 16 ms. A
 > config change now takes effect on the next request after the file is
-> saved, which is how the server behaved before this change. An in-memory
-> copy was chosen over an external cache to avoid adding a dependency. The first
-> request after a server restart still parses the file.
+> saved, which is how the server behaved before this change. We chose
+> an in-memory copy over an external cache to avoid adding a dependency.
+> The first request after a server restart still parses the file.
 
 Replaces: §13, §25, R17.
 
