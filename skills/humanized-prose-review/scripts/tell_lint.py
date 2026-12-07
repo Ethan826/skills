@@ -25,9 +25,21 @@ PARTICIPIAL = re.compile(
 # A "series" rule skips a match that is one short item of a comma list:
 # two short items stand before it, each followed by a comma, and its own
 # item is short. An earlier item never opens with "and" or "or", so a
-# clause such as ", and then it stopped" does not count as one.
+# clause such as ", and then it stopped" does not count as one, and it
+# must read as a noun phrase (see CLAUSE_ITEM).
 SHORT_ITEM = r"[^\s,.;:!?()]+(?:\s+[^\s,.;:!?()]+){0,2}"
-SERIES_BEFORE = re.compile(SHORT_ITEM + r",\s+(?!and\b|or\b)" + SHORT_ITEM + r"\s*$")
+SERIES_BEFORE = re.compile("(" + SHORT_ITEM + r"),\s+(?!and\b|or\b)("
+                           + SHORT_ITEM + r")\s*$")
+# An earlier item is a clause, not a list item, when it holds a subject
+# pronoun, opens with a sequencing adverb, or is two or more words ending
+# in a past-tense verb ("CI ran", "the deploy failed"). This is a word
+# test, not a parse: it reads a noun phrase that ends in -ed ("the seed")
+# as a clause, and misses a clause with a noun subject and a present or
+# irregular verb it does not list ("CI fails", "the build broke").
+CLAUSE_ITEM = re.compile(
+    r"\b(?:I|we|you|he|she|it|they)\b|^(?:then|so|next|later|finally)\b"
+    r"|\S\s+(?:\w+ed|ran|went|did|made|took|got|came|left|began)$",
+    re.IGNORECASE)
 SERIES_ITEM = re.compile(r",\s+(?:and\s+|or\s+)?" + SHORT_ITEM
                          + r"\s*(?:[,.;:!?)]|\band\b|\bor\b|$)")
 
@@ -98,7 +110,8 @@ def is_quoted(text, offset):
 
 def in_series(source, start):
     """True when the match at start is an item of a comma list of three or more."""
-    return bool(SERIES_BEFORE.search(source, max(0, start - 120), start)
+    before = SERIES_BEFORE.search(source, max(0, start - 120), start)
+    return bool(before and not any(CLAUSE_ITEM.search(item) for item in before.groups())
                 and SERIES_ITEM.match(source, start))
 
 
