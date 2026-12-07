@@ -1,7 +1,7 @@
 // Reference ESLint config for TypeScript with Effect v4 in a decision-core
 // application (skills effect-v4 and decision-core-architecture). Checked by
-// checks/effect-v4-lint against eslint 9.39.2, @eslint/js 9.39.2,
-// typescript-eslint 8.54.0, eslint-plugin-functional 9.0.4, typescript 5.9.3
+// checks/effect-v4-lint against eslint 10.16.0, @eslint/js 10.0.1,
+// typescript-eslint 8.74.0, eslint-plugin-functional 10.0.1, typescript 5.9.3
 // and effect 4.2.1. README.md in this directory says how a project copies it.
 //
 // A project calls buildConfig with its own layer table, core layers, closed

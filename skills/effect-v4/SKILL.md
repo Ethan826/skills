@@ -29,10 +29,10 @@ how to make the enforcing tests in the last section trustworthy.
 | effect | 4.2.1 |
 | @effect/vitest | 4.2.1 |
 | typescript | 7.0.2 |
-| eslint | 9.39.2 |
-| @eslint/js | 9.39.2 |
-| typescript-eslint | 8.54.0 |
-| eslint-plugin-functional | 9.0.4 |
+| eslint | 10.16.0 |
+| @eslint/js | 10.0.1 |
+| typescript-eslint | 8.74.0 |
+| eslint-plugin-functional | 10.0.1 |
 | typescript (lint) | 5.9.3 |
 
 Every API name below was checked against effect 4.1.1 by reading
@@ -50,10 +50,11 @@ checked against the export statements of 4.2.1 source.
 
 The eslint, @eslint/js, typescript-eslint, eslint-plugin-functional and
 typescript (lint) rows are the versions the reference lint config in
-[`lint/`](lint/README.md) was checked with. typescript-eslint 8.54.0
-accepts TypeScript below 6.0 only, so the lint check pins TypeScript
-5.9.3 while the code blocks compile with 7.0.2. The names in "Closed
-vocabularies" were checked against the 4.2.1 source.
+[`lint/`](lint/README.md) was checked with. typescript-eslint 8.74.0
+declares support for TypeScript below 6.1 and refuses to run under 7.0.2,
+so the lint check pins TypeScript 5.9.3 while the code blocks compile with
+7.0.2. The names in "Closed vocabularies" were checked against the 4.2.1
+source.
 
 Before relying on a name here, confirm it in the version you have
 installed: search `node_modules/effect/src/<Module>.ts` for
@@ -631,7 +632,7 @@ that a machine can check, add a test that fails the build:
 - Native methods and null checks in core code: native array and string
   methods called on anything but an Effect module, and `===`, `!==`,
   `==` or `!=` against `null` or `undefined`. ESLint's core
-  `no-restricted-properties` rule (checked in ESLint 9.39.2) does the
+  `no-restricted-properties` rule (checked in ESLint 10.16.0) does the
   first with `allowObjects` set to the names of the Effect modules. It matches names and not types, so
   a local variable named like a module escapes. `no-restricted-syntax`
   does the second. A lint config copied from another project must be
