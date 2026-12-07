@@ -305,6 +305,26 @@ class ParticipialSeries(unittest.TestCase):
         text = "The deploy ran, and then it stopped, leaving logs."
         self.assertEqual(self.count(text), 1)
         self.assertEqual(self.count("The job ran, and it stopped, leaving logs."), 1)
+        # Neither item holds a pronoun or a past tense, so only the "and"
+        # guard sees the clause here.
+        self.assertEqual(self.count("Builds fail, and CI retries, leaving logs."), 1)
+
+    def test_a_clause_after_two_short_clauses_without_and_still_fires(self):
+        for text in ["The deploy ran, then it stopped, leaving logs.",
+                     "The job started, it failed, leaving the queue full.",
+                     "We pushed, CI ran, rejecting the build."]:
+            with self.subTest(text=text):
+                self.assertEqual(self.count(text), 1)
+
+    def test_noun_phrase_lists_still_do_not_fire(self):
+        rule = next(r for r in lint.load_rules() if r["id"] == "participial-clause")
+        texts = rule["near_misses"] + [
+            "Sort by owner, size, loading time, age.",
+            "question type, difficulty, position, reasoning pattern",
+            "Check the name, the size, the loading order."]
+        for text in texts:
+            with self.subTest(text=text):
+                self.assertEqual(self.count(text), 0)
 
     def test_a_noun_ending_in_ing_is_not_a_clause(self):
         words = ["nothing", "something", "anything", "everything", "thing",
@@ -775,8 +795,10 @@ class CheckerMutant(unittest.TestCase):
          'if rule.get("series") and in_series(source, start):',
          "if False:"),
         ("an and clause counts as a list item",
-         'SHORT_ITEM + r",\\s+(?!and\\b|or\\b)" + SHORT_ITEM',
-         'SHORT_ITEM + r",\\s+" + SHORT_ITEM'),
+         'r"),\\s+(?!and\\b|or\\b)("', 'r"),\\s+("'),
+        ("a clause without and counts as a list item",
+         "not any(CLAUSE_ITEM.search(item) for item in before.groups())",
+         "True"),
     ]
 
     @unittest.skipIf("TELL_LINT_PATH" in os.environ, "already running a mutant")
