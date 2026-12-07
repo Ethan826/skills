@@ -5,8 +5,7 @@
 // Usage: bun cases.ts <tsdoc-gate.ts> <fixtures-dir>
 import { mkdtempSync, rmSync } from "node:fs"
 import { tmpdir } from "node:os"
-import { join, relative } from "node:path"
-import ts from "typescript"
+import { join, relative, resolve } from "node:path"
 
 const [gatePath, fixtures] = process.argv.slice(2)
 if (!gatePath || !fixtures) {
@@ -17,9 +16,16 @@ const gate = await import(gatePath)
 const problems: string[] = []
 let cases = 0
 
-const findingsOf = (text: string): string[] => {
-  const file = ts.createSourceFile("case.ts", text, ts.ScriptTarget.ES2022, true)
-  return gate.checkFile(file, "case.ts").findings.map((f: { message: string }) => f.message)
+// TypeScript 7.0 parses in a native server, so every inline case is parsed in
+// one batch through the gate's parseSources before any is checked.
+const findingsOf = async (texts: ReadonlyArray<string>): Promise<string[][]> => {
+  const paths = texts.map((_, i) => resolve(`case-${i}.ts`))
+  const parsed = await gate.parseSources(new Map(texts.map((text, i) => [paths[i], text])))
+  return paths.map((path) => {
+    const { file } = parsed.get(path)
+    if (file === undefined) return ["TypeScript returned no tree"]
+    return gate.checkFile(file, "case.ts").findings.map((f: { message: string }) => f.message)
+  })
 }
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
 const expectCase = (name: string, got: unknown, want: unknown) => {
@@ -53,7 +59,8 @@ const mustFail: Array<[string, string, string[]]> = [
   ["an export list naming nothing", "export { ghost }", ["export { ghost } names no declaration in this file"]],
   ["two undocumented exports", "export const a = 1\nexport const b = 2", [missing("a"), missing("b")]],
 ]
-for (const [name, text, want] of mustFail) expectCase(`must fail: ${name}`, findingsOf(text), want)
+const failFindings = await findingsOf(mustFail.map(([, text]) => text))
+mustFail.forEach(([name, , want], i) => expectCase(`must fail: ${name}`, failFindings[i], want))
 
 // Must-pass and near misses: zero findings.
 const mustPass: Array<[string, string]> = [
@@ -67,30 +74,31 @@ const mustPass: Array<[string, string]> = [
   ["an undocumented private helper", "const helper = 1"],
   ["an empty export list", "export {}"],
 ]
-for (const [name, text] of mustPass) expectCase(`must pass: ${name}`, findingsOf(text), [])
+const passFindings = await findingsOf(mustPass.map(([, text]) => text))
+mustPass.forEach(([name], i) => expectCase(`must pass: ${name}`, passFindings[i], []))
 
 // Directory runs: exact counts and findings, failing closed on bad input.
 const messages = (r: { findings: Array<{ file: string; line: number; message: string }> }) =>
   r.findings.map((f) => `${relative(fixtures, f.file)}:${f.line}: ${f.message}`)
-const clean = gate.checkDirs([join(fixtures, "clean")], 9)
+const clean = await gate.checkDirs([join(fixtures, "clean")], 9)
 expectCase("clean fixtures", { findings: messages(clean), exported: clean.exported, files: clean.files }, { findings: [], exported: 9, files: 2 })
-const dirty = gate.checkDirs([join(fixtures, "dirty")], 1)
+const dirty = await gate.checkDirs([join(fixtures, "dirty")], 1)
 expectCase("dirty fixtures", messages(dirty), [
   `dirty/mixed.ts:2: ${missing("first")}`,
   `dirty/mixed.ts:8: ${missing("third")}`,
   `dirty/mixed.ts:11: ${missing("fourth")}`,
   `dirty/mixed.ts:14: ${missing("fifth")}`,
 ])
-const broken = gate.checkDirs([join(fixtures, "unparseable")], 1)
+const broken = await gate.checkDirs([join(fixtures, "unparseable")], 1)
 expectCase("unparseable file", messages(broken), [
   "unparseable/broken.ts:0: does not parse; the gate cannot check it",
   "unparseable:0: scanned 0 exported declarations, fewer than the minimum 1",
 ])
 const empty = mkdtempSync(join(tmpdir(), "tsdoc-empty-"))
-const none = gate.checkDirs([empty], 1).findings.map((f: { message: string }) => f.message)
+const none = (await gate.checkDirs([empty], 1)).findings.map((f: { message: string }) => f.message)
 rmSync(empty, { recursive: true })
 expectCase("empty directory", none, ["no TypeScript files to check"])
-const floor = gate.checkDirs([join(fixtures, "clean")], 10).findings.map((f: { message: string }) => f.message)
+const floor = (await gate.checkDirs([join(fixtures, "clean")], 10)).findings.map((f: { message: string }) => f.message)
 expectCase("scan minimum above the count", floor, ["scanned 9 exported declarations, fewer than the minimum 10"])
 
 for (const p of problems) console.error(`FAIL  ${p}`)

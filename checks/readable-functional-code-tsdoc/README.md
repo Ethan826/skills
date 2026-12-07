@@ -2,7 +2,7 @@
 
 Tests the reference TSDoc gate,
 `skills/readable-functional-code/tsdoc/tsdoc-gate.ts`, with TypeScript at
-the version in `package.json` and `bun.lock` (5.9.3), which must equal the
+the version in `package.json` and `bun.lock` (7.0.2), which must equal the
 `anchors.json` tool entry for this check.
 
 ```bash
@@ -38,3 +38,10 @@ range pin, and the gate missing.
 - Every blind spot listed at the top of `tsdoc-gate.ts`, including
   whether a comment is accurate.
 - A project's copy of the gate drifting from this one.
+- A change in TypeScript's own API. The gate imports `typescript/unstable/ast`
+  and `typescript/unstable/async`, which TypeScript 7.0 marks unstable, and
+  parses through the native server that `typescript/unstable/async` starts.
+  The cases show that this API parses their spellings at the pinned version;
+  a later release can rename or change it. 7.1 renames the paths to
+  `typescript/ast` and `typescript/async`, and the gate fails to load until
+  its imports move.

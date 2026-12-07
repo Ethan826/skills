@@ -32,13 +32,15 @@ types record requirements and errors.
 |---|---|
 | effect | 4.2.1 |
 | typescript | 7.0.2 |
-| typescript (tsdoc gate) | 5.9.3 |
+| typescript (tsdoc gate) | 7.0.2 |
 
 The TypeScript examples in typescript.md compile against effect and
 typescript 7.0.2, and `checks/effect-v4` in this repository checks them.
-The TSDoc gate in [`tsdoc/`](tsdoc/tsdoc-gate.ts) needs the compiler API,
-which TypeScript 7.0 does not yet publish as a stable entry point, so
-`checks/readable-functional-code-tsdoc` runs it with 5.9.3.
+The TSDoc gate in [`tsdoc/`](tsdoc/tsdoc-gate.ts) parses with
+TypeScript 7.0.2 through `typescript/unstable/ast` and
+`typescript/unstable/async`, the entry points 7.0 marks unstable, and
+`checks/readable-functional-code-tsdoc` runs it with 7.0.2. TypeScript 7.1
+renames them to `typescript/ast` and `typescript/async`.
 
 ## Lint, or review
 
