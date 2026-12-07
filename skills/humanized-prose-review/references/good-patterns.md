@@ -26,13 +26,14 @@ Under the heading come:
   tell.
 
 The Source line ends each citation with how well it was checked.
-"Verified" means the cited text was read and states the habit. For
-Garner's *Legal Writing in Plain English* and Guberman's *Point Made*
-only the tables of contents were read, so those citations name a
-section whose title states the rule. "Known" means the source is widely
-reported to say this but its text was not read; when a known citation
-rests on a particular summary, it says "as summarized in" and gives the
-summary's title. Every source is paraphrased. Full citations are listed under
+"Verified" means the cited text was read and states the habit. "Title
+verified" means only the book's table of contents was read, and the
+title of the cited section states the principle. Every citation of
+Garner's *Legal Writing in Plain English* and Guberman's *Point Made* is
+title verified. "Known" means the source is widely reported to say this
+but its text was not read; when a known citation rests on a particular
+summary, it says "as summarized in" and gives the summary's title.
+Every source is paraphrased. Full citations are listed under
 Sources, before the index.
 
 ## Words
@@ -68,8 +69,7 @@ minutes", except in math.
 
 ### 2. Prefer the specific word to the general one
 
-Source: Strunk, *The Elements of Style*, rule 12 (verified); Guberman,
-*Point Made*, chapter 1, "Brass Tacks" (verified).
+Source: Strunk, *The Elements of Style*, rule 12 (verified).
 
 A general word such as "issues" or "connected to" leaves the reader to
 guess which thing you mean. A specific word lets the reader check the
@@ -94,7 +94,9 @@ and ask the writer; §14 forbids inventing the relation.
 
 Source: Orwell, "Politics and the English Language", rule 1 and the
 passage on dying metaphors (verified); Google developer documentation
-style guide, "Tone", on figurative language (verified).
+style guide, "Tone", which lists figurative language among things to
+avoid where possible, and "Write inclusive documentation", which says
+not to use metaphors (verified).
 
 A stock figure makes the reader translate the image back into the
 event. The literal sentence says what happens, so the reader can check
@@ -113,17 +115,17 @@ Better:
 Replaces: §3, A1, A5, R6, R25.
 
 Limits: Orwell objects to worn figures, so a fresh one passes his test.
-Google's guide avoids figurative language in documentation altogether,
-so in docs use none. A figure the author wrote on purpose stays (A5).
+Google's guide asks for no metaphors in documentation, so in docs use
+none. A figure the author wrote on purpose stays (A5).
 A comparison that explains a mechanism is an analogy; see habit 33.
 
 ### 4. Cut the words the reader would not miss
 
 Source: Strunk, rule 13 (verified); Orwell, rule 3 (verified); Federal
 Plain Language Guidelines, section III.a.3.ii, on doublets (verified);
-Garner, *Legal Writing in Plain English*, sections 5 and 16 (verified);
-Zinsser, *On Writing Well*, chapter "Clutter", as summarized in
-LitCharts (known).
+Garner, *Legal Writing in Plain English*, sections 5 and 16 (title
+verified); Zinsser, *On Writing Well*, chapter "Clutter", as summarized
+in LitCharts (known).
 
 Each extra word costs reading time and weakens the words around it.
 
@@ -148,7 +150,8 @@ presence is no sign of machine writing, so never count them as tells.
 Source: Federal Plain Language Guidelines, section III.a.3.iv
 (verified); Fowler, "elegant variation", in *The King's English* and
 *Modern English Usage*, as summarized in Wikipedia's article "Elegant
-variation" (known); Strunk, rule 17, on keeping one tense (verified).
+variation" (known); Strunk, rule 17, on keeping one tense in a summary
+(verified).
 
 A reader takes a new word for a new thing. If the job, the task and the
 run are one thing, call it the job every time.
@@ -168,15 +171,15 @@ Replaces: R21.
 Limits: Fowler allowed a change of word where repeating one would be
 ambiguous or very monotonous. In technical prose, vary only pronouns
 and pointing words such as "it" or "this file". Never vary the name of
-a component. Keep one tense and one person through a passage unless
-the time or the speaker changes.
+a component. Strunk asks a summary to keep one tense; his rule is
+about tense in summaries only.
 
 ### 6. Use the verb for the action, and "is" or "has" when nothing happens
 
 Source: Federal Plain Language Guidelines, sections III.a.1.iii and
 III.a.2.i, on hidden verbs (verified); Garner, *Legal Writing in Plain
-English*, sections 9 and 15 (verified); Gopen and Swan, "The Science of
-Scientific Writing", structural principle 5 (verified).
+English*, sections 9 and 15 (title verified); Gopen and Swan, "The
+Science of Scientific Writing", structural principle 5 (verified).
 
 "Performs validation of" hides the verb "validates" inside a noun, and
 the reader has to dig it out. "Serves as" dresses up "is".
@@ -193,16 +196,16 @@ Better:
 
 Replaces: §18, R2.
 
-Limits: Garner warns against a form of "be" that hides an action, as in
-"is in violation of"; §18 warns against a showy verb where the relation
-is identity or possession. The line between them: if something
+Limits: Garner's section 9 asks for strong verbs and few forms of "be",
+especially in the passive; §18 warns against a showy verb where the
+relation is identity or possession. The line between them: if something
 happens, use the verb for it; if nothing happens, use "is" or "has".
 
 ### 7. Write "must" for a requirement
 
 Source: Federal Plain Language Guidelines, section III.a.1.iv
 (verified); Garner, *Legal Writing in Plain English*, section 35, on
-replacing "shall" (verified).
+replacing "shall" (title verified).
 
 "Shall" and "it is expected that" leave the reader unsure whether the
 rule binds. "Must" does not.
@@ -229,7 +232,7 @@ Source: Federal Plain Language Guidelines, sections II.b, III.a.2.ii
 and III.a.1.v (verified); Google developer documentation style guide,
 "Second person" (verified); Microsoft Writing Style Guide, "Write like
 you speak" (verified); Garner, *Legal Writing in Plain English*, section
-20 (verified).
+20 (title verified).
 
 An instruction to "you" says who acts. A sentence you could say aloud
 is one the reader can parse on the first pass.
@@ -278,8 +281,8 @@ courtesy; leave it out of instructions in documentation.
 
 ### 10. Use American spelling
 
-Source: Google developer documentation style guide, "Spelling"
-(verified).
+Source: Google developer documentation style guide, "Highlights",
+https://developers.google.com/style/highlights (verified).
 
 One British form in American text reads as a lapse, and it marks the
 text as not the owner's own.
@@ -303,8 +306,8 @@ Source: Gopen and Swan, structural principles 3 and 5 (verified);
 Strunk, rule 10 (verified); Orwell, rule 4 (verified); Pinker, "Why
 Academics Stink at Writing", on nominalizations (verified); Garner,
 *Legal Writing in Plain English*, section 17, and Guberman, *Point
-Made*, chapter 9, on calling parties by name (verified); Williams and Bizup,
-*Style*, lessons "Actions" and "Characters" (known).
+Made*, chapter 9, on calling parties by name (title verified); Williams
+and Bizup, *Style*, lessons "Actions" and "Characters" (known).
 
 Readers look for who did what in the subject and the verb. A noun such
 as "compilation", or a passive verb with no actor, hides one or both.
@@ -332,7 +335,7 @@ billing team", in place of an abstraction such as "stakeholders".
 Source: Gopen and Swan, structural principle 1 and the section on
 subject-verb separation (verified); Federal Plain Language Guidelines,
 sections III.b.2 and III.b.5 (verified); Garner, *Legal Writing in
-Plain English*, section 7 (verified); Strunk, rule 16 (verified).
+Plain English*, section 7 (title verified); Strunk, rule 16 (verified).
 
 Readers hold the subject in mind until the verb arrives, and they treat
 whatever comes between as an interruption.
@@ -413,7 +416,7 @@ A participle that says how or when something happened can stay (R1).
 
 Source: Gopen and Swan, the section on the stress position (verified);
 Strunk, rule 18 (verified); Garner, *Legal Writing in Plain English*,
-section 11 (verified).
+section 11 (title verified).
 
 Readers give the most weight to what comes just before a period, and a
 colon or semicolon creates a second place of stress inside a sentence.
@@ -431,18 +434,18 @@ Better:
 
 Replaces: §2, §8, §15, A6.
 
-Limits: Guberman recommends a pithy last line in a brief (chapters 11,
-37 and 49). Such a line passes when it states a new fact; a line that
-restates the paragraph is §2. A colon or semicolon is the sourced way
-to replace most dashes. No published source backs the ban on dashes
-in §8, which is this skill's own choice: Microsoft's and Google's style
-guides allow dashes.
+Limits: Guberman recommends ending a brief on a final thought or a pithy
+line (chapters 11 and 49). Such a line passes when it states a new fact;
+a line that restates the paragraph is §2. A colon or semicolon is the
+sourced way to replace most dashes. No published source backs the ban on
+dashes in §8, which is this skill's own choice: Microsoft's and Google's
+style guides allow dashes.
 
 ### 16. Say what a thing is, and save "not" for denying a claim someone holds
 
 Source: Strunk, rule 11 (verified); Federal Plain Language Guidelines,
 section III.b.3 (verified); Garner, *Legal Writing in Plain English*,
-section 10 (verified); digital.gov plain language guide, "Style"
+section 10 (title verified); digital.gov plain language guide, "Style"
 (verified).
 
 To read a negative, the reader builds the idea and then throws it away.
@@ -467,10 +470,10 @@ of a design doc are negatives on purpose (habit 44).
 
 ### 17. Fit each sentence's length to what it holds
 
-Source: Garner, *Legal Writing in Plain English*, section 6 (verified);
-Gopen and Swan, on long sentences (verified); Strunk, rule 14
+Source: Garner, *Legal Writing in Plain English*, section 6 (title
+verified); Gopen and Swan, on long sentences (verified); Strunk, rule 14
 (verified); Federal Plain Language Guidelines, section III.b.1
-(verified); Guberman, *Point Made*, chapters 37 and 38 (verified).
+(verified); Guberman, *Point Made*, chapters 37 and 38 (title verified).
 
 A short sentence suits a single fact the reader must remember. A long
 one suits a series of attempts or a chain of causes, if each new item
@@ -490,10 +493,11 @@ Better:
 
 Replaces: R4, R16.
 
-Limits: Garner aims for an average near 20 words, and Gopen and Swan
-defend long sentences that give information in the order readers
-expect. Both say structure decides, so the lint reports sentence length
-as a metric only. A row of fragments is §2.
+Limits: Garner's section 6 asks for an average near 20 words. Gopen and
+Swan defend long sentences that give information in the order readers
+expect, and they say length was neither the problem nor the cure in
+the passage they revise; structure was. The lint reports sentence
+length as a metric only. A row of fragments is §2.
 
 ## Paragraphs and flow
 
@@ -501,8 +505,8 @@ as a metric only. A row of fragments is §2.
 
 Source: Strunk, rules 8 and 9 (verified); Federal Plain Language
 Guidelines, sections III.c.1, III.c.3 and III.c.4 (verified); Garner,
-*Legal Writing in Plain English*, sections 24 and 26 (verified);
-Guberman, *Point Made*, chapter 15 (verified).
+*Legal Writing in Plain English*, sections 24 and 26 (title verified);
+Guberman, *Point Made*, chapter 15 (title verified).
 
 A reader who skims reads first sentences. If each first sentence says
 what its paragraph is about, the reader can skim.
@@ -531,10 +535,10 @@ topic, which is no license for a closing summary.
 
 Source: Gopen and Swan, the section on logical gaps (verified); Federal
 Plain Language Guidelines, section III.c.2, which credits Garner with
-three kinds of transition (verified); Garner, "How to Start a
-Sentence" (verified); Garner, *Legal Writing in Plain English*, section
-25 (verified); Guberman, *Point Made*, chapter 45 and the interlude on
-"because" (verified).
+three kinds of transition (verified); Garner, "How to Start a Sentence"
+(verified); Garner, *Legal Writing in Plain English*, section 25 (title
+verified); Guberman, *Point Made*, chapter 45 and the interlude on
+"because" (title verified).
 
 Words such as "so", "because" and "but" tell the reader whether the
 next clause is a cause, a result or an exception. Without them the
@@ -554,8 +558,9 @@ Better:
 
 Replaces: §8, §12, R4, R11.
 
-Limits: Use a connective only where the relation exists; Google's tone
-page notes that too many make writing stiff. Garner prefers the short
+Limits: Use a connective only where the relation exists. Google's tone
+page recommends transitions between sentences and notes that a heavy one
+such as "However" can make a paragraph stilted. Garner prefers the short
 ones, such as "but", "so" and "yet", to "however", "furthermore" and
 "accordingly", and a sentence may begin with "But" or "So".
 
@@ -591,8 +596,8 @@ their subject.
 Source: Pinker, "Why Academics Stink at Writing", and the APS Observer
 report of his 2015 lecture, on the curse of knowledge (verified);
 Federal Plain Language Guidelines, sections III.a.2.iii and III.a.3.iii
-(verified); Garner, *Legal Writing in Plain English*, section 18
-(verified); digital.gov plain language guide, "Write for your reader"
+(verified); Garner, *Legal Writing in Plain English*, section 18 (title
+verified); digital.gov plain language guide, "Write for the reader"
 (verified).
 
 Writers leave out the steps that seem obvious to them, and they forget
@@ -612,10 +617,11 @@ Better:
 
 Replaces: §26, A9, R7, R26.
 
-Limits: The digital.gov guide warns that plain language does not mean
-explaining everything to everyone. Write for this reader at this point
-in the text. In a reply the reader has supplied the context, and
-restating it is §26 (habit 43).
+Limits: The digital.gov guide's style page says not to define what is
+obvious to the reader, such as an agency's name in that agency's reply
+to a letter (https://digital.gov/guides/plain-language/writing/style).
+Write for this reader at this point in the text. In a reply the reader
+has supplied the context, and restating it is §26 (habit 43).
 
 ## Document shape
 
@@ -662,7 +668,7 @@ problem in a sentence or two; a long run-up is §4.
 
 Source: Federal Plain Language Guidelines, section II.c (verified);
 digital.gov plain language guide, "Headings" (verified); Garner, *Legal
-Writing in Plain English*, section 4 (verified); Google developer
+Writing in Plain English*, section 4 (title verified); Google developer
 documentation style guide, "Headings" (verified); Microsoft Writing
 Style Guide, "Headings" (verified).
 
@@ -692,8 +698,8 @@ repeat the heading in the first sentence (§24).
 
 Source: Pinker, "Why Academics Stink at Writing", section on
 metadiscourse (verified); Garner, *Legal Writing in Plain English*,
-section 27 (verified); Guberman, *Point Made*, chapter 14 (verified);
-digital.gov plain language guide, "Organize" (verified).
+section 27 (title verified); Guberman, *Point Made*, chapter 14 (title
+verified); digital.gov plain language guide, "Organize" (verified).
 
 A sentence about the document delays the content and tells the reader
 what they can already see. Pinker suggests posing the question in place
@@ -752,7 +758,7 @@ docs, end on the last fact.
 Source: Google developer documentation style guide, "Procedures"
 (verified); Microsoft Writing Style Guide, "Lists" (verified);
 digital.gov plain language guide, "Lists" (verified); Garner, *Legal
-Writing in Plain English*, sections 34 and 43 (verified).
+Writing in Plain English*, sections 34 and 43 (title verified).
 
 A reader following a procedure checks off each step, so a numbered
 list fits it. Reasoning works the other way: a list strips out the
@@ -788,7 +794,7 @@ overused. Numbering inside a sentence suits reasons outside a procedure
 
 Source: Federal Plain Language Guidelines, section III.d.3 (verified);
 digital.gov plain language guide, "Design" (verified); Guberman, *Point
-Made*, chapter 47 (verified).
+Made*, chapter 47 (title verified).
 
 When the outcome depends on two or more conditions, a sentence makes
 the reader hold every branch at once. In a table each reader finds the
@@ -869,8 +875,11 @@ definition the reader has just read is §26.
 
 ### 30. State the mistaken belief before you correct it
 
-Source: Strunk, rule 11, on "not" for denial (verified); Garner, *Legal
-Writing in Plain English*, section 30 (verified).
+Source: Strunk, rule 11, which keeps "not" for denial and contrast
+(verified); Garner, *Legal Writing in Plain English*, section 30, on
+being forthright about counterarguments (title verified). Each supports
+the habit only in part: no published source read for this page says to
+state the belief before you correct it.
 
 If you only deny a belief, the reader has to guess what you are
 correcting. State it first, in the words of people who hold it.
@@ -894,9 +903,11 @@ holds is §5, and a contrast built on one is §1.
 ### 31. Give the other side's reason in its own terms, then answer it
 
 Source: Garner, *Legal Writing in Plain English*, section 30
-(verified); Guberman, *Point Made*, chapter 10, on conceding bad facts
-(verified); Google engineering practices, "Handling reviewer comments"
-(verified).
+(title verified); Guberman, *Point Made*, chapter 10, on conceding bad
+facts (title verified); Google engineering practices, "Handling
+reviewer comments", which asks an author to understand the reviewer's
+point before disagreeing with it (verified; a loose fit, since it is
+about code review).
 
 A reader who favors the other option will not move until you have
 answered the reason they hold. Stating it in their words shows that you
@@ -928,7 +939,7 @@ attributes and answers. It flags an objection raised and dropped.
 Source: Strunk, rule 12 (verified); Federal Plain Language Guidelines,
 section III.d.1, on examples (verified); digital.gov plain language
 guide, "Style" (verified); Guberman, *Point Made*, chapter 6, "Show,
-Not Tell" (verified).
+Not Tell" (title verified).
 
 A case with numbers lets the reader check the general claim, and stating
 the cause tells them how the two things relate.
@@ -954,9 +965,9 @@ would do are §6.
 ### 33. When you compare two things, say which part matches which
 
 Source: Guberman, *Point Made*, chapter 35, "Examples and Analogies"
-(verified); Orwell's questions on whether an image is fresh (verified);
-Google developer documentation style guide, "Tone", which avoids
-figurative language in documentation (verified).
+(title verified); Orwell's questions on whether an image is fresh
+(verified); Google developer documentation style guide, "Write inclusive
+documentation", which says not to use metaphors (verified).
 
 An analogy helps only if the reader can tell which part of the
 familiar thing stands for which part of the new one. Choose a familiar
@@ -987,7 +998,7 @@ Better:
 
 Replaces: §3, A1, A5.
 
-Limits: Google's guide avoids figurative language in documentation. A
+Limits: Google's guide asks for no metaphors in documentation. A
 mapped analogy is safer than a metaphor, but in reference docs describe
 the mechanism and leave the analogy out. Use one in a tutorial or an
 argument, where the reader lacks a model of the new thing.
@@ -995,7 +1006,7 @@ argument, where the reader lacks a model of the new thing.
 ### 34. Make a series parallel, and put in it only separate facts
 
 Source: Strunk, rule 15 (verified); Garner, *Legal Writing in Plain
-English*, sections 8 and 16 (verified); Federal Plain Language
+English*, sections 8 and 16 (title verified); Federal Plain Language
 Guidelines, section III.a.3.ii, on doublets and triplets (verified);
 digital.gov plain language guide, "Lists" (verified).
 
@@ -1029,10 +1040,10 @@ is to state the limit once, in whatever shape the sentence needs.
 
 ### 35. Number reasons in a sentence only when the reader must keep count
 
-Source: Guberman, *Point Made*, chapters 2 and 16 (verified); Gopen and
-Swan, whose own revision uses "first" and "second" and the flag word
-"both" (verified); Federal Plain Language Guidelines, section III.b.4
-(verified).
+Source: Guberman, *Point Made*, chapters 2 and 16 (title verified);
+Gopen and Swan, whose own revision uses "first" and "second" and the
+flag word "both" (verified); Federal Plain Language Guidelines, section
+III.b.4 (verified).
 
 When a passage has a fixed number of reasons and the reader will refer
 back to them, a number on each lets the reader hold the structure and
@@ -1057,8 +1068,10 @@ list (habit 26).
 ### 36. Give the facts before any judgment word
 
 Source: Strunk, rule 12 (verified); Guberman, *Point Made*, chapter 6,
-"Show, Not Tell" (verified); Pinker, "Why Academics Stink at Writing",
-on classic style (verified).
+"Show, Not Tell" (title verified); Pinker, "Why Academics Stink at
+Writing", on classic style, in which the writer points the reader at
+the thing so she can see it for herself (verified; a loose fit, since
+Pinker does not discuss judgment words).
 
 A reader who sees the facts in order can judge for themselves how
 serious the event was. When you need to say what went wrong, give the
@@ -1086,8 +1099,10 @@ will do.
 
 ### 37. Hedge with a size or a condition, and say how you would find out
 
-Source: Pinker, "Why Academics Stink at Writing", section on hedging
-(verified); Guberman, *Point Made*, chapter 33 (verified).
+Source: Pinker, "Why Academics Stink at Writing", section on hedging,
+for the size or condition (verified); Guberman, *Point Made*, chapter
+33, on a confident tone (title verified). No published source read for
+this page states the second half: say how you would find out.
 
 If you hedge everything, the reader cannot tell real doubt from habit.
 Give each hedge a size or a reason, such as "roughly 50 MB" or
@@ -1116,8 +1131,8 @@ scope statements, safety notices and real corrections.
 
 ### 38. When you quote a source, say what the quotation means for the reader's case
 
-Source: Garner, *Legal Writing in Plain English*, section 29
-(verified); Guberman, *Point Made*, chapters 19 and 30 (verified).
+Source: Garner, *Legal Writing in Plain English*, section 29 (title
+verified); Guberman, *Point Made*, chapters 19 and 30 (title verified).
 
 A quotation in the source's terms leaves the reader to work out what
 it means for them. Say it in their terms, and keep the quoted words
@@ -1160,7 +1175,8 @@ conventions:
   why this fix, the alternatives considered and any side effects; the
   diff already shows how;
 - enough context to read without the linked thread;
-- plain text, with no Markdown syntax.
+- bullet points, if any, marked with a hyphen or an asterisk; agree on
+  any other markup with your team.
 
 If the description is too long to write, split the commit.
 
@@ -1358,9 +1374,9 @@ Replaces: §5, §13, §25, A3.
 
 Limits: Ubl's advice is to skip the doc and write the code when there
 are no trade-offs to record. He suggests 10 to 20 pages for a large
-project and 1 to 3 for a small one; a longer doc means the problem
-should be split. Rejected alternatives belong in their own section,
-attributed and answered (§5).
+project and 1 to 3 for a small one; for a doc much longer than that, he
+says splitting the problem may make sense. Rejected alternatives belong
+in their own section, attributed and answered (§5).
 
 ## Habits with no published source
 
@@ -1558,7 +1574,8 @@ subject. "I think" before every claim is a hedge (habit 37).
 - digital.gov plain language guide, the successor to
   plainlanguage.gov. https://digital.gov/guides/plain-language/
 - Bryan A. Garner, *Legal Writing in Plain English*, 3rd edition
-  (University of Chicago Press). Table of contents only.
+  (University of Chicago Press, 2023). Table of contents only.
+  https://chicagoreference.com/ucp/books/book/chicago/L/bo199200593.html
 - Bryan A. Garner, "How to Start a Sentence", *ABA Journal*, December
   2017. https://abajournal.com/magazine/article/how_to_start_a_sentence
 - Bryan A. Garner, "How to Frame a Legal Issue: Part II", *ABA
