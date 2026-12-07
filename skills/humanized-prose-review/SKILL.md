@@ -86,12 +86,19 @@ lean on vocabulary the text has not introduced.
 4.  Rewrite from the audit record. When a paragraph's main point is buried,
     restructure the paragraph instead of patching single phrases.
 5.  Audit the rewrite for tells that survived and for new problems, and
-    fix them. Repeat until nothing actionable remains or the loop stops. For prose with an
-    outside audience, such as a README or a published piece, do this with the
-    [clean-read loop](references/clean-loop.md): a new auditor each
+    fix them. Repeat until nothing actionable remains or the loop stops.
+    Before the first audit, choose a review size with `scripts/clean_loop.py plan`, as
+    "Choosing a review size" in the [clean-read
+    loop](references/clean-loop.md) describes. The size follows the
+    word count, the readers, the risk and the user's appetite, and it
+    sets how many auditors read each round. Tell the user the size and
+    its token estimate before dispatching any auditor. At size S, such as
+    a commit message or a short reply, the lint and your own audit are the
+    whole review, with no loop. From size M up, run the loop: new auditors each
     round, a fixed definition of clean, and a script that decides when to
-    stop. Only the user can exempt a finding that blocks the loop. Then read the result through at speaking pace; some rhythm
-    problems show up only that way.
+    stop. Only the user can exempt a finding that blocks the loop. Then
+    read the result through at speaking pace; some rhythm problems show
+    up only that way.
 6.  Run a final adversarial editorial review. Challenge the draft with
     the clear-style and usage principles of Bryan A. Garner, H. W.
     Fowler, George Orwell, Joseph M. Williams, and comparable
