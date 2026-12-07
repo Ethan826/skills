@@ -275,6 +275,14 @@ git clone https://github.com/obra/superpowers /tmp/superpowers
 git -C /tmp/superpowers diff <pinned-commit> HEAD -- skills/<original-name>
 ```
 
+## Releases
+
+Each batch of reviewed changes is tagged with its date, as in
+`v2026.12.07`. [CHANGELOG.md](CHANGELOG.md) lists each release by skill
+and separates the changes that make an agent act differently from
+changes to wording, records or checks. To pin the skills, pin a tag; to
+upgrade, read the changelog entries between your tag and the new one.
+
 ## License
 
 MIT; see `LICENSE`. The forked skills and the vendored humanizer
