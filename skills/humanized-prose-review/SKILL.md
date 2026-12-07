@@ -31,7 +31,10 @@ Whichever Humanizer catalog you use, also read [additional
 tells](references/additional-tells.md). It lists patterns found in review
 that Humanizer 4.0.0 does not: figurative *carry* and *seam*, label
 openers, mirrored scope pairs, forward-pointing closers, and
-personified abstractions used as a payoff. Also read [researched
+personified abstractions used as a payoff. It also lists two
+plain-language rules (*shall* for a requirement, and a heavy connective
+such as *However* opening a sentence), and notes where published style
+guides recommend a practice close to a Humanizer pattern. Also read [researched
 tells](references/researched-tells.md), which adds patterns from
 published studies and practitioner reports and grades the evidence for
 each. Then read [observed tells](references/observed-tells.md), the
@@ -39,8 +42,12 @@ owner's register of tells spotted in real drafts: every entry that has
 no linter rule, and the checklist line of every entry that has one.
 Use them as a checklist beside the linter output. A new entry applies
 from the next review on. When you replace a tell, use [good
-patterns](references/good-patterns.md), which shows what to write in
-its place.
+patterns](references/good-patterns.md): habits of clear writing, each
+with its published source, examples and limits, and conventions for
+commit messages, PR descriptions, READMEs, review comments, replies and
+design docs. Its index lists the habits that replace each tell. Its last
+section holds habits with no published source; they rank below the
+rest and are not grounds on their own for flagging a draft.
 
 `scripts/tell_lint.py` checks the catalog's listed phrases. Run it on
 every draft; it needs only Python 3.9 or later. Judge each finding
