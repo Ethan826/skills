@@ -1406,9 +1406,8 @@ Better:
 
 > Both teams agree that customers must see a new price on the product
 > page after staff change it, and both teams accept a delay of up to
-> ten seconds. They disagree about one thing: whether customers may see
-> the old price for five minutes when staff lower a price during a
-> sale.
+> ten seconds. They disagree only about whether customers may see the
+> old price for five minutes when staff lower a price during a sale.
 
 Replaces: §5.
 
