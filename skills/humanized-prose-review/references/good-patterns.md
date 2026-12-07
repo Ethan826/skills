@@ -465,8 +465,8 @@ Replaces: §1, A3, A6, R8, R9.
 
 Limits: Strunk keeps "not" for denial and contrast. That matches the
 keep rule in §1: a contrast stays when it corrects a belief the reader
-holds (habit 44) or when both halves give information. The non-goals
-of a design doc are negatives on purpose (habit 43).
+holds (habit 48) or when both halves give information. The non-goals
+of a design doc are negatives on purpose (habit 47).
 
 ### 17. Fit each sentence's length to what it holds
 
@@ -623,7 +623,7 @@ Limits: The digital.gov guide's style page says not to define what is
 obvious to the reader, such as an agency's name in that agency's reply
 to a letter (https://digital.gov/guides/plain-language/writing/style).
 Write for this reader at this point in the text. In a reply the reader
-has supplied the context, and restating it is §26 (habit 42).
+has supplied the context, and restating it is §26 (habit 46).
 
 ## Document shape
 
@@ -842,7 +842,7 @@ Replaces: §19, A2.
 
 Limits: A2 already exempts forms, changelogs and lists whose format
 calls for labels, and severity labels in code review such as "Nit:"
-are labels by design (habit 41). Bold on the label of every item in a
+are labels by design (habit 45). Bold on the label of every item in a
 list is §19.
 
 ## Arguing a point
@@ -1042,9 +1042,32 @@ author does when they reply "fixed the first". Do not count two
 items the reader can see at a glance. In a procedure, use a numbered
 list (habit 26).
 
+### 35. List what everyone agrees on, then argue the question that is left
+
+Source: Dennett, *Intuition Pumps and Other Tools for Thinking*,
+Rapoport's rules, which say to list the points of agreement and only
+after that to offer any rebuttal (verified, in the extract that *The
+Observer* printed).
+
+Once the undisputed points are listed, the questions still in dispute
+are the only ones you need to argue, and the rest of the document can
+be about them.
+
+Better:
+
+> Both teams agree that customers must see a new price on the product
+> page after staff change it, and both teams accept a delay of up to
+> ten seconds. They disagree only about whether customers may see the
+> old price for five minutes when staff lower a price during a sale.
+
+Replaces: §5.
+
+Limits: List only points the parties have stated. A position nobody
+took, argued against anyway, is §5.
+
 ## Evidence
 
-### 35. Give the facts before any judgment word
+### 36. Give the facts before any judgment word
 
 Source: Strunk, rule 12 (verified); Guberman, *Point Made*, chapter 6,
 "Show, Not Tell" (title verified); Pinker, "Why Academics Stink at
@@ -1075,7 +1098,7 @@ do not matter. Give exact times only when the sequence is the
 evidence, as in an incident timeline; elsewhere "early that morning"
 will do.
 
-### 36. Hedge with a size or a condition
+### 37. Hedge with a size or a condition
 
 Source: Pinker, "Why Academics Stink at Writing", section on hedging
 (verified); Guberman, *Point Made*, chapter 33, on a confident tone
@@ -1105,7 +1128,7 @@ where readers would otherwise take a tendency for a law, and §9 keeps
 scope statements, safety notices and real corrections. To say how
 you would settle the doubt, see habit 52.
 
-### 37. When you quote a source, say what the quotation means for the reader's case
+### 38. When you quote a source, say what the quotation means for the reader's case
 
 Source: Garner, *Legal Writing in Plain English*, section 29 (title
 verified); Guberman, *Point Made*, chapters 19 and 30 (title verified).
@@ -1131,9 +1154,90 @@ Limits: Prefer a few quoted words inside your own sentence to a block
 quotation; if you do quote a block, say first how it supports your
 point. Check every quotation and citation against its source (R22).
 
+### 39. Before you trust a count, find out how many cases could have been counted
+
+Source: CDC, *Principles of Epidemiology in Public Health Practice*,
+lesson 1, section 5, which says counts must be put in the context of
+the population they came from, and compares two states of different
+size by their rates (verified).
+
+If people use one version of an app in more sessions than another,
+that version sends more crash reports even when it crashes no more
+often per session. Compare rates, such as crashes per thousand
+sessions.
+
+Better:
+
+> The app crashes less often on version 5.2 than on 5.1, even though
+> most of this week's crash reports came from 5.2. Eighty percent of
+> this week's sessions ran on 5.2, so most reports would come from 5.2
+> even if the app crashed as often on 5.2 as on 5.1. Per thousand
+> sessions, the app crashed 1.1 times on 5.2 and 1.3 times on 5.1.
+
+Replaces: no catalog tell.
+
+Limits: If you do not know the denominator, give the count, say that
+the rate is unknown, and do not compare.
+
+### 40. Say how many cases you checked, how many showed the result, and where you did not look
+
+Source: PRISMA 2020 statement, checklist items 6, 16a and 23c, which
+ask a systematic review to name every source it searched, to report
+the numbers from the records found to the studies included, and to
+discuss the limits of its search (verified; a loose fit, since PRISMA
+is written for systematic reviews).
+
+"I found it in six repositories" means little without the total you
+searched, and the reader cannot see the edges of your search unless
+you say what you left out.
+
+Weaker:
+
+> The old logging library is used in several places across the
+> codebase.
+
+Better:
+
+> Six of our 212 repositories import the old logging library; I
+> searched all 212. I did not search scripts that people keep outside
+> version control, so some of those may import the library too.
+
+Replaces: §23.
+
+Limits: Say what you did not search once, plainly. Stacking caveats
+about it is §9.
+
+### 41. Write "I" when your own observation is the evidence
+
+Source: APA Style, "First-Person Pronouns" (*Publication Manual*, 7th
+edition, section 4.16), which says to use first person to describe
+your own work and not to refer to yourself in the third person, since
+the reader may not know who did what (verified).
+
+A reader can weigh what you saw only if they know you saw it. Say "I
+saw", and say when and what.
+
+Weaker:
+
+> It was observed that the clock-drift alarm did not fire.
+
+Better:
+
+> Last March I watched the clock-drift alarm stay silent while the
+> clocks on both of our database machines were four seconds fast. Both
+> machines set their clocks from the same time server, which was
+> itself four seconds fast. The alarm compared the two machines' clocks
+> with each other and fired only when they differed, so it never
+> fired.
+
+Replaces: §11, R5.
+
+Limits: Use "I" for what you did and saw, and write the rest about the
+subject. "I think" before every claim is a hedge (habit 37).
+
 ## Genres
 
-### 38. Commit message: a subject line that says what the commit does, and a body that says why
+### 42. Commit message: a subject line that says what the commit does, and a body that says why
 
 Source: Beams, "How to Write a Git Commit Message" (verified); Pope, "A
 Note About Git Commit Messages" (verified); the git project,
@@ -1180,7 +1284,7 @@ description" with a lowercase word after the colon. Follow the
 project's log. Run scripts/tell_lint.py with `--plain` on a commit
 message, so that it treats Markdown syntax as a tell.
 
-### 39. Pull request description: what the change does on the first line, then the problem, the approach and its shortcomings
+### 43. Pull request description: what the change does on the first line, then the problem, the approach and its shortcomings
 
 Source: Google engineering practices, "Writing good CL descriptions"
 (verified); Google documentation guide, "Documentation Best Practices"
@@ -1216,7 +1320,7 @@ Replaces: §13, §25, R17.
 Limits: Give the number behind every performance claim, or drop the
 claim (R17). Update the documentation in the same change as the code.
 
-### 40. README: what the package is and how to use it, first
+### 44. README: what the package is and how to use it, first
 
 Source: Google documentation guide, "READMEs" and "Documentation Best
 Practices" (verified); Google developer documentation style guide,
@@ -1252,7 +1356,7 @@ Replaces: §13, §16, §20, §25, A10, R16.
 Limits: Google's guide treats duplication as a fault: link to the
 reference docs and keep the README short.
 
-### 41. Code review comment: point at the problem in the code, say why, and label how much it matters
+### 45. Code review comment: point at the problem in the code, say why, and label how much it matters
 
 Source: Google engineering practices, "How to write code review
 comments" (verified).
@@ -1286,7 +1390,7 @@ of the answer; praise that says what the author did well is not that
 tell.
 "Nit:" is a label by design (habit 28).
 
-### 42. Reply in a thread: answer the question first, then give only what the reader lacks
+### 46. Reply in a thread: answer the question first, then give only what the reader lacks
 
 Source: Garner, ABA Journal column on putting the bottom line up front,
 January 2026 (verified); Google engineering practices, "Handling
@@ -1315,7 +1419,7 @@ Limits: Replies are permanent and other people read them, so never
 answer in anger, and keep the reply readable by someone who sees it
 alone.
 
-### 43. Plan or design doc: state the context and the goals, then the design and the alternatives
+### 47. Plan or design doc: state the context and the goals, then the design and the alternatives
 
 Source: Ubl, "Design Docs at Google" (verified); Federal Plain
 Language Guidelines, sections III.a.1.iv and III.d.3 (verified);
@@ -1366,7 +1470,7 @@ states any of them, though an entry may name sources that make a
 related point. They count for less than the sourced entries
 above. Do not flag a draft only because it departs from one of them.
 
-### 44. State the mistaken belief before you correct it
+### 48. State the mistaken belief before you correct it
 
 Unsourced.
 
@@ -1394,29 +1498,15 @@ Replaces: §1, §5.
 Limits: Correct only a belief your reader may hold. A belief nobody
 holds is §5, and a contrast built on one is §1.
 
-### 45. List what everyone agrees on, then argue the question that is left
+### 49. Grant that the conclusion would follow, then show that the premise is false
 
 Unsourced.
 
-Once the undisputed points are listed, the questions still in dispute
-are the only ones you need to argue, and the rest of the document can
-be about them.
-
-Better:
-
-> Both teams agree that customers must see a new price on the product
-> page after staff change it, and both teams accept a delay of up to
-> ten seconds. They disagree only about whether customers may see the
-> old price for five minutes when staff lower a price during a sale.
-
-Replaces: §5.
-
-Limits: List only points the parties have stated. A position nobody
-took, argued against anyway, is §5.
-
-### 46. Grant that the conclusion would follow, then show that the premise is false
-
-Unsourced.
+Related source: the Internet Encyclopedia of Philosophy entry
+"Validity and Soundness" defines a sound argument as a valid one whose
+premises are all true, and says the premises must be checked against
+the facts once the form is valid (verified). It says nothing about
+how to write the reply.
 
 When someone argues from a premise you think is false, agree that
 their conclusion would hold if the premise were true, then give the
@@ -1441,7 +1531,7 @@ Replaces: no catalog tell.
 Limits: Use it when the other side's reasoning is sound and only a
 fact is wrong. If a step of the reasoning fails too, say which step.
 
-### 47. Test the opposing rule on one case, then give a condition the reader can apply
+### 50. Test the opposing rule on one case, then give a condition the reader can apply
 
 Unsourced.
 
@@ -1468,29 +1558,7 @@ Limits: One case is enough when it follows the rule exactly. If the
 other side can call your case unusual, pick one from their own
 examples.
 
-### 48. Before you trust a count, find out how many cases could have been counted
-
-Unsourced.
-
-If people use one version of an app in more sessions than another,
-that version sends more crash reports even when it crashes no more
-often per session. Compare rates, such as crashes per thousand
-sessions.
-
-Better:
-
-> The app crashes less often on version 5.2 than on 5.1, even though
-> most of this week's crash reports came from 5.2. Eighty percent of
-> this week's sessions ran on 5.2, so most reports would come from 5.2
-> even if the app crashed as often on 5.2 as on 5.1. Per thousand
-> sessions, the app crashed 1.1 times on 5.2 and 1.3 times on 5.1.
-
-Replaces: no catalog tell.
-
-Limits: If you do not know the denominator, give the count, say that
-the rate is unknown, and do not compare.
-
-### 49. When two changes happened together, separate them before you credit either
+### 51. When two changes happened together, separate them before you credit either
 
 Unsourced.
 
@@ -1516,55 +1584,6 @@ Replaces: no catalog tell.
 Limits: In reference documentation, skip the analogy (habit 32) and state the
 two changes and the test.
 
-### 50. Say how many cases you checked, how many showed the result, and where you did not look
-
-Unsourced.
-
-"I found it in six repositories" means little without the total you
-searched, and the reader cannot see the edges of your search unless
-you say what you left out.
-
-Weaker:
-
-> The old logging library is used in several places across the
-> codebase.
-
-Better:
-
-> Six of our 212 repositories import the old logging library; I
-> searched all 212. I did not search scripts that people keep outside
-> version control, so some of those may import the library too.
-
-Replaces: §23.
-
-Limits: Say what you did not search once, plainly. Stacking caveats
-about it is §9.
-
-### 51. Write "I" when your own observation is the evidence
-
-Unsourced.
-
-A reader can weigh what you saw only if they know you saw it. Say "I
-saw", and say when and what.
-
-Weaker:
-
-> It was observed that the clock-drift alarm did not fire.
-
-Better:
-
-> Last March I watched the clock-drift alarm stay silent while the
-> clocks on both of our database machines were four seconds fast. Both
-> machines set their clocks from the same time server, which was
-> itself four seconds fast. The alarm compared the two machines' clocks
-> with each other and fired only when they differed, so it never
-> fired.
-
-Replaces: §11, R5.
-
-Limits: Use "I" for what you did and saw, and write the rest about the
-subject. "I think" before every claim is a hedge (habit 36).
-
 ### 52. When you are unsure, say how you would find out
 
 Unsourced.
@@ -1589,7 +1608,7 @@ Better:
 Replaces: §23.
 
 Limits: Name a check you can run. If no check is possible, say so, and
-give your best estimate with its size (habit 36).
+give your best estimate with its size (habit 37).
 
 ## Sources
 
@@ -1645,6 +1664,21 @@ give your best estimate with its size (habit 36).
   Practices". https://google.github.io/styleguide/docguide/
 - Malte Ubl, "Design Docs at Google" (2020).
   https://www.industrialempathy.com/posts/design-docs-at-google/
+- Daniel C. Dennett, *Intuition Pumps and Other Tools for Thinking*
+  (W. W. Norton, 2013). The extract printed in *The Observer*, 19 May
+  2013, read in the reprint at 3 Quarks Daily.
+  https://3quarksdaily.com/?p=18487
+- Centers for Disease Control and Prevention, *Principles of
+  Epidemiology in Public Health Practice*, 3rd edition, lesson 1,
+  section 5. https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson1/section5.html
+- Matthew J. Page and others, "The PRISMA 2020 Statement: An Updated
+  Guideline for Reporting Systematic Reviews", *BMJ* 372 (2021), n71.
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC8005924/
+- American Psychological Association, "First-Person Pronouns", APA
+  Style website.
+  https://apastyle.apa.org/style-grammar-guidelines/grammar/first-person-pronouns
+- Internet Encyclopedia of Philosophy, "Validity and Soundness".
+  https://iep.utm.edu/val-snd/
 - William Zinsser, *On Writing Well*, as summarized by LitCharts.
   https://www.litcharts.com/lit/on-writing-well/summary
 - H. W. Fowler on elegant variation, as summarized in Wikipedia's
@@ -1659,64 +1693,64 @@ and no habit of writing applies.
 
 | Tell | Habits |
 |---|---|
-| §1 | 16, 44 |
+| §1 | 16, 48 |
 | §2 | 15, 25 |
 | §3 | 3, 32 |
 | §4 | 9, 22 |
-| §5 | 30, 43, 44, 45 |
+| §5 | 30, 35, 47, 48 |
 | §6 | 18, 33 |
 | §7 | 20 |
 | §8 | 15, 19 |
-| §9 | 4, 36, 41 |
-| §11 | 8, 11, 51 |
+| §9 | 4, 37, 45 |
+| §11 | 8, 11, 41 |
 | §12 | 1, 19 |
-| §13 | 25, 35, 39, 40, 43 |
+| §13 | 25, 36, 43, 44, 47 |
 | §14 | 2, 31 |
 | §15 | 15 |
-| §16 | 1, 9, 40 |
-| §17 | 37 |
+| §16 | 1, 9, 44 |
+| §17 | 38 |
 | §18 | 6 |
 | §19 | 26, 27, 28 |
-| §20 | 23, 40 |
-| §22 | 9, 41, 42 |
-| §23 | 36, 50, 52 |
+| §20 | 23, 44 |
+| §22 | 9, 45, 46 |
+| §23 | 37, 40, 52 |
 | §24 | 18, 23 |
-| §25 | 24, 38, 39, 40, 43 |
-| §26 | 21, 22, 42 |
+| §25 | 24, 42, 43, 44, 47 |
+| §26 | 21, 22, 46 |
 | A1 | 3, 32 |
 | A2 | 28 |
-| A3 | 16, 33, 43 |
+| A3 | 16, 33, 47 |
 | A4 | 24, 25 |
 | A5 | 3, 11, 32 |
 | A6 | 15, 16 |
-| A7 | 9, 41, 42 |
+| A7 | 9, 45, 46 |
 | A8 | 22, 24 |
-| A9 | 14, 21, 38 |
-| A10 | 8, 13, 40 |
+| A9 | 14, 21, 42 |
+| A10 | 8, 13, 44 |
 | A11 | 10 |
 | R1 | 14 |
 | R2 | 6, 11 |
 | R3 | 11, 12 |
 | R4 | 17, 19, 27 |
-| R5 | 2, 35, 51 |
+| R5 | 2, 36, 41 |
 | R6 | 3 |
 | R7 | 1, 21 |
 | R8 | 16 |
-| R9 | 16, 36 |
+| R9 | 16, 37 |
 | R10 | 4, 31 |
 | R11 | 1, 4, 19 |
 | R12 | 2 |
 | R14 | 1 |
-| R15 | 38 |
-| R16 | 17, 18, 22, 25, 26, 40 |
-| R17 | 38, 39 |
-| R18 | 4, 8, 36 |
+| R15 | 42 |
+| R16 | 17, 18, 22, 25, 26, 44 |
+| R17 | 42, 43 |
+| R18 | 4, 8, 37 |
 | R19 | 1, 7 |
-| R20 | 35 |
+| R20 | 36 |
 | R21 | 5 |
-| R22 | 37 |
-| R23 | 35 |
-| R24 | 37 |
+| R22 | 38 |
+| R23 | 36 |
+| R24 | 38 |
 | R25 | 3, 11 |
 | R26 | 12, 21 |
 | R27 | 22, 23, 24 |
