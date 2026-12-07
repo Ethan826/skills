@@ -495,9 +495,8 @@ Replaces: R4, R16.
 
 Limits: Garner's section 6 asks for an average near 20 words. Gopen and
 Swan defend long sentences that give information in the order readers
-expect. In the passage they revise, they find the trouble in its
-structure; sentence length did not cause it, and cutting it would not
-have cured it. This skill's lint, scripts/tell_lint.py, reports
+expect. In the passage they revise, they trace the trouble to its
+structure, and shorter sentences would not have fixed it. This skill's lint, scripts/tell_lint.py, reports
 sentence length as a metric only. A row of short fragments is a
 separate tell, §2.
 
@@ -764,8 +763,9 @@ digital.gov plain language guide, "Lists" (verified); Garner, *Legal
 Writing in Plain English*, sections 34 and 43 (title verified).
 
 Someone following a procedure checks off each step, so a numbered
-list fits it. Reasoning works the other way: a list strips out the
-"because" and "so" that join one point to the next.
+list fits it. Reasoning does not: a writer who puts reasoning in a
+list leaves out the "because" and "so" that join one point to the
+next.
 
 Weaker:
 
@@ -855,7 +855,7 @@ the curse of knowledge (verified).
 
 If your readers use a word in different senses, each reader checks your
 argument against their own sense of it. Say which sense you mean
-before the word does any work. For a term the reader may not know, say
+before you use the word in the argument. For a term the reader may not know, say
 in one plain sentence what the thing does, as in "a load balancer
 passes each incoming request to one of several servers".
 
