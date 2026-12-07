@@ -465,8 +465,8 @@ Replaces: §1, A3, A6, R8, R9.
 
 Limits: Strunk keeps "not" for denial and contrast. That matches the
 keep rule in §1: a contrast stays when it corrects a belief the reader
-holds (habit 48) or when both halves give information. The non-goals
-of a design doc are negatives on purpose (habit 47).
+holds (habit 47) or when both halves give information. The non-goals
+of a design doc are negatives on purpose (habit 46).
 
 ### 17. Fit each sentence's length to what it holds
 
@@ -623,7 +623,7 @@ Limits: The digital.gov guide's style page says not to define what is
 obvious to the reader, such as an agency's name in that agency's reply
 to a letter (https://digital.gov/guides/plain-language/writing/style).
 Write for this reader at this point in the text. In a reply the reader
-has supplied the context, and restating it is §26 (habit 46).
+has supplied the context, and restating it is §26 (habit 45).
 
 ## Document shape
 
@@ -842,7 +842,7 @@ Replaces: §19, A2.
 
 Limits: A2 already exempts forms, changelogs and lists whose format
 calls for labels, and severity labels in code review such as "Nit:"
-are labels by design (habit 45). Bold on the label of every item in a
+are labels by design (habit 44). Bold on the label of every item in a
 list is §19.
 
 ## Arguing a point
@@ -1179,35 +1179,7 @@ Replaces: no catalog tell.
 Limits: If you do not know the denominator, give the count, say that
 the rate is unknown, and do not compare.
 
-### 40. Say how many cases you checked, how many showed the result, and where you did not look
-
-Source: PRISMA 2020 statement, checklist items 6, 16a and 23c, which
-ask a systematic review to name every source it searched, to report
-the numbers from the records found to the studies included, and to
-discuss the limits of its search (verified; a loose fit, since PRISMA
-is written for systematic reviews).
-
-"I found it in six repositories" means little without the total you
-searched, and the reader cannot see the edges of your search unless
-you say what you left out.
-
-Weaker:
-
-> The old logging library is used in several places across the
-> codebase.
-
-Better:
-
-> Six of our 212 repositories import the old logging library; I
-> searched all 212. I did not search scripts that people keep outside
-> version control, so some of those may import the library too.
-
-Replaces: §23.
-
-Limits: Say what you did not search once, plainly. Stacking caveats
-about it is §9.
-
-### 41. Write "I" when your own observation is the evidence
+### 40. Write "I" when your own observation is the evidence
 
 Source: APA Style, "First-Person Pronouns" (*Publication Manual*, 7th
 edition, section 4.16), which says to use first person to describe
@@ -1237,7 +1209,7 @@ subject. "I think" before every claim is a hedge (habit 37).
 
 ## Genres
 
-### 42. Commit message: a subject line that says what the commit does, and a body that says why
+### 41. Commit message: a subject line that says what the commit does, and a body that says why
 
 Source: Beams, "How to Write a Git Commit Message" (verified); Pope, "A
 Note About Git Commit Messages" (verified); the git project,
@@ -1284,7 +1256,7 @@ description" with a lowercase word after the colon. Follow the
 project's log. Run scripts/tell_lint.py with `--plain` on a commit
 message, so that it treats Markdown syntax as a tell.
 
-### 43. Pull request description: what the change does on the first line, then the problem, the approach and its shortcomings
+### 42. Pull request description: what the change does on the first line, then the problem, the approach and its shortcomings
 
 Source: Google engineering practices, "Writing good CL descriptions"
 (verified); Google documentation guide, "Documentation Best Practices"
@@ -1320,7 +1292,7 @@ Replaces: §13, §25, R17.
 Limits: Give the number behind every performance claim, or drop the
 claim (R17). Update the documentation in the same change as the code.
 
-### 44. README: what the package is and how to use it, first
+### 43. README: what the package is and how to use it, first
 
 Source: Google documentation guide, "READMEs" and "Documentation Best
 Practices" (verified); Google developer documentation style guide,
@@ -1356,7 +1328,7 @@ Replaces: §13, §16, §20, §25, A10, R16.
 Limits: Google's guide treats duplication as a fault: link to the
 reference docs and keep the README short.
 
-### 45. Code review comment: point at the problem in the code, say why, and label how much it matters
+### 44. Code review comment: point at the problem in the code, say why, and label how much it matters
 
 Source: Google engineering practices, "How to write code review
 comments" (verified).
@@ -1390,7 +1362,7 @@ of the answer; praise that says what the author did well is not that
 tell.
 "Nit:" is a label by design (habit 28).
 
-### 46. Reply in a thread: answer the question first, then give only what the reader lacks
+### 45. Reply in a thread: answer the question first, then give only what the reader lacks
 
 Source: Garner, ABA Journal column on putting the bottom line up front,
 January 2026 (verified); Google engineering practices, "Handling
@@ -1419,7 +1391,7 @@ Limits: Replies are permanent and other people read them, so never
 answer in anger, and keep the reply readable by someone who sees it
 alone.
 
-### 47. Plan or design doc: state the context and the goals, then the design and the alternatives
+### 46. Plan or design doc: state the context and the goals, then the design and the alternatives
 
 Source: Ubl, "Design Docs at Google" (verified); Federal Plain
 Language Guidelines, sections III.a.1.iv and III.d.3 (verified);
@@ -1470,7 +1442,7 @@ states any of them, though an entry may name sources that make a
 related point. They count for less than the sourced entries
 above. Do not flag a draft only because it departs from one of them.
 
-### 48. State the mistaken belief before you correct it
+### 47. State the mistaken belief before you correct it
 
 Unsourced.
 
@@ -1498,7 +1470,7 @@ Replaces: §1, §5.
 Limits: Correct only a belief your reader may hold. A belief nobody
 holds is §5, and a contrast built on one is §1.
 
-### 49. Grant that the conclusion would follow, then show that the premise is false
+### 48. Grant that the conclusion would follow, then show that the premise is false
 
 Unsourced.
 
@@ -1531,7 +1503,7 @@ Replaces: no catalog tell.
 Limits: Use it when the other side's reasoning is sound and only a
 fact is wrong. If a step of the reasoning fails too, say which step.
 
-### 50. Test the opposing rule on one case, then give a condition the reader can apply
+### 49. Test the opposing rule on one case, then give a condition the reader can apply
 
 Unsourced.
 
@@ -1558,7 +1530,7 @@ Limits: One case is enough when it follows the rule exactly. If the
 other side can call your case unusual, pick one from their own
 examples.
 
-### 51. When two changes happened together, separate them before you credit either
+### 50. When two changes happened together, separate them before you credit either
 
 Unsourced.
 
@@ -1583,6 +1555,35 @@ Replaces: no catalog tell.
 
 Limits: In reference documentation, skip the analogy (habit 32) and state the
 two changes and the test.
+
+### 51. Say how many cases you checked, how many showed the result, and where you did not look
+
+Unsourced.
+
+Related source: PRISMA 2020, checklist items 6 and 16a, asks a
+systematic review to list every source it searched and to report the
+counts from the records identified to the studies included (verified).
+No item asks the authors to say where they did not search.
+
+"I found it in six repositories" means little without the total you
+searched, and the reader cannot see the edges of your search unless
+you say what you left out.
+
+Weaker:
+
+> The old logging library is used in several places across the
+> codebase.
+
+Better:
+
+> Six of our 212 repositories import the old logging library; I
+> searched all 212. I did not search scripts that people keep outside
+> version control, so some of those may import the library too.
+
+Replaces: §23.
+
+Limits: Say what you did not search once, plainly. Stacking caveats
+about it is §9.
 
 ### 52. When you are unsure, say how you would find out
 
@@ -1693,46 +1694,46 @@ and no habit of writing applies.
 
 | Tell | Habits |
 |---|---|
-| §1 | 16, 48 |
+| §1 | 16, 47 |
 | §2 | 15, 25 |
 | §3 | 3, 32 |
 | §4 | 9, 22 |
-| §5 | 30, 35, 47, 48 |
+| §5 | 30, 35, 46, 47 |
 | §6 | 18, 33 |
 | §7 | 20 |
 | §8 | 15, 19 |
-| §9 | 4, 37, 45 |
-| §11 | 8, 11, 41 |
+| §9 | 4, 37, 44 |
+| §11 | 8, 11, 40 |
 | §12 | 1, 19 |
-| §13 | 25, 36, 43, 44, 47 |
+| §13 | 25, 36, 42, 43, 46 |
 | §14 | 2, 31 |
 | §15 | 15 |
-| §16 | 1, 9, 44 |
+| §16 | 1, 9, 43 |
 | §17 | 38 |
 | §18 | 6 |
 | §19 | 26, 27, 28 |
-| §20 | 23, 44 |
-| §22 | 9, 45, 46 |
-| §23 | 37, 40, 52 |
+| §20 | 23, 43 |
+| §22 | 9, 44, 45 |
+| §23 | 37, 51, 52 |
 | §24 | 18, 23 |
-| §25 | 24, 42, 43, 44, 47 |
-| §26 | 21, 22, 46 |
+| §25 | 24, 41, 42, 43, 46 |
+| §26 | 21, 22, 45 |
 | A1 | 3, 32 |
 | A2 | 28 |
-| A3 | 16, 33, 47 |
+| A3 | 16, 33, 46 |
 | A4 | 24, 25 |
 | A5 | 3, 11, 32 |
 | A6 | 15, 16 |
-| A7 | 9, 45, 46 |
+| A7 | 9, 44, 45 |
 | A8 | 22, 24 |
-| A9 | 14, 21, 42 |
-| A10 | 8, 13, 44 |
+| A9 | 14, 21, 41 |
+| A10 | 8, 13, 43 |
 | A11 | 10 |
 | R1 | 14 |
 | R2 | 6, 11 |
 | R3 | 11, 12 |
 | R4 | 17, 19, 27 |
-| R5 | 2, 36, 41 |
+| R5 | 2, 36, 40 |
 | R6 | 3 |
 | R7 | 1, 21 |
 | R8 | 16 |
@@ -1741,9 +1742,9 @@ and no habit of writing applies.
 | R11 | 1, 4, 19 |
 | R12 | 2 |
 | R14 | 1 |
-| R15 | 42 |
-| R16 | 17, 18, 22, 25, 26, 44 |
-| R17 | 42, 43 |
+| R15 | 41 |
+| R16 | 17, 18, 22, 25, 26, 43 |
+| R17 | 41, 42 |
 | R18 | 4, 8, 37 |
 | R19 | 1, 7 |
 | R20 | 36 |
