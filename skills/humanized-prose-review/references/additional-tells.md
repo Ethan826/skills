@@ -16,7 +16,9 @@ worth being honest about", and *precisely* or *exactly this* used as an
 intensifier ("So the guarantee is exactly this").
 **Problem:** Each is a metaphor where a plain word would do, and models use
 them far more often than people. One sighting is enough for an author who
-has learned to spot them. Extends §12.
+has learned to spot them. Extends §12. The figurative verbs here belong to a
+wider habit, an inanimate subject given an agent's verb; see R25 in the
+researched tells.
 Use the literal word: *has*, *holds*, *says*, *enforces*, *decides*, *is
 what makes*; *boundary*, *interface*, *where A meets B*. Keep *carry* when
 something is literally carried (a bridge, a load, a signal, a remainder in
