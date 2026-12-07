@@ -16,8 +16,10 @@ The detailed catalog of AI-writing patterns comes from Humanizer. If a
 `humanizer:humanizer`, and its metadata reports a version newer than
 4.0.0, use it. Otherwise read the vendored [Humanizer 4.0.0
 reference](references/humanizer-4.0.0.md). Its rules match upstream
-4.0.0 except that it keeps the 3.1.0 rule against adding facts, and the
-examples in patterns 12 to 18 are original replacements (see
+4.0.0 plus the unreleased changes through commit 3e5f816 (informal text
+left alone, "the part" in §4, an "Overall" closer in §2), except that it
+keeps the 3.1.0 rule against adding facts, and the examples in patterns
+12 to 18 are original replacements (see
 [NOTICE.md](NOTICE.md)), so they will not match an installed copy word
 for word. Upstream 4.0.0 lets a rewrite add a specific detail the
 writer knows to be true; this skill does not, even when an installed

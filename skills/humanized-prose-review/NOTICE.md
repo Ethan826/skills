@@ -2,11 +2,12 @@
 
 `references/humanizer-4.0.0.md` is a modified copy of the `SKILL.md` from
 [blader/humanizer](https://github.com/blader/humanizer), version 4.0.0
-(commit b48c832). The modifications are Copyright (c) 2026 Ethan Kent and
-are released under the same MIT License.
+with the unreleased changes after it, through commit 3e5f816. The
+modifications are Copyright (c) 2026 Ethan Kent and are released under
+the same MIT License.
 
-The copy differs from upstream 4.0.0 in these places, and is otherwise
-unchanged:
+The copy differs from upstream at that commit in these places, and is
+otherwise unchanged:
 
 - Patterns 12 through 18: the example passages under "Before" and
   "After" were replaced with original ones. The labels, the blank lines
@@ -25,9 +26,9 @@ unchanged:
   number, date, quote, or citation unless it comes from the source or
   the user", through "Fiction is exempt because invented detail is the
   task.") in place of upstream's "Where the text is generic, add a
-  specific detail you know to be true."; step 3 checks whether the
-  rewrite "added, dropped, or changed" a fact and treats an unsupported
-  addition as an error, where upstream checks only "dropped or changed";
+  specific detail you know to be true."; step 3 confirms the rewrite did
+  not "add, drop, or change" a fact and treats an unsupported addition as
+  an error, where upstream checks only "drop or change";
   and the "Problem" text of patterns 14 and 17 keeps its 3.1.0 wording,
   which names only relationships and sources the source text gives.
 
