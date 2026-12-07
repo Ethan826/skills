@@ -3,7 +3,7 @@
 Lints the fixtures in `fixtures/` with the reference ESLint config,
 `skills/effect-v4/lint/eslint.rules.js`, at the versions in `package.json`
 and `bun.lock` (eslint 9.39.2, @eslint/js 9.39.2, typescript-eslint 8.54.0,
-eslint-plugin-functional 9.0.4, TypeScript 5.9.3, effect 4.1.4).
+eslint-plugin-functional 9.0.4, TypeScript 5.9.3, effect 4.2.1).
 typescript-eslint 8.54.0 accepts TypeScript below 6.0, so this check pins
 TypeScript 5.9.3, while `checks/effect-v4` compiles the skill's examples with
 7.0.2.

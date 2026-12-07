@@ -1,6 +1,6 @@
 ---
 name: effect-v4
-description: "How to write TypeScript with Effect v4 (the effect package, 4.x): the v3 names that no longer exist or changed meaning (Either, Context.Tag, Effect.catchAll, Schema.decode, Option.fromNullable and others), the combinator to use in place of each imperative pattern, tagged errors and no throwing in core code, lifting Option and Result into Effect, Schema decoding instead of type assertions, Match on tags, Combiner and Reducer instead of hand-written merges, the dual data-first and data-last convention, services as Context.Service behind Layers built once in a ManagedRuntime, tests that substitute a Layer rather than a global, and tests that enforce these rules. Use it whenever you write, review or plan TypeScript that imports effect at version 4, when an Effect API name comes from memory, and when you add a service, a Layer, a runtime or a test double. Checked against effect 4.1.4."
+description: "How to write TypeScript with Effect v4 (the effect package, 4.x): the v3 names that no longer exist or changed meaning (Either, Context.Tag, Effect.catchAll, Schema.decode, Option.fromNullable and others), the combinator to use in place of each imperative pattern, tagged errors and no throwing in core code, lifting Option and Result into Effect, Schema decoding instead of type assertions, Match on tags, Combiner and Reducer instead of hand-written merges, the dual data-first and data-last convention, services as Context.Service behind Layers built once in a ManagedRuntime, tests that substitute a Layer rather than a global, and tests that enforce these rules. Use it whenever you write, review or plan TypeScript that imports effect at version 4, when an Effect API name comes from memory, and when you add a service, a Layer, a runtime or a test double. Checked against effect 4.2.1."
 license: MIT
 ---
 
@@ -26,8 +26,8 @@ how to make the enforcing tests in the last section trustworthy.
 
 | Tool or package | Version |
 |---|---|
-| effect | 4.1.4 |
-| @effect/vitest | 4.1.4 |
+| effect | 4.2.1 |
+| @effect/vitest | 4.2.1 |
 | typescript | 7.0.2 |
 | eslint | 9.39.2 |
 | @eslint/js | 9.39.2 |
@@ -38,22 +38,22 @@ how to make the enforcing tests in the last section trustworthy.
 Every API name below was checked against effect 4.1.1 by reading
 the package's own source (`node_modules/effect/src`) and the
 documentation it ships (`node_modules/effect/AGENTS.md` and
-`node_modules/effect/ai-docs`). That reading was not repeated for 4.1.4.
-For 4.1.4, every code block was compiled against effect 4.1.4 with
-TypeScript 7.0.2 under `strict` and `exactOptionalPropertyTypes`, given
-stub declarations for the domain names a fragment leaves out, and a
-search of the export statements in `node_modules/effect/src` covered the
-table of v3 names below. The `@effect/vitest` names were checked by
-compiling a use of each against `@effect/vitest` 4.1.4. The names in the
+`node_modules/effect/ai-docs`). That reading was not repeated for 4.1.4
+or 4.2.1. For 4.2.1, every code block was compiled against effect 4.2.1
+with TypeScript 7.0.2 under `strict` and `exactOptionalPropertyTypes`,
+given stub declarations for the domain names a fragment leaves out, and
+a search of the export statements in `node_modules/effect/src` covered
+the table of v3 names below. The `@effect/vitest` names were checked by
+compiling a use of each against `@effect/vitest` 4.2.1. The names in the
 native-method and null-check rows of "Reach for the combinator" were
-checked against the export statements of 4.1.4 source.
+checked against the export statements of 4.2.1 source.
 
 The eslint, @eslint/js, typescript-eslint, eslint-plugin-functional and
 typescript (lint) rows are the versions the reference lint config in
 [`lint/`](lint/README.md) was checked with. typescript-eslint 8.54.0
 accepts TypeScript below 6.0 only, so the lint check pins TypeScript
 5.9.3 while the code blocks compile with 7.0.2. The names in "Closed
-vocabularies" were checked against the 4.1.4 source.
+vocabularies" were checked against the 4.2.1 source.
 
 Before relying on a name here, confirm it in the version you have
 installed: search `node_modules/effect/src/<Module>.ts` for
@@ -75,11 +75,11 @@ Each row is a v3 name a model is likely to write, and what to use in
 v4. Every name in the left column was checked in effect 3.19.15 and
 every name in the right column in 4.1.1. A left-column name is either
 gone from 4.1.1 or, where the row shows a different call shape, takes
-different arguments there. In 4.1.4, a search of the source's export
-statements found every right-column name exported and every left-column
-name without a call shape absent; of the call-shape rows, only
-`Schema.decode(schema)(input)` and `yield*` of an Option were compiled
-again, as must-fail controls.
+different arguments there. In 4.1.4 and again in 4.2.1, a search of the
+source's export statements found every right-column name exported and
+every left-column name without a call shape absent; of the call-shape
+rows, only `Schema.decode(schema)(input)` and `yield*` of an Option were
+compiled again, as must-fail controls.
 
 | v3 | v4 |
 |---|---|
@@ -111,6 +111,32 @@ than a decode. `Option` and `Result` are no longer Effects. They
 have their own iterators for `Option.gen` and `Result.gen`, but
 `Effect.gen` cannot yield them; lift them first (see "Lift Option and
 Result").
+
+## Names that changed from 4.1.4 to 4.2.1
+
+Code written against effect 4.1.4 can stop compiling under 4.2.1, or
+compile and do something else. The rows come from the effect changelog
+for 4.1.5 through 4.2.1. Each was confirmed by reading the 4.1.4 and
+4.2.1 source; the runtime rows (`Result` serialization,
+`ConfigProvider.fromEnv`, zoneless `DateTime` strings and the `-0`
+encoding) were also run under both versions. The check compiles none of
+them.
+
+| Name | 4.1.4 | 4.2.1 |
+|---|---|---|
+| `String.replace`, `startsWith`, `padStart`, `repeat` and the other string helpers 4.2.0 lists | data-last only | dual, so a direct call with the string first runs at once. Pass a unary wrapper as a callback, `(n) => String.repeat(n)`, not the helper itself |
+| `Yaml.parse` | returns the value and throws on bad input | returns a `Result` that fails with an `EncodingError`, and resolves scalars by YAML 1.2 core rules; quote a value that must stay text |
+| a `Result.Success` in `JSON.stringify` or `toJSON` | the value under `value` | the value under `success` (from 4.1.5) |
+| `ConfigProvider.fromEnv()` | reads the environment when called | reads it at the first lookup (from 4.1.5); snapshot with `ConfigProvider.fromEnvRecord({ ...process.env })` |
+| `DateTime.make` on a zoneless string such as `"2024-1-15"` | local time | UTC (from 4.1.5) |
+| `Schema.NumberFromString` encoding `-0` | `"0"` | `"-0"` (from 4.1.5) |
+| `Cookies.cookies` | a record keyed by name | a `ReadonlyArray<Cookie>`; read with `Cookies.get` or `Cookies.getValue` |
+| `FileSystem.glob` | a pattern string and options | a `PathFilter.Input` and options |
+| `RpcServer.layerProtocolStdio`, `RpcServer.makeProtocolStdio` | values | functions: write `RpcServer.layerProtocolStdio()` |
+| `HttpClient.withRateLimiter` | no `failsWith` option | without `failsWith: "RateLimiterError"`, the inferred error type also has `HttpClientError` |
+| `Pool.Stats`, `Toolkit.HandlerContext`, a custom `ChildProcessSpawner.makeHandle` | no such fields | each needs a new field: `acquiring`, `modelOutput`, `exitStatus` |
+| `SystemErrorTag` | no `DirectoryNotEmpty` | adds `DirectoryNotEmpty`, so an exhaustive handler needs that case |
+| `Component.SharedOwner`, `Component.Shared.Owner` (`effect/ui`) | absent; 4.2.0 added them | renamed to `Component.SharedProvider`, `Component.Shared.Provider` |
 
 ## Durations and named numbers
 

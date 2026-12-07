@@ -30,7 +30,7 @@ types record requirements and errors.
 
 | Tool or package | Version |
 |---|---|
-| effect | 4.1.4 |
+| effect | 4.2.1 |
 | typescript | 7.0.2 |
 | typescript (tsdoc gate) | 5.9.3 |
 

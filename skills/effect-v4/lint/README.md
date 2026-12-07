@@ -10,7 +10,7 @@ and `Schema.Literal`, and the names of each closed vocabulary outside the
 module that defines it.
 
 It was checked with eslint 9.39.2, @eslint/js 9.39.2, typescript-eslint
-8.54.0, eslint-plugin-functional 9.0.4, TypeScript 5.9.3 and effect 4.1.4;
+8.54.0, eslint-plugin-functional 9.0.4, TypeScript 5.9.3 and effect 4.2.1;
 `checks/effect-v4-lint` in the skills repository lints must-fail fixtures
 with it. Pin the same versions, or rerun that check after moving them.
 

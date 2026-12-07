@@ -2,7 +2,7 @@
 // application (skills effect-v4 and decision-core-architecture). Checked by
 // checks/effect-v4-lint against eslint 9.39.2, @eslint/js 9.39.2,
 // typescript-eslint 8.54.0, eslint-plugin-functional 9.0.4, typescript 5.9.3
-// and effect 4.1.4. README.md in this directory says how a project copies it.
+// and effect 4.2.1. README.md in this directory says how a project copies it.
 //
 // A project calls buildConfig with its own layer table, core layers, closed
 // vocabularies and import aliases; nothing project-specific is written here.
@@ -58,33 +58,35 @@ const message = (selector, text) => ({ selector, message: text })
 const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")
 const nameRegExp = (names) => `/^(${names.map(escapeRegExp).join("|")})$/`
 
-// Every namespace the effect 4.1.4 package exports. Members of these (and of
+// Every namespace the effect 4.2.1 package exports. Members of these (and of
 // their aliases) are Effect functions, not native methods.
 export const effectModules = [
   "Arbitrary", "Array", "BigDecimal", "BigInt", "Boolean", "Brand", "Bytes",
   "ByteSize", "Cache", "Cause", "Channel", "ChannelSchema", "Chunk", "Clock",
-  "Combiner", "Config", "ConfigProvider", "Console", "Context", "Cron", "Data",
-  "DateTime", "Deferred", "Differ", "Duration", "Effect", "Effectable",
-  "Equal", "Equivalence", "ErrorReporter", "ExecutionPlan", "Exit", "Fiber",
-  "FiberHandle", "FiberMap", "FiberSet", "FileSystem", "Filter", "Formatter",
-  "Function", "Glob", "Graph", "Hash", "HashMap", "HashRing", "HashSet", "HKT",
-  "Inspectable", "Iterable", "JsonPatch", "JsonPointer", "JsonSchema", "Latch",
-  "Layer", "LayerMap", "LayerRef", "Logger", "LogLevel", "ManagedRuntime",
-  "Match", "Metric", "MutableHashMap", "MutableHashSet", "MutableList",
-  "MutableRef", "Newtype", "NonEmptyIterable", "Number", "Optic", "Option",
-  "Order", "Ordering", "PartitionedSemaphore", "Path", "Pipeable",
-  "PlatformError", "Pool", "Predicate", "PrimaryKey", "PubSub", "Pull", "Queue",
-  "Random", "Rational", "RcMap", "RcRef", "Record", "Redactable", "Redacted",
-  "Reducer", "Ref", "References", "RegExp", "Request", "RequestResolver",
-  "Resource", "Result", "Runtime", "Schedule", "Scheduler", "Schema",
-  "SchemaAST", "SchemaGetter", "SchemaIssue", "SchemaParser",
+  "Codegen", "Combiner", "Config", "ConfigProvider", "Console", "Context",
+  "Cron", "Data", "DateTime", "Deferred", "Differ", "Duration", "Effect",
+  "Effectable", "Equal", "Equivalence", "ErrorReporter", "ExecutionPlan",
+  "Exit", "Fiber", "FiberDiagnostics", "FiberHandle", "FiberMap", "FiberSet",
+  "FileSystem", "Filter", "Formatter", "Function", "Glob", "Graph", "Hash",
+  "HashMap", "HashRing", "HashSet", "HKT", "IgnoreFile", "Inspectable",
+  "Iterable", "JsonPatch", "JsonPointer", "JsonSchema", "Latch", "Layer",
+  "LayerMap", "LayerRef", "Logger", "LogLevel", "ManagedRuntime", "Match",
+  "Metric", "MutableHashMap", "MutableHashSet", "MutableList", "MutableRef",
+  "Newtype", "NonEmptyIterable", "Number", "Optic", "Option", "Order",
+  "Ordering", "PartitionedSemaphore", "Path", "PathFilter", "Pipeable",
+  "PlatformError", "Pool", "Predicate", "PrimaryKey", "PubSub", "Pull",
+  "Queue", "Random", "Rational", "RcMap", "RcRef", "Record", "Redactable",
+  "Redacted", "Reducer", "Ref", "References", "RegExp", "Request",
+  "RequestResolver", "Resource", "Result", "Runtime", "Schedule", "Scheduler",
+  "Schema", "SchemaAST", "SchemaGetter", "SchemaIssue", "SchemaParser",
   "SchemaRepresentation", "SchemaTransformation", "Scope", "ScopedCache",
   "ScopedRef", "Semaphore", "SemVer", "SemVerRange", "Sink", "StandardSchema",
-  "Stdio", "Stream", "String", "Struct", "SubscriptionRef", "Symbol",
-  "SynchronizedRef", "Take", "Terminal", "TextDiff", "Tracer", "Trie", "Tuple",
-  "TxChunk", "TxDeferred", "TxHashMap", "TxHashSet", "TxPriorityQueue",
-  "TxPubSub", "TxQueue", "TxReentrantLock", "TxRef", "TxSemaphore",
-  "TxSubscriptionRef", "Types", "UndefinedOr", "Unify", "Utils", "Version",
+  "Stdio", "Stream", "String", "Struct", "SubscriptionRef", "Supervisor",
+  "Symbol", "SynchronizedRef", "Take", "Terminal", "TextDiff", "Tracer",
+  "Trie", "Tuple", "TxChunk", "TxDeferred", "TxHashMap", "TxHashSet",
+  "TxPriorityQueue", "TxPubSub", "TxQueue", "TxReentrantLock", "TxRef",
+  "TxSemaphore", "TxSubscriptionRef", "Types", "UndefinedOr", "Unify", "Utils",
+  "Version",
 ]
 
 const nativeArrayMethods = [
