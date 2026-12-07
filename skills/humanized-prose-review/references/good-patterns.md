@@ -117,7 +117,7 @@ Replaces: §3, A1, A5, R6, R25.
 Limits: Orwell objects to worn figures, so a fresh one passes his test.
 Google's guide asks for no metaphors in documentation, so in docs use
 none. A figure the author wrote on purpose stays (A5).
-A comparison that explains a mechanism is an analogy; see habit 33.
+A comparison that explains a mechanism is an analogy; see habit 32.
 
 ### 4. Cut the words the reader would not miss
 
@@ -465,8 +465,8 @@ Replaces: §1, A3, A6, R8, R9.
 
 Limits: Strunk keeps "not" for denial and contrast. That matches the
 keep rule in §1: a contrast stays when it corrects a belief the reader
-holds (habit 30) or when both halves give information. The non-goals
-of a design doc are negatives on purpose (habit 44).
+holds (habit 44) or when both halves give information. The non-goals
+of a design doc are negatives on purpose (habit 43).
 
 ### 17. Fit each sentence's length to what it holds
 
@@ -621,7 +621,7 @@ Limits: The digital.gov guide's style page says not to define what is
 obvious to the reader, such as an agency's name in that agency's reply
 to a letter (https://digital.gov/guides/plain-language/writing/style).
 Write for this reader at this point in the text. In a reply the reader
-has supplied the context, and restating it is §26 (habit 43).
+has supplied the context, and restating it is §26 (habit 42).
 
 ## Document shape
 
@@ -788,7 +788,7 @@ Limits: Google allows a procedure of one step to be a sentence.
 Microsoft suggests two to seven items, introduced by a sentence or a
 heading, and the digital.gov guide warns that lists lose force when
 overused. Numbering inside a sentence suits reasons outside a procedure
-(habit 35).
+(habit 34).
 
 ### 27. Put cases that depend on several conditions in a table
 
@@ -839,7 +839,7 @@ Replaces: §19, A2.
 
 Limits: A2 already exempts forms, changelogs and lists whose format
 calls for labels, and severity labels in code review such as "Nit:"
-are labels by design (habit 42). Bold on the label of every item in a
+are labels by design (habit 41). Bold on the label of every item in a
 list is §19.
 
 ## Arguing a point
@@ -873,34 +873,7 @@ Replaces: no catalog tell.
 Limits: Define a term once, where it first appears. Repeating a
 definition the reader has just read is §26.
 
-### 30. State the mistaken belief before you correct it
-
-Source: Strunk, rule 11, which keeps "not" for denial and contrast
-(verified); Garner, *Legal Writing in Plain English*, section 30, on
-being forthright about counterarguments (title verified). Each supports
-the habit only in part: no published source read for this page says to
-state the belief before you correct it.
-
-If you only deny a belief, the reader has to guess what you are
-correcting. State it first, in the words of people who hold it.
-
-Weaker:
-
-> A higher-wattage charger will not damage your laptop.
-
-Better:
-
-> You may have heard that a charger rated for more watts than your
-> laptop needs will overload the laptop. But the laptop draws only the
-> power it needs, so a 60-watt laptop on a 100-watt USB-C charger uses
-> at most 60 watts.
-
-Replaces: §1, §5.
-
-Limits: Correct only a belief your reader may hold. A belief nobody
-holds is §5, and a contrast built on one is §1.
-
-### 31. Give the other side's reason in its own terms, then answer it
+### 30. Give the other side's reason in its own terms, then answer it
 
 Source: Garner, *Legal Writing in Plain English*, section 30
 (title verified); Guberman, *Point Made*, chapter 10, on conceding bad
@@ -934,7 +907,7 @@ Replaces: §5.
 Limits: Answer the reason in full. §5 keeps an objection the text
 attributes and answers. It flags an objection raised and dropped.
 
-### 32. Follow a general claim with one case, and say what causes what
+### 31. Follow a general claim with one case, and say what causes what
 
 Source: Strunk, rule 12 (verified); Federal Plain Language Guidelines,
 section III.d.1, on examples (verified); digital.gov plain language
@@ -962,7 +935,7 @@ Replaces: §14, R10.
 Limits: One case with numbers is enough. Three parallel cases where one
 would do are §6.
 
-### 33. When you compare two things, say which part matches which
+### 32. When you compare two things, say which part matches which
 
 Source: Guberman, *Point Made*, chapter 35, "Examples and Analogies"
 (title verified); Orwell's questions on whether an image is fresh
@@ -1003,7 +976,7 @@ mapped analogy is safer than a metaphor, but in reference docs describe
 the mechanism and leave the analogy out. Use one in a tutorial or an
 argument, where the reader lacks a model of the new thing.
 
-### 34. Make a series parallel, and put in it only separate facts
+### 33. Make a series parallel, and put in it only separate facts
 
 Source: Strunk, rule 15 (verified); Garner, *Legal Writing in Plain
 English*, sections 8 and 16 (title verified); Federal Plain Language
@@ -1038,7 +1011,7 @@ Two short sentences of the same shape, the second limiting the first's
 scope, are A3. No source addresses that shape; the catalog's own advice
 is to state the limit once, in whatever shape the sentence needs.
 
-### 35. Number reasons in a sentence only when the reader must keep count
+### 34. Number reasons in a sentence only when the reader must keep count
 
 Source: Guberman, *Point Made*, chapters 2 and 16 (title verified);
 Gopen and Swan, whose own revision uses "first" and "second" and the
@@ -1065,7 +1038,7 @@ list (habit 26).
 
 ## Evidence
 
-### 36. Give the facts before any judgment word
+### 35. Give the facts before any judgment word
 
 Source: Strunk, rule 12 (verified); Guberman, *Point Made*, chapter 6,
 "Show, Not Tell" (title verified); Pinker, "Why Academics Stink at
@@ -1097,16 +1070,16 @@ do not matter. Give exact times only when the sequence is the
 evidence, as in an incident timeline; elsewhere "early that morning"
 will do.
 
-### 37. Hedge with a size or a condition, and say how you would find out
+### 36. Hedge with a size or a condition
 
-Source: Pinker, "Why Academics Stink at Writing", section on hedging,
-for the size or condition (verified); Guberman, *Point Made*, chapter
-33, on a confident tone (title verified). No published source read for
-this page states the second half: say how you would find out.
+Source: Pinker, "Why Academics Stink at Writing", section on hedging
+(verified); Guberman, *Point Made*, chapter 33, on a confident tone
+(title verified).
 
 If you hedge everything, the reader cannot tell real doubt from habit.
 Give each hedge a size or a reason, such as "roughly 50 MB" or
-"probably, because", and name the test you will run.
+"probably, because". Pinker's best case states the size of the effect
+and how sure you are, with no hedge word at all.
 
 Weaker:
 
@@ -1119,17 +1092,15 @@ Better:
 > is probably the cause: when I turned the cache off, memory use
 > stopped growing. With the cache off the app also reloads every image
 > from disk, though, so I changed more than one thing in that test.
-> After an hour of use I will take a heap dump, a snapshot of
-> everything in the app's memory, and check whether cached images take
-> up all of the extra 50 MB.
 
 Replaces: §9, §23, R9, R18.
 
 Limits: Keep a qualifier the meaning needs. Pinker accepts "on average"
 where readers would otherwise take a tendency for a law, and §9 keeps
-scope statements, safety notices and real corrections.
+scope statements, safety notices and real corrections. To say how
+you would settle the doubt, see habit 52.
 
-### 38. When you quote a source, say what the quotation means for the reader's case
+### 37. When you quote a source, say what the quotation means for the reader's case
 
 Source: Garner, *Legal Writing in Plain English*, section 29 (title
 verified); Guberman, *Point Made*, chapters 19 and 30 (title verified).
@@ -1157,7 +1128,7 @@ point. Check every quotation and citation against its source (R22).
 
 ## Genres
 
-### 39. Commit message: a subject line that says what the commit does, and a body that says why
+### 38. Commit message: a subject line that says what the commit does, and a body that says why
 
 Source: Beams, "How to Write a Git Commit Message" (verified); Pope, "A
 Note About Git Commit Messages" (verified); the git project,
@@ -1203,7 +1174,7 @@ Limits: Beams capitalizes the subject; the git project writes "area:
 description" with a lowercase word after the colon. Follow the
 project's log. Run the lint with `--plain` on a commit message.
 
-### 40. Pull request description: what the change does on the first line, then the problem, the approach and its shortcomings
+### 39. Pull request description: what the change does on the first line, then the problem, the approach and its shortcomings
 
 Source: Google engineering practices, "Writing good CL descriptions"
 (verified); Google documentation guide, "Documentation Best Practices"
@@ -1237,7 +1208,7 @@ Replaces: §13, §25, R17.
 Limits: Give the number behind every performance claim, or drop the
 claim (R17). Update the documentation in the same change as the code.
 
-### 41. README: what the package is and how to use it, first
+### 40. README: what the package is and how to use it, first
 
 Source: Google documentation guide, "READMEs" and "Documentation Best
 Practices" (verified); Google developer documentation style guide,
@@ -1273,7 +1244,7 @@ Replaces: §13, §16, §20, §25, A10, R16.
 Limits: Google's guide treats duplication as a fault: link to the
 reference docs and keep the README short.
 
-### 42. Code review comment: point at the problem in the code, say why, and label how much it matters
+### 41. Code review comment: point at the problem in the code, say why, and label how much it matters
 
 Source: Google engineering practices, "How to write code review
 comments" (verified).
@@ -1306,7 +1277,7 @@ makes it good. A7 flags a stock compliment that opens a reply in place
 of the answer; praise that says what the author did well is neither.
 "Nit:" is a label by design (habit 28).
 
-### 43. Reply in a thread: answer the question first, then give only what the reader lacks
+### 42. Reply in a thread: answer the question first, then give only what the reader lacks
 
 Source: Garner, ABA Journal column on putting the bottom line up front,
 January 2026 (verified); Google engineering practices, "Handling
@@ -1335,7 +1306,7 @@ Limits: Replies are permanent and other people read them, so never
 answer in anger, and keep the reply readable by someone who sees it
 alone.
 
-### 44. Plan or design doc: state the context and the goals, then the design and the alternatives
+### 43. Plan or design doc: state the context and the goals, then the design and the alternatives
 
 Source: Ubl, "Design Docs at Google" (verified); Federal Plain
 Language Guidelines, sections III.a.1.iv and III.d.3 (verified);
@@ -1380,10 +1351,39 @@ in their own section, attributed and answered (§5).
 
 ## Habits with no published source
 
-The habits in this section come from an agent's reading of sample
-documents the owner admires, and no published source read for this
-page states them. They count for less than the sourced entries
+Most habits in this section come from an agent's reading of sample
+documents the owner admires. No published source read for this page
+states any of them, though an entry may name sources that make a
+related point. They count for less than the sourced entries
 above. Do not flag a draft only because it departs from one of them.
+
+### 44. State the mistaken belief before you correct it
+
+Unsourced.
+
+Related sources: Strunk, rule 11, keeps "not" for denial and contrast
+(verified), and Garner, *Legal Writing in Plain English*, section 30,
+asks writers to deal forthrightly with counterarguments (title
+verified). Neither says to state the belief before you correct it.
+
+If you only deny a belief, the reader has to guess what you are
+correcting. State it first, in the words of people who hold it.
+
+Weaker:
+
+> A higher-wattage charger will not damage your laptop.
+
+Better:
+
+> You may have heard that a charger rated for more watts than your
+> laptop needs will overload the laptop. But the laptop draws only the
+> power it needs, so a 60-watt laptop on a 100-watt USB-C charger uses
+> at most 60 watts.
+
+Replaces: §1, §5.
+
+Limits: Correct only a belief your reader may hold. A belief nobody
+holds is §5, and a contrast built on one is §1.
 
 ### 45. List what everyone agrees on, then argue the question that is left
 
@@ -1490,7 +1490,7 @@ Two changes in the same week cannot be told apart from the result
 alone. Say so, then describe a test that changes one thing at a time.
 An example from another field, where the reader favors neither change,
 can make the confusion plain; say which part of it matches which part
-of your case (habit 33).
+of your case (habit 32).
 
 Better:
 
@@ -1505,7 +1505,7 @@ Better:
 
 Replaces: no catalog tell.
 
-Limits: In documentation, skip the analogy (habit 33) and state the
+Limits: In documentation, skip the analogy (habit 32) and state the
 two changes and the test.
 
 ### 50. Say how many cases you checked, how many showed the result, and where you did not look
@@ -1555,7 +1555,33 @@ Better:
 Replaces: §11, R5.
 
 Limits: Use "I" for what you did and saw, and write the rest about the
-subject. "I think" before every claim is a hedge (habit 37).
+subject. "I think" before every claim is a hedge (habit 36).
+
+### 52. When you are unsure, say how you would find out
+
+Unsourced.
+
+A hedge tells the reader how sure you are. Naming the check that would
+settle the question also tells them what would change your mind and
+when they will know.
+
+Weaker:
+
+> I'm not sure whether the image cache causes the memory growth; it's
+> hard to say without more investigation.
+
+Better:
+
+> I do not yet know whether the image cache causes the memory growth.
+> After an hour of use I will take a heap dump, a snapshot of
+> everything in the app's memory, and check whether cached images take
+> up all of the extra 50 MB. If they take up less, something else is
+> growing too.
+
+Replaces: §23.
+
+Limits: Name a check you can run. If no check is possible, say so, and
+give your best estimate with its size (habit 36).
 
 ## Sources
 
@@ -1623,64 +1649,64 @@ and no habit of writing applies.
 
 | Tell | Habits |
 |---|---|
-| §1 | 16, 30 |
+| §1 | 16, 44 |
 | §2 | 15, 25 |
-| §3 | 3, 33 |
+| §3 | 3, 32 |
 | §4 | 9, 22 |
-| §5 | 30, 31, 44, 45 |
-| §6 | 18, 34 |
+| §5 | 30, 43, 44, 45 |
+| §6 | 18, 33 |
 | §7 | 20 |
 | §8 | 15, 19 |
-| §9 | 4, 37, 42 |
+| §9 | 4, 36, 41 |
 | §11 | 8, 11, 51 |
 | §12 | 1, 19 |
-| §13 | 25, 36, 40, 41, 44 |
-| §14 | 2, 32 |
+| §13 | 25, 35, 39, 40, 43 |
+| §14 | 2, 31 |
 | §15 | 15 |
-| §16 | 1, 9, 41 |
-| §17 | 38 |
+| §16 | 1, 9, 40 |
+| §17 | 37 |
 | §18 | 6 |
 | §19 | 26, 27, 28 |
-| §20 | 23, 41 |
-| §22 | 9, 42, 43 |
-| §23 | 37, 50 |
+| §20 | 23, 40 |
+| §22 | 9, 41, 42 |
+| §23 | 36, 50, 52 |
 | §24 | 18, 23 |
-| §25 | 24, 39, 40, 41, 44 |
-| §26 | 21, 22, 43 |
-| A1 | 3, 33 |
+| §25 | 24, 38, 39, 40, 43 |
+| §26 | 21, 22, 42 |
+| A1 | 3, 32 |
 | A2 | 28 |
-| A3 | 16, 34, 44 |
+| A3 | 16, 33, 43 |
 | A4 | 24, 25 |
-| A5 | 3, 11, 33 |
+| A5 | 3, 11, 32 |
 | A6 | 15, 16 |
-| A7 | 9, 42, 43 |
+| A7 | 9, 41, 42 |
 | A8 | 22, 24 |
-| A9 | 14, 21, 39 |
-| A10 | 8, 13, 41 |
+| A9 | 14, 21, 38 |
+| A10 | 8, 13, 40 |
 | A11 | 10 |
 | R1 | 14 |
 | R2 | 6, 11 |
 | R3 | 11, 12 |
 | R4 | 17, 19, 27 |
-| R5 | 2, 36, 51 |
+| R5 | 2, 35, 51 |
 | R6 | 3 |
 | R7 | 1, 21 |
 | R8 | 16 |
-| R9 | 16, 37 |
-| R10 | 4, 32 |
+| R9 | 16, 36 |
+| R10 | 4, 31 |
 | R11 | 1, 4, 19 |
 | R12 | 2 |
 | R14 | 1 |
-| R15 | 39 |
-| R16 | 17, 18, 22, 25, 26, 41 |
-| R17 | 39, 40 |
-| R18 | 4, 8, 37 |
+| R15 | 38 |
+| R16 | 17, 18, 22, 25, 26, 40 |
+| R17 | 38, 39 |
+| R18 | 4, 8, 36 |
 | R19 | 1, 7 |
-| R20 | 36 |
+| R20 | 35 |
 | R21 | 5 |
-| R22 | 38 |
-| R23 | 36 |
-| R24 | 38 |
+| R22 | 37 |
+| R23 | 35 |
+| R24 | 37 |
 | R25 | 3, 11 |
 | R26 | 12, 21 |
 | R27 | 22, 23, 24 |
