@@ -280,6 +280,74 @@ class SurveyRules(unittest.TestCase):
                 self.assertNotIn(rule, ids(lint.scan(good)))
 
 
+class InanimateAgent(unittest.TestCase):
+    """R25: a document or abstraction noun as the subject of an agent verb.
+
+    The rule refers to A5 because R25 says "**Lint:** none" and the catalog
+    contract test holds it to that. It is a note: on the repository's own
+    prose it found literal uses (a database table, a Variant label) beside
+    real ones, so it lists candidates for an auditor and never blocks.
+    Each case gives the number of findings the rule must report. Removing the rule, or one of its guards, fails
+    this class (see RuleMutant and CheckerMutant).
+    """
+
+    CASES = [
+        # Sentences the owner found in reviewed prose.
+        ("A last section holds habits.", 1),
+        ("Explain why the claim holds.", 1),
+        ("A known citation rests on a particular summary.", 1),
+        ("Each extra word weakens the words around it.", 1),
+        ("A list strips out the because and so.", 1),
+        ("Cut it before the word does any work.", 1),
+        # Other verbs and shapes from R25, A1 and A5.
+        ("The sentence earns its place.", 1),
+        ("Most of the biography now rests on the NDB entry.", 1),
+        ("The example does the work of a definition.", 1),
+        ("These two paragraphs pay for the detour.", 1),
+        ("The heading wants a verb.", 1),
+        ("The rule decides which tier applies.", 1),
+        ("Each label knows its section.", 1),
+        ("The claim still holds true.", 1),
+        ("The doc held three plans.", 1),
+        ("The table holds the options.", 1),
+        ("The comments will remember the reason.", 1),
+        ("The point sits in the second paragraph.", 1),
+        # Literal containers, data, people, and idioms.
+        ("The table holds 2 GB.", 0),
+        ("The database holds every order.", 0),
+        ("The bucket holds the logs.", 0),
+        ("The hash table holds the keys.", 0),
+        ("Readers hold the subject in mind.", 0),
+        ("Ask the people who hold it.", 0),
+        ("The claim holds up under review.", 0),
+        ("The inequality holds for every n.", 0),
+        ("Readers like lists of things.", 0),
+        ("The documents held by the archive are open.", 0),
+        ("The word carries the number.", 0),
+        # Quoted and blockquoted examples are data, not the writer's prose.
+        ('The catalog quotes "the section holds habits" as its example.', 0),
+        ('R25 lists "A trigger holds", "the rule holds" and more.', 0),
+        ("> A last section holds habits.\n\nThe rewrite names the reader.", 0),
+        ('R25 quotes "A trigger holds only\nwhen", "the section holds habits".', 0),
+        # An unclosed quotation ends with its paragraph.
+        ('The page said "stop here.\n\nThe section holds habits.', 1),
+    ]
+
+    def test_rule_is_present_as_a_note(self):
+        tiers = {r["id"]: r["tier"] for r in lint.load_rules()}
+        self.assertEqual(tiers.get("inanimate-agent"), "note")
+
+    def test_each_case_finds_the_rule_the_stated_number_of_times(self):
+        for text, count in self.CASES:
+            with self.subTest(text=text):
+                self.assertEqual(ids(lint.scan(text)).count("inanimate-agent"), count)
+
+    def test_a_hit_does_not_block_even_beside_a_weak_tell(self):
+        result = lint.scan("A last section holds habits, rather than rules.")
+        self.assertIn("inanimate-agent", ids(result))
+        self.assertEqual(result["blocking"], [])
+
+
 class ParticipialSeries(unittest.TestCase):
     """R1: an -ing noun that ends a comma list is a list item, not a clause."""
 
@@ -450,6 +518,15 @@ class RuleMutant(unittest.TestCase):
             ("shall inside quotation marks counts",
              self.change(rules, "shall-requirement", '(?![^"', '(?!X[^"')),
             ("lowercase however counts", self.uncase(rules, "heavy-connective-opener")),
+            ("no inanimate-agent", self.drop(rules, "inanimate-agent")),
+            ("holds up counts", self.change(rules, "inanimate-agent", "(?:up|by)", "(?:by)")),
+            ("held by counts", self.change(rules, "inanimate-agent", "(?:up|by)", "(?:up)")),
+            ("a quantity held counts",
+             self.change(rules, "inanimate-agent", r"(?!\s+[\d$])", "")),
+            ("a hash table counts", self.change(rules, "inanimate-agent", "(?<!hash )", "")),
+            ("quoted examples count",
+             [dict(r, unquoted=False) if r["id"] == "inanimate-agent" else r
+              for r in rules]),
         ]
         for name, mutated in mutants:
             with self.subTest(mutant=name), tempfile.TemporaryDirectory() as room:
@@ -799,6 +876,13 @@ class CheckerMutant(unittest.TestCase):
         ("a clause without and counts as a list item",
          "not any(CLAUSE_ITEM.search(item) for item in before.groups())",
          "True"),
+        ("quoted examples count for an unquoted rule",
+         'if rule.get("unquoted") and in_quotation(text, start):', "if False:"),
+        ("a quotation wrapped from an earlier line is not seen",
+         "return is_quoted(text, offset) or len(", "return is_quoted(text, offset) and len("),
+        ("the quote count runs from the start of the text",
+         "paragraph = text[breaks[-1] if breaks else 0:offset]",
+         "paragraph = text[0:offset]"),
     ]
 
     @unittest.skipIf("TELL_LINT_PATH" in os.environ, "already running a mutant")
