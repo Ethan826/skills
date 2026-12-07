@@ -66,15 +66,17 @@ that says how the parts relate.
 
 ### R25. Inanimate subjects with agent verbs
 
-**Evidence:** Measured. Clark, Martin and Mahowald (October 2026) found that
-all nine frontier and near-frontier models they tested put inanimate subjects
-with verbs that normally take a living one more often than people do.
+**Evidence:** Measured. Clark, Martin and Mahowald (October 2026) found that,
+in essays, all nine frontier and near-frontier models they tested put
+inanimate subjects with verbs that normally take a living one more often than
+people do.
 Editors: on Wikipedia's talk page (November 2026) editors call this
 "agentification", see it mostly in Claude text, and name "hold", "carry" and
 "remember" as the usual verbs. Extends A1 and A5.
-**Watch for:** "A trigger holds only when its condition holds", "the verb
-carries no contract", "Most of the biography now rests on the NDB entry",
-"the cache remembers the last value".
+**Watch for:** "A trigger holds only when its condition truly holds", "the
+verb carries no negotiated contract row", "Most of the biography now rests on
+the NDB entry", and this catalog's own example, "the cache remembers the last
+value".
 **Fix:** Make the person or program that acts the subject, or use *is*,
 *has*, or *is in*.
 **Lint:** none. A rule cannot tell this from a literal use such as "the cache
@@ -103,25 +105,26 @@ stack from an ordinary compound.
 
 **Evidence:** Anecdote from Hacker News threads, Claude forums and a Claude
 Code issue, for the first list. Measured for the second list, by Graphite, a
-marketing firm that compared 10,000 human articles with model articles on the
-same topics (October 2026, Opus 5.5): "this matters" at 116 times the human
-rate, "is more than a ..., it" at 98, "why ... matters" at 92, "looking ahead"
+marketing firm that compared 10,000 human articles with Opus 5.5 articles on
+the same topics (October 2026): "this matters" at 116 times the human rate,
+"is more than a ..., it" at 98, "why ... matters" at 92, "looking ahead the"
 at 40, "rather than simply" at 32, "adds another layer" at 27, "dependable" at
-23, and "in practice" at 7. Vendor for what dropped: Pangram (September 2026)
-found that Opus 5.5 used "genuinely" 83 percent less than Opus 5 and never
-wrote "the honest answer". Extends A1 and §12.
+23, and "in practice" at 7. Vendor for what dropped: Pangram (September 23,
+2026) found that Opus 5.5 used "genuinely" 83 percent less than Opus 5 and
+never wrote "the honest answer". Extends A1 and §12.
 **Watch for:** load-bearing (figurative), worth stating plainly, carry the
 argument, full stop (as a closer), "and the trap", the crux, first-class
 citizen, honest take, the honest answer, sit with that, belt and suspenders,
-smoking gun. Of these, "the honest answer" and "genuinely" are now Opus 5
-and older habits; keep checking for them, since older models stay in use.
-From Opus 5.5: "this matters", "why X matters", "is more than a X, it",
-"looking ahead", "adds another layer", "rather than simply", "dependable".
+smoking gun. Pangram's figures make "the honest answer" and "genuinely"
+Opus 5 and older habits; keep checking for them, since older models stay in
+use. Graphite's figures show Opus 5.5 overuses "this matters", "why X
+matters", "is more than a X, it", "looking ahead the", "adds another layer",
+"rather than simply" and "dependable".
 **Fix:** Say what the thing does. Keep *load-bearing* for walls.
 **Lint:** `claude-phrase`, `load-bearing`, `full-stop`, `claude-idiom`,
-`rising-phrase`, and `dependable` as a note that never blocks, since
-technical prose often uses the word plainly. "In practice" is too common in
-human text for a rule.
+`rising-phrase`, and `dependable`, a weak rule that blocks only beside a
+different tell in the same paragraph, since technical prose often uses the
+word plainly. "In practice" is too common in human text for a rule.
 
 ### R7. Claude's word swaps
 
@@ -187,13 +190,14 @@ pleasure, highly recommend, game-changer.
 **Evidence:** Vendor. In April 2025, with no method, Pangram said Emily or
 Sarah made up 60 to 70 percent of names in AI articles; treat those two as
 older-model defaults. Pangram's November 2026 model posts give newer ones:
-in 418 stories, GPT-6.1 Sol named a woman "Mara" or "Maya" in at least 65,
+GPT-6.1 Sol used "Mara" or "Maya" in 65 of 418 creative-writing responses,
 favored the surname "Vale" and named men "Daniel"; Claude Haiku 5.5 favored
 "Maya", "Ruth" and "Mara".
 **Watch for:** any of these names in an invented example.
 **Fix:** Use a less obvious name, or a real example.
-**Lint:** `default-name` (Emily, Sarah, Mara, Maya). Daniel and Ruth are too
-common in real text for a rule.
+**Lint:** `default-name` (Emily, Sarah, Mara, Maya). It also flags real
+people and products, such as Maya Angelou or Autodesk's Maya, so it is weak
+alone. Daniel and Ruth are too common in real text for a rule.
 
 ### R18. Stiff waffle
 
@@ -220,19 +224,22 @@ a word.
 
 ### R27. Trope lists from late 2026
 
-**Evidence:** Anecdote. tropes.fyi tags a set of entries as new (read
-December 2026, with no dates given), and FeedHive published a list of 120
-patterns under the MIT license in October 2026. Neither gives counts.
-Extends §4 and A8.
-**Watch for:** faux reveals ("here's the kicker",
-"this is where it gets interesting", "what nobody tells you",
-"the part most people miss"); an opener that announces the answer
+**Evidence:** Anecdote. tropes.fyi labels each entry new, rising or
+consistent (read December 2026, with no dates given), and FeedHive published
+a list of 120 patterns under the MIT license in October 2026. Neither gives
+counts. Extends §4 and A8.
+**Watch for:** faux reveals: "here's the kicker" (tropes.fyi, consistent),
+and "this is where it gets interesting", "what nobody tells you" and
+"the part most people miss" (FeedHive). From the entries tropes.fyi marks
+new: an opener that announces the answer
 ("Two constraints shape the design.");
-"where the complexity actually lives"; a line written to be quoted alone; a
-conclusion that keeps adding clauses; a sentence that reuses an earlier
-phrase of its own as a payoff; headings that open with Where, What or Why by
-default; prose numbered as "The first... The second...". Each of the last five
-is *weak alone*.
+"where the complexity actually lives"; a line written to be quoted
+alone; a conclusion that keeps adding clauses; a sentence that reuses an
+earlier phrase of its own as a payoff; headings that open with Where, What or
+Why by default. tropes.fyi marks prose numbered as "The first... The
+second..." rising. Each of the last five is *weak alone*. tropes.fyi calls
+Wh-headings a serious tell on their own; this catalog does not, because
+"What changed" and "Why" are ordinary headings in human docs and READMEs.
 **Fix:** State the point. Give a heading the subject's name.
 **Lint:** `faux-reveal`, `actually-lives`. The rest needs a reader.
 
@@ -327,7 +334,9 @@ request, bullets where two sentences would do.
 **Evidence:** Editors, about Wikipedia edit summaries; it applies directly to
 commit messages and PR descriptions. The page's edit-summary section, expanded
 through 2026, says the more assurances one summary stacks, the stronger the
-sign, and that human summaries are short. Anecdote for the commit-specific
+sign, and that people who cite policy in a summary write brief statements. An
+editor on the talk page (December 3, 2026) adds that human summaries tend to
+be shorter than AI ones. Anecdote for the commit-specific
 items: ai-slop-linter (MIT) adapts commit rules from another MIT-licensed
 style package, and drops the phrases and rules that matched human commit
 messages in its own samples.
@@ -371,8 +380,11 @@ lint checks ISBNs and strings only, so an auditor must resolve DOIs.
   applies as a style rule; a dash count alone says little about the source.
 - Each lab has habits of its own. Desai, Iyyer and colleagues (November 2026)
   asked frontier models to name the lab behind a text and recorded the cues
-  they cited when they named it correctly. These are the models' stated
-  reasons; nobody counted them. For GPT: curly quotes, no serial comma in news
+  they cited when they named it correctly. The authors counted how often the
+  models cited each cue, and kept a cue cited on at least 25 percent of a
+  lab's texts and 1.5 times more often than for any other lab. They did not
+  measure whether the texts show the feature, so these are the models' stated
+  reasons. For GPT: curly quotes, no serial comma in news
   writing, one-line paragraphs in stories. For Claude: clauses strung on a
   repeated "and" or with no conjunction, "the way..." phrasing, spaced dashes,
   and stories that end quietly and return to their opening. For Gemini:
@@ -383,7 +395,7 @@ lint checks ISBNs and strings only, so an auditor must resolve DOIs.
   tagged as a possibly unreliable source in December 2026, and the page says
   it has no examples of these words yet. Do not add a word to the lint on that
   list alone. The lint's "quietly" (§12) and "multifaceted" (R11) come from
-  other sources, and the `dependable` note and "this matters" in
+  other sources, and the `dependable` rule and "this matters" in
   `rising-phrase` rest on Graphite's counts; "steady" is not linted.
 - ai-slop-linter adds a note when a text has more than three hyphenated
   compounds per hundred words. Treat that note as a prompt to check §10; this
@@ -399,7 +411,7 @@ which sells training, lists semicolon antithesis as a Claude habit. WriteHuman f
 - Shaib et al., [Measuring AI "Slop" in Text](https://arxiv.org/html/2509.19163)
 - The Economist, ["How to spot AI writing"](https://www.economist.com/culture/2026/07/30/how-to-spot-ai-writing), read through [an excerpt](https://daringfireball.net/linked/2026/08/11/economist-ai-writing)
 - Pangram, [9 Signs of AI Writing](https://www.pangram.com/signs-of-ai-writing), [spotting patterns](https://www.pangram.com/blog/comprehensive-guide-to-spotting-ai-writing-patterns), [overused phrases](https://www.pangram.com/blog/walking-through-ai-phrases)
-- [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), its [markup page](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing/Markup) and its [talk page](https://en.wikipedia.org/wiki/Wikipedia_talk:Signs_of_AI_writing) (agentification thread, November 26 to 28, 2026)
+- [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), its [markup page](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing/Markup) and its [talk page](https://en.wikipedia.org/wiki/Wikipedia_talk:Signs_of_AI_writing) (threads "Overuse of active voice", November 26 to 27, 2026, and "WANTED: Examples of Claude output", November 28, 2026, the source of the NDB example)
 - Clark, Martin and Mahowald, [Why is AI-generated language so hard to understand?](https://arxiv.org/abs/2610.29162)
 - Desai et al., [Frontier models need only one text to unmask its human or AI author](https://arxiv.org/abs/2611.26216)
 - Graphite, [AI Tells](https://graphite.io/five-percent/research/ai-tells) and [the Opus 5.5 update](https://graphite.io/research/ai-tells-opus-5-5-update), by a marketing firm

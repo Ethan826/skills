@@ -23,9 +23,11 @@ PARTICIPIAL = re.compile(
     r",\s+(?!including\b|according\b|during\b|following\b|regarding\b"
     r"|concerning\b|pending\b)[a-z]+ing\b(?!,| and\b| or\b)")
 # A "series" rule skips a match that is one short item of a comma list:
-# a short item and a comma stand before it, and its own item is short.
+# two short items stand before it, each followed by a comma, and its own
+# item is short. An earlier item never opens with "and" or "or", so a
+# clause such as ", and then it stopped" does not count as one.
 SHORT_ITEM = r"[^\s,.;:!?()]+(?:\s+[^\s,.;:!?()]+){0,2}"
-SERIES_BEFORE = re.compile(r",\s+(?:and\s+|or\s+)?" + SHORT_ITEM + r"\s*$")
+SERIES_BEFORE = re.compile(SHORT_ITEM + r",\s+(?!and\b|or\b)" + SHORT_ITEM + r"\s*$")
 SERIES_ITEM = re.compile(r",\s+(?:and\s+|or\s+)?" + SHORT_ITEM
                          + r"\s*(?:[,.;:!?)]|\band\b|\bor\b|$)")
 

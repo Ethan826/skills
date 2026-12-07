@@ -301,6 +301,47 @@ class ParticipialSeries(unittest.TestCase):
     def test_a_clause_after_one_comma_still_fires(self):
         self.assertEqual(self.count("The job finished, leaving it."), 1)
 
+    def test_a_clause_after_one_short_clause_and_an_and_still_fires(self):
+        text = "The deploy ran, and then it stopped, leaving logs."
+        self.assertEqual(self.count(text), 1)
+        self.assertEqual(self.count("The job ran, and it stopped, leaving logs."), 1)
+
+    def test_a_noun_ending_in_ing_is_not_a_clause(self):
+        words = ["nothing", "something", "anything", "everything", "thing",
+                 "morning", "evening", "string", "spring", "ceiling", "bring",
+                 "king", "ring", "sing", "wing"]
+        for word in words:
+            with self.subTest(word=word):
+                self.assertEqual(self.count("The job ran, %s else." % word), 0)
+
+
+class ReviewNearMisses(unittest.TestCase):
+    """Technical sentences a reviewer found matching survey rules, and the
+    tells those rules must still catch after the fix."""
+
+    CASES = [
+        ("conclusion-opener", "In short runs the cache stays cold.", 0),
+        ("conclusion-opener", "In short, the cache works.", 1),
+        ("source-identifies", "Its record lists every write since boot.", 0),
+        ("source-identifies", "Its profile describes the CPU hotspots.", 0),
+        ("source-identifies", "Its listing describes the fields.", 0),
+        ("source-identifies", "His personal website identifies him as a pilot.", 1),
+        ("assurance-stack",
+         "This improved readability and maintainability of the parser.", 0),
+        ("assurance-stack", "It improves clarity and accuracy of error messages.", 0),
+        ("assurance-stack", "Revised the section for clarity and compliance.", 1),
+        ("assurance-stack", "Updated the section and improved sourcing and neutrality.", 1),
+        ("writing-markup", 'Render {variant="primary" id="12"} in the template.', 0),
+        ("writing-markup", ':::writing{variant="document" id="68427"} Text.', 1),
+        ("rising-phrase", "A lookahead parser keeps looking ahead.", 0),
+        ("rising-phrase", "Looking ahead, the team plans a second run.", 1),
+    ]
+
+    def test_each_case_finds_its_rule_the_stated_number_of_times(self):
+        for rule, text, count in self.CASES:
+            with self.subTest(rule=rule, text=text):
+                self.assertEqual(ids(lint.scan(text)).count(rule), count)
+
 
 class Tiers(unittest.TestCase):
     def test_one_strong_hit_blocks(self):
@@ -632,6 +673,9 @@ class CheckerMutant(unittest.TestCase):
         ("list items count as clauses",
          'if rule.get("series") and in_series(source, start):',
          "if False:"),
+        ("an and clause counts as a list item",
+         'SHORT_ITEM + r",\\s+(?!and\\b|or\\b)" + SHORT_ITEM',
+         'SHORT_ITEM + r",\\s+" + SHORT_ITEM'),
     ]
 
     @unittest.skipIf("TELL_LINT_PATH" in os.environ, "already running a mutant")
