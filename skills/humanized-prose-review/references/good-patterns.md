@@ -4,8 +4,8 @@ When an audit removes a tell, a sentence has to go in its place. This
 page lists the habits of clear technical and argumentative writing to
 use there. The habits are grouped by level: words, sentences,
 paragraphs, the shape of a document, argument, and evidence.
-Six genres this skill reviews follow: the commit message, the pull
-request description, the README, the code review comment, the reply in
+After those come the six genres that this skill reviews: the commit
+message, the pull request description, the README, the code review comment, the reply in
 a thread, and the plan or design doc. A last section holds habits that
 no published source states. The index at the end lists each
 tell by its ID (§1 to §26 in the [Humanizer
@@ -153,8 +153,8 @@ Source: Federal Plain Language Guidelines, section III.a.3.iv
 variation" (known); Strunk, rule 17, on keeping one tense in a summary
 (verified).
 
-A reader takes a new word for a new thing. If the job, the task and the
-run are one thing, call it the job every time.
+A new word suggests a new thing. If the job, the task and the run are
+one thing, call it the job every time.
 
 Weaker:
 
@@ -458,8 +458,8 @@ Weaker:
 
 Better:
 
-> The check runs on merges into any branch that is ready for review.
-> Rebases skip it.
+> The check runs on merges into any branch that is ready for review,
+> and not on rebases.
 
 Replaces: §1, A3, A6, R8, R9.
 
@@ -509,7 +509,8 @@ Guidelines, sections III.c.1, III.c.3 and III.c.4 (verified); Garner,
 Guberman, *Point Made*, chapter 15 (title verified).
 
 A reader who skims reads first sentences. If each first sentence says
-what its paragraph is about, the reader can skim.
+what its paragraph is about, that reader can find the paragraph they
+need without reading the others.
 
 Weaker:
 
@@ -760,7 +761,7 @@ Source: Google developer documentation style guide, "Procedures"
 digital.gov plain language guide, "Lists" (verified); Garner, *Legal
 Writing in Plain English*, sections 34 and 43 (title verified).
 
-A reader following a procedure checks off each step, so a numbered
+Someone following a procedure checks off each step, so a numbered
 list fits it. Reasoning works the other way: a list strips out the
 "because" and "so" that join one point to the next.
 
@@ -882,7 +883,7 @@ reviewer comments", which asks an author to understand the reviewer's
 point before disagreeing with it (verified; a loose fit, since it is
 about code review).
 
-A reader who favors the other option will not move until you have
+Someone who favors the other option will not move until you have
 answered the reason they hold. Stating it in their words shows that you
 answered the real reason.
 
@@ -1024,8 +1025,10 @@ answer by number.
 
 Better:
 
-> Two things block the merge: first, the migration has no down step;
-> second, the new endpoint has no rate limit. The rest are small.
+> Three things block the merge, and the reply can answer them by
+> number. First, the migration has no down step. Second, the new
+> endpoint has no rate limit. Third, the new setting has no default
+> for existing installs.
 
 Replaces: no catalog tell.
 
@@ -1046,8 +1049,7 @@ Writing", on classic style, in which the writer points the reader at
 the thing so she can see it for herself (verified; a loose fit, since
 Pinker does not discuss judgment words).
 
-A reader who sees the facts in order can judge for themselves how
-serious the event was. When you need to say what went wrong, give the
+Facts given in order let the reader judge how serious the event was. When you need to say what went wrong, give the
 grounds in the same sentence: "the script does not check free disk
 space before it starts" in place of "the script is fragile".
 
@@ -1184,7 +1186,8 @@ The first line says exactly what the change does and stands alone in
 the history. The body gives the problem, why this approach, and what
 it does not do. Links rot, so include the context a reader needs, plus
 bug numbers and benchmark results. Reread the description before
-merging, because review changes the change.
+merging, because reviewers often ask for changes that leave the
+description out of date.
 
 Weaker:
 
@@ -1215,7 +1218,7 @@ Practices" (verified); Google developer documentation style guide,
 "Highlights" and "Future features" (verified); Microsoft Writing Style
 Guide, "Get to the point fast" (verified).
 
-A reader opens a README to learn what the package does, whether it
+People open a README to learn what the package does, whether it
 fits their need, and how to start. Give those first:
 
 - one or two sentences on what the package is for;
@@ -1512,9 +1515,9 @@ two changes and the test.
 
 Unsourced.
 
-A reader cannot weigh "I found it in six repositories" without the
-total you searched, and cannot see the edges of your search unless you
-say what you left out.
+"I found it in six repositories" means little without the total you
+searched, and the reader cannot see the edges of your search unless
+you say what you left out.
 
 Weaker:
 
