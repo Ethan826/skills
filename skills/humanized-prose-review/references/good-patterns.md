@@ -27,8 +27,7 @@ Under the heading come:
   tell.
 
 The Source line ends each citation with how well it was checked.
-"Verified" means the agent that built this page read the cited text,
-and it states the habit. "Title verified" means the agent read only the
+"Verified" means the agent that built this page read the cited text, and that text states the habit. "Title verified" means the agent read only the
 book's table of contents, and the title of the cited section states the
 principle. Every citation of Garner's *Legal Writing in Plain English*
 and Guberman's *Point Made* is title verified. "Known" means the source
@@ -113,8 +112,8 @@ Weaker:
 
 Better:
 
-> When a request to the payment service fails, the client sends it
-> again up to three times before it shows the user an error.
+> When a request to the payment service fails, the client sends the
+> request again up to three times before showing the user an error.
 
 Replaces: §3, A1, A5, R6, R25.
 
@@ -230,8 +229,8 @@ Better:
 Replaces: R19.
 
 Limits: Write "must not" for a prohibition, "may" for permission and
-"should" for a recommendation. A specification that defines its own
-requirement keywords at the top keeps them.
+"should" for a recommendation. In a specification that defines its own requirement keywords at the
+top, use those keywords.
 
 ### 8. Write to the reader as "you", in words you could say aloud
 
@@ -270,8 +269,7 @@ Microsoft Writing Style Guide, which lists "let's" among the
 contractions it uses (verified).
 
 Words such as "simply", "easy" and "seamless", and an exclamation
-point, tell the reader how to feel about the instruction. They add no
-information, and a reader who finds the step hard feels talked down to.
+point, tell the reader how to feel about the instruction. They do not add information, and a reader who finds the step hard feels talked down to.
 
 Weaker:
 
@@ -280,7 +278,7 @@ Weaker:
 
 Better:
 
-> Run the installer. It takes about two minutes and asks no questions.
+> Run the installer. It takes about two minutes and does not ask any questions.
 
 Replaces: §4, §16, §22, A7.
 
@@ -768,8 +766,8 @@ Better:
 Replaces: §2, §13, A4, R16.
 
 Limits: In his last chapters, Guberman recommends a parting thought and
-a separate conclusion for a long brief. A separate conclusion suits a
-long document. In commits, replies, pull request descriptions and short
+a separate conclusion for a long brief, and a long document can use one
+the same way. In commits, replies, pull request descriptions and short
 docs, end on the last fact.
 
 ### 26. Write a procedure as a numbered list, and keep reasoning in sentences
@@ -857,8 +855,8 @@ Better:
 Replaces: §19, A2.
 
 Limits: A2 already exempts forms, changelogs and lists whose format
-requires labels, and severity labels in code review such as "Nit:" are
-meant as labels (habit 44). Bold on the label of every item in a
+requires labels, and a severity label in code review such as "Nit:" is itself
+information, so it stays (habit 44). Bold on the label of every item in a
 list is §19.
 
 ## Arguing a point
@@ -992,8 +990,8 @@ Better:
 
 Replaces: §3, A1, A5.
 
-Limits: Google's guide says not to use metaphors in documentation. A
-mapped analogy is safer than a metaphor, but in reference docs describe
+Limits: Google's guide says not to use metaphors in documentation. A mapped analogy is less likely than a metaphor to leave the reader
+guessing which part matches which, but in reference docs describe
 the mechanism and leave the analogy out. Use one in a tutorial or an
 argument, where the reader lacks a model of the new thing.
 
@@ -1301,8 +1299,8 @@ Better:
 > memory and reloaded when the file's modification time changes. In a
 > local benchmark, median request time fell from 45 ms to 16 ms. A
 > config change now takes effect on the next request after the file is
-> saved, which is how the server behaved before this change. Keeping
-> the parsed config in memory does not need a new dependency. The first
+> saved, which is how the server behaved before this change. An in-memory
+> copy was chosen over an external cache to avoid adding a dependency. The first
 > request after a server restart still parses the file.
 
 Replaces: §13, §25, R17.
@@ -1454,7 +1452,7 @@ in their own section, attributed and answered (§5).
 
 ## Habits with no published source
 
-The habits in this section come from an agent's reading of sample
+The habits in this section come from an earlier agent's reading of sample
 documents the repository owner admires. No published source read for
 this page states any of them, though an entry may name sources that
 make a related point. They count for less than the sourced entries
@@ -1556,7 +1554,7 @@ Unsourced.
 Two changes in the same week cannot be told apart from the result
 alone. Say so, then describe a test that changes one thing at a time.
 An example from another field, where the reader favors neither change,
-can show that two changes made at once cannot be told apart; say which
+can show the same problem; say which
 part of it matches which part of your case (habit 32).
 
 Better:
