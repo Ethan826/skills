@@ -18,18 +18,17 @@ general and a targeted audit, at XL general audits whose line ranges cover
 the whole text plus a targeted audit. A cap above the size's needs the
 owner's approval, which the state records.
 
-Sections. At XL the text is split before a heading near every 1,500 words,
+Sections. At XL the text is split before a heading near every 4,000 words,
 within half that distance either way. With no heading in that window, the
 split falls before a paragraph. A heading or a paragraph inside a fenced
 block never starts a section.
 
-Token estimate, rough and for input only. Each auditor costs
-1.3 x (catalog words + words of text it reads) + 2,000 for its brief and
-reply. A general auditor's catalog is GENERAL_CATALOGS; a targeted auditor's
-is the catalog entries for the tells in review_families.json; an M auditor
-reads both. At XL each general auditor reads its own section, and the
-targeted auditor reads the whole text. A round costs the sum over its
-auditors. The estimate leaves out tool calls, retries and the rewrite.
+Token estimate, rough and taken from measured runs. Each auditor costs
+AUDITOR_FIXED_TOKENS (60,000) for reading the catalogs, tool calls and its
+reply, plus 1.3 tokens per word of the text it reads. At XL each general
+auditor reads its own section, and the targeted auditor reads the whole
+text. A round costs the sum over its auditors, and the full cap costs the
+round times the cap. The estimate leaves out retries and the rewrite.
 
 Density. At every size that runs a loop, CLEAN also requires that no one
 pattern has too many weak findings across the round's audits: a pattern
@@ -57,16 +56,22 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tell_lint  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-REFERENCES = HERE.parent / "references"
 FAMILIES_PATH = HERE / "review_families.json"
-GENERAL_CATALOGS = ("humanizer-4.0.0.md", "additional-tells.md", "researched-tells.md")
 RECURRENCE_LIMIT = 3
 SIZES = ("S", "M", "L", "XL")
 WORD_LIMITS = (300, 1500, 5000)
 CAPS = {"S": 0, "M": 2, "L": 3, "XL": 3}
-SECTION_WORDS = 1500
+# About 4,000 words per XL section, so an 11,000-word page gets 3 general
+# auditors. Each auditor pays the fixed cost below, so fewer, larger
+# sections cost less.
+SECTION_WORDS = 4000
 TOKENS_PER_WORD = 1.3
-TOKENS_PER_AUDITOR = 2000
+# Measured 2026-12: an auditor that read the three catalogs and the whole
+# 11,000-word good-patterns.md used 95,000 to 100,000 subagent tokens across
+# six rounds, and a targeted read of the same page about 68,000. Take away
+# 1.3 tokens a word for the page and about 60,000 is left for catalog
+# reading, tool calls and output, whatever the size of the text.
+AUDITOR_FIXED_TOKENS = 60000
 DENSITY = {"per_1000_words": 3, "min_findings": 3}
 KINDS = ("general", "targeted")
 MOVES = {
@@ -163,18 +168,9 @@ def load_families(path=FAMILIES_PATH):
     return families
 
 
-def entry_words(tell):
-    """Words in a tell's catalog entry, from its heading to the next one."""
-    for path in sorted(REFERENCES.glob("*-tells.md")):
-        found = re.search(r"(?ms)^### %s\. .*?(?=^##)" % re.escape(tell),
-                          path.read_text(encoding="utf-8") + "\n##")
-        if found:
-            return word_count(found.group(0))
-    raise LoopError("tell %s has no catalog entry" % tell)
-
-
-def tokens(*word_counts):
-    return round(TOKENS_PER_WORD * sum(word_counts)) + TOKENS_PER_AUDITOR
+def tokens(words_read):
+    """One auditor's rough cost: the fixed cost plus the text it reads."""
+    return AUDITOR_FIXED_TOKENS + round(TOKENS_PER_WORD * words_read)
 
 
 def plan(text, audience="others", public=False, appetite="standard", plain=False):
@@ -182,23 +178,21 @@ def plan(text, audience="others", public=False, appetite="standard", plain=False
     size, reasons = choose_size(words, audience, public, appetite)
     families = load_families()
     sections = split_sections(text, plain) if size == "XL" else []
-    general = sum(word_count((REFERENCES / name).read_text(encoding="utf-8"))
-                  for name in GENERAL_CATALOGS)
-    targeted = sum(entry_words(tell) for family in families for tell in family["tells"])
     lines = text.splitlines()
     if size == "S":
         costs = []
     elif size == "M":
-        costs = [tokens(general, targeted, words)]
+        costs = [tokens(words)]
     elif size == "L":
-        costs = [tokens(general, words), tokens(targeted, words)]
+        costs = [tokens(words), tokens(words)]
     else:
-        costs = [tokens(general, word_count("\n".join(lines[start - 1:end]), plain))
-                 for start, end in sections] + [tokens(targeted, words)]
+        costs = [tokens(word_count("\n".join(lines[start - 1:end]), plain))
+                 for start, end in sections] + [tokens(words)]
     return {"words": words, "size": size, "reasons": reasons, "cap": CAPS[size],
             "sections": sections, "families": [f["id"] for f in families],
             "family_tells": {f["id"]: f["tells"] for f in families},
-            "auditors": len(costs), "tokens_per_round": sum(costs)}
+            "auditors": len(costs), "tokens_per_round": sum(costs),
+            "tokens_full_cap": sum(costs) * CAPS[size]}
 
 
 def new_state(source, max_rounds=None, keep=(), plain=False, size="M",
@@ -464,10 +458,12 @@ def render_plan(result):
     lines.append("targeted families: " + "; ".join(
         "%s (%s)" % (family, ", ".join(result["family_tells"][family]))
         for family in result["families"]))
-    lines.append("tokens per round: about %s (rough: input only, 1.3 tokens a word "
-                 "for catalogs and text, plus %s per auditor)"
-                 % (format(round(result["tokens_per_round"], -3), ","),
-                    format(TOKENS_PER_AUDITOR, ",")))
+    lines.append("tokens per round: about %s; for the full cap of %d rounds: about %s"
+                 % (format(round(result["tokens_per_round"], -3), ","), result["cap"],
+                    format(round(result["tokens_full_cap"], -3), ",")))
+    lines.append("  (rough, from measured runs: %s per auditor for catalogs, tools and "
+                 "output, plus %s tokens a word of text it reads)"
+                 % (format(AUDITOR_FIXED_TOKENS, ","), TOKENS_PER_WORD))
     return "\n".join(lines)
 
 

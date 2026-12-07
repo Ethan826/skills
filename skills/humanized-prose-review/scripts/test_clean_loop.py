@@ -319,10 +319,13 @@ class Sizing(unittest.TestCase):
 
 
 class Sections(unittest.TestCase):
-    """XL splits on headings near every 1,500 words, never inside a fence."""
+    """XL splits on headings near every 4,000 words, never inside a fence."""
+
+    def test_the_target_is_4000_words(self):
+        self.assertEqual(loop.SECTION_WORDS, 4000)
 
     def test_sections_cover_every_line_in_order(self):
-        text = sectioned(12, 500)
+        text = sectioned(24, 500)
         sections = loop.split_sections(text)
         self.assertEqual(sections[0][0], 1)
         self.assertEqual(sections[-1][1], line_count(text))
@@ -330,21 +333,27 @@ class Sections(unittest.TestCase):
             self.assertEqual(after[0], before[1] + 1)
 
     def test_each_section_starts_at_a_heading_near_the_target(self):
-        text = sectioned(12, 500)
+        text = sectioned(24, 500)
         lines = text.splitlines()
         sections = loop.split_sections(text)
-        self.assertEqual(len(sections), 4)
+        self.assertEqual(len(sections), 3)
         for start, _ in sections[1:]:
             self.assertTrue(lines[start - 1].startswith("## "), lines[start - 1])
         for start, end in sections:
             count = loop.word_count("\n".join(lines[start - 1:end]))
-            self.assertLess(abs(count - 1500), 600, (start, end, count))
+            self.assertLess(abs(count - 4000), 1600, (start, end, count))
+
+    def test_up_to_one_and_a_half_targets_is_one_section(self):
+        text = sectioned(11, 500)
+        self.assertLessEqual(loop.word_count(text), 6000)
+        self.assertEqual(loop.split_sections(text), [[1, line_count(text)]])
+        self.assertEqual(len(loop.split_sections(sectioned(14, 500))), 2)
 
     def test_a_heading_inside_a_fence_is_not_a_cut(self):
         fence = "```\n## Not a heading\n```\n\n"
-        text = ("## Top\n\n" + words(1490) + "\n" + fence + words(400, 50)
-                + "\n## Real\n\n" + words(1400, 90) + "\n## End\n\n"
-                + words(1500, 140))
+        text = ("## Top\n\n" + words(3990) + "\n" + fence + words(400, 150)
+                + "\n## Real\n\n" + words(3900, 200) + "\n## End\n\n"
+                + words(4000, 400))
         lines = text.splitlines()
         starts = [start for start, _ in loop.split_sections(text)]
         self.assertGreater(len(starts), 1)
@@ -384,13 +393,19 @@ class Plan(unittest.TestCase):
         self.assertEqual(result["cap"], 3)
         self.assertEqual(result["auditors"], 2)
         self.assertIn("R25", result["families"])
-        self.assertGreater(result["tokens_per_round"], 0)
+        self.assertEqual(result["tokens_per_round"], 2 * (60000 + 2600))
+        self.assertEqual(result["tokens_full_cap"], 3 * result["tokens_per_round"])
+
+    def test_each_auditor_pays_the_measured_fixed_cost(self):
+        self.assertEqual(loop.AUDITOR_FIXED_TOKENS, 60000)
+        self.assertEqual(loop.plan(words(1000))["tokens_per_round"], 60000 + 1300)
 
     def test_plan_for_xl_lists_sections_and_one_auditor_each(self):
-        result = loop.plan(sectioned(12, 500))
+        result = loop.plan(sectioned(24, 500))
         self.assertEqual(result["size"], "XL")
-        self.assertEqual(len(result["sections"]), 4)
-        self.assertEqual(result["auditors"], 5)
+        self.assertEqual(len(result["sections"]), 3)
+        self.assertEqual(result["auditors"], 4)
+        self.assertGreater(result["tokens_per_round"], 4 * 60000)
 
     def test_plan_for_s_dispatches_no_one(self):
         result = loop.plan(words(100))
@@ -733,6 +748,7 @@ class Cli(unittest.TestCase):
             self.assertIn("size: XL", done.stdout)
             self.assertIn("public", done.stdout)
             self.assertIn("rough", done.stdout)
+            self.assertIn("for the full cap of 3 rounds", done.stdout)
             self.assertIn("R25", done.stdout)
 
     def test_init_takes_a_size_and_refuses_a_higher_cap_without_the_owner(self):
