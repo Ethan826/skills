@@ -63,8 +63,8 @@ Replaces: §12, §16, R7, R11, R14, R19.
 
 Limits: A technical term the reader shares is the everyday word for that
 reader; "eviction" is fine in a note to engineers who run caches. R19 is
-the opposite mistake: a rare word that fits the dictionary and misses
-the setting. Write a decorative symbol (R14) as words, such as "about 5
+the opposite mistake: a rare word whose dictionary meaning is right but which is wrong for
+the context. Write a decorative symbol (R14) as words, such as "about 5
 minutes" for "~5 minutes", except in math.
 
 ### 2. Prefer the specific word to the general one
@@ -182,8 +182,9 @@ III.a.2.i, on hidden verbs (verified); Garner, *Legal Writing in Plain
 English*, sections 9 and 15 (title verified); Gopen and Swan, "The
 Science of Scientific Writing", structural principle 5 (verified).
 
-"Performs validation of" hides the verb "validates" inside a noun, and
-the reader has to dig it out. "Serves as" dresses up "is".
+"Performs validation of" turns the verb "validates" into a noun, and
+the reader has to turn it back. "Serves as" is a longer way to write
+"is".
 
 Weaker:
 
@@ -421,7 +422,8 @@ section 11 (title verified).
 
 Readers give the most weight to what comes just before a period, and a
 colon or semicolon creates a second place of stress inside a sentence.
-A sentence that ends on a restatement or a tag wastes that place.
+If the sentence ends on a restatement or a tag, nothing new is in
+that place.
 
 Weaker:
 
@@ -790,8 +792,8 @@ Replaces: §19, R16.
 
 Limits: Google allows a procedure of one step to be a sentence.
 Microsoft suggests two to seven items, introduced by a sentence or a
-heading, and the digital.gov guide warns that lists lose force when
-overused. Numbering inside a sentence suits reasons the reader must keep count
+heading, and the digital.gov guide warns that readers pay less attention to lists when a document uses
+too many. Numbering inside a sentence suits reasons the reader must keep count
 of (habit 34).
 
 ### 27. Put cases that depend on several conditions in a table
@@ -990,8 +992,8 @@ Guidelines, section III.a.3.ii, on doublets and triplets (verified);
 digital.gov plain language guide, "Lists" (verified).
 
 Items of equal rank in the same grammatical form are easy to compare.
-An item added for rhythm sends the reader looking for a fact that is
-not there.
+When an item is there only for rhythm, the reader looks for a fact
+that is not there.
 
 Weaker:
 
@@ -1265,7 +1267,7 @@ Source: Google engineering practices, "Writing good CL descriptions"
 
 The first line says exactly what the change does and stands alone in
 the history. The body gives the problem, why this approach, and what
-it does not do. Links rot, so include the context a reader needs, plus
+it does not do. Links break over time, so include the context a reader needs, plus
 bug numbers and benchmark results. Reread the description before
 merging, because reviewers often ask for changes that leave the
 description out of date.
@@ -1407,7 +1409,7 @@ before code exists. Give them:
 - goals, and non-goals (reasonable options a reader might expect that
   the design leaves out on purpose);
 - the design, overview first, with the trade-off behind each decision;
-- the alternatives considered, each with the reason it lost;
+- the alternatives considered, each with the reason it was rejected;
 - cross-cutting concerns such as security, privacy and monitoring.
 
 Frame the problem before the proposal (habit 22), state requirements
@@ -1567,8 +1569,8 @@ counts from the records identified to the studies included (verified).
 No item asks the authors to say where they did not search.
 
 "I found it in six repositories" means little without the total you
-searched, and the reader cannot see the edges of your search unless
-you say what you left out.
+searched, and the reader cannot tell what your search did not cover unless you say
+so.
 
 Weaker:
 
@@ -1583,8 +1585,7 @@ Better:
 
 Replaces: §23.
 
-Limits: Say what you did not search once, plainly. Stacking caveats
-about it is §9.
+Limits: Say what you did not search once, plainly. Adding caveat after caveat about it is §9.
 
 ### 52. When you are unsure, say how you would find out
 
