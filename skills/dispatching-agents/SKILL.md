@@ -183,6 +183,17 @@ Check every brief against this list before sending it:
     shape that invites a tell. Asking the agent to label every item with
     a status contrast, for example, invites "X, not Y" sentences. Say
     what each item must state and let the agent choose the sentence.
+13. **Everything it cites is within reach.** An agent sandboxed to a
+    worktree cannot read a patch, plan or log kept outside it. Copy each
+    file the brief cites into the agent's worktree, or paste its text,
+    and give paths inside the worktree. A launch whose brief pointed at
+    a patch outside its worktree did no work.
+14. **Git experiments name their repository.** An agent that tries git
+    behavior runs it in a scratch repository, with
+    `git -C <absolute scratch path>` on every call and no shell helper
+    functions, and first checks that `git -C <path> rev-parse
+    --show-toplevel` prints the scratch path. A bare `git` in a
+    subagent once committed into the main repository.
 
 ### Example brief
 
@@ -270,6 +281,10 @@ Treat a report as a claim until you have checked it. Before you integrate:
   report is unclear, clarify all of them first. Items are often related,
   and acting on a partial reading can mean redoing the work.
 - Review the rulings: accept, overturn or escalate each one.
+- Brief a scoped review (one that reads only the changes since the last
+  round) to list every ruling still open as well as its findings. A
+  scoped review once passed a tree in which an earlier ruling had left a
+  test failing, because that test was outside the changes it read.
 - Rerun the prose lint on every prose file the agent wrote and compare
   your output with the summary lines in its report.
 
