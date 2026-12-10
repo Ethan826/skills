@@ -48,6 +48,14 @@ gate measures a proxy, and the gap needs a test or a written limit.
 - Write each gate's blind spot beside it, in the checker or its
   configuration: what it cannot see (aliases, re-exports, generated
   code, unscanned directories). Section 10 lists the common ones.
+- Read a gate's verdict from its exit status, never from a line of its
+  output. A gate that prints one summary per file ends with the last
+  file's summary, so `gate | tail -1` shows one file's count and hides
+  a failure in every other file. A script or an agent that runs a gate
+  chains on its exit code (`gate && next`, `if gate; then`), with
+  `set -o pipefail` wherever a pipe could mask it. A gate that people
+  read should print one aggregate line last: files scanned, findings,
+  and the verdict.
 - A rule that no gate checks yet may stand as a **review convention**,
   if it is listed, labeled as a convention and given a reason why no
   gate exists. Each convention is a candidate for a gate. A budget with a
@@ -324,3 +332,5 @@ must-fail cases. skill-update covers registering that check.
     documented?
 12. Does a new rule that forecloses a recurring mistake also sit, with
     its check, in the shared skill that owns its subject?
+13. Does every script, hook or agent that runs a gate decide by its exit
+    status? Reading one line of its output is not enough.
