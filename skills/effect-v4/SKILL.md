@@ -618,6 +618,94 @@ call, which payload) runs against a stub transport. A test of how a use
 case combines several calls runs against stub services. A test of a
 derivation is a plain test of a pure function, with no Layer at all.
 
+## Keep IO and third-party throws at the boundary
+
+`Effect.sync` says its thunk does synchronous work. It says nothing
+about whether that work is pure. Wrapped around a call into the core, it can hide IO the core
+performs. A core function that takes a plain-typed lookup, such as
+`(path: string) => FileIdentity`, will read the disk while it runs if
+the caller passes a function that calls `lstatSync`. The types say
+pure, the tests need a real disk, and the IO happens wherever the core
+happens to call the lookup. A service method typed to return a plain
+value or an `Option`, like `TaskStore.find` above, has the same hole
+when its implementation reads synchronously. Two shapes keep the IO
+visible:
+
+- Read the facts first, as an Effect in the composition layer, and pass
+  the core the results: a record from path to identity, or the list of
+  identities it will need.
+- Or make the lookup return an `Effect`, so that every caller's type
+  shows the read.
+
+A function from outside the program that throws, such as a parser or a
+pattern compiler, is caught once, in the boundary module that wraps
+that library. `Result.try` there turns the throw into a tagged error
+holding what the caller needs, and nothing further in imports the
+library or reads `.message` off an `unknown`. The core sees the tagged
+error, or a value the boundary already checked.
+
+A process's exit code and output are foreign data too. Decode them in
+one function per command, in the boundary layer, into a tagged result
+the rest of the program matches on. Do not compare `exitCode` with
+numbers wherever the command is run; one decoder means one place to
+change when the tool's convention does:
+
+```ts
+import { Match, Result, Schema } from "effect"
+
+export class RefFound extends Schema.TaggedClass<RefFound>()("RefFound", {
+  id: Schema.String,
+}) {}
+export class RefMissing extends Schema.TaggedClass<RefMissing>()(
+  "RefMissing",
+  {},
+) {}
+export class LookupUndecodable extends Schema.TaggedError<LookupUndecodable>()(
+  "LookupUndecodable",
+  { exitCode: Schema.Int, stderr: Schema.String },
+) {}
+
+interface ProcessOutput {
+  readonly exitCode: number
+  readonly stdout: string
+  readonly stderr: string
+}
+
+const exitFound = 0
+const exitMissing = 1
+
+const found = (output: ProcessOutput) =>
+  Result.succeed(new RefFound({ id: output.stdout.trim() }))
+const missing = () => Result.succeed(new RefMissing())
+const undecodable = (output: ProcessOutput) =>
+  Result.fail(new LookupUndecodable(output))
+
+export const decodeRefLookup = (
+  output: ProcessOutput,
+): Result.Result<RefFound | RefMissing, LookupUndecodable> =>
+  Match.value(output.exitCode).pipe(
+    Match.when(exitFound, () => found(output)),
+    Match.when(exitMissing, missing),
+    Match.orElse(() => undecodable(output)),
+  )
+
+export class PatternInvalid extends Schema.TaggedError<PatternInvalid>()(
+  "PatternInvalid",
+  { pattern: Schema.String, reason: Schema.String },
+) {}
+
+export const compiledPattern = (pattern: string) =>
+  Result.try({
+    try: () => compileGlob(pattern),
+    catch: (cause) => new PatternInvalid({ pattern, reason: String(cause) }),
+  })
+```
+
+`compileGlob` stands for the library's function. In a decision-core
+application these functions sit in Format, the lookups' implementations
+in Runtime, and Program reads the facts before it calls Domain or
+Features (decision-core-architecture, "Facts in, decisions out").
+
 ## Enforce the rules with tests
 
 A rule written only in prose decays. Within months the forbidden pattern
