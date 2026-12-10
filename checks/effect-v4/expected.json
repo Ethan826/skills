@@ -1,5 +1,5 @@
 {
-  "effect-v4": 11,
+  "effect-v4": 12,
   "typescript": 4,
   "mustFailErrors": 21,
   "mustFailAt": ["17:TS2339", "18:TS2339", "19:TS2339", "20:TS2339", "21:TS2739", "21:TS2345", "23:TS2345", "30:TS2741",
