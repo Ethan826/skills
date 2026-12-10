@@ -59,7 +59,7 @@ expect() {
   fi
 }
 
-ok_re='^effect-v4 check: OK \(11 \+ 4 blocks, 21 must-fail errors, 11 runtime claims hold\)$'
+ok_re='^effect-v4 check: OK \(12 \+ 4 blocks, 21 must-fail errors, 11 runtime claims hold\)$'
 skill=skills/effect-v4/SKILL.md
 tsmd=skills/readable-functional-code/typescript.md
 
@@ -81,10 +81,10 @@ expect fail 'blocks/effect-v4-02\.ts\([0-9]+,[0-9]+\): error TS2339' \
   "v3 name in block 02" "$c/run.sh" --repo "$r" --deps "$scratch/deps"
 
 setup block-removed
-open=$(ts_fence "$r/$skill" 11)
+open=$(ts_fence "$r/$skill" 12)
 close=$(awk -v s="$open" 'NR > s && /^```$/ { print NR; exit }' "$r/$skill")
 sed -i.bak "${open},${close}d" "$r/$skill"
-expect fail 'expected 11 effect-v4 blocks, found 10' \
+expect fail 'expected 12 effect-v4 blocks, found 11' \
   "last effect-v4 block removed" "$c/run.sh" --repo "$r" --deps "$scratch/deps"
 
 setup ts-md-block-removed
@@ -112,8 +112,8 @@ expect fail 'unterminated fence' \
   "unterminated fence" "$c/run.sh" --repo "$r" --deps "$scratch/deps"
 
 setup orphan-prelude
-cp "$c/preludes/effect-v4-11.ts" "$c/preludes/effect-v4-12.ts"
-expect fail 'orphan prelude: preludes/effect-v4-12\.ts' \
+cp "$c/preludes/effect-v4-12.ts" "$c/preludes/effect-v4-13.ts"
+expect fail 'orphan prelude: preludes/effect-v4-13\.ts' \
   "orphan prelude" "$c/run.sh" --repo "$r" --deps "$scratch/deps"
 
 setup mustfail-fixed
