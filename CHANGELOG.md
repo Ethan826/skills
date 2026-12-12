@@ -6,6 +6,19 @@ pull requests lands on main. Entries are grouped by skill. Under
 skill act differently. Under "Other changes" are changes to wording,
 records or checks only.
 
+## Unreleased
+
+### effect-v4 and readable-functional-code
+
+Behavior changes:
+
+- effect-v4 triggers only in a project whose effect dependency is
+  version 4, and says it is not for a project on effect 3. Before, its
+  "when an Effect API name comes from memory" trigger could load it in
+  an Effect 3 project and bring v4 names into v3 code.
+  readable-functional-code points to effect-v4 only for projects on
+  effect 4.
+
 ## v2026.12.11
 
 Released directly from main, with no pull request. It follows an audit
