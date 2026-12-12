@@ -108,6 +108,7 @@ Original skills for how an agent works in any project.
 | [`dependency-intake`](skills/dependency-intake/SKILL.md) | Broad | Decide whether to take on a library, vendored file, agent skill or service, and how; review upgrades. |
 | [`decisions-as-issues`](skills/decisions-as-issues/SKILL.md) | Situational | Keep decisions, findings and handoff state in records a reader with no memory of the conversation can trust. |
 | [`skill-update`](skills/skill-update/SKILL.md) | Niche | Act on approved items from this repository's skill-drift issue (port upstream changes into forks, bump checked tool versions, upgrade installed skills) and register every new skill in `anchors.json`. Needs this repository's anchor setup. |
+| [`tl-coordinator`](skills/tl-coordinator/SKILL.md) | Niche | Run the tarlatan agent supervisor for its owner from a written delegation, through task review, the review loop and triage, up to a close and landing that each need their own OK. Only for projects that use tarlatan. |
 
 ### Data and operations
 
