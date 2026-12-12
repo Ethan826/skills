@@ -6,6 +6,177 @@ pull requests lands on main. Entries are grouped by skill. Under
 skill act differently. Under "Other changes" are changes to wording,
 records or checks only.
 
+## v2026.12.11
+
+Released directly from main, with no pull request. It follows an audit
+that read all the skills together and listed every rule two skills
+stated differently; each change below settles one of those, with the
+owner's ruling where a side had to be chosen.
+
+### New skill: tl-coordinator
+
+- Runs the tarlatan agent supervisor for its owner from a written
+  delegation: task review and rulings, the implement, check, review and
+  correct loop, triage, drift, and a close and a landing that each need
+  their own OK. Niche: only for projects that use tarlatan. Its command
+  and refusal names were checked by hand against tarlatan at efbcd4f,
+  and by the coordinator that runs tarlatan today. It points first to
+  tarlatan's coordinator guide, `docs/coordinating.md`.
+
+### Plan executors (subagent-plan-execution, inline-plan-execution)
+
+Behavior changes:
+
+- Both stop for any push. Before, only a push to a shared branch
+  stopped them.
+- The implementer brief requires test-first, test step first, with no
+  "if the task says to".
+- Fix rounds and the final fix wave run the covering tests only. This is
+  stated as the one exception to the whole-suite rule, with where the
+  next whole-suite run happens.
+- A "Not ready" final review goes through the single fix pass like any
+  other; findings still open lead the final message.
+- After three failed fixes, inline-plan-execution stops trying: it
+  records the defect as unresolved in a ruling and continues
+  with the tasks that do not depend on it.
+- The `git status --short` snapshot is kept outside the repository, so
+  it survives the workspace that landing-a-branch later needs it from.
+  Its path goes in the ledger as `Snapshot: <path>`.
+- One escape-hatch grep, identical in both executors and in
+  requesting-review's reviewer template. The human who owns the work
+  decides on every hit; reviewers list hits and do not judge them. The
+  pattern now catches a non-null assertion under macOS and other POSIX
+  greps, which it did not before.
+- subagent-plan-execution passes the plan's Review Focus (and Provenance)
+  to its task and final reviewers, rules on every "Declined to judge"
+  line, and says what to do when requesting-review is not installed.
+
+Other changes:
+
+- Every ruling format includes its cost if wrong. The workspace is
+  deleted once fixes are committed, not "merged".
+
+### requesting-review
+
+Behavior changes:
+
+- Covers whole-branch reviews only: the final review of a plan execution
+  and any review requested outside one. Per-task reviews belong to
+  subagent-plan-execution's own template.
+- The reviewer template has optional slots for Review Focus, the spec
+  path and the ledger.
+
+### landing-a-branch
+
+Behavior changes:
+
+- Open findings from a "Not ready" final review are shown above the
+  menu.
+- Unresolved escape-hatch hits and deferred minor findings are recorded
+  in the issue, or in a local draft when posting is not authorized.
+- Updating a related issue is a remote write and needs authorization.
+- The plan file under Options 2 and 3 is deleted after the merge by the
+  owner or at the start of the next session.
+
+### verify-before-claiming and dispatching-agents
+
+Behavior changes:
+
+- An agent's recorded check run on the tree being accepted (command,
+  exit status, output) is the evidence and is not repeated. A bare
+  "success" is not a recorded run. Briefs ask for those three things.
+  The prose-lint rerun stays, as a deliberate exception.
+- A regression test is proved with a mutant in an isolated copy, as
+  test-first describes, and is not reported as red-green.
+- dispatching-agents reserves the most capable model for a review
+  before merge, and its cost statement includes tokens and
+  the threshold for waiting for a yes.
+
+Other changes:
+
+- dispatching-agents names the tell linter by its skill and says what to
+  do when humanized-prose-review is not installed.
+
+### root-cause-debugging, design-brainstorming, implementation-planning, decisions-as-issues, launch-readiness-audit
+
+Behavior changes:
+
+- Every instruction to post on or edit an issue says it is a remote
+  write: post if authorized, otherwise draft locally and ask once.
+- root-cause-debugging's stop after three failed fixes does not add a
+  stop inside a plan executor; each executor's own rule applies.
+- implementation-planning no longer marks one executor as recommended,
+  and sends tightly coupled plans to execution by hand or back to
+  design.
+- design-brainstorming names the most capable model for its builder
+  check.
+
+Other changes:
+
+- decisions-as-issues' "never delete the ledger" means the survey
+  ledger. launch-readiness-audit says its tiers are launch stages, which
+  differ from decisions-as-issues' ship-order tiers.
+
+### dependency-intake, skill-update and agent-baseline
+
+Behavior changes:
+
+- A skill can be installed project-local or for a user account. The
+  three skills now say which agents each reaches: other contributors'
+  agents and agents launched with project-only settings see only
+  project-local skills and the project's instruction file.
+- A heavily adapted fork stops tracking upstream automatically; upstream
+  changes are reviewed by hand and ported one at a time if followed.
+- agent-baseline has a section on putting the block in a project file or
+  a user file, and requires each bullet to stand on its own without the
+  skill it names.
+
+### effect-v4, readable-functional-code, decision-core-architecture, gate-integrity
+
+Behavior changes:
+
+- decision-core-architecture: Runtime and Program report facts and the
+  core decides; outside tokens are spelled in Format alone; errors are
+  placed by the layer that knows why they happened; a core import
+  allowlist and five review questions.
+- effect-v4: keep IO and third-party throws at the boundary, with a new
+  compiled block 12. An agent never adds an allowlist entry; the owner
+  does.
+- readable-functional-code: a lint rule that is wrong for a case is
+  raised so the owner changes it.
+- gate-integrity: decide by a gate's exit status, never a line of its
+  output.
+
+Other changes:
+
+- effect-v4 says its named-number rule (0 and 1) is stricter than
+  readable-functional-code's (0, 1 and 2), and fixes a section name it
+  cites.
+
+### append-only-data-model, schema-migrations, public-api-argument-shape
+
+Behavior changes:
+
+- append-only-data-model: the owner adds allowlist entries, and the
+  directories outside the scan are listed as exemptions.
+- schema-migrations: a view is rebuilt in the same migration.
+- public-api-argument-shape: in a decision-core project, that skill's
+  facade rule governs absence at the facade.
+
+### humanized-prose-review
+
+Other changes:
+
+- The auditor briefs include the denial rule. The section on turning
+  observed tells into rules says it applies in the source repository.
+
+### Records
+
+- README: eight workflows, what gates.yml runs, both executors' file
+  dependency on requesting-review, the other settings three skills read,
+  and a row for tl-coordinator.
+- `anchors.json` registers tl-coordinator.
+
 ## v2026.12.07
 
 Pull requests 6 to 9.
