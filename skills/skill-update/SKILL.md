@@ -246,9 +246,11 @@ skills: read the upstream diff on the path from the item's `from` to `to`
 before anything is installed, since the text is instructions the agent
 will follow.
 
-The installed copy lives on the owner's machine, so the owner (or an
-agent with the owner's explicit go-ahead) updates it with the installer
-that put it there. Then record the new anchor:
+The installed copy here is a user-level install on the owner's machine
+(dependency-intake says when a project-local install is needed
+instead), so the owner (or an agent with the owner's explicit go-ahead)
+updates it with the installer that put it there. Then record the new
+anchor:
 
 - `folderHash`: the new `skillFolderHash` from `~/.agents/.skill-lock.json`.
 - An entry that also records `commit` (`installed/humanizer`,

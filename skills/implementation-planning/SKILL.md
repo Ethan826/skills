@@ -23,7 +23,7 @@ Where the spec and plan live is set per project. Read AGENTS.md or the project's
   - The design spec is the issue, and the design is posted as a comment on it. Name that comment as the spec; often it is the last one.
   - The plan is a working file at `.superpowers/plans/<issue>-<slug>.md`, kept out of git by `printf '*\n' > .superpowers/plans/.gitignore`.
   - Decisions that must outlive the branch go in the issue and stay out of the plan.
-  - The plan file is deleted with the workspace when the branch lands.
+  - landing-a-branch deletes the plan file when the branch lands. The file outlives the executor's workspace.
 
 Your human partner's stated preference for a plan location overrides both.
 

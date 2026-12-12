@@ -100,7 +100,11 @@ write that file yourself.
 - Fix Important issues before you go on.
 - Note Minor issues for later.
 - On "Not ready", fix and then request a fresh review of the whole
-  range. "Ready with fixes" needs only the listed fixes.
+  range. "Ready with fixes" needs only the listed fixes. Inside a plan
+  executor (subagent-plan-execution, inline-plan-execution) there is no
+  fresh review: the executor's one fix pass (its fix wave, in
+  subagent-plan-execution) takes the findings, and what stays open
+  reaches your human partner at landing.
 - Rule on each line under "Declined to judge". Each one is a behavior
   the reviewer set aside, and nothing should be dropped without a
   decision.
@@ -156,7 +160,8 @@ You: [Fix progress indicators]
 **Never:**
 - Skip review because "it's simple"
 - Ignore Critical issues
-- Proceed with unfixed Important issues
+- Proceed with unfixed Important issues (inside a plan executor, a
+  ledgered ruling is the exception)
 - Argue with valid technical feedback
 
 **If the reviewer is wrong:**

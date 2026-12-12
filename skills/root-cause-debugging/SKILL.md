@@ -218,6 +218,13 @@ Fix the root cause. Fixing only the symptom does not count:
      have learned.
    - Three or more: stop and question the architecture (step 5). Don't
      attempt a fourth fix without discussing it with your human partner.
+   - Inside a plan executor this adds no stop. In
+     inline-plan-execution, make no fourth attempt: record the defect
+     as unresolved in a ruling and carry on with the tasks that do not
+     depend on it. In subagent-plan-execution, the fix loop's rounds
+     and its breaker decide, and an implementer subagent that cannot
+     fix the defect reports BLOCKED, as its brief says. Either executor
+     stops only for its own stop conditions.
 
 5. If three or more fixes have failed, question the architecture
 
@@ -240,7 +247,8 @@ Fix the root cause. Fixing only the symptom does not count:
    belongs to your human partner alone.
 
    Write down what each attempt showed, then discuss it with your human
-   partner before trying anything more. Three failed fixes are not a
+   partner before trying anything more (outside a plan executor; see
+   step 4). Three failed fixes are not a
    failed hypothesis. They mean the architecture, or the question, is
    wrong.
 

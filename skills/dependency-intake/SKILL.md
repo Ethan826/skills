@@ -255,9 +255,18 @@ early test is not rescued by passing a later one.
    already installed? A duplicate adds tokens and conflicting advice
    and no new capability.
 
-**Pin and review.** Install project-local, record each skill's source
-and version in a lockfile, and commit the installed skill bodies as
-well. A skill is instructions your agent follows with full permissions,
+**Choose the scope by who has to follow the skill.** A skill installed
+for your user account loads only in your own sessions. Agents that other
+contributors run never see it, and neither do agents launched with
+project-only settings, as sandboxed and headless runs often are. Install
+project-local whatever those agents must follow. A user-level install
+suits skills you want in your own interactive sessions across projects;
+its lock is the installer's, on your machine, and you are the only
+reviewer of an update, so read the upstream diff before each one.
+
+**Pin and review.** For a project-local install, record each skill's
+source and version in a lockfile, and commit the installed skill bodies
+as well. A skill is instructions your agent follows with full permissions,
 so the reason to commit the bodies is review: every change to what the
 agent is told then arrives as a diff that someone reads before it lands.
 How much a lockfile alone protects you depends on the tool (some pin a
@@ -301,5 +310,6 @@ roster when a major dependency version changes.
       not stop at a passing type check.
 - [ ] Licenses are compatible, including those of copied documentation,
       examples and data.
-- [ ] Agent skills passed the selection tests, are pinned with their
+- [ ] Agent skills passed the selection tests and are installed at the
+      scope their readers need, project-local ones are pinned with their
       bodies committed, and their update diffs were read.

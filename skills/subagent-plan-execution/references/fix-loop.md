@@ -41,7 +41,11 @@ amended code, and returns its fix report as text. Append it to the same
 report file. Before dispatching the re-review, check that the fix report
 has the covering tests, the command run and the output. Name the covering
 test files in the fix message; a one-line fix doesn't need the whole
-suite.
+suite. This is a stated exception to the whole-suite rule in
+verify-before-claiming and test-first. It covers fix rounds and the
+final review's fix wave, and nothing else. The whole suite runs again
+before the next task's implementer commits, and landing-a-branch runs
+the full check before anything lands.
 
 **The re-review is scoped.** Run
 `bash scripts/review-package PLAN_FILE FIX_BASE HEAD` by its absolute
@@ -65,15 +69,15 @@ dispatching. Adjudicate each open finding yourself, since you hold the
 plan and the cross-task context the reviewer lacks:
 
 - **The reviewer is wrong, or the point is contestable:** park it as
-  `Task <N>: parked — <finding> — Ruling: <why the code stands>`. The final
-  review sees both sides.
+  `Task <N>: parked — <finding> — Ruling: <why the code stands> — <what it costs if wrong>`.
+  The final review sees both sides.
 - **Real, but nothing downstream builds on it:** park it the same way,
   with a ruling that says it is real and deferred.
 - **Real and blocking** (a later task builds on it, or it reveals a
   plan defect): rule on the smallest change that unblocks the dependent
   work, ledger it as
-  `Task <N>: Ruling: <finding> — <what you decided and why>`, and carry it
-  into the next task's dispatch. Parking a structural failure quietly lets
+  `Task <N>: Ruling: <finding> — <what you decided and why> — <what it costs if wrong>`,
+  and carry it into the next task's dispatch. Parking a structural failure quietly lets
   every dependent task build on it. Stop only for a stop condition: the
   defect leaves every path forward a guess, it turns on a product decision
   the spec does not settle, or a project rule blocks the fix.

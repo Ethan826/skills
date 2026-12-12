@@ -55,7 +55,10 @@ findings as in the fix loop's breaker ([fix-loop.md](fix-loop.md)): park
 them with rulings, or rule on the blocking ones and ledger what you
 decided. Only the stop conditions at the top of SKILL.md stop you here.
 There is no second fix wave; residual blocking findings reach your
-human partner when landing-a-branch presents the options.
+human partner when landing-a-branch presents the options. A final
+review that says "Not ready" changes none of this: its findings get the
+same single wave. Open your final message with that result and with
+every finding from it that is still open.
 
 ## Finish
 
@@ -68,7 +71,7 @@ your human partner sees the decisions you took on their behalf, and they
 read it to rework whatever you got wrong. Put the escape-hatch list in
 the same message.
 
-When the final review is clean and its fixes are merged, delete this
+When the final review is clean and its fixes are committed, delete this
 plan's workspace (`rm -rf <workspace>`); the git history is the record
 now. Sibling directories belong to other plans, so leave them alone. If
 the plan is a working file under `.superpowers/plans/`, delete it when the

@@ -64,7 +64,7 @@ diagnostics (see "Claims Without a Check" below).
 | Linter clean | Linter output: 0 errors | Partial check, extrapolation |
 | Build succeeds | Build command: exit 0 (from a clean output directory if the claim is "clean") | Linter passing, logs look good; for "clean", an incremental build |
 | Bug fixed | Original symptom tested: passes | Code changed, assumed fixed |
-| Regression test works | Red-green cycle verified | Test passes once |
+| Regression test works | The test fails against a mutant: the defect put back in an isolated copy | Test passes once |
 | Agent completed | VCS diff shows the changes | Agent reports "success" |
 | Requirements met | Line-by-line checklist | Tests passing |
 | Ticket done | Acceptance criteria walked against evidence in an issue comment; issue state read back from the tracker | Tests passing; remembering you meant to close it |
@@ -84,13 +84,16 @@ Good: [Run test command] [See: 34/34 pass] "All tests pass"
 Bad: "Should pass now" / "Looks correct"
 ```
 
-**Regression tests (TDD Red-Green):**
+**Regression tests (proved with a mutant):**
 ```
-Good: Write → Run (pass) → Revert fix → Run (MUST FAIL) → Restore → Run (pass)
-Bad: "I've written a regression test" (without red-green verification)
+Good: Write → Run (pass) → Copy the tree → Revert fix in the copy → Run there (MUST FAIL) → Discard the copy → Run (pass)
+Bad: "I've written a regression test" (never run against the restored defect)
 ```
-For proving that a test can fail at all, and for spotting tests that pass
-vacuously, see test-first.
+The real working tree keeps the fix throughout, so nothing has to be
+restored. Report it as a test added afterward and name the mutant; call
+it red-green only when you watched the test fail before the fix existed.
+For the full procedure, and for spotting tests that pass vacuously, see
+test-first, "Tests Written After the Code".
 
 **Build:**
 ```
@@ -109,6 +112,9 @@ Bad: "Tests pass, phase complete"
 Good: Agent reports success → Check VCS diff → Verify changes → Report actual state
 Bad: Trust agent report
 ```
+An agent's recorded run on the tree you are accepting (the command, its
+exit status and its output) is the evidence: read it, and do not repeat
+it. A bare "success" is not a recorded run.
 
 **Pure moves (reorder, split a module, move declarations):**
 ```

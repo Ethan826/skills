@@ -50,8 +50,9 @@ Dispatch a subagent (any general-purpose agent your platform offers):
     ## Your Job
 
     Once the requirements are clear:
-    1. Implement exactly what the task specifies
-    2. Write tests (following TDD if the task says to)
+    1. Write each test before the code it tests, and watch it fail first
+       (test-first)
+    2. Implement exactly what the task specifies
     3. Verify the implementation works
     4. Commit your work (see Committing, below)
     5. Self-review (see below)
@@ -171,7 +172,7 @@ Dispatch a subagent (any general-purpose agent your platform offers):
 
     Testing:
     - Do the tests verify real behavior, not mock behavior?
-    - Did I follow TDD if it was required?
+    - Did I write each test first and watch it fail for the right reason?
     - Are the tests comprehensive?
     - Is the test output pristine (no stray warnings or noise)?
 
@@ -180,7 +181,8 @@ Dispatch a subagent (any general-purpose agent your platform offers):
     ## After Review Findings
 
     If the task review finds issues, you will be resumed with the
-    findings. Fix them, re-run the tests that cover the amended code, and
+    findings. Fix them, re-run the tests that cover the amended code (a
+    fix round is the one place the whole suite may wait), and
     return a fix report as your final message: what you changed, the
     covering tests you ran, the command, and the output. The controller
     appends it to the report file. Reviewers will not re-run tests for
@@ -204,7 +206,7 @@ Dispatch a subagent (any general-purpose agent your platform offers):
     Then the detail:
     - What you implemented (or what you attempted, if blocked)
     - What you tested, and the results
-    - **TDD Evidence** (if TDD was required for this task):
+    - **TDD Evidence** (for every change in behavior):
       - RED: command run, relevant failing output before implementation,
         and why the failure was expected
       - GREEN: command run and relevant passing output after

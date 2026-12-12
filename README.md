@@ -56,9 +56,10 @@ with `'*'`.
 Each folder's scripts are self-contained, but some skills hand off to
 others by name, and a missing one leaves that step without its detail.
 The workflow skills are meant to be installed together. One dependency
-is on a file: `inline-plan-execution` sends its final review out with
-`requesting-review`'s `code-reviewer.md`, so install `requesting-review`
-with it. It also loads `test-first`, `verify-before-claiming`,
+is on a file: `inline-plan-execution` and `subagent-plan-execution` each
+send their final review out with `requesting-review`'s
+`code-reviewer.md`, so install `requesting-review` with either.
+`inline-plan-execution` also loads `test-first`, `verify-before-claiming`,
 `root-cause-debugging`, `isolated-workspaces` and `landing-a-branch` by
 name. It does not need `subagent-plan-execution`.
 
@@ -160,7 +161,11 @@ table and closed vocabularies.
 ## Settings the skills read from your project
 
 The skills look in `AGENTS.md`, or the project's equivalent instruction
-file, for three things.
+file, for three settings described here. Three skills read others, each
+described in the skill: `isolated-workspaces` reads a worktree preference
+and a worktree directory, `decisions-as-issues` reads a standing
+instruction to file follow-ups, and `public-api-argument-shape` reads the
+parameter count past which arguments become a record.
 
 **Where specs and plans live.** `design-brainstorming`,
 `implementation-planning` and the two plan executors read one line:
@@ -221,17 +226,23 @@ the tool versions a skill's claims were checked against, the commit or
 folder hash of a third-party skill installed unmodified, or `none` with a
 reason. Every skill must have an entry.
 
-Six GitHub Actions workflows run the gate and the checks:
+Eight GitHub Actions workflows run the gate and the checks:
 
 - `gates.yml` runs `scripts/anchors_gate.py`, the tests of the scripts
-  under `scripts/`, and the checker tests of `humanized-prose-review` and
-  `agent-baseline` on every push and pull request. The gate fails when a
-  skill has no entry, or when a `NOTICE.md`, a `THIRD_PARTY.md` row or a
-  skill's Versions table disagrees with `anchors.json`. It also runs
+  under `scripts/`, the checker tests of `humanized-prose-review` and
+  `agent-baseline`, and the helper tests of the two plan executors on
+  every push and pull request. It also requires the helper scripts the
+  two executors share to be identical copies. The anchors gate fails
+  when a skill has no entry, or when a `NOTICE.md`, a `THIRD_PARTY.md`
+  row or a skill's Versions table disagrees with `anchors.json`. It also
+  runs
   `scripts/spelling_gate.py`, which fails on any British spelling in a
   tracked text file, identifiers included. The word list is the one the
   `british-spelling` rule of `humanized-prose-review` uses, so a prose
   review in any project flags the same words.
+- `prose.yml` runs `scripts/prose_gate.py` on every push and pull
+  request. It lints the repository's own prose with the tell linter from
+  `humanized-prose-review`.
 - `check-effect-v4.yml` and `check-purescript-gotchas.yml` run the check
   harnesses under `checks/` when their skill, their check or
   `anchors.json` changes. `checks/effect-v4` compiles the TypeScript examples in `effect-v4` and

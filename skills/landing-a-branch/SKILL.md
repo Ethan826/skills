@@ -58,7 +58,7 @@ Do this before presenting the menu, so your human partner chooses with the recor
 2. **Read the issue state back from the tracker.** Check that the comment posted and that the state, the labels and the links are what you expect. Don't trust that a write landed until you have read it back.
 3. **Sweep every record the change made stale.** Look at the backlog, the product docs, AGENTS.md or the project's equivalent instruction file, the READMEs, and related issues. Update each one, or say why it needs no change.
 4. **Record out-of-scope follow-ups.** When you find work that belongs outside this branch, file the issue and link it if filing is authorized. If it is not, write a prepared issue draft or a backlog row locally, and list the drafts in one request for the OK. decisions-as-issues, "Record follow-ups instead of offering to", has the full rule. An offer with nothing written down hands your human partner a chore.
-5. **Collect the rulings list.** If a plan executor recorded rulings it made along the way, gather them for your human partner, and copy any that must outlive the branch into the issue.
+5. **Collect the rulings list.** If a plan executor recorded rulings it made along the way, gather them for your human partner, and copy any that must outlive the branch into the issue. If the final review said "Not ready" and any finding from it is still open, say so above the menu in Step 5 and list those findings there.
 6. **Retire the plan file.** If the plan lived in `.superpowers/plans/` (the working-file location used when the project keeps plans in issues), it is deleted when the branch lands: at the end of Option 1, or when the pull request merges. Options 2 and 3 keep it until then.
 
 ## Step 5: Present the Options
@@ -88,7 +88,7 @@ Which option?
 
 Fill in what the push triggers from the project's CI configuration (`.github/workflows/` or its equivalent): which checks run on a branch push, which on a pull request, and whether anything deploys. If the configuration doesn't say, write "CI unknown". See "Pushing" below.
 
-Present the menu as written, keeping it short and taking every option from the list above. Discarding the work happens only when your human partner asks for it explicitly (see "If your human partner asks to discard the work" below). Wait for their answer, because the integration decision is theirs.
+Present the menu as written, keeping it short and taking every option from the list above. Open findings from a "Not ready" final review go above it (Step 4, item 5). Discarding the work happens only when your human partner asks for it explicitly (see "If your human partner asks to discard the work" below). Wait for their answer, because the integration decision is theirs.
 
 ## Step 6: Carry Out the Choice
 

@@ -39,7 +39,7 @@ These stop you, and only these. For each, stop and ask:
 - an irreversible or destructive operation;
 - a security-sensitive action;
 - a side effect outside this worktree that norms say you ask about first
-  (a merge, a push to a shared branch, a publish);
+  (a merge, a push, a publish);
 - a plan so broken that every path forward is a guess;
 - a product decision the spec does not settle: a choice a user of the
   software would recognize and could disagree with, such as a threshold,

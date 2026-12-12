@@ -167,7 +167,9 @@ Check every brief against this list before sending it:
 9. **Evidence sized to risk.** Say how much proof you want back: the
    targeted tests for a local fix, and exhaustive or corpus-wide
    comparisons only for changes to core behavior, stored state or saved
-   formats.
+   formats. Ask for each check's command, exit status and output on the
+   final tree, so that the report holds a recorded run and you do not
+   have to repeat it.
 10. **Rulings.** Ask the agent to end its report with its **rulings**:
     every decision it made where the brief was silent, one line each.
     Each line says what it decided, why, and what it costs if it is
@@ -267,11 +269,16 @@ agent directly.
 
 Treat a report as a claim until you have checked it. Before you integrate:
 
-- Read the diff against BASE and re-run the checks yourself. Agents
-  make systematic errors, and a report can say "all green" about tests
-  that were never run.
+- Read the diff against BASE, and confirm that the checks have one
+  recorded run on the tree you are accepting: the command, its exit
+  status and its output. When the report shows that run, read it and do
+  not repeat it. When it shows only a claim, run the checks yourself,
+  once: a report can say "all green" about tests that were never run.
+  A workflow that names where the next run happens, as
+  subagent-plan-execution does, replaces this step.
 - Check for conflicts: did two agents edit the same code?
-- Run the full suite to confirm that the fixes work together.
+- When you combine more than one agent's changes, run the full suite
+  once on the combined tree.
 - Check what removing something costs. When an agent deleted code, a
   test or a check, find out what that removal loses before you accept it.
 - Check for callers before building "the proper version". When an

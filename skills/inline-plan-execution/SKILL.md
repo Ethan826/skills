@@ -54,7 +54,7 @@ partner.
 - An irreversible or destructive operation.
 - A security-sensitive action.
 - A side effect outside this worktree that norms say you ask about first,
-  such as a merge, a push to a shared branch or a publish.
+  such as a merge, a push or a publish.
 - A plan so broken that every path forward is a guess.
 - A product decision the spec does not settle: a choice a user of the
   software would recognize and could disagree with, such as a threshold,
@@ -282,11 +282,18 @@ read its output and compare. There are three outcomes.
 
 - It matches. Go to the next step.
 - The code is wrong. Use root-cause-debugging. Find the cause; never
-  patch the symptom so that the output matches.
+  patch the symptom so that the output matches. After three fixes have
+  failed, make no fourth. Ledger a ruling that says the defect is
+  unresolved and which tasks depend on it, and continue with the tasks
+  that do not. That task gets no completion line; the ruling stands in
+  its place, and a resumed session reads the ruling and retries neither
+  the task nor the tasks that depend on it. If later tasks build on it
+  and every path forward is a guess, that is the fourth stop above.
 - The plan is wrong. A step contradicts the spec, an interface from
   an earlier task does not match what this task consumes, or a command
   cannot work. Rule on the smallest change that satisfies the spec,
-  ledger it as `Task <N>: Ruling: <finding> — <what you decided and why>`,
+  ledger it as
+  `Task <N>: Ruling: <finding> — <what you decided and why> — <what it costs if wrong>`,
   and continue. Later tasks that touch the same interface read the
   ruling in the ledger instead of relying on your memory.
 
@@ -311,7 +318,8 @@ right does not count.
 - Every departure from the brief has a `Ruling:` line in the ledger.
 
 **REQUIRED SUB-SKILL:** verify-before-claiming governs the claim. If any
-item is missing, the task is not complete: finish it.
+item is missing, the task is not complete: finish it, unless a ruling
+records its defect as unresolved after three failed fixes.
 
 ### 4. Complete the task
 
@@ -416,6 +424,11 @@ A finding you decide not to fix is a ruling,
 `Final: Ruling: <finding> — <why the code stands> — <cost if wrong>`,
 and it reaches your human partner in the rulings list. There is no second
 fix pass.
+
+A "Not ready" verdict changes none of this. Its findings get the same
+single pass. Open your final message with the verdict and with every
+finding from it that is still open, so your human partner reads that
+before anything else.
 
 ## Finish
 
