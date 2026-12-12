@@ -20,7 +20,7 @@ Related skills: test-first proves individual tests with mutants and
 catches vacuous ones; verify-before-claiming governs what a green run
 lets you say; adversarial-procedure-review covers oracle grammars and
 classifier injection; agent-baseline forbids agents to widen a gate;
-landing-a-branch covers hooks that guard billed pushes.
+landing-a-branch covers deferring pushes when CI or deploys are billed.
 
 Reference files, read when the section that links them applies:
 
@@ -234,8 +234,7 @@ drops sharply, treat that as a failure to investigate; it is not progress.
   exists. Without CI, it is the documented local check command, and
   "this belongs in CI" does not excuse a gate from it.
 - Hooks are never the only place a gate runs. A hook is a
-  convenience and can be skipped. Hooks that guard billed pushes serve a
-  different purpose; see landing-a-branch and agent-baseline.
+  convenience and can be skipped.
 - The routine check always runs in full. Price a check before making
   it routine. An expensive check may be separate only if it states its
   triggers and the evidence it must produce when triggered: for example,

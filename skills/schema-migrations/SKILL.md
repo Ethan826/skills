@@ -187,8 +187,7 @@ states the same). A column added to the table but
 never surfaced in the view is a silent no-op as far as the application
 can tell.
 
-Drop the view and create it again, in the same migration or the next
-one:
+Drop the view and create it again, in the same migration:
 
 ```sql
 DROP VIEW order_summaries;

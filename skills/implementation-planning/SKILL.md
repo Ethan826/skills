@@ -68,7 +68,7 @@ Keep the heading exactly `## Global Constraints`, and write "None" under it when
 ```markdown
 # [Feature Name] Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use subagent-plan-execution (recommended) or inline-plan-execution to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use subagent-plan-execution or inline-plan-execution to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** [One sentence describing what this builds]
 
@@ -128,7 +128,7 @@ For each line marked *adapted* or *invented*, name the approval from your human 
 
 ### Filling in the Verified Premise
 
-A ticket states a mechanism, and the mechanism can be wrong. Before planning a fix, observe it as root-cause-debugging describes, and write what you saw. Tasks argue from the verified premise. If the observation contradicts the ticket, record the correction on the issue as well.
+A ticket states a mechanism, and the mechanism can be wrong. Before planning a fix, observe it as root-cause-debugging describes, and write what you saw. Tasks argue from the verified premise. If the observation contradicts the ticket, record the correction on the issue as well. Posting it is a remote write: post it if authorized, otherwise draft it locally and ask once (decisions-as-issues, "Record follow-ups instead of offering to").
 
 ## Task Structure
 
@@ -241,6 +241,8 @@ to read. If they have already explicitly supplied an execution method, ask
 them to review the plan and confirm it captures what they want; wait for that
 review before implementation, then use the preserved method. Otherwise, ask
 them to review the plan and choose an execution method before implementation.
+
+Both executors require mostly independent tasks. When the tasks are tightly coupled, neither fits: say so, and recommend executing by hand or returning to design-brainstorming instead of offering the two options below.
 
 Give a rough cost for each option: time, agent dispatches and tokens. Work it out from the plan; it doesn't need to be precise, only close enough for your human partner to choose.
 

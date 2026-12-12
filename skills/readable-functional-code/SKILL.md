@@ -57,8 +57,9 @@ modules, each marked to pass or to fail with a given message, because a
 checker can be wrong like any other code.
 
 A new rule lands together with the refactor that satisfies it, with no
-allowlist. When a rule is wrong for some case, change the lint; never
-switch it off at the line. gate-integrity covers that discipline.
+allowlist. When a rule is wrong for some case, raise it so the owner
+changes the lint; never switch it off at the line. gate-integrity covers
+that discipline.
 
 ## 1. `where` over `let … in`
 

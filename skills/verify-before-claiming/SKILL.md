@@ -247,7 +247,9 @@ report work done:
 - Read the issue state back from the tracker (on GitHub, `gh issue view
   N --json state`) instead of trusting that you closed it.
 - Update every record the change made stale: backlog rows, product docs,
-  AGENTS.md, READMEs, related issues. If a follow-up is out of scope,
+  AGENTS.md, READMEs, related issues (a remote write: update them if
+  authorized, otherwise draft the update and ask once). If a follow-up
+  is out of scope,
   record it: file it if filing is authorized, or write a local draft
   and ask once (decisions-as-issues, "Record follow-ups instead of
   offering to"). Ending with an offer and nothing written down leaves

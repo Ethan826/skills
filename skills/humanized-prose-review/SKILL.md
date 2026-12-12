@@ -163,9 +163,10 @@ URLs that belong to the source or its syntax.
 
 ## Converting observed tells into rules
 
-Recording a tell is a prose edit to the register. Turning tells into
-linter rules happens in batches, so the linter and its tests change
-only a few times a year.
+This section applies when you maintain this skill in its source
+repository. Recording a tell is a prose edit to the register. Turning
+tells into linter rules happens in batches, so the linter and its tests
+change only a few times a year.
 
 1.  Start a batch when five entries are open and marked mechanizable
     (yes or partly), or at the monthly skill-drift review (see
@@ -184,18 +185,18 @@ only a few times a year.
     matches are often legitimate. If no rule separates the tell from
     ordinary uses, mark the entry `judgment-only`; reviewers still ask
     its checklist question.
-4.  Run the suite and `python3 scripts/prose_gate.py`. When a new rule
-    flags prose in this repository, fix the prose; do not weaken the
-    rule. Then set each entry's status to `converted to` and its rule
-    ids.
+4.  Run the suite, and `python3 scripts/prose_gate.py` from the
+    repository root. When a new rule flags prose in this repository,
+    fix the prose; do not weaken the rule. Then set each entry's status
+    to `converted to` and its rule ids.
 
 A project that vendors the linter picks up converted rules when it
-copies the files again. Foreman, for example, keeps a copy at
-`tools/prose/` and names the source commit in the README there. Copy
+copies the files again. Such a project might keep a copy at
+`tools/prose/` and name the source commit in the README there. Copy
 `tell_lint.py` and `tell_rules.json` together from one commit of this
 repository, since a rule may use a key that an older `tell_lint.py`
 ignores, and update the recorded commit. Then run the project's prose
-check (`bun run prose` in foreman) and fix the prose the new rules
+check (`bun run prose`, for example) and fix the prose the new rules
 flag. The register stays here: reviewers in those projects read it from
 the installed skill.
 

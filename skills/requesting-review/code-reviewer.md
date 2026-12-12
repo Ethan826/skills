@@ -24,6 +24,23 @@ Dispatch a subagent (any general-purpose agent your platform offers):
 
     [PLAN_OR_REQUIREMENTS]
 
+    **Spec:** [SPEC_PATH]
+
+    ## Review Focus
+
+    [REVIEW_FOCUS]
+
+    Check each input class and failure mode listed here one by one; the
+    plan's tests do not exercise them.
+
+    ## Ledger
+
+    [LEDGER_POINTER]
+
+    These lines record the calls the executor made on its own: rulings,
+    parked findings and deferred minors. Weigh each one, and say which
+    must be fixed before merge.
+
     ## Git Range to Review
 
     **Base:** [BASE_SHA]
@@ -113,27 +130,32 @@ Dispatch a subagent (any general-purpose agent your platform offers):
 
     ## Escape Hatches
 
-    Search the added lines for ways a check could have been switched off
-    to get green. Start from this pattern and add the project's own
-    directive syntax if it has one:
+    Search the branch for ways a check could have been switched off to
+    get green. Here MERGE_BASE is [BASE_SHA] and HEAD is [HEAD_SHA].
 
     ```bash
-    grep -nE '^\+' [DIFF_FILE] | grep -E \
-      'eslint-disable|noqa|nolint|NOLINT|rubocop:disable|prettier-ignore|istanbul ignore|@ts-(ignore|expect-error|nocheck)|type: *ignore|pyright: *ignore|@Suppress|SuppressWarnings|#\[allow\(|\bas any\b|as unknown as|[A-Za-z0-9_)\]]!(\.|;|,|\))|\.(skip|only)\(|\b(xit|xdescribe|fit|fdescribe)\(|@(Ignore|Disabled)|mark\.skip|t\.Skip'
+    git diff -U0 MERGE_BASE HEAD | grep -nE '^\+.*(lint-disable|noqa|nolint|NOLINT|rubocop:disable|prettier-ignore|istanbul ignore|@ts-(ignore|expect-error|nocheck)|type: *ignore|pyright: *ignore|@Suppress|SuppressWarnings|#\[allow|\bas any\b|\bas unknown\b|[]A-Za-z0-9_)]!(\.|;|,|\))|\.(skip|only)\(|\b(xit|xdescribe|fit|fdescribe)\(|@(Ignore|Disabled)|mark\.skip|t\.Skip)'
+    git diff --name-status MERGE_BASE HEAD
     ```
 
-    Then read the "Files changed" section and the diff headers for edits
-    to lint configs, type-checker configs, CI or check scripts, and tests
-    that existed before [BASE_SHA]. A test file with no `new file mode`
-    header already existed.
+    From the first command, take every added line with a directive
+    comment, a type-checker suppression, a cast or non-null assertion,
+    or a skipped or focused test. From the second, take every changed
+    lint or type-checker config, CI file, check script or allowlist, and
+    every existing test that was modified (`M`) rather than added (`A`).
+    Extend the pattern for the project's languages. List every hit with
+    its file and line (the diff's `+++` and `@@` headers give both),
+    including the ones that look justified, or say there are none. The human who owns the work decides on every hit; a
+    reviewer lists hits and does not rule them justified.
 
-    List every hit under "Escape hatches" in your report, with file:line
-    and the line itself, in these groups: directive comments, type-checker
-    suppressions, casts and non-null assertions, skipped or focused tests,
-    and edits to lint configs, check scripts or existing tests. List a hit
-    even when you think it is justified. The human who owns this work
-    reads the list before merge and makes that call. A hit whose reason the diff
-    does not make clear is also an issue, graded by what it could hide.
+    Put the hits under "Escape hatches" in your report, with the line
+    itself, in these groups: directive comments, type-checker
+    suppressions, casts and non-null assertions, skipped or focused
+    tests, and edits to lint configs, CI files, check scripts, allowlists
+    or existing tests. A hit whose reason the diff does not make clear is
+    also listed as an issue, graded by what it could hide. The grade does
+    not settle it: the human who owns the work still decides on it, and
+    no fix pass removes it without that decision.
 
     ## Declined to Judge
 
@@ -226,6 +248,9 @@ Dispatch a subagent (any general-purpose agent your platform offers):
 - `[BASE_SHA]`: the starting commit (the recorded base or the merge base, never `HEAD~1`)
 - `[HEAD_SHA]`: the ending commit
 - `[DIFF_FILE]`: the path of the one-file diff (subagent-plan-execution's `scripts/review-package` prints it)
+- `[SPEC_PATH]`: optional; the spec's path, or the issue comment that is the spec. Without one, drop the line.
+- `[REVIEW_FOCUS]`: optional; the plan's Review Focus section verbatim, if it has one. Without one, drop the section.
+- `[LEDGER_POINTER]`: optional; inside a plan executor, the ledger's path and which lines to read (`Ruling:`, parked and `minor (deferred)` lines). Outside one, drop the section.
 
 **Reviewer returns:** Strengths, Issues (Critical / Important / Minor),
 Declined to judge, Escape hatches, Recommendations, Assessment

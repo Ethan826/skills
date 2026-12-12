@@ -131,7 +131,12 @@ digraph process {
 Use isolated-workspaces to create an isolated workspace or to verify the
 one you are in. Never
 start implementation on a main or master branch without your human
-partner's explicit consent. Record `git status --short` now. That
+partner's explicit consent. Record `git status --short` now, in a
+scratch file outside the repository as isolated-workspaces says, and not
+in the plan's workspace: the workspace is deleted before
+landing-a-branch, which compares against the same snapshot. Once the
+workspace exists, write the snapshot's absolute path to the ledger as
+`Snapshot: <path>`, and repeat it in your final message. That
 snapshot is what each commit is compared against, so that your human
 partner's own untracked files are left alone.
 
@@ -294,7 +299,8 @@ first dispatch.
   3. a pointer to AGENTS.md or the project's equivalent instruction file;
   4. decisions already made, stated as decided: interfaces and choices
      from earlier tasks that the brief cannot know, and your rulings on
-     any ambiguity you noticed in the brief;
+     any ambiguity you noticed in the brief, followed by the plan's
+     Review Focus and Provenance sections verbatim when it has them;
   5. the report contract: the implementer returns its full report in its
      final message.
 
@@ -367,7 +373,9 @@ self-review is no substitute.
   task. Never dispatch a
   task reviewer without a diff file.
 - Reviewer inputs: three paths (the brief, the report file you wrote,
-  and the review package) plus the global constraints that bind the task.
+  and the review package) plus the global constraints that bind the task,
+  and the plan's Review Focus section verbatim, with its Provenance
+  section if it has one (the template's `[REVIEW_FOCUS]`).
 - The global-constraints block is the reviewer's attention lens. Copy the
   binding requirements verbatim from the plan's Global Constraints section
   or the spec: exact values, exact formats, and stated relationships

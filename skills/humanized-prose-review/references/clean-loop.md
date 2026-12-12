@@ -140,6 +140,11 @@ Give the auditor this, and the file path:
 > if Humanizer marks it weak alone or it is a matter of taste. Copy each
 > `span` exactly from the text, on one line.
 >
+> If a tool call is denied, stop and report the exact denial text. Never
+> achieve the same effect another way. A harness message that only tells you
+> to reshape a command (for example, split a compound command into separate
+> ones) is not a denial: follow it.
+>
 > Reply with only this JSON:
 > `{"text_sha256": "SHA", "auditor": "AUDITOR_ID", "kind": "general", "findings": [{"span": "...", "pattern": "§1", "tier": "strong", "why": "..."}]}`
 
@@ -187,6 +192,11 @@ every tell it names has a catalog entry.
 > Use the family's `id` as the `pattern`. Mark a finding `strong` if a
 > careful editor would change it on one sighting, and `weak` otherwise. Copy
 > each `span` exactly from the text, on one line.
+>
+> If a tool call is denied, stop and report the exact denial text. Never
+> achieve the same effect another way. A harness message that only tells you
+> to reshape a command (for example, split a compound command into separate
+> ones) is not a denial: follow it.
 >
 > Reply with only this JSON:
 > `{"text_sha256": "SHA", "auditor": "AUDITOR_ID", "kind": "targeted", "findings": [{"span": "...", "pattern": "R25", "tier": "weak", "why": "..."}]}`

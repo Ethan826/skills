@@ -94,8 +94,11 @@ normal suite:
   words in a comment, and formatting defeats it, as when a call chain is
   split across lines.
 - Scan every non-test source file. Migrations and tests sit outside
-  the scan by construction.
-- Pin each exception to an exact count per file, with its reason. A
+  the scan by construction. They are exemptions all the same: list them
+  in the gate's inventory of exemption channels, as gate-integrity
+  describes.
+- Pin each exception to an exact count per file, with its reason. The
+  owner adds each entry; an agent that needs one stops and reports. A
   third delete in a file allowed two fails like a first delete anywhere
   else. A shared test helper may delete only if the gate also asserts
   that no application module imports it.

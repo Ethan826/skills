@@ -27,6 +27,10 @@ Dispatch a subagent (any general-purpose agent your platform offers):
     Global constraints from the spec or design that bind this task:
     [GLOBAL_CONSTRAINTS]
 
+    The plan's Review Focus (input classes and failure modes its tests do
+    not exercise; check each one this task touches) and Provenance:
+    [REVIEW_FOCUS]
+
     Where the brief and the constraints are silent, what a user of the
     software would reasonably expect counts as a requirement. A change
     that meets the letter of the brief but would surprise that user is a
@@ -223,6 +227,9 @@ Dispatch a subagent (any general-purpose agent your platform offers):
   the plan's Global Constraints section or the spec: exact values,
   formats, and stated relationships between components (not process
   rules, which this template already carries)
+- `[REVIEW_FOCUS]`: optional; the plan's Review Focus section verbatim,
+  followed by its Provenance section verbatim if it has one. Without
+  either, drop the paragraph.
 - `[REPORT_FILE]`: required; the file the controller wrote the
   implementer's returned report to (`…/task-N-report.md`)
 - `[BASE_SHA]`: the commit before this task

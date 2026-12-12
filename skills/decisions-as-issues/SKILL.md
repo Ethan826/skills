@@ -141,7 +141,8 @@ follow-ups instead of offering to" below: post it if authorized,
 otherwise draft it locally and ask): what the ticket claimed, what you observed
 and how (the request you captured, the query you ran, the test that
 failed against the old code), and what the real defect is, if there is
-one. Then correct the issue body or title and the backlog row so that
+one. Then correct the issue body or title (a remote write, under the
+same rule) and the backlog row so that
 neither repeats the false premise. Don't close it or implement around
 it without saying so. The correction is the more useful half of the
 work, because the next reader who meets the same symptom will otherwise
@@ -190,23 +191,30 @@ An agent cannot see how much budget it has left, and a session can end
 mid-turn. Treat every commit, or every finished unit of work, as a
 checkpoint. Before starting the next unit, bring the trackers up to
 date: the backlog row, the in-progress issue's current state, and any
-instruction-file change the work implied. If the session dies there,
+instruction-file change the work implied. Updating the issue is a remote
+write: do it if authorized, otherwise keep the update in a local draft
+and ask once. If the session dies there,
 nothing is lost.
 
 - Update guidance files early in a session, while there is budget instead
   of in a final pass that may never run.
 - Don't bring uncommitted work across the start of a new issue. Commit
   or stash it first.
-- When handing off mid-issue, write in the issue what is done, what
-  remains, which decisions were made and which questions are open. A
+- When handing off mid-issue, write in the issue (or, if posting is
+  not authorized, in a local draft named in your handoff) what is done,
+  what remains, which decisions were made and which questions are open. A
   handoff kept in agent memory or in a report to the controller does not
   reach the next agent.
 
 ## Sweep every record after a merge
 
 When work merges, or when your human partner asks whether the issues
-are up to date, bring every record into step in one pass, without asking
-first. Offering to do part of it hands the rest back.
+are up to date, bring every record into step in one pass. Update local
+records (files in the repository) without asking first. Updating a
+remote record, such as an issue, is a remote write: do it if
+authorized, otherwise draft the update locally and ask once, as in
+"Record follow-ups instead of offering to". Offering to do part of it
+hands the rest back.
 
 Search for every mention of what changed:
 
@@ -260,6 +268,9 @@ issue with one row per finding, and follow three rules:
    doing makes it a proposal to drop. It is not yet a drop.
 3. **Never delete the ledger.** Not even when its first batch has
    shipped. Its value is the history of what was found and decided.
+   This rule covers the survey ledger. A plan executor's workspace
+   ledger is a different file, which its executor deletes when the
+   plan is done.
 
 Statuses that work well:
 

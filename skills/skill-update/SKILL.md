@@ -125,7 +125,8 @@ applied. Each upstream change is a decision.
 4. Log the decisions as one comment on the issue, a row per change:
    upstream commit, what it changed, the decision, the reason, and where
    it landed in the fork. Use `gh issue comment <number> --body-file
-   <file>`.
+   <file>`. Commenting is a remote write: post it if authorized,
+   otherwise leave the comment as a local draft and ask once.
 
 5. Move the anchor in three places together, in the same commit:
    - `anchors.json`: `commit` (all 40 characters, from

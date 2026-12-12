@@ -97,7 +97,9 @@ from the count limit in Rule 4.
 - An optional parameter is not positional. Put it in the record. Where
   absence means something ("no exclusion", "no deadline"), make the
   field an explicit `Option` or `Maybe` rather than `?` or a nullable, so
-  the caller writes `none` and the reader sees the choice.
+  the caller writes `none` and the reader sees the choice. In a project
+  built on decision-core-architecture, that skill's facade rule governs
+  absence at the facade.
 - No optional record of optional fields. `opts?: { flag?: boolean }`
   gives three ways to say the same thing. Make the record required and
   give its fields explicit defaults or explicit `Option`s.

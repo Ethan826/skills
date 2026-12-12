@@ -1,6 +1,6 @@
 ---
 name: requesting-review
-description: Dispatches a fresh reviewer subagent to check finished work against its plan or requirements before problems spread into later work. The reviewer gets the whole commit range as one diff file and a filled-in prompt template, never the session's history, and returns a three-way verdict with findings graded Critical, Important or Minor. Use this after each task in a multi-task plan, after any major feature, and always before merging or landing a branch. Also use it when stuck or before a large refactor. Do not skip it because a change looks small. Replaces superpowers' requesting-code-review.
+description: Dispatches a fresh reviewer subagent to check finished work against its plan or requirements before problems spread into later work. The reviewer gets the whole commit range as one diff file and a filled-in prompt template, never the session's history, and returns a three-way verdict with findings graded Critical, Important or Minor. Use this for the final whole-branch review of a plan execution, after any major feature, and always before merging or landing a branch. Also use it when stuck or before a large refactor. Do not skip it because a change looks small. Replaces superpowers' requesting-code-review.
 license: MIT
 ---
 
@@ -11,12 +11,16 @@ later work. Give the reviewer context you have written for the job, never
 your session's history, so it judges the work product and not your
 reasoning about it.
 
+This skill covers a review of a whole branch: the final review of a plan
+execution, and any review requested outside one. Per-task reviews inside
+subagent-plan-execution use that skill's own template.
+
 **Core principle:** Review early, review often.
 
 ## When to Request Review
 
 **Mandatory:**
-- After each task in subagent-plan-execution
+- At the end of a plan execution, for its final whole-branch review
 - After completing a major feature
 - Before merging to main
 
@@ -77,7 +81,9 @@ available.
 - `{BASE_SHA}`: the starting commit
 - `{HEAD_SHA}`: the ending commit
 
-The template also takes the model and the path of the diff file.
+The template also takes the model and the path of the diff file, and
+optionally the plan's Review Focus, the spec path and a pointer to a
+plan executor's ledger.
 
 Do not tell the reviewer what not to flag. If you expect a finding to be
 a false positive, let the reviewer raise it and settle it on the
@@ -118,17 +124,17 @@ Use receiving-review for how to weigh and answer the findings.
 ## Example
 
 ```
-[Just completed Task 2: Add verification function]
+[Just finished the index verification feature on its branch]
 
-You: Let me request code review before proceeding.
+You: Let me request a review of the whole branch before landing it.
 
-BASE_SHA=a7981ec   # recorded before Task 2 started
+BASE_SHA=a7981ec   # recorded when the branch started
 HEAD_SHA=$(git rev-parse HEAD)
 [Write review-a7981ec..3df7661.diff]
 
 [Dispatch code reviewer subagent, most capable model]
   DESCRIPTION: Added verifyIndex() and repairIndex() with 4 issue types
-  PLAN_OR_REQUIREMENTS: Task 2 from docs/plans/deployment-plan.md
+  PLAN_OR_REQUIREMENTS: docs/plans/deployment-plan.md
   BASE_SHA: a7981ec
   HEAD_SHA: 3df7661
   DIFF_FILE: review-a7981ec..3df7661.diff
@@ -143,7 +149,7 @@ HEAD_SHA=$(git rev-parse HEAD)
   Assessment: Ready with fixes
 
 You: [Fix progress indicators]
-[Continue to Task 3]
+[Use landing-a-branch]
 ```
 
 ## Common Rationalizations

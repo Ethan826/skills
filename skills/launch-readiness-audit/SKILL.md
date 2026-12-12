@@ -128,10 +128,15 @@ out loud which promise is not yet kept.
 
 **A row that names an issue puts that issue in the launch milestone.**
 The milestone, or whatever the tracker uses to group launch work, is the
-authority, and the audit document is its reading order. An issue that
+authority, and the audit document is its reading order. This
+launch milestone groups launch work; it is not a milestone in
+decisions-as-issues' sense of what has to exist before an item can be
+built. An issue that
 the audit depends on but that has no milestone is invisible to anyone
 working from the milestone. On every pass, check that each issue named in a row is in the milestone, and add
-any that are missing.
+any that are missing. Adding an issue to the milestone is a remote
+write: do it if authorized, otherwise draft the change locally and ask
+once (decisions-as-issues, "Record follow-ups instead of offering to").
 
 Note any ordering between blockers that costs something when it goes
 wrong: a test that destroys the account or data another test needs, or a
@@ -141,6 +146,9 @@ drill that spends real money. Write the order into both rows.
 
 Define tiers before auditing, so the verdict compares the system with a
 written standard. Each tier includes everything in the tier below. A
+tier here is a launch stage. decisions-as-issues uses "tier" for the
+order in which items ship, which is a different thing; when a project
+uses both, give the two kinds of label different names. A
 typical ladder:
 
 | Tier | Audience | Must be true, at minimum |
@@ -259,7 +267,9 @@ same holds for each answer to the questions above that describes a real
 risk. A gap recorded only in the audit document is lost the moment
 someone works from the tracker instead. Tell people to work the issues
 and to ignore the document's row numbers. See decisions-as-issues for how to write
-them.
+them. Filing them is a remote write: file them if authorized, otherwise
+write each one as a local draft and ask once (decisions-as-issues,
+"Record follow-ups instead of offering to").
 
 ## The output
 

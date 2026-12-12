@@ -2,7 +2,9 @@
 
 Once the written design exists, dispatch a fresh subagent with this
 prompt. Fill in the domain and where the design is: a file path, or the
-issue comment that is the spec.
+issue comment that is the spec. Name the model in the dispatch: the most
+capable one available, because this is design review (see
+dispatching-agents).
 
 ```
 You are a talented [DOMAIN, e.g. "software engineer", "event planner",

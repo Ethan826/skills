@@ -13,31 +13,50 @@ reads one file instead of re-deriving the branch diff. Dispatch it on the
 most capable model available (see
 [Model selection](../SKILL.md#model-selection)), using
 requesting-review's
-[code-reviewer.md](../../requesting-review/code-reviewer.md). Point it at the
-ledger's deferred-minor and parked lines so it can decide which must be
-fixed before merge. Write its returned report to `final-review.md`.
+[code-reviewer.md](../../requesting-review/code-reviewer.md). If
+requesting-review is missing, say so to your human partner before the
+final review, and do not improvise a reviewer brief. Fill in the
+template's optional slots: the plan's Review Focus section verbatim as
+`[REVIEW_FOCUS]`, the spec path as `[SPEC_PATH]`, and as
+`[LEDGER_POINTER]` the ledger's path with its `Ruling:`, deferred-minor
+and parked lines, so it can decide which must be fixed before merge. If
+the plan has a Provenance section, add it verbatim after the Review
+Focus in `[REVIEW_FOCUS]`, as the task reviews do. Write its returned
+report to `final-review.md`.
+
+Rule on each line of its "Declined to judge" list, and ledger each as
+`Final: Ruling: <behavior the reviewer set aside> — <what a reasonable person using this software gets, and why that stands or why it is now a finding> — <cost if wrong>`.
+A line that becomes a finding joins the fix wave.
 
 ### The escape-hatch grep
 
 **Run the escape-hatch grep** over the whole branch before the final
-review, and hand the hits to the final reviewer, which judges whether
-each one is justified. It lists the ways a check can be switched off
+review, and put every hit in your final message. The final reviewer
+runs the same block itself, from its template, and lists what it finds
+without judging it. It lists the ways a check can be switched off
 rather than satisfied: directive comments, type-checker suppressions,
 casts, skipped or focused tests, and edits to lint configs or check
-scripts. The patterns below are a starting point; add the equivalents
-for the project's languages and drop any that only produce noise there.
+scripts.
 
 ```bash
-# Added lines that switch a check off
-git diff -U0 MERGE_BASE HEAD | grep -nE '^\+.*(lint-disable|eslint-disable|noqa|nolint|type: *ignore|@ts-(ignore|expect-error|nocheck)|#\[allow|@Suppress|as any|as unknown|\.skip\(|\.only\(|\bxit\(|\bfit\(|fdescribe|@pytest\.mark\.skip|t\.Skip)'
-# Files that configure or run the checks
-git diff --name-only MERGE_BASE HEAD | grep -iE 'lint|eslint|ruff|flake8|pylint|tsconfig|pyproject|setup\.cfg|golangci|clippy|Makefile|(^|/)scripts/check'
+git diff -U0 MERGE_BASE HEAD | grep -nE '^\+.*(lint-disable|noqa|nolint|NOLINT|rubocop:disable|prettier-ignore|istanbul ignore|@ts-(ignore|expect-error|nocheck)|type: *ignore|pyright: *ignore|@Suppress|SuppressWarnings|#\[allow|\bas any\b|\bas unknown\b|[]A-Za-z0-9_)]!(\.|;|,|\))|\.(skip|only)\(|\b(xit|xdescribe|fit|fdescribe)\(|@(Ignore|Disabled)|mark\.skip|t\.Skip)'
+git diff --name-status MERGE_BASE HEAD
 ```
 
-List every hit for your human partner in your final message, with the
-reviewer's judgment beside it, including the ones it found justified. A
-hit the reviewer accepts is still a decision your human partner should
-see.
+From the first command, take every added line with a directive
+comment, a type-checker suppression, a cast or non-null assertion,
+or a skipped or focused test. From the second, take every changed
+lint or type-checker config, CI file, check script or allowlist, and
+every existing test that was modified (`M`) rather than added (`A`).
+Extend the pattern for the project's languages. List every hit with
+its file and line (the diff's `+++` and `@@` headers give both),
+including the ones that look justified, or say there are none. The human who owns the work decides on every hit; a
+reviewer lists hits and does not rule them justified. This block is a
+verbatim copy of the one in requesting-review's `code-reviewer.md`;
+change every copy together.
+
+List every hit for your human partner in your final message. Your
+human partner decides on each one.
 
 ### The fix wave
 
@@ -66,8 +85,9 @@ Before you delete anything, collect every ledger line containing
 `Ruling:` (pre-flight rulings, parked findings, breaker adjudications,
 all of them) into your final message under "Rulings I made", in the order
 you made them, each with what it costs if wrong. The list is exhaustive:
-if the ledger holds a ruling, the list holds it. It is the only place
-your human partner sees the decisions you took on their behalf, and they
+if the ledger holds a ruling, the list holds it. Until landing-a-branch
+records them, it is the only place your human partner sees the
+decisions you took on their behalf, and they
 read it to rework whatever you got wrong. Put the escape-hatch list in
 the same message.
 

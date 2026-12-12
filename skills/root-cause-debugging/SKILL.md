@@ -76,7 +76,10 @@ Before attempting any fix:
    - Observe the mechanism before fixing what it implies: spy on the
      actual request, run the actual query, assert the actual status.
    - When the premise turns out to be wrong, record the correction on
-     the issue. The correction is the more useful half.
+     the issue. The correction is the more useful half. Posting it is a
+     remote write: post it if authorized, otherwise draft it locally and
+     ask once (decisions-as-issues, "Record follow-ups instead of
+     offering to").
 
 4. Reproduce consistently
    - Can you trigger it reliably? What are the exact steps? Does it

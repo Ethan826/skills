@@ -72,9 +72,9 @@ separate ones) is not a denial: follow it.
 
 - You have a plan from implementation-planning, and your human
   partner chose inline execution at the handoff.
-- Your harness has no subagent tool (see the per-platform references in
-  superpowers' `using-superpowers`). Never fake a dispatch; run the plan
-  here.
+- Your harness has no subagent tool (see your harness's own
+  documentation on dispatching subagents). Never fake a dispatch; run
+  the plan here.
 - The tasks are mostly independent. This is the same precondition as
   subagent-plan-execution.
 
@@ -137,10 +137,14 @@ Work in an isolated workspace: use isolated-workspaces to create one or
 to verify the one you are in. Never start implementation on a main or
 master branch without your human partner's explicit consent.
 
-Take a snapshot of `git status --short` now and save it to the plan's
-workspace (below) as `status-at-start.txt`. At every commit you compare
-against it, so that your human partner's own untracked files are left
-alone.
+Take a snapshot of `git status --short` now and save it to a scratch
+file outside the repository, as isolated-workspaces says, and not in the
+plan's workspace (below): the workspace is deleted before
+landing-a-branch, which compares against the same snapshot. Once the
+workspace exists, write the snapshot's absolute path to the ledger as
+`Snapshot: <path>`, and repeat it in your final message. At every
+commit you compare against it, so that your human partner's own
+untracked files are left alone.
 
 Confirm that your human partner was given a rough cost at the handoff
 (time, agent dispatches and tokens), beside the execution choice. If
@@ -180,9 +184,11 @@ own context. So track progress in a ledger file as well as in any todo
 list your harness offers. Todos are a live view; the ledger is the
 record.
 
-The workspace and ledger are shared with subagent-plan-execution, in the
-same directory and the same format, so a plan can switch executors
-midway and the new one resumes from the same ledger.
+The workspace and ledger are shared with subagent-plan-execution: the
+same directory, the same first line, and completion lines that begin
+`Task <N>: complete` in both (what follows that prefix differs). So a
+plan can switch executors midway and the new one resumes from the same
+ledger.
 
 - Each plan owns a workspace. At skill start, run this skill's
   `scripts/sdd-workspace PLAN_FILE` by its absolute path, from the
@@ -301,7 +307,7 @@ Commit as the plan's commit steps say. A task may span several commits;
 BASE is what the review range is cut from, never `HEAD~1`.
 
 Stage files by explicit path. Never stage a directory. Before each
-commit, compare `git status --short` with `status-at-start.txt`, so the
+commit, compare `git status --short` with the setup snapshot, so the
 user's own untracked files are left alone.
 
 ### 3. The completion contract
@@ -373,18 +379,24 @@ Whoever reviews, run this yourself over the whole branch. It lists, for
 your human partner, every place where a check may have been switched off:
 
 ```bash
-git diff -U0 MERGE_BASE HEAD | grep -nE '^\+.*(eslint-disable|@ts-(ignore|expect-error|nocheck)|noqa|type: *ignore|nolint|NOLINT|@Suppress|#\[allow|\bas any\b|\bas unknown\b|\.(skip|only)\(|\b(xit|fit|xdescribe|fdescribe)\()'
+git diff -U0 MERGE_BASE HEAD | grep -nE '^\+.*(lint-disable|noqa|nolint|NOLINT|rubocop:disable|prettier-ignore|istanbul ignore|@ts-(ignore|expect-error|nocheck)|type: *ignore|pyright: *ignore|@Suppress|SuppressWarnings|#\[allow|\bas any\b|\bas unknown\b|[]A-Za-z0-9_)]!(\.|;|,|\))|\.(skip|only)\(|\b(xit|xdescribe|fit|fdescribe)\(|@(Ignore|Disabled)|mark\.skip|t\.Skip)'
 git diff --name-status MERGE_BASE HEAD
 ```
 
-From the first command, take every added line with a directive comment,
-a cast, or a skipped or focused test. From the second, take every changed
-lint or type-checker config, check script or allowlist, and every
-existing test that was modified (`M`) rather than added (`A`). Extend the
-pattern for the project's languages. Each hit goes under "Escape hatches"
-in your final message, with its file and line, including the ones you
-believe are justified. If there are none, say so. Your human partner
-decides; you do not.
+From the first command, take every added line with a directive
+comment, a type-checker suppression, a cast or non-null assertion,
+or a skipped or focused test. From the second, take every changed
+lint or type-checker config, CI file, check script or allowlist, and
+every existing test that was modified (`M`) rather than added (`A`).
+Extend the pattern for the project's languages. List every hit with
+its file and line (the diff's `+++` and `@@` headers give both),
+including the ones that look justified, or say there are none. The human who owns the work decides on every hit; a
+reviewer lists hits and does not rule them justified. This block is a
+verbatim copy of the one in requesting-review's `code-reviewer.md`;
+change every copy together.
+
+The hits go under "Escape hatches" in your final message. Your human
+partner decides on them; you do not.
 
 ### Sorting the findings
 
@@ -440,9 +452,10 @@ Before you delete anything, gather into your final message:
 - under "Escape hatches", every hit from the escape-hatch grep, or
   "none".
 
-All three lists are exhaustive. Your final message is the only place
-where your human partner learns the decisions you took on their behalf
-and the findings you chose not to act on.
+All three lists are exhaustive. Until landing-a-branch records them,
+your final message is the only place where your human partner learns
+the decisions you took on their behalf and the findings you chose not
+to act on.
 
 When the final review is clean and its fixes are committed, delete this
 plan's workspace directory; the git history is the record now. Sibling

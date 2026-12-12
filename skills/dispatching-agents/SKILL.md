@@ -75,9 +75,13 @@ hears it and will break it.
 HEAD`) before you dispatch, so you can diff exactly what each one changed.
 
 **State the cost.** Before dispatching, tell your human partner in one
-line roughly what it will cost: the number of agents and the time. Say it
-again if the scope grows. When the work changes category, such as a fix
-turning into research, stop and check in before sending the agent back.
+line roughly what it will cost: the time, the number of agent dispatches
+and the tokens. When the spend is one your human partner would notice
+(by 2026 prices, more than about 500,000 tokens or more than about ten
+agent dispatches; revise these figures as prices change), wait for a yes
+before you dispatch. Say it again if the scope grows. When the work
+changes category, such as a fix turning into research, stop and check in
+before sending the agent back.
 A task taking longer than expected is not, by itself, a reason to check
 in. Size the evidence you ask for to the risk: request corpus-wide or
 exhaustive comparisons only for changes to core behavior, stored state or
@@ -161,9 +165,9 @@ Check every brief against this list before sending it:
 8. **An explicit model choice.** Don't let the agent inherit the session
    default by accident. Use a fast, cheap model for mechanical work with a
    clear spec, a standard model for integration and debugging, and the
-   most capable model available for design and review, and for any work
-   that needs judgment. When in doubt, choose the model that will need fewer
-   turns; turn count matters more than token price.
+   most capable model available for design, for a review before merge,
+   and for any work that needs judgment. When in doubt, choose the model
+   that will need fewer turns; turn count matters more than token price.
 9. **Evidence sized to risk.** Say how much proof you want back: the
    targeted tests for a local fix, and exhaustive or corpus-wide
    comparisons only for changes to core behavior, stored state or saved
@@ -176,11 +180,14 @@ Check every brief against this list before sending it:
     wrong. A decision left off that list was made in secret, and you
     cannot review what you cannot see.
 11. **Prose lint.** If the brief asks for prose (a README, a plan, a
-    review note, a commit message), require the agent to run
-    `python3 skills/humanized-prose-review/scripts/tell_lint.py` on every
-    prose file it writes and to put the summary line for each file in its
-    report. You rerun the lint on those files before you accept the work;
-    a report that says "humanized" without lint output counts as no pass.
+    review note, a commit message), require the agent to run the tell
+    linter, `scripts/tell_lint.py` in the humanized-prose-review skill's
+    folder, on every prose file it writes and to put the summary line for
+    each file in its report. You rerun the lint on those files before you
+    accept the work; this rerun is a deliberate exception to the rule that
+    a recorded run is not repeated. A report that says "humanized" without
+    lint output counts as no pass. When humanized-prose-review is not
+    installed, say so in the brief and drop the lint requirement.
 12. **No seeded tells.** Write the brief in plain wording and ask for no
     shape that invites a tell. Asking the agent to label every item with
     a status contrast, for example, invites "X, not Y" sentences. Say
@@ -293,7 +300,8 @@ Treat a report as a claim until you have checked it. Before you integrate:
   scoped review once passed a tree in which an earlier ruling had left a
   test failing, because that test was outside the changes it read.
 - Rerun the prose lint on every prose file the agent wrote and compare
-  your output with the summary lines in its report.
+  your output with the summary lines in its report. This rerun is a
+  deliberate exception to the recorded-run rule above.
 
 Then integrate the changes and delete the agents' scratch copies.
 

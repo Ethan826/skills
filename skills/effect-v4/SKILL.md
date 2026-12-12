@@ -154,6 +154,9 @@ gives its unit and its source. Write `const freshnessMinutes = 10`, then
 `Duration.minutes(freshnessMinutes)`. A unit conversion with no
 `Duration` function, such as milliseconds to the microseconds of a
 monotonic stamp, is a named constant too (`microsPerMilli`).
+This rule and the reference lint config below are stricter than
+readable-functional-code, which also exempts 2 and lets a project be
+stricter.
 
 ```ts
 import { Duration } from "effect"
@@ -270,7 +273,8 @@ syntax, and the exception says how to gate it:
   which no domain handler names. No syntax check can tell whether a
   Promise can reject, so the lint flags every `Effect.promise`, and each
   one kept goes in the gate's allowlist with the reason it cannot
-  reject.
+  reject. The owner adds that entry; an agent that needs one stops and
+  reports.
 - `JSON.parse` and `JSON.stringify`. Both throw, the second on a
   `BigInt` or a cycle. Use `Schema.fromJsonString` with a decode or
   encode.
@@ -377,9 +381,9 @@ facade, and decode back to `Option` on the way in with
 A closed vocabulary is a fixed set of values the program branches on:
 clients, roles, kinds, reasons, the tags of a wire format. Define it
 once, as a named `as const` object, in the module that
-decision-core-architecture assigns it to (its section "Closed
-vocabularies"). Derive the schema, the record keys and the defaults
-from that object. No other file writes the values again.
+decision-core-architecture assigns it to (its section "Define each
+closed vocabulary once"). Derive the schema, the record keys and the
+defaults from that object. No other file writes the values again.
 
 ```ts
 import { Record, Schema } from "effect"
@@ -758,6 +762,7 @@ repository lints must-fail fixtures with it at the versions in the
 Versions table. The top of the file lists each rule's blind spots.
 
 Every exemption from such a gate sits in an allowlist next to the gate,
-with the argument for it. When the allowlist empties, keep the gate as a
+with the argument for it. The owner adds each entry; an agent that needs
+one stops and reports. When the allowlist empties, keep the gate as a
 flat ban. gate-integrity covers proving that each of these checks can
 fail.

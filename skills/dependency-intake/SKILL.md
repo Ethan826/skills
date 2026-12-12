@@ -126,7 +126,9 @@ Vendored code must:
 If you rewrite a vendored file so thoroughly that it no longer tracks
 upstream, treat it as your own text. Keep the attribution the license
 requires, note which parts derive from the original, and accept that it
-no longer follows upstream releases. Maintain it as a fork.
+no longer tracks upstream automatically. Maintain it as a fork. If you
+choose to follow upstream, review its changes by hand and port them one
+at a time.
 
 ## Gateways for volatile systems
 
@@ -277,11 +279,13 @@ the network each time it runs is unpinned by design. Note that, and
 decide whether you accept it.
 
 **Your own skills.** A skill you adapt heavily becomes your own text:
-check it in, keep the upstream attribution, and stop following upstream
-releases. For conventions specific to the project, write a local skill
-before installing another generic one. No registry skill knows them, and
-a generic skill may get them wrong. Update a local skill in the same
-commit that changes the convention it describes.
+check it in, keep the upstream attribution, and stop tracking upstream
+automatically. If you choose to follow upstream, review its changes by
+hand and port them one at a time. For conventions specific to the
+project, write a local skill before installing another generic one. No
+registry skill knows them, and a generic skill may get them wrong.
+Update a local skill in the same commit that changes the convention it
+describes.
 
 **Removal.** Remove a skill whose advice contradicts the project's rules,
 and a version-specific one whose job is done, such as a migration skill

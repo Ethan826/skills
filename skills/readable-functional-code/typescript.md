@@ -100,5 +100,5 @@ gate's own must-fail cases and mutants.
 ## Never switch a lint rule off
 
 No comment may switch a lint rule off, in source or in tests. If a rule
-is wrong for a case, change the rule. gate-integrity covers that
-discipline.
+is wrong for a case, raise it so the owner changes the lint.
+gate-integrity covers that discipline.

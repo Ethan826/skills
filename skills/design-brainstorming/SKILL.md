@@ -81,7 +81,9 @@ corrupt. root-cause-debugging has the method.
 If what you observe contradicts the premise, say so on the issue, with
 what you saw, before you design a fix. A fix for a cause that isn't there
 leaves the real one in place, and the ticket's readers keep believing the
-wrong story.
+wrong story. Posting on the issue is a remote write: post if authorized,
+otherwise draft the comment locally and ask once (decisions-as-issues,
+"Record follow-ups instead of offering to").
 
 ## Your First Message
 
@@ -289,16 +291,21 @@ equivalent instruction file) for a `Plans:` line.
   `<date>-<topic>-plan.md`.
 - If it says `issues`, or says nothing, the issue is the spec: post the
   design as a comment on it, and name that comment as the spec when you
-  hand off. If there is no issue yet, ask whether to open one. The plan
-  will be a working file at `.superpowers/plans/<issue>-<slug>.md`, kept
-  out of git; implementation-planning sets that up.
+  hand off. Posting it is a remote write: post it if authorized,
+  otherwise draft it locally and ask once (decisions-as-issues, "Record
+  follow-ups instead of offering to"). If there is no issue yet, ask
+  whether to open one. The plan will be a working file at
+  `.superpowers/plans/<issue>-<slug>.md`, kept out of git;
+  implementation-planning sets that up.
 
 Outside a software repo, pick a sensible place and say where. Your
 human partner's preferences override
 all of these.
 
 **Builder check** (for a project): dispatch a fresh subagent with
-`builder-check-prompt.md` in this directory. When you tell your human
+`builder-check-prompt.md` in this directory, and name the most capable
+model available in the dispatch, since the check is design review
+(dispatching-agents). When you tell your human
 partner you're writing it up, say a reviewer will read it first and you
 may come back once with a few questions. Don't hand over the document
 until the check is back. Sort what the builder asks into three piles:
