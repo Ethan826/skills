@@ -27,8 +27,9 @@ Behavior changes:
   no implicit coercion, no silent cleanup, no swallowed errors, no
   unhandled cases, no divergence in the core and no partial functions,
   with input parsed once and refused when ambiguous or malformed. Each
-  rule quotes a published source; `references/sources.md` cites them in
-  full. A table gives the compiler and lint settings for TypeScript,
+  rule quotes its published sources, or says it is this project's
+  policy where they do not require it; `references/sources.md` cites
+  the sources in full. A table gives the compiler and lint settings for TypeScript,
   Python, Haskell, PureScript and Rust, with what each misses, and a
   list of checks no setting makes. It records the points where its
   sources disagree and the position it takes on each.
