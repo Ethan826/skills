@@ -18,18 +18,43 @@ release:
 
 Facts checked at `20813d2`:
 
+- The implementer cannot read tarlatan's files (they are outside the
+  worktree). The tarlatan rules this task needs are stated here, from
+  `~/Desktop/tarlatan-release/v0.3.11/docs/coordinating.md` lines 110 to
+  145 and `~/Desktop/tarlatan-feedback/RELEASES.md`, and these facts are
+  the implementer's source for them.
 - `skills/tl-coordinator/SKILL.md` step 6 (lines 210 to 214) says any
   Markdown file holding the review's findings block is accepted, with
   the coordinator's notes on top. From tarlatan 0.3.11,
   `correct --findings` accepts only a file in the findings draft's shape
   and refuses any other before launch with `FindingsFileMalformed`. The
-  rules are in tarlatan's `docs/coordinating.md`, "Writing the findings
-  file", in `~/Desktop/tarlatan-release/v0.3.11` (lines 110 to 145).
+  rules (tarlatan v0.3.11): copy the session's findings draft, or after
+  a stopped review the kept `incomplete-findings.md` file, and edit it.
+  Keep `# Findings` as the first line. Keep one section per finding to
+  correct, under the draft's heading `## <reviewOpId>:<findingId>
+  (<severity>)`, unchanged; delete a whole section to leave a finding
+  out. Edit a section's body freely. Put anything else in one section
+  headed exactly `## Owner's notes`, first or last, never between two
+  sections. No carriage return anywhere. Refused: a changed severity,
+  another review's id, an id of the coordinator's own such as
+  `coordinator:C1`, a finding twice, a second notes section, notes
+  between sections, text between `# Findings` and the first heading, a
+  file with no finding section. After a stopped review the allowed
+  headings come from what its handoff reported, never from the kept
+  file. The refusal expires an armed waiver, so the next launch needs
+  `--waive` again. Rulings still reach the corrector in every brief;
+  steer with `tl ruling add`, and keep notes for the one correction.
 - From tarlatan 0.3.10, a reviewer's final message with two or more
   fenced `json` blocks is malformed: the review is `Unclassified`,
   records no findings and no draft, and the whole reply stays in the
   handoff. The coordinator reruns it and reads the handoff if anything
-  in it matters (RELEASES.md, "v0.3.10"). The skill does not say this.
+  in it matters. A task review that ends that way records no findings
+  either (RELEASES.md, "v0.3.10"). The skill does not say this, and its
+  pass rule (line 243: "A review passes when it records no findings, or
+  when every finding it recorded is overruled") would count such a
+  review as clean. Its stopped-review item (lines 274 to 277) says
+  "Correct from that file", which from 0.3.11 must follow the
+  findings-file rules above.
 - The skill's section on failed launches (line 266 on) says, for
   corrections exhausted with minor findings, "`tl rounds grant 1 --note
   <reason>` if the delegation allows it". The owner's practice rule of
@@ -44,7 +69,11 @@ Facts checked at `20813d2`:
   gates after `git add -A` in a scratch repository, so it is not
   affected; an agent that runs a gate in the worktree is.
   `scripts/test_prose_gate.py` copies fixtures into a git repository
-  under `scripts/fixtures/prose/`.
+  under `scripts/fixtures/prose/`; its `test_untracked_file_is_not_checked`
+  (line 64) asserts the old behavior. Both gates split `git ls-files`
+  output on newlines, so a path git quotes (one with a newline, a quote
+  or, by default, a non-ASCII byte) is read wrong, and
+  `--cached --others` lists an unmerged path once per stage.
 - The owner's main checkout holds `tests/behavior/` (the behavior-pilot
   harness), which stays untracked by the owner's decision and is not in
   `.gitignore`. Once the gates scan untracked files, a run in that
@@ -60,7 +89,9 @@ Facts checked at `20813d2`:
   `/var/folders/.../T`, which tarlatan's sandbox refuses ("mkdtemp
   failed ... Operation not permitted"). The five other scripts under
   `skills/` that call `mktemp -d` pass
-  `"${TMPDIR:-/tmp}/<name>.XXXXXX"`. Nothing in the repository tests
+  `"${TMPDIR:-/tmp}/<name>.XXXXXX"`, and so does every script under
+  `checks/` but one: `checks/purescript-gotchas/run.sh` line 12 runs
+  `work="$(mktemp -d)"`. Nothing in the repository tests
   `check-axioms.sh`; it needs a Lean project to run in full.
 - `skills/agent-baseline/scripts/baseline.sh` starts with
   `#!/usr/bin/env bash` and uses bash-only syntax. `SKILL.md` line 48
@@ -81,15 +112,27 @@ Settled; do not reopen.
    `docs/coordinating.md` at v0.3.11 for the findings file and RELEASES.md
    for the malformed reply. State the rules; do not copy tarlatan's
    prose. Update the `anchors.json` reason to name the release checked
-   (v0.3.11, tag at `d71294c`). Do not add the owner's practice rule.
-4. (coordinator) The gates list tracked files and untracked files that
-   git does not ignore (`git ls-files --cached --others
-   --exclude-standard`), each once. Ignored files stay out. Update each
+   (v0.3.11, tag at `d71294c`), and rewrite the rest of that reason: the
+   old one says the checked commit was no release, and v0.3.11 is one.
+   Say the step 6 and malformed-reply text was checked against v0.3.11,
+   and the rest still against `efbcd4f`. Do not add the owner's practice
+   rule. The pass rule (line 243) says an `Unclassified` review is not a
+   pass: rerun it. The stopped-review item says to correct from the kept
+   file only in the findings-file shape (task review F4).
+4. (coordinator, task review F3 and F5) The gates list tracked files and
+   untracked files that git does not ignore, each path exactly once, read
+   with `-z` so no path is quoted or split: `git ls-files -z --cached
+   --others --exclude-standard`, deduplicated. Ignored untracked files
+   stay out; a tracked file stays in even when an ignore rule matches it.
+   `test_untracked_file_is_not_checked` is replaced by a test of the new
+   behavior; the empty-inventory test stays. Update each
    gate's docstring and the README's description of the spelling gate
    (line 244). Add `tests/behavior/` to `.gitignore`, so the untracked
    pilot harness stays out of both gates.
-5. (coordinator) `check-axioms.sh` uses
-   `mktemp -d "${TMPDIR:-/tmp}/check-axioms.XXXXXX"`. Its test is a
+5. (coordinator, task review F2) `check-axioms.sh` uses
+   `mktemp -d "${TMPDIR:-/tmp}/check-axioms.XXXXXX"`, and
+   `checks/purescript-gotchas/run.sh` uses
+   `mktemp -d "${TMPDIR:-/tmp}/purescript-gotchas.XXXXXX"`. Its test is a
    repository check that every `mktemp -d` in a tracked shell script
    under `skills/` and `checks/` passes a template under
    `${TMPDIR:-/tmp}`, in the scripts unit suite.
@@ -102,16 +145,21 @@ Settled; do not reopen.
 |---|---|
 | The prose gate fails on a blocking tell in an untracked, non-ignored `skills/*/SKILL.md` | The old `git ls-files` listing, which skips it and passes |
 | The spelling gate fails on a British spelling in an untracked, non-ignored file | The same |
-| Neither gate scans an untracked file that `.gitignore` matches, and none is counted twice | Listing ignored files, or counting a tracked file twice |
+| Neither gate scans an untracked file that `.gitignore` matches; a tracked file that an ignore rule matches is still scanned; no path is counted twice, an unmerged one included | Listing ignored files, dropping tracked ones, or counting a path twice |
+| A file whose name holds a non-ASCII character or a space is scanned by both gates | Splitting `git ls-files` output on newlines without `-z` |
 | `## v2026.12.200` at the top is reported as a date heading at its line, exit 1, with a passing twin | A date rule with a negative lookahead for a third digit |
-| The two-defect CLI test's passing twin differs from the failing fixture only at the two defects | A twin that changes the valid middle heading too |
-| Every `mktemp -d` in a tracked shell script under `skills/` and `checks/` has a template under `${TMPDIR:-/tmp}` | The old `WORK=$(mktemp -d)` in `check-axioms.sh` |
+| The two-defect CLI test's passing twin differs from the failing fixture only at the two defects, and the test asserts that the middle heading is unchanged | Restoring the old twin, which changed all three headings |
+| Every `mktemp -d` in a tracked shell script under `skills/` and `checks/` has a template under `${TMPDIR:-/tmp}` | The old bare call in `check-axioms.sh`, or in `checks/purescript-gotchas/run.sh` |
+| `tl-coordinator`'s step 6 states the findings-file rules above; its pass rule excludes an `Unclassified` review; its stopped-review item points to the findings-file rules; it says a reply with two or more `json` blocks is `Unclassified` and is rerun | Step 6 still accepting any Markdown file; an `Unclassified` review read as a pass |
 
 ## Steps
 
-1. Write the tests above, and see each fail against the current code
-   (the changelog tests pass already: show each would fail on the mutant
-   named in its row).
+1. Write the tests above. For a test of new behavior (the gates'
+   listing, the `mktemp` check), show it failing against the current
+   code. For a guard that already passes (the changelog cases), show it
+   failing on the mutant its row names, in a scratch copy (task review
+   F7). The reviewers check the `tl-coordinator` row against the facts
+   above.
 2. Change both gates (ruling 4), `check-axioms.sh` (ruling 5) and the
    changelog test twin.
 3. `tl-coordinator`: rewrite step 6 for the 0.3.11 findings file; add
@@ -133,6 +181,28 @@ Settled; do not reopen.
 ## Done when
 
 - The coordinator's check passes: the repository gates, and
-  `python3 -m unittest discover -s scripts`.
+  `python3 -m unittest discover -s scripts`. In the sandbox, the
+  implementer runs `python3 -m unittest discover -s scripts` and the four
+  gate scripts; the coordinator runs `checks/purescript-gotchas/run.sh`
+  outside it (it downloads the compiler).
 - The handoff lists each test with its table row, and shows each new
   test failing against the code before the change.
+
+## Task review
+
+Codex task review `mxmf909v-5ft7u9` (2026-12-13) returned eight
+findings, all answered here.
+
+- F1: the tarlatan rules are stated in the facts, and "Done when" says
+  which commands run where.
+- F2: ruling 5 also fixes `checks/purescript-gotchas/run.sh`, the second
+  bare call, so the repository-wide test can pass.
+- F3: ruling 4 replaces the test of the old behavior and keeps the
+  empty-inventory test.
+- F4: ruling 3 covers the pass rule and the stopped-review item.
+- F5: ruling 4 reads paths with `-z` and deduplicates them, and the
+  tests cover quoted names, ignored and tracked files, and unmerged
+  paths.
+- F6: the CLI test asserts its twin keeps the middle heading.
+- F7: step 1 separates failing-first tests from mutant-proven guards.
+- F8: ruling 3 rewrites the `anchors.json` reason as well as its version.
