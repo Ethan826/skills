@@ -9,18 +9,19 @@ layers, imports that cross a layer edge, inline literals in `Schema.Literals`
 and `Schema.Literal`, and the names of each closed vocabulary outside the
 module that defines it.
 
-In a `.ts` file, no comment can switch a check off. It sets `linterOptions.noInlineConfig`,
-so an inline ESLint directive (`/* eslint-disable */`,
-`eslint-disable-line`, `eslint-disable-next-line`, `/* eslint rule: off */`)
-has no effect, and ESLint reports a notice on its line instead. It sets
-`@typescript-eslint/ban-ts-comment` so that `@ts-expect-error`,
-`@ts-ignore` and `@ts-nocheck` are lint errors whatever their description.
-Both cover `.ts` files only, in source and tests. If you pass a `testFiles`
-glob or a vocabulary `module` that matches another extension (such as
-`test/**/*.js`), that object's rules apply there without either rule, so an
-inline directive in such a file can still silence a ban such as the one on
-`throw`. ESLint reports the notice as a
-warning, so run it with `--max-warnings 0` for the notice to fail the run.
+In a `.ts` file, no comment can switch a check off. The config sets
+`linterOptions.noInlineConfig`, so an inline ESLint directive
+(`/* eslint-disable */`, `eslint-disable-line`, `eslint-disable-next-line`,
+`/* eslint rule: off */`) has no effect, and ESLint reports a notice on its
+line instead. It also sets `@typescript-eslint/ban-ts-comment` so that
+`@ts-expect-error`, `@ts-ignore` and `@ts-nocheck` are lint errors whatever
+their description. Both rules cover `.ts` files only, in source and tests.
+If you pass a `testFiles` glob or a vocabulary `module` that matches
+another extension (such as `test/**/*.js`), that object's rules apply there
+without either comment rule, so an inline directive in such a file can
+still silence a ban such as the one on `throw`. ESLint reports the notice
+as a warning, so run it with `--max-warnings 0` for the notice to fail the
+run.
 
 It was checked with eslint 10.16.0, @eslint/js 10.0.1, typescript-eslint
 8.74.0, eslint-plugin-functional 10.0.1, TypeScript 6.0.3 and effect 4.2.1;

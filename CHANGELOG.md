@@ -26,8 +26,9 @@ Behavior changes:
 - The reference lint config, `lint/eslint.rules.js`, sets
   `linterOptions.noInlineConfig` on its `.ts` files, in source and tests.
   An inline ESLint directive (`/* eslint-disable */`,
-  `eslint-disable-line`, `eslint-disable-next-line`, `/* eslint rule: off
-  */`) now has no effect, and ESLint reports a notice on its line instead.
+  `eslint-disable-line`, `eslint-disable-next-line`,
+  `/* eslint rule: off */`) now has no effect, and ESLint reports a notice
+  on its line instead.
   Before, one `/* eslint-disable */` comment could hide every error in its
   file.
 - The same config sets `@typescript-eslint/ban-ts-comment` so that
