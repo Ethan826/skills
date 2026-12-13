@@ -6,11 +6,31 @@
 //
 // A project calls buildConfig with its own layer table, core layers, closed
 // vocabularies and import aliases; nothing project-specific is written here.
-// No rule here may be switched off by a comment: the project's instruction
-// file should forbid lint-disable comments.
+// No rule here may be switched off by a comment, and no type error either:
+// `noInlineConfig` and ban-ts-comment enforce this (see the first blind spot).
 //
 // Blind spots, by group (gate-integrity: each gate states what it misses):
 //
+// - Comments that switch a check off: `linterOptions.noInlineConfig` makes
+//   ESLint ignore every inline directive (`/* eslint-disable */`,
+//   `eslint-disable-line`, `eslint-disable-next-line`, `/* eslint rule: off
+//   */`) and report a notice with no rule id on its line, and
+//   @typescript-eslint/ban-ts-comment refuses `@ts-expect-error`,
+//   `@ts-ignore` and `@ts-nocheck` whatever their description. Both are set
+//   on the `**/*.ts` object, so they cover `.ts` files only, in source and
+//   tests. With the default `testFiles` and `.ts` vocabulary modules, every
+//   other object here also matches `.ts` files only, so a `.js`, `.mjs`,
+//   `.mts` or `.tsx` file gets no rule from this config and a directive there
+//   has nothing to switch off (a `@ts-` comment there still hides a type
+//   error from the compiler). A caller's `testFiles` glob or vocabulary
+//   `module` that matches another extension (`test/**/*.js`) applies that
+//   object's rules, such as the ban on `throw`, without `noInlineConfig`, so
+//   a directive in such a file silences them. ESLint reports the notice as a
+//   warning, so a run passes with ignored directives in it unless it sets
+//   `--max-warnings 0`. A rule switched off on the command line or by a
+//   config object the project adds after buildConfig's escapes both.
+//   checks/effect-v4-lint matches each expected notice by file, line and
+//   whole message, and fails on any other message with no rule id.
 // - Syntax bans (loops, collections, failures, asynchrony, Effect and Schema
 //   bans, JSON) match the names `Schema`, `Effect`, `Option`, `Result`,
 //   `JSON` and `Promise`, plus the aliases passed in `aliases`. A rename on
@@ -354,8 +374,15 @@ export const buildConfig = ({
         ...tseslint.configs.stylisticTypeChecked,
       ],
       languageOptions: { parserOptions: { project, tsconfigRootDir } },
+      // An inline directive has no effect and is reported as a notice.
+      linterOptions: { noInlineConfig: true },
       plugins: { functional },
       rules: {
+        "@typescript-eslint/ban-ts-comment": ["error", {
+          "ts-expect-error": true,
+          "ts-ignore": true,
+          "ts-nocheck": true,
+        }],
         "@typescript-eslint/consistent-type-assertions": ["error", { assertionStyle: "never" }],
         "@typescript-eslint/no-non-null-assertion": "error",
         "@typescript-eslint/array-type": ["error", { default: "generic", readonly: "generic" }],

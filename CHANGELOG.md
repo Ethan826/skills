@@ -17,6 +17,41 @@ Under "Behavior changes" are the changes that make an agent following the
 skill act differently. Under "Other changes" are changes to wording,
 records or checks only.
 
+## v2.0.0
+
+### effect-v4
+
+Behavior changes:
+
+- The reference lint config, `lint/eslint.rules.js`, sets
+  `linterOptions.noInlineConfig` on its `.ts` files, in source and tests.
+  An inline ESLint directive (`/* eslint-disable */`,
+  `eslint-disable-line`, `eslint-disable-next-line`, `/* eslint rule: off
+  */`) now has no effect, and ESLint reports a notice on its line instead.
+  Before, one `/* eslint-disable */` comment could hide every error in its
+  file.
+- The same config sets `@typescript-eslint/ban-ts-comment` so that
+  `@ts-expect-error`, `@ts-ignore` and `@ts-nocheck` are lint errors
+  whatever their description, in source and tests. Before, the
+  `strictTypeChecked` default allowed `@ts-expect-error` with a
+  description of 10 characters or more.
+- A project that copies the config must act, which makes this a major
+  release: remove its inline ESLint directives and its `@ts-expect-error`,
+  `@ts-ignore` and `@ts-nocheck` comments, and fix the lint and type
+  errors they hid. The notice is a warning, so run ESLint with
+  `--max-warnings 0` for a leftover directive to fail the run.
+
+Other changes:
+
+- `checks/effect-v4-lint` has a must-fail fixture for each directive form
+  and each `@ts-` form. Test files hold a directive, `@ts-nocheck` and a
+  described `@ts-expect-error`. A clean control holds directive text in
+  strings. Every expected report must be at severity 2. `expected.json`
+  gives each expected notice as its fixture, its line and its whole
+  message; each must match exactly one message. Any other message with no
+  rule id fails the check, and a parse error always fails, even when an
+  expectation names its line and text.
+
 ## v1.1.0
 
 ### effect-v4 and readable-functional-code

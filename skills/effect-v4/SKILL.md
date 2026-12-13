@@ -759,7 +759,11 @@ copies it and passes its own layer table, core layers, vocabularies and
 import aliases to `buildConfig`; [`lint/README.md`](lint/README.md) gives
 the options and the steps. `checks/effect-v4-lint` in the skills
 repository lints must-fail fixtures with it at the versions in the
-Versions table. The top of the file lists each rule's blind spots.
+Versions table. The top of the file lists each rule's blind spots. The
+config sets `noInlineConfig`, so an inline ESLint directive has no effect
+and ESLint reports a notice in its place. It also makes `@ts-expect-error`,
+`@ts-ignore` and `@ts-nocheck` lint errors whatever their description, in
+`.ts` source and tests.
 
 Every exemption from such a gate sits in an allowlist next to the gate,
 with the argument for it. The owner adds each entry; an agent that needs

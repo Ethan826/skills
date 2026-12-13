@@ -71,7 +71,7 @@ expect() {
   fi
 }
 
-ok_re='^effect-v4-lint check: OK \(43 must-fail fixtures \(97 expected reports\), 12 clean controls\)$'
+ok_re='^effect-v4-lint check: OK \(51 must-fail fixtures \(105 expected reports, 4 expected notices\), 13 clean controls\)$'
 run() { "$c/run.sh" --repo "$r" --deps "$scratch/deps"; }
 
 setup clean
@@ -136,6 +136,54 @@ plant "$r/$rules" 's/"Version",/"Version", "Arr",/'
 expect fail 'effectModules lists Arr, which effect does not export' \
   "a name effect does not export in effectModules" run
 
+# Mutants of the inline-directive and @ts- comment rules.
+setup no-inline-config-removed
+plant "$r/$rules" 's/^\s*linterOptions: \{ noInlineConfig: true \},\n//m'
+expect fail 'src/domain/directive-disable-file\.ts: expected functional/no-let' \
+  "noInlineConfig removed: a directive silences the house rule" run
+
+setup house-rule-warns
+plant "$r/$rules" 's/"functional\/no-let": "error"/"functional\/no-let": "warn"/'
+expect fail 'src/domain/directive-disable-file\.ts: functional/no-let "let" reported at severity 1, expected 2' \
+  "house rule in a directive fixture at severity 1" run
+
+setup ban-ts-comment-default
+plant "$r/$rules" 's/^\s*"\@typescript-eslint\/ban-ts-comment": \["error", \{\n(?:.*\n)*?\s*\}\],\n//m'
+expect fail 'test/ts-expect-error-described\.ts: expected @typescript-eslint/ban-ts-comment' \
+  "ban-ts-comment back to the strictTypeChecked default" run
+
+setup ban-ts-comment-warns
+plant "$r/$rules" 's/"\@typescript-eslint\/ban-ts-comment": \["error"/"\@typescript-eslint\/ban-ts-comment": ["warn"/'
+expect fail 'src/domain/ts-expect-error-bare\.ts: @typescript-eslint/ban-ts-comment "Do not use "@ts-expect-error"" reported at severity 1, expected 2' \
+  "ban-ts-comment at severity 1" run
+
+setup ts-expect-error-relaxed
+plant "$r/$rules" 's/"ts-expect-error": true/"ts-expect-error": "allow-with-description"/'
+expect fail 'test/ts-expect-error-described\.ts: expected @typescript-eslint/ban-ts-comment' \
+  "ts-expect-error relaxed to allow-with-description" run
+
+setup ts-ignore-relaxed
+plant "$r/$rules" 's/"ts-ignore": true/"ts-ignore": "allow-with-description"/'
+expect fail 'src/domain/ts-ignore\.ts: expected @typescript-eslint/ban-ts-comment' \
+  "ts-ignore relaxed to allow-with-description" run
+
+setup ts-nocheck-relaxed
+plant "$r/$rules" 's/"ts-nocheck": true/"ts-nocheck": false/'
+expect fail 'test/ts-nocheck\.ts: expected @typescript-eslint/ban-ts-comment' \
+  "ts-nocheck allowed" run
+
+setup inline-config-allowed-in-tests
+plant "$r/$rules" 's/(files: testFiles,\n)/$1      linterOptions: { noInlineConfig: false },\n/'
+expect fail 'test/directive-rule-off\.ts: expected @typescript-eslint/consistent-type-assertions' \
+  "noInlineConfig dropped from testFiles scope" run
+
+# Tests get the strictTypeChecked default back (its own setting of the rule),
+# which still refuses @ts-nocheck but lets a described @ts-expect-error pass.
+setup ts-comments-allowed-in-tests
+plant "$r/$rules" 's/("functional\/immutable-data": "off",)/$1\n        "\@typescript-eslint\/ban-ts-comment": ["error", { minimumDescriptionLength: 10 }],/'
+expect fail 'test/ts-expect-error-described\.ts: expected @typescript-eslint/ban-ts-comment' \
+  "ban-ts-comment back to the preset default in testFiles scope" run
+
 # Mutants of the check itself.
 setup unlisted-fixture
 cp "$c/fixtures/src/domain/ok.ts" "$c/fixtures/src/domain/ok-copy.ts"
@@ -151,6 +199,70 @@ setup parse-error
 printf 'export const = \n' >"$c/fixtures/src/domain/ok.ts"
 expect fail 'parse error in src/domain/ok\.ts' \
   "parse error in a fixture" run
+
+setup notice-missing
+plant "$c/fixtures/src/domain/directive-disable-file.ts" 's/\A\/\* eslint-disable \*\/\n//'
+expect fail 'src/domain/directive-disable-file\.ts line 1: expected notice .*, but no message matches' \
+  "expected notice missing, house rule still reported" run
+
+setup notice-other-line
+printf '/* eslint-disable */\n' >>"$c/fixtures/src/domain/directive-next-line.ts"
+expect fail 'unexpected notice in src/domain/directive-next-line\.ts line 7: ' \
+  "second notice on another line of a directive fixture" run
+
+# The same directive, text unchanged, one line lower: only the line differs
+# from the expectation, so a matcher that ignores lines would accept it.
+setup notice-moved
+plant "$c/fixtures/src/domain/directive-disable-file.ts" 's/\A/\n/'
+expect fail "unexpected notice in src/domain/directive-disable-file\\.ts line 2: '/\\* eslint-disable \\*/' has no effect" \
+  "directive moved to another line, text unchanged" run
+
+setup notice-other-file
+printf '/* eslint-disable */\n' >>"$c/fixtures/src/domain/let.ts"
+expect fail 'unexpected notice in src/domain/let\.ts line 6: ' \
+  "notice in a must-fail fixture that expects none" run
+
+setup notice-other-text
+plant "$c/fixtures/src/domain/directive-disable-line.ts" 's/eslint-disable-line functional\/no-let/eslint-disable-line no-restricted-syntax/'
+expect fail 'unexpected notice in src/domain/directive-disable-line\.ts line 2: .// eslint-disable-line no-restricted-syntax' \
+  "same-line notice with different text" run
+
+setup notice-partial-text
+plant "$c/expected.json" 's{(eslint-disable-next-line functional/no-let\x27 has no effect because you have \x27noInlineConfig\x27 setting) in your config\.}{$1}'
+expect fail 'src/domain/directive-next-line\.ts line 2: expected notice .*, but no message matches' \
+  "expected notice holds only part of the message" run
+
+setup notice-claimed-twice
+plant "$c/expected.json" 's{(\[1, "\x27/\* eslint-disable \*/\x27[^\]]*\])}{$1, $1}'
+expect fail 'src/domain/directive-disable-file\.ts line 1: expected notice .* matches a message that another expectation already claims' \
+  "one notice matched by two expectations" run
+
+setup notice-in-clean-control
+plant "$c/expected.json" 's{("notices": \{\n)}{$1    "src/domain/ok.ts": [[1, "x"]],\n}'
+expect fail 'notice expected in src/domain/ok\.ts, which is not a must-fail fixture' \
+  "notice expected in a file that is not must-fail" run
+
+setup notice-file-parse-error
+printf '/* eslint-disable */\nexport const = \n' >"$c/fixtures/src/domain/directive-disable-file.ts"
+expect fail 'parse error in src/domain/directive-disable-file\.ts' \
+  "parse error in a fixture that expects a notice" run
+
+# An expectation that copies a parse error's exact line and text must not
+# claim it. The first run reads the parse error; the second expects it.
+setup notice-claims-parse-error
+printf '/* eslint-disable */\nexport const = \n' >"$c/fixtures/src/domain/directive-disable-file.ts"
+run >"$scratch/pre" 2>&1
+fatal=$(perl -ne 'print "$2\t$1" if m{^parse error in src/domain/directive-disable-file\.ts: (.*) \(line (\d+)\)$}' "$scratch/pre")
+if [ -z "$fatal" ]; then
+  echo "FAIL  notice-claims-parse-error: no parse error to copy"
+  sed 's/^/      /' "$scratch/pre"
+  exit 1
+fi
+export FATAL_LINE="${fatal%%$'\t'*}" FATAL_MSG="${fatal#*$'\t'}"
+plant "$c/expected.json" 'use JSON::PP; my $j = JSON::PP->new->pretty; my $d = $j->decode($_); push @{$d->{notices}{"src/domain/directive-disable-file.ts"}}, [0 + $ENV{FATAL_LINE}, $ENV{FATAL_MSG}]; $_ = $j->encode($d)'
+unset FATAL_LINE FATAL_MSG
+expect fail 'parse error in src/domain/directive-disable-file\.ts' \
+  "expectation naming a parse error's line and text does not claim it" run
 
 setup anchor-bumped
 plant "$r/anchors.json" 's/("id": "effect-v4\/eslint", .*?"version": ")10\.16\.0"/${1}10.15.0"/'
