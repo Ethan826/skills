@@ -136,16 +136,19 @@ of correctness. The planning skills above invoke the first two.
 
 ### Architecture and languages
 
-Five original skills, opinionated and narrower than the rest. One is
-about architecture in any language; four are for functional code, two
-of those for PureScript only and one for TypeScript with Effect v4.
-`decision-core-architecture` ships a generator for its layer drawing,
-which a project points at its own layers. `effect-v4` ships a reference
-ESLint config in `lint/` that a project copies and gives its own layer
-table and closed vocabularies.
+Six original skills, opinionated. One, `exact-and-total`, is Broad: it
+sets rules for exact types, input, errors and totality in any language,
+and the skills that touch those topics point to it for the shared
+principles. The other five are narrower. One is about architecture in
+any language; four are for functional code, two of those for PureScript
+only and one for TypeScript with Effect v4. `decision-core-architecture`
+ships a generator for its layer drawing, which a project points at its
+own layers. `effect-v4` ships a reference ESLint config in `lint/` that
+a project copies and gives its own layer table and closed vocabularies.
 
 | Skill | Usefulness | What it does |
 |---|---|---|
+| [`exact-and-total`](skills/exact-and-total/SKILL.md) | Broad | Exact types, input parsed once and refused when ambiguous or malformed, no implicit coercion or silent cleanup, no swallowed errors, and total code, each rule grounded in published sources or marked as project policy, for any language, with the settings that enforce it and what they miss. |
 | [`decision-core-architecture`](skills/decision-core-architecture/SKILL.md) | Niche | Keep a pure core of decisions under a thin shell with no logic in it. Language-neutral, but functional in outlook. |
 | [`purescript-rows-and-newtypes`](skills/purescript-rows-and-newtypes/SKILL.md) | Niche | Track a PureScript function's dependencies and errors in its type. PureScript only. |
 | [`purescript-gotchas`](skills/purescript-gotchas/SKILL.md) | Niche | PureScript compiler and tooling traps that cost a compile cycle to discover, pinned to the versions they were checked against. |

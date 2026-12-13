@@ -17,6 +17,30 @@ Under "Behavior changes" are the changes that make an agent following the
 skill act differently. Under "Other changes" are changes to wording,
 records or checks only.
 
+## v2.1.0
+
+### New skill: exact-and-total
+
+Behavior changes:
+
+- A new skill, `exact-and-total`, tagged Broad. It asks for exact types,
+  no implicit coercion, no silent cleanup, no swallowed errors, no
+  unhandled cases, no divergence in the core and no partial functions,
+  with input parsed once and refused when ambiguous or malformed. Each
+  rule quotes a published source; `references/sources.md` cites them in
+  full. A table gives the compiler and lint settings for TypeScript,
+  Python, Haskell, PureScript and Rust, with what each misses, and a
+  list of checks no setting makes. It records the points where its
+  sources disagree and the position it takes on each.
+
+Other changes:
+
+- effect-v4, purescript-rows-and-newtypes, decision-core-architecture,
+  gate-integrity and readable-functional-code each point to the new
+  skill for the shared principles. Their own rules are unchanged.
+- `anchors.json` registers the new skill as an original skill that
+  states no tool versions.
+
 ## v2.0.0
 
 ### effect-v4

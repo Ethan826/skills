@@ -41,6 +41,7 @@
     {"id": "decision-core-architecture", "skill": "decision-core-architecture", "kind": "none", "reason": "Original skill; states no tool versions."},
     {"id": "decisions-as-issues", "skill": "decisions-as-issues", "kind": "none", "reason": "Original skill; states no tool versions."},
     {"id": "dependency-intake", "skill": "dependency-intake", "kind": "none", "reason": "Original skill; states no tool versions."},
+    {"id": "exact-and-total", "skill": "exact-and-total", "kind": "none", "reason": "Original skill; states no tool versions."},
     {"id": "gate-integrity", "skill": "gate-integrity", "kind": "none", "reason": "Original skill; states no tool versions."},
     {"id": "launch-readiness-audit", "skill": "launch-readiness-audit", "kind": "none", "reason": "Original skill; states no tool versions."},
     {"id": "multi-tenant-security-review", "skill": "multi-tenant-security-review", "kind": "none", "reason": "Original skill; states no tool versions."},
