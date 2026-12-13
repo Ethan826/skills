@@ -240,7 +240,14 @@ Eight GitHub Actions workflows run the gate and the checks:
   `scripts/spelling_gate.py`, which fails on any British spelling in a
   tracked text file, identifiers included. The word list is the one the
   `british-spelling` rule of `humanized-prose-review` uses, so a prose
-  review in any project flags the same words.
+  review in any project flags the same words. It runs
+  `scripts/changelog_gate.py` too, which checks the release headings in
+  `CHANGELOG.md`: the lines outside code fences that start with the
+  literal `## `. It fails when one of them is not a SemVer version (an
+  unreleased section, for one) or when the versions do not strictly
+  decrease from the top. The one exception
+  is the first release's date heading, `## v2026.12.07`, which may appear
+  once, below every SemVer heading.
 - `prose.yml` runs `scripts/prose_gate.py` on every push and pull
   request. It lints the repository's own prose with the tell linter from
   `humanized-prose-review`.
@@ -289,11 +296,28 @@ git -C /tmp/superpowers diff <pinned-commit> HEAD -- skills/<original-name>
 
 ## Releases
 
-Each batch of reviewed changes is tagged with its date, as in
-`v2026.12.07`. [CHANGELOG.md](CHANGELOG.md) lists each release by skill
-and separates the changes that make an agent act differently from
-changes to wording, records or checks. To pin the skills, pin a tag; to
-upgrade, read the changelog entries between your tag and the new one.
+Releases are Semantic Versioning 2.0.0 versions of the whole repository,
+tagged `vX.Y.Z`. A major release means a project that uses the skills
+must act, for example because a skill was renamed or removed, or a
+script's flags or a format a project reads changed. A minor release
+means an agent behaves differently, or a skill was added. A patch
+release changes nothing an agent or a project does, as with a wording
+fix.
+
+Every push to main is a release: its changelog section and its tag go
+out together. The coordinator creates an annotated tag on the landing
+commit and publishes main and the tag in one atomic push (`git push
+--atomic origin main refs/tags/vX.Y.Z`), so both update or neither does.
+The install commands above install from main, and the
+installer records the main commit current at install time.
+[CHANGELOG.md](CHANGELOG.md) lists each release by skill and separates
+the changes that make an agent act differently from changes to wording,
+records or checks. The first two releases used date tags, `v2026.12.07`
+and `v2026.12.11`; the second is also `v1.0.0`.
+
+To hold the skills at one version, vendor them from its tag, with a lock
+that records the commit and each file's hash. To upgrade, read the
+changelog entries between your version and the new one.
 
 ## License
 

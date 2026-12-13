@@ -1,12 +1,23 @@
 # Changelog
 
-Each release is a date tag, `vYYYY.MM.DD`, cut after a batch of reviewed
-pull requests lands on main. Entries are grouped by skill. Under
-"Behavior changes" are the changes that make an agent following the
+Each release is a Semantic Versioning 2.0.0 version of the whole
+repository, tagged `vX.Y.Z`. The number to raise:
+
+- Major: a project that uses the skills must act. A skill is renamed or
+  removed, or one of these changes: a settings line the skills read from
+  AGENTS.md, the agent-baseline block version, a script's flags or exit
+  codes, a format another skill or a project reads.
+- Minor: an agent behaves differently, or a skill is added.
+- Patch: neither an agent nor a project does anything differently, as
+  with a wording fix.
+
+Every push to main is a release, and its section here goes out with its
+tag, so main has no unreleased section. Entries are grouped by skill.
+Under "Behavior changes" are the changes that make an agent following the
 skill act differently. Under "Other changes" are changes to wording,
 records or checks only.
 
-## Unreleased
+## v1.1.0
 
 ### effect-v4 and readable-functional-code
 
@@ -19,7 +30,21 @@ Behavior changes:
   readable-functional-code points to effect-v4 only for projects on
   effect 4.
 
-## v2026.12.11
+### Releases
+
+Other changes:
+
+- Releases are Semantic Versioning 2.0.0 versions of the whole
+  repository. `scripts/changelog_gate.py`, run by `gates.yml`, checks
+  the release headings in this file: the lines outside code fences that
+  start with the literal `## `. It fails when one of them is not a
+  version (an unreleased section, for one) or when the versions are out
+  of order. The one exception is the first release's date heading,
+  `## v2026.12.07`, which may appear once, below every version.
+
+## v1.0.0
+
+Also tagged `v2026.12.11`, the last date tag.
 
 Released directly from main, with no pull request. It follows an audit
 that read all the skills together and listed every rule two skills
