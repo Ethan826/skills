@@ -151,19 +151,26 @@ Settled; do not reopen.
    `${TMPDIR:-/tmp}`, in the scripts unit suite.
 6. (coordinator) `agent-baseline` gains one sentence: run `baseline.sh`
    directly or with `bash`, never with `sh`, since it uses bash syntax.
-7. (coordinator) `check-axioms.sh` rebuilds only the project's own
-   modules from scratch: it removes the root package's build directory,
-   `.lake/build`, in place of the bare `lake clean`, and leaves every
-   dependency's build. If the project's lakefile sets another build
-   directory (`buildDir`), the script fails with a message naming it, and
-   does not guess. Its arguments do not change. `SKILL.md` says that
-   dependencies keep their builds, and that the axioms report still
-   reaches every axiom a dependency's lemmas use. A test script
-   `skills/proof-dossier/test-clean.sh` builds a fixture project with one
-   path dependency, runs the script's clean step, and asserts that the
-   project's build is gone and the dependency's is kept. It needs Lean,
-   so the coordinator runs it outside the sandbox; it is not in CI, and
-   the skill says so.
+7. (coordinator; the guarantee is the owner's, 2026-12-13) `check-axioms.sh`
+   rebuilds only the project's own modules from scratch: in place of the
+   bare `lake clean` it removes the root package's build directory,
+   `.lake/build` under the project root, and leaves every dependency's
+   build. Before removing anything, it reads the root lakefile
+   (`lakefile.toml` or `lakefile.lean`, whichever exists): if the file
+   mentions `buildDir` at all, even to set the default, the script fails
+   with a message that gives the file, and removes nothing, since it cannot
+   tell the effective directory without guessing. Its arguments do not
+   change.
+   The owner settled the guarantee (task review F4): the
+   `declaration uses sorry` scan covers the project's own build only. A
+   `sorry` in a dependency is caught only when a reported theorem relies
+   on it, through `sorryAx` in the axioms report. `SKILL.md` states that
+   limit where it lists what the check does (lines 187 to 189), and says
+   a local dependency the project writes itself needs its own gate.
+   A test script, `skills/proof-dossier/test-clean.sh`, builds fixture
+   projects and runs `check-axioms.sh` itself, so the test goes through
+   the real clean path. It needs Lean, so the coordinator runs it
+   outside the sandbox; it is not in CI, and the skill says so.
 
 ## Tests
 
@@ -171,12 +178,14 @@ Settled; do not reopen.
 |---|---|
 | The prose gate fails on a blocking tell in an untracked, non-ignored `skills/*/SKILL.md` | The old `git ls-files` listing, which skips it and passes |
 | The spelling gate fails on a British spelling in an untracked, non-ignored file | The same |
-| Neither gate scans an untracked file that `.gitignore` matches; a tracked file that an ignore rule matches is still scanned; no path is counted twice, an unmerged one included | Listing ignored files, dropping tracked ones, or counting a path twice |
+| Neither gate scans an untracked file that `.gitignore` matches; a tracked file that an ignore rule matches is still scanned; no path is counted twice, an unmerged one included | A listing that includes ignored files, leaves out tracked ones, or counts a path twice |
 | A file whose name holds a non-ASCII character or a space is scanned by both gates | Splitting `git ls-files` output on newlines without `-z` |
 | `## v2026.12.200` at the top is reported as a date heading at its line, exit 1, with a passing twin | A date rule with a negative lookahead for a third digit |
 | The two-defect CLI test's passing twin differs from the failing fixture only at the two defects, and the test asserts that the middle heading is unchanged | Restoring the old twin, which changed all three headings |
 | Every `mktemp -d` in a tracked shell script under `skills/` and `checks/` has a template under `${TMPDIR:-/tmp}` | The old bare call in `check-axioms.sh`, or in `checks/purescript-gotchas/run.sh` |
-| After the clean step, the fixture project's own `.lake/build` is gone and its dependency's build is kept; a lakefile with `buildDir` set makes the script fail with a message | The bare `lake clean`, which deletes the dependency's build |
+| Run through `check-axioms.sh` on a fixture with one path dependency, the project's own build is rebuilt (a marker file left in `.lake/build` before the run is gone) and the dependency's build is kept (its marker survives), observed before any rebuild could restore it | The bare `lake clean`, which deletes the dependency's build |
+| A fixture whose lakefile mentions `buildDir` makes the script fail with a message that gives the file, and both the project's and the dependency's build directories are untouched | Removing the `buildDir` guard, which would delete `.lake/build` while the real build lives elsewhere |
+| A `sorry` in the dependency used by a reported theorem fails the gate through the axioms report; the test also shows a `sorry` in the project's own module still fails the build-log scan | A gate that loses the axioms-report path for dependencies |
 | `tl-coordinator`'s step 6 states the findings-file rules above; its pass rule excludes an `Unclassified` review; its stopped-review item points to the findings-file rules; it says a reply with two or more `json` blocks is `Unclassified` and is rerun | Step 6 still accepting any Markdown file; an `Unclassified` review read as a pass |
 
 ## Steps
@@ -219,6 +228,10 @@ Settled; do not reopen.
 
 ## Task review
 
+A task review that ends `Unclassified` (for example a reply with two or
+more `json` blocks) records no findings and does not count as clear: the
+coordinator reruns it.
+
 Codex task review `mxmf909v-5ft7u9` (2026-12-13) returned eight
 findings, all answered here.
 
@@ -238,3 +251,16 @@ findings, all answered here.
 
 After the task review, the owner added change 6 (2026-12-13), which
 needs a new task review.
+
+Codex task review `mxmnf8hf-76tqg2` (2026-12-13) returned four findings
+on change 6, all answered here.
+
+- F1: ruling 7 says how the build directory is resolved (any mention of
+  `buildDir` fails, even of the default), so nothing is guessed.
+- F2: the task-review paragraph above says an `Unclassified` task review
+  is rerun.
+- F3: the clean is observed through `check-axioms.sh` itself, with
+  marker files, and a `buildDir` fixture checks the failure and that
+  nothing is removed.
+- F4: the owner chose the guarantee: the sorry scan covers the project's
+  own build, and dependencies are covered through the axioms report.
