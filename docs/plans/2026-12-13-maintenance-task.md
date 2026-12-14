@@ -4,7 +4,7 @@ Tranche `maintenance`, 2026-12-13. Coordinator: the skills-repo session.
 
 ## Task
 
-Five small changes the owner approved on 2026-12-13, bundled into one
+Six small changes the owner approved on 2026-12-13, bundled into one
 release:
 
 1. `tl-coordinator` follows tarlatan 0.3.10 and 0.3.11.
@@ -15,6 +15,9 @@ release:
 4. `proof-dossier/check-axioms.sh` makes its temporary directory under
    `$TMPDIR`.
 5. `agent-baseline` says to run `baseline.sh` directly or with bash.
+6. `proof-dossier/check-axioms.sh`'s clean rebuild leaves Lake
+   dependencies' builds alone (added by the owner, 2026-12-13, at the
+   heald session's request).
 
 Facts checked at `20813d2`:
 
@@ -93,6 +96,16 @@ Facts checked at `20813d2`:
   `checks/` but one: `checks/purescript-gotchas/run.sh` line 12 runs
   `work="$(mktemp -d)"`. Nothing in the repository tests
   `check-axioms.sh`; it needs a Lean project to run in full.
+- `check-axioms.sh` line 60 runs a bare `lake clean`. `lake help clean`
+  (Lake 5.0.0, Lean 4.36.0): with no package named, it "deletes the
+  build directories of every package in the workspace". The coordinator
+  tested it on 2026-12-13 in a scratch project with one path dependency:
+  a bare `lake clean` deleted the dependency's `.lake/build` too, and
+  `lake clean root`, naming only the project's package, kept it. In a
+  project that requires Mathlib, every gate run would rebuild Mathlib.
+  `SKILL.md` line 187 says the script "rebuilds the proof project from
+  clean". The script's four arguments are its interface; adding one
+  would be a major release. Neither the sandbox nor CI has Lean.
 - `skills/agent-baseline/scripts/baseline.sh` starts with
   `#!/usr/bin/env bash` and uses bash-only syntax. `SKILL.md` line 48
   says it uses "Bash and POSIX tools only" and shows it run directly.
@@ -102,7 +115,7 @@ Facts checked at `20813d2`:
 
 Settled; do not reopen.
 
-1. (owner, 2026-12-13) The five changes above, in one tranche and one
+1. (owner, 2026-12-13) The six changes above, in one tranche and one
    release.
 2. (coordinator) The release is v2.2.0, a minor release: both
    `tl-coordinator` changes make an agent act differently, which the
@@ -138,6 +151,19 @@ Settled; do not reopen.
    `${TMPDIR:-/tmp}`, in the scripts unit suite.
 6. (coordinator) `agent-baseline` gains one sentence: run `baseline.sh`
    directly or with `bash`, never with `sh`, since it uses bash syntax.
+7. (coordinator) `check-axioms.sh` rebuilds only the project's own
+   modules from scratch: it removes the root package's build directory,
+   `.lake/build`, in place of the bare `lake clean`, and leaves every
+   dependency's build. If the project's lakefile sets another build
+   directory (`buildDir`), the script fails with a message naming it, and
+   does not guess. Its arguments do not change. `SKILL.md` says that
+   dependencies keep their builds, and that the axioms report still
+   reaches every axiom a dependency's lemmas use. A test script
+   `skills/proof-dossier/test-clean.sh` builds a fixture project with one
+   path dependency, runs the script's clean step, and asserts that the
+   project's build is gone and the dependency's is kept. It needs Lean,
+   so the coordinator runs it outside the sandbox; it is not in CI, and
+   the skill says so.
 
 ## Tests
 
@@ -150,6 +176,7 @@ Settled; do not reopen.
 | `## v2026.12.200` at the top is reported as a date heading at its line, exit 1, with a passing twin | A date rule with a negative lookahead for a third digit |
 | The two-defect CLI test's passing twin differs from the failing fixture only at the two defects, and the test asserts that the middle heading is unchanged | Restoring the old twin, which changed all three headings |
 | Every `mktemp -d` in a tracked shell script under `skills/` and `checks/` has a template under `${TMPDIR:-/tmp}` | The old bare call in `check-axioms.sh`, or in `checks/purescript-gotchas/run.sh` |
+| After the clean step, the fixture project's own `.lake/build` is gone and its dependency's build is kept; a lakefile with `buildDir` set makes the script fail with a message | The bare `lake clean`, which deletes the dependency's build |
 | `tl-coordinator`'s step 6 states the findings-file rules above; its pass rule excludes an `Unclassified` review; its stopped-review item points to the findings-file rules; it says a reply with two or more `json` blocks is `Unclassified` and is rerun | Step 6 still accepting any Markdown file; an `Unclassified` review read as a pass |
 
 ## Steps
@@ -165,7 +192,8 @@ Settled; do not reopen.
 3. `tl-coordinator`: rewrite step 6 for the 0.3.11 findings file; add
    the 0.3.10 malformed-reply case where the skill covers stopped and
    unclassified reviews; update the `anchors.json` reason (ruling 3).
-4. `agent-baseline`: the sentence (ruling 6).
+4. `agent-baseline`: the sentence (ruling 6). `check-axioms.sh`'s clean,
+   its `SKILL.md` sentence and `test-clean.sh` (ruling 7).
 5. Add `## v2.2.0` above `## v2.1.0` in the changelog: the
    `tl-coordinator` changes under "Behavior changes", the rest under
    "Other changes".
@@ -184,7 +212,8 @@ Settled; do not reopen.
   `python3 -m unittest discover -s scripts`. In the sandbox, the
   implementer runs `python3 -m unittest discover -s scripts` and the four
   gate scripts; the coordinator runs `checks/purescript-gotchas/run.sh`
-  outside it (it downloads the compiler).
+  (it downloads the compiler) and `skills/proof-dossier/test-clean.sh`
+  (it needs Lean) outside it, and records both.
 - The handoff lists each test with its table row, and shows each new
   test failing against the code before the change.
 
@@ -206,3 +235,6 @@ findings, all answered here.
 - F6: the CLI test asserts its twin keeps the middle heading.
 - F7: step 1 separates failing-first tests from mutant-proven guards.
 - F8: ruling 3 rewrites the `anchors.json` reason as well as its version.
+
+After the task review, the owner added change 6 (2026-12-13), which
+needs a new task review.
