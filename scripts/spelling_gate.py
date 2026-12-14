@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
-"""Spelling gate: American spelling in every tracked text file.
+"""Spelling gate: American spelling in every text file git lists.
 
 The British forms are the `words` of the humanized-prose-review rule
 `british-spelling` (skills/humanized-prose-review/scripts/tell_rules.json),
-so the linter and this gate share one list. The files are listed with git
-ls-files and filtered by suffix (Markdown, Python, shell, TypeScript,
-JavaScript, JSON, YAML, TOML, text). A form matches in lower case,
+so the linter and this gate share one list. The files are the tracked
+files and the untracked files that no ignore rule matches, so a file not
+yet added is scanned too. Paths are read with `git ls-files -z --cached
+--others --exclude-standard`, so none is quoted or split, and each is
+scanned once, an unmerged one included. They are filtered by suffix
+(Markdown, Python, shell, TypeScript, JavaScript, JSON, YAML, TOML,
+text). A form matches in lower case,
 capitalized or in capitals when no letter stands before it and no
 lower-case letter after it, so for a listed `word`, `wordLine` and `Word`
 match and `words` does not (the list holds plurals as their own entries).
@@ -27,6 +31,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -59,9 +64,18 @@ def findings_in(path, text, words):
     return found
 
 
+def git_paths(root):
+    """Tracked paths and untracked paths git does not ignore, each once.
+
+    Read with -z, so git quotes no path and a newline in a name does not
+    split it; an unmerged path, listed once per stage, is kept once."""
+    out = subprocess.run(["git", "-C", str(root), "ls-files", "-z", "--cached", "--others",
+                          "--exclude-standard"], capture_output=True, check=True).stdout
+    return {os.fsdecode(raw) for raw in out.split(b"\0") if raw}
+
+
 def list_files(root):
-    out = subprocess.run(["git", "-C", str(root), "ls-files"], capture_output=True,
-                         text=True, check=True).stdout.splitlines()
+    out = git_paths(root)
     return sorted(f for f in out
                   if f.endswith(SUFFIXES) and Path(f) != RULES)
 

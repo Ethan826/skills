@@ -241,7 +241,8 @@ Eight GitHub Actions workflows run the gate and the checks:
   row or a skill's Versions table disagrees with `anchors.json`. It also
   runs
   `scripts/spelling_gate.py`, which fails on any British spelling in a
-  tracked text file, identifiers included. The word list is the one the
+  text file git lists (tracked, or untracked and not ignored),
+  identifiers included. The word list is the one the
   `british-spelling` rule of `humanized-prose-review` uses, so a prose
   review in any project flags the same words. It runs
   `scripts/changelog_gate.py` too, which checks the release headings in

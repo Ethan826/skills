@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """Prose gate: runs tell_lint on the repository's published prose.
 
-The files are listed with git ls-files: README.md, every skills/*/SKILL.md
-and every checks/*/README.md. Each file is checked with its keep file when
+The files are README.md, every skills/*/SKILL.md and every
+checks/*/README.md among the files git lists: tracked files, and
+untracked files that no ignore rule matches, so a file not yet added is
+checked too. Paths are read with `git ls-files -z --cached --others
+--exclude-standard`, so none is quoted or split, and each is checked once,
+an unmerged one included. Each file is checked with its keep file when
 one exists, looked up in this order beside the file: prose.keep.json, then
 (for skills) scripts/keep/SKILL.keep.json. The gate decides from the
 linter's own summary line, "N findings, M blocking, ...".
@@ -20,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import fnmatch
+import os
 import re
 import subprocess
 import sys
@@ -31,9 +36,18 @@ PATTERNS = ("README.md", "skills/*/SKILL.md", "checks/*/README.md")
 SUMMARY = re.compile(r"^(\d+) findings?, (\d+) blocking", re.M)
 
 
+def git_paths(root):
+    """Tracked paths and untracked paths git does not ignore, each once.
+
+    Read with -z, so git quotes no path and a newline in a name does not
+    split it; an unmerged path, listed once per stage, is kept once."""
+    out = subprocess.run(["git", "-C", str(root), "ls-files", "-z", "--cached", "--others",
+                          "--exclude-standard"], capture_output=True, check=True).stdout
+    return {os.fsdecode(raw) for raw in out.split(b"\0") if raw}
+
+
 def list_files(root):
-    out = subprocess.run(["git", "-C", str(root), "ls-files"], capture_output=True,
-                         text=True, check=True).stdout.splitlines()
+    out = git_paths(root)
     return sorted(f for f in out
                   if any(fnmatch.fnmatchcase(f, p) and f.count("/") == p.count("/")
                          for p in PATTERNS))

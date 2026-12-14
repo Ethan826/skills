@@ -17,6 +17,90 @@ Under "Behavior changes" are the changes that make an agent following the
 skill act differently. Under "Other changes" are changes to wording,
 records or checks only.
 
+## v2.2.0
+
+### tl-coordinator
+
+Behavior changes:
+
+- Loop step 6 follows tarlatan 0.3.11, where `correct --findings` refuses
+  any file not in the findings draft's shape with
+  `FindingsFileMalformed`. A new section, "The findings file", gives the
+  shape: copy the draft (or the kept `incomplete-findings.md`), keep
+  `# Findings` and each finding's heading unchanged, delete a whole
+  section to leave a finding out, and put notes in one `## Owner's notes`
+  section, first or last. It lists what is refused and says a refusal
+  expires an armed waiver. Before, the skill said any Markdown file
+  holding the findings block was accepted. A stopped review's kept file
+  is corrected from only in that shape.
+- From tarlatan 0.3.10, a reviewer's reply with two or more fenced
+  `json` blocks ends `Unclassified` and records no findings. The skill
+  now says such a review, or task review, is not a pass and is rerun.
+  Before, its pass rule would have read it as clean.
+
+Other changes:
+
+- `anchors.json`: the `tl-coordinator` reason names tarlatan v0.3.11
+  (tag at `d71294c`) for the findings file and the malformed reply, and
+  commit `efbcd4f` for the rest.
+
+### Repository gates and checks
+
+Other changes:
+
+- The prose and spelling gates also scan untracked files that git does
+  not ignore, so a file not yet added is checked. They read paths with
+  `git ls-files -z --cached --others --exclude-standard` and count each
+  path once, so a name git would quote, or an unmerged path, is read
+  right. `.gitignore` lists `tests/behavior/`, the untracked
+  behavior-pilot harness, so it stays out of both gates. Their tests
+  cover untracked, ignored, tracked-and-ignored, quoted and unmerged
+  paths.
+- The changelog gate's tests add `## v2026.12.200` as a date heading, and
+  the two-defect CLI test's passing twin now differs only at the two
+  defects.
+- `checks/purescript-gotchas/run.sh` makes its temporary directory under
+  `$TMPDIR`. A new unit test checks that every `mktemp -d` in a tracked
+  shell script under `skills/` and `checks/` passes a template under
+  `${TMPDIR:-/tmp}`.
+
+### proof-dossier
+
+Other changes:
+
+- `check-axioms.sh` makes its temporary directory under `$TMPDIR`. On
+  macOS a bare `mktemp -d` ignores `TMPDIR`, which a sandbox can refuse.
+- `check-axioms.sh` removes only the project's own
+  `.lake/build` before it builds, instead of running a bare `lake clean`
+  that also deleted every dependency's build. When the root lakefile
+  mentions `buildDir`, it fails and removes nothing. It also refuses
+  symbolic links: it fails before it deletes or searches anything when
+  `.lake` in the project root is one or when any exists under the project
+  root outside `.lake/`. Its arguments are
+  unchanged. `test-clean.sh` tests this on fixture projects; it needs
+  Lean, so it is not in CI.
+- `check-axioms.sh` no longer scans the build log for "declaration uses
+  sorry", since the log also holds dependencies' warnings about
+  declarations no reported theorem uses. A `sorry` now fails the gate
+  through the search of the project's own sources, or through `sorryAx`
+  anywhere in the regenerated axioms report, even when the committed
+  report holds it too. The source search is now one recursive `grep`
+  over every `.lean` file under the project root outside `.lake/`, with
+  no list of paths, so it also covers the top-level module
+  `<source-dir>.lean` and the root package's other default targets,
+  which the gate builds, and no number of sources overflows its
+  arguments. `SKILL.md` says a `sorry` in a dependency is caught through
+  the report, and also by the source search when the dependency lies
+  under the project root outside `.lake/`. `test-clean.sh` covers each of
+  these cases.
+
+### agent-baseline
+
+Other changes:
+
+- `SKILL.md` says to run `baseline.sh` directly or with `bash`, never
+  with `sh`, since it uses bash syntax.
+
 ## v2.1.0
 
 ### New skill: exact-and-total

@@ -213,6 +213,16 @@ class Headings(Base):
                                 doc(twin, "## v1.0.0"),
                                 [(line_of(0), DATE)])
 
+    # Maintenance tranche (v2.2.0), from the semver-gate session: a suffix
+    # that starts with a digit is still a suffix, so `## v2026.12.200` is a
+    # date heading. A date rule with a negative lookahead for a third digit
+    # would judge it as SemVer v2026.12.200 and pass it. The twin differs
+    # only in the minor field's width, which makes it not date-shaped.
+    def test_date_heading_with_a_digit_suffix_is_reported(self):
+        self.assertPair(doc("## v2026.12.200", "## v1.0.0"),
+                        doc("## v2026.1.200", "## v1.0.0"),
+                        [(line_of(0), DATE)])
+
     # Review mxkrxsp9 F3: the date shape takes ASCII digits only, and two
     # in each of the last two fields. A non-ASCII digit makes the line a
     # generic invalid heading, not a date heading; a one-digit final field
@@ -551,21 +561,33 @@ class Command(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertRegex(out, r"^changelog gate: \d+ versions, top v\S+, OK\n$")
 
-    # Row: two distinct defects exit 1 and print both findings.
+    # Row: two distinct defects exit 1 and print both findings. The passing
+    # twin differs from the failing file only at the two defects (the top
+    # and bottom headings); the middle heading and every other line are
+    # unchanged (maintenance tranche, v2.2.0).
     def test_cli_reports_every_finding_and_exits_1(self):
+        bad = doc("## Unreleased", "## v1.0.0", "## v1.1.0")
+        good = doc("## v1.1.0", "## v1.0.0", "## v0.9.0")
+        bad_lines, good_lines = bad.split("\n"), good.split("\n")
+        self.assertEqual(len(bad_lines), len(good_lines))
+        changed = [number for number, (b, g) in enumerate(zip(bad_lines, good_lines), start=1)
+                   if b != g]
+        self.assertEqual(changed, [line_of(0), line_of(2)])
+        self.assertEqual(good_lines[line_of(1) - 1], bad_lines[line_of(1) - 1])
+        self.assertEqual(good_lines[line_of(1) - 1], "## v1.0.0")
         with tempfile.TemporaryDirectory() as room:
             path = Path(room, "CHANGELOG.md")
-            path.write_text(doc("## Unreleased", "## v1.0.0", "## v1.1.0"), encoding="utf-8")
+            path.write_text(bad, encoding="utf-8")
             result = self.cli(["--root", room])
             self.assertEqual(result.returncode, 1)
             self.assertIn("CHANGELOG.md:%d: %s" % (line_of(0), NOT_RELEASE), result.stdout)
             self.assertIn("CHANGELOG.md:%d: %s"
                           % (line_of(2), higher("v1.1.0", "v1.0.0", line_of(1))),
                           result.stdout)
-            path.write_text(doc("## v1.2.0", "## v1.1.0", "## v1.0.0"), encoding="utf-8")
+            path.write_text(good, encoding="utf-8")
             result = self.cli(["--root", room])
             self.assertEqual(result.returncode, 0)
-            self.assertEqual(result.stdout, "changelog gate: 3 versions, top v1.2.0, OK\n")
+            self.assertEqual(result.stdout, "changelog gate: 3 versions, top v1.1.0, OK\n")
 
     # Row: missing, directory, not UTF-8: exit 1 with one line each.
     def test_unreadable_changelog_exits_1_with_one_line(self):

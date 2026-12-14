@@ -9,7 +9,7 @@ set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 repo="$(cd "$here/../.." && pwd)"
-work="$(mktemp -d)"
+work="$(mktemp -d "${TMPDIR:-/tmp}/purescript-gotchas.XXXXXX")"
 trap 'rm -rf "$work"' EXIT
 
 # Only these tools are visible; a global purs or spago (for example in

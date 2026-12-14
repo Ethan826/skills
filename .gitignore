@@ -5,3 +5,7 @@
 
 # Local backlog that names private projects
 *.local.md
+
+# The behavior-pilot harness, kept untracked in the owner's checkout; the
+# prose and spelling gates scan untracked files that are not ignored
+tests/behavior/

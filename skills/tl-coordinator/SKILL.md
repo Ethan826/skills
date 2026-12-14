@@ -167,8 +167,9 @@ tl task status <task>
 
 Codex reviews the task against the code. Its findings are in
 `<stateDir>/task-review.<opId>.last-message.txt`, ending in a JSON
-block, and in the launch's result on stdout. Check its blocking claims
-yourself. Bring each product decision to the owner as one question with
+block, and in the launch's result on stdout. A reply with two or more
+fenced `json` blocks ends `Unclassified` with no findings; that is not a
+clear review, so run it again. Check its blocking claims yourself. Bring each product decision to the owner as one question with
 a recommendation. Answer the rest by editing the task and its "Task
 review" section, commit, then record a ruling for each finding:
 
@@ -207,21 +208,49 @@ task review, in which case the edited task needs a new one.
    refused with `NoDeparture`. The reasons that count: the scheduled
    client is out of quota, the findings are of a kind the other client
    catches, a docs-only correction, or the owner asked.
-6. Findings: triage them (next section). Write the findings file from
-   the session's findings draft, with your notes on top and the
-   findings verbatim under their ids, and record any ruling first. Any
-   Markdown file that holds the review's findings block, with your notes
-   above it, is accepted. Then
+6. Findings: triage them (next section), and record any ruling first.
+   Write the findings file in the draft's shape (below); since tarlatan
+   0.3.11, any other file is refused before launch with
+   `FindingsFileMalformed`. Then
    `tl correct --findings <file> --waive --attest`, and go back to 2.
-7. No findings: unless that review was the gate, the next review owed
-   is the gate, a whole-tree review by the gate client. Once a gate
-   review stands, stop for the owner.
+7. A passing review ("Triaging findings" below): unless that review was
+   the gate, the next review owed is the gate, a whole-tree review by
+   the gate client. Once a gate review passes, stop for the owner. A
+   review that ended `Unclassified` records no findings but does not
+   pass: go back to 5 and rerun it.
 
 Corrections are limited per session, two by default. Record each check
 you run yourself, each base run on the previous release and each
 mutation result with `ruling add`, so the next brief includes it. A
 mutant counts as killed only when an assertion fails; a thrown error
 does not count.
+
+### The findings file
+
+Copy the session's findings draft, or after a stopped review the kept
+`incomplete-findings.md`, and edit the copy:
+
+- The first line stays `# Findings`, and the first section heading
+  follows it with no text between.
+- Each finding to correct keeps its section, under the draft's heading
+  `## <reviewOpId>:<findingId> (<severity>)`, unchanged. Delete a whole
+  section to leave its finding out. The body under a heading may be
+  edited freely.
+- Everything else, your notes included, goes in one section headed
+  exactly `## Owner's notes`, placed first or last, never between two
+  finding sections.
+- No carriage return anywhere in the file.
+
+`correct` refuses a changed severity, another review's id, an id of
+your own such as `coordinator:C1`, a finding listed twice, a second
+notes section, notes between finding sections, text between `# Findings`
+and the first heading, and a file with no finding section. After a
+stopped review, the headings allowed are those its handoff reported,
+never those in the kept file. The refusal also expires an armed waiver,
+so the next launch needs `--waive` again.
+
+Rulings reach the corrector in every brief, so steer with
+`tl ruling add`; keep the notes section for this one correction.
 
 ## Triaging findings
 
@@ -241,7 +270,9 @@ Verify each finding against the code, then choose:
   does not cover. Ask the owner.
 
 A review passes when it records no findings, or when every finding it
-recorded is overruled. A correction needs a review that asked for
+recorded is overruled, provided it did not end `Unclassified`. An
+`Unclassified` review records no findings and still does not pass:
+rerun it (see the malformed reply below). A correction needs a review that asked for
 changes, so a requirement you find after a clean review goes into a
 ruling for the next review to raise.
 
@@ -273,8 +304,16 @@ out of it.
   unless `--keep-count` is given; owner rulings stay in force.
 - A reviewer that stopped early writes `Review incomplete: <reason>`.
   The launch names a kept `incomplete-findings.md` file on stderr when
-  there were findings. Correct from that file, or back up to the step
-  before the review, run the check it could not, and review again.
+  there were findings. Correct from a copy of that file edited into the
+  findings-file shape ("The findings file" above, with the headings the
+  handoff reported), or back up to the step before the review, run the
+  check it could not, and review again.
+- A reviewer's final message with two or more fenced `json` blocks is
+  malformed (since tarlatan 0.3.10). The review ends `Unclassified`,
+  records no findings and no findings draft, and keeps the whole reply
+  in the handoff. It is not a clean review: rerun it, and read the
+  handoff if anything in the reply matters. A task review that ends
+  this way records no findings either; run it again.
 - A launch that does not return after its client exited: interrupt
   `tl`, then run `tl status`, `tl step-ended <opId> --grant <grantId>`
   and `tl session close --interrupted`.
