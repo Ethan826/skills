@@ -17,6 +17,47 @@ Under "Behavior changes" are the changes that make an agent following the
 skill act differently. Under "Other changes" are changes to wording,
 records or checks only.
 
+## v2.3.0
+
+### compose-published-primitives
+
+Behavior changes:
+
+- Prior art now covers more than algorithms. It includes how a notation
+  is drawn, how a page is set, what a file format requires and how a
+  field already does its work. The skill said a system's surface "may be
+  original"; now it may be only where no established form governs it, and
+  each visible choice in such a form needs a source.
+- The source has to be looked at and measured. A description, or a text
+  search of scanned pictures, does not count, and a claim that no example
+  exists has to list the pages viewed.
+- Labeling a part "invented" or "no published source" gives no permission
+  to build it. Approval of something visible is asked for with the
+  original beside the proposal.
+- Tests of a form compare with the original. Comparing with the program's
+  own earlier output shows only consistency.
+
+Other changes:
+
+- A second worked example, of a program that drew sentence diagrams at an
+  angle chosen for its arithmetic.
+
+### design-brainstorming
+
+Behavior changes:
+
+- "Standard parts first" and the Provenance part also apply when the
+  result belongs to an established form. Real examples are opened before
+  anything is proposed, and shown beside every sketch.
+
+### implementation-planning
+
+Behavior changes:
+
+- The plan's Provenance section has a line for each choice an established
+  form governs, and a task that changes something visible names the
+  original it must match.
+
 ## v2.2.0
 
 ### tl-coordinator

@@ -1,6 +1,6 @@
 ---
 name: implementation-planning
-description: Turns a spec or a set of requirements into an implementation plan that an engineer new to the codebase can carry out task by task, with exact files, signatures, tests and commit steps. The plan header carries the spec's global constraints, the published source and fidelity of every algorithmic component, a review focus with its distinguishing examples and, for a bug fix, the mechanism as verified by observation. The plan ends with a costed handoff to subagent or inline execution. Use it whenever a spec, design, ticket or requirements list describes multi-step work, before any code is touched, including when someone says "plan this", "break this into tasks" or "write up the plan", and right after design-brainstorming approves a design, even when the work looks small enough to start coding directly. Replaces superpowers' writing-plans.
+description: Turns a spec or a set of requirements into an implementation plan that an engineer new to the codebase can carry out task by task, with exact files, signatures, tests and commit steps. The plan header carries the spec's global constraints, the source and fidelity of every algorithmic component and every choice governed by an established form, a review focus with its distinguishing examples and, for a bug fix, the mechanism as verified by observation. The plan ends with a costed handoff to subagent or inline execution. Use it whenever a spec, design, ticket or requirements list describes multi-step work, before any code is touched, including when someone says "plan this", "break this into tasks" or "write up the plan", and right after design-brainstorming approves a design, even when the work looks small enough to start coding directly. Replaces superpowers' writing-plans.
 license: MIT
 ---
 
@@ -94,11 +94,12 @@ include this section.]
 
 ## Provenance
 
-[One line per algorithmic component, carried over from the design's
-provenance table: the component, its published source, and its fidelity
-(faithful, adapted or invented). An adapted or invented line also names
-the approval and the evidence that justify it. "None" if the plan has no
-algorithmic component.]
+[One line per algorithmic component, and per choice governed by an
+established form (a notation, layout, format or field procedure), carried
+over from the design's provenance table: the component, its source with
+the page or instance, and its fidelity (faithful, adapted or invented).
+An adapted or invented line also names the approval and the evidence that
+justify it. "None" only if the plan has neither.]
 
 ## Review Focus
 
@@ -122,7 +123,7 @@ the task whose tests pin it.]
 
 ### Filling in Provenance
 
-Copy the provenance table from the design (see compose-published-primitives); don't rebuild it from memory. Every algorithmic component the tasks implement gets a line, including ones the design treats as routine.
+Copy the provenance table from the design (see compose-published-primitives); don't rebuild it from memory. Every algorithmic component the tasks implement gets a line, including ones the design treats as routine, and so does every proportion, position or order that an established form governs. A task that changes something visible names the original it must match, and its tests compare the result with values taken from that original.
 
 For each line marked *adapted* or *invented*, name the approval from your human partner and the evidence behind the departure: the argument, the tests against an independent reference, the adversarial-procedure-review report. If either is missing, stop. Raise the component with your human partner before you write any task, because every task built on an unapproved invented part is work that may be thrown away.
 
@@ -228,7 +229,7 @@ After writing the complete plan, reread the spec and check the plan against it. 
 
 **5. Proportion:** Compare the plan's length with the spec's. A plan several times longer than the spec it implements is a transcript of the program. If code blocks make up most of the document, replace bodies with signatures, test names and assertions, and check that each step is still unambiguous.
 
-**6. Provenance:** Does every algorithmic component a task implements have a line, and does each line match the design's provenance table? Does every adapted or invented line name an approval and evidence that actually exist? If one does not, stop and raise it with your human partner; don't paper over it in the plan.
+**6. Provenance:** Does every algorithmic component a task implements, and every choice an established form governs, have a line, and does each line match the design's provenance table? Does every adapted or invented line name an approval and evidence that actually exist? If one does not, stop and raise it with your human partner; don't paper over it in the plan.
 
 **7. Verified premise:** If the plan fixes a ticket, does the header state the mechanism you observed, and do the tasks fix that mechanism rather than the one the ticket described?
 

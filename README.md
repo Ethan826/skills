@@ -129,7 +129,7 @@ of correctness. The planning skills above invoke the first two.
 
 | Skill | Usefulness | What it does |
 |---|---|---|
-| [`compose-published-primitives`](skills/compose-published-primitives/SKILL.md) | Situational | Build each algorithmic part from a published or widely used source, and flag anything invented. |
+| [`compose-published-primitives`](skills/compose-published-primitives/SKILL.md) | Situational | Find the prior art for every part, from algorithms to notation, layout and field practice, and flag anything invented. |
 | [`adversarial-procedure-review`](skills/adversarial-procedure-review/SKILL.md) | Situational | Try to break a proposed algorithm, and the claims about it, before approving it. |
 | [`public-api-argument-shape`](skills/public-api-argument-shape/SKILL.md) | Situational | Shape public signatures so a wrong call fails to compile, and gate it with an assignability check that proves itself. |
 | [`proof-dossier`](skills/proof-dossier/SKILL.md) | Niche | Derive new theory statements-first, machine-check it with its axioms reported and gated, and run parallel proofs against one interface. |

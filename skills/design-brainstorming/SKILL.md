@@ -1,6 +1,6 @@
 ---
 name: design-brainstorming
-description: "Finds out what your human partner actually wants, and why, before anything is built. It reads the project first, asks one question at a time, plays its understanding back, lays out two or three approaches, sizes the work, and writes a design doc a builder could plan from, then holds all building until that doc is approved. It checks a ticket's stated cause by observation before designing a fix, records where each algorithmic component comes from, and sends any new procedure through adversarial review before approval. Use it before any creative work, even when the request looks clear: creating features, building components, adding functionality, changing behavior, acting on a ticket, bug report or issue, or planning anything new, in software or out of it (a talk, a business, a renovation). Replaces superpowers' brainstorming."
+description: "Finds out what your human partner actually wants, and why, before anything is built. It reads the project first, asks one question at a time, plays its understanding back, lays out two or three approaches, sizes the work, and writes a design doc a builder could plan from, then holds all building until that doc is approved. It checks a ticket's stated cause by observation before designing a fix, records the prior art behind each component, algorithmic or visual, and sends any new procedure through adversarial review before approval. Use it before any creative work, even when the request looks clear: creating features, building components, adding functionality, changing behavior, acting on a ticket, bug report or issue, or planning anything new, in software or out of it (a talk, a business, a renovation). Replaces superpowers' brainstorming."
 license: MIT
 ---
 
@@ -52,7 +52,7 @@ Your First Message). The rest still holds:
   goes through the steps in order, with approaches in a message of their
   own.
 - The short design doc still has its Approaches part, and its
-  Provenance part when there are algorithmic components.
+  Provenance part when there are components with prior art to follow.
 - Step 6 follows as usual.
 
 Two things aren't implementing: a spike they said yes to (see Spike to
@@ -172,7 +172,8 @@ never read it out as a list of questions:
 - why now, and what success looks like to them
 - goals, non-goals, and anti-goals (what would make this a failure even
   if it technically works)
-- prior art: what they've seen elsewhere, loved or hated
+- prior art: what they've seen elsewhere, loved or hated, and any
+  established form the result should match
 - current state: what exists now, what they've tried
 - the details they care about
 
@@ -202,10 +203,13 @@ and explain why the others don't fit; the design comes in the next one.
 This is for how it gets built; for what they want, get them describing
 first.
 
-**Standard parts first.** When the design has algorithmic components
-(anything that decides, solves, searches, merges, schedules, resolves or
-guarantees), apply compose-published-primitives as you lay out the
-approaches. An approach that relies on invented machinery says so, and
+**Standard parts first.** Apply compose-published-primitives as you lay
+out the approaches when the design has algorithmic components (anything
+that decides, solves, searches, merges, schedules, resolves or
+guarantees), or when its result belongs to an established form: a
+notation, a kind of document, a page layout, a file format, a procedure
+the field already has. For a form, open real examples before you propose
+anything, and show the original beside every sketch or mockup. An approach that relies on invented machinery says so, and
 the approach built from standard parts goes beside it with its cost. The
 default is the standard mechanism: recommend an invented one only when
 the standard one demonstrably fails a need your human partner has, and
@@ -254,8 +258,9 @@ three ways you considered building it, what each trades off, which one
 they picked, and why. They pick in the conversation, before you write
 the doc.
 
-A design with algorithmic components, short or full, also has a
-**Provenance** part: a table with one row per component, giving its
+A design with algorithmic components, or with a result in an established
+form, short or full, also has a **Provenance** part: a table with one row
+per component and per visible or domain-defined choice, giving its
 source and its fidelity (faithful, adapted or invented). An adapted row
 states what changed from the source. compose-published-primitives
 describes the table and what counts as a source.
@@ -274,7 +279,7 @@ from without going back to your human partner. Cover:
 - goals, non-goals, anti-goals
 - constraints
 - approaches (above)
-- provenance, when there are algorithmic components (above)
+- provenance, when there is prior art to follow (above)
 - the parts of the how they decided, as they decided them
 - what's left to the builder
 - the adversarial review report, when one was run (below)
