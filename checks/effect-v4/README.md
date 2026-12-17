@@ -27,7 +27,7 @@ removes the directory on exit. A run uses about 260 MB at peak. It fails when:
   line and code;
 - a file in `runtime/` exits non-zero, prints a `FAILS:` line or does not end
   with `CLAIM HOLDS`, or the `holds:` lines across all of them differ in
-  number from `runtimeClaims` in `expected.json` (11). They run with
+  number from `runtimeClaims` in `expected.json` (14). They run with
   `TZ=America/New_York`, so the zoneless `DateTime` claim can tell UTC from
   local time.
 

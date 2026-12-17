@@ -59,7 +59,7 @@ expect() {
   fi
 }
 
-ok_re='^effect-v4 check: OK \(12 \+ 4 blocks, 21 must-fail errors, 11 runtime claims hold\)$'
+ok_re='^effect-v4 check: OK \(12 \+ 4 blocks, 21 must-fail errors, 14 runtime claims hold\)$'
 skill=skills/effect-v4/SKILL.md
 tsmd=skills/readable-functional-code/typescript.md
 
@@ -203,7 +203,11 @@ mutant rt-from-env-record "$rt" 'lookup(snapshot) === undefined' 'lookup(lazy) =
 mutant rt-datetime-utc "$rt" '=== Date.UTC(2024, 0, 15))' '=== new Date(2024, 0, 15).getTime())' 'FAILS: DateTime\.make reads a zoneless string as UTC'
 mutant rt-number-negative-zero "$rt" '(-0) === "-0"' '(-0) === "0"' 'FAILS: Schema\.NumberFromString encodes -0'
 mutant rt-cookies-array "$rt" '=== "abc")' '=== "dark")' 'FAILS: Cookies\.cookies is an array'
-mutant rt-claim-deleted "$rt" 'claim("Schema.NumberFromString' 'void ("Schema.NumberFromString' 'expected 11 runtime claims to hold, found 10'
+mutant rt-claim-deleted "$rt" 'claim("Schema.NumberFromString' 'void ("Schema.NumberFromString' 'expected 14 runtime claims to hold, found 13'
+voc=runtime/vocabularies.ts
+mutant rt-member-order "$voc" '=== "urgent,low,normal"' '=== "low,normal,urgent"' 'FAILS: memberOrder sorts by the order the members are written'
+mutant rt-enum-spread "$voc" '!Schema.is(Wider)("Low")' 'Schema.is(Wider)("Low")' "FAILS: a Schema\.Enum that spreads another's enums"
+mutant rt-formatter-quotes "$voc" '"\"low\""' '"low"' 'FAILS: Schema\.toFormatter prints a string member in quotes'
 mutant rt-utc-zone run.sh 'TZ=America/New_York bun' 'TZ=UTC bun' 'FAILS: DateTime\.make reads a zoneless string as UTC'
 
 # The effect pin, read from package.json so these cases follow a version bump,

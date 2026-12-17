@@ -25,9 +25,9 @@ export const yieldsOption = Effect.gen(function* () {
   return value
 })
 
-const Channels = { Email: "email", Sms: "sms" } as const
-const ChannelFlags = Schema.Record(Schema.Literals(Record.values(Channels)), Schema.Boolean)
-export const missingMember: typeof ChannelFlags.Type = { [Channels.Email]: true }
+const Channel = Schema.Enum({ Email: "email", Sms: "sms" })
+const ChannelFlags = Schema.Record(Channel, Schema.Boolean)
+export const missingMember: typeof ChannelFlags.Type = { [Channel.enums.Email]: true }
 
 // The 4.1.4 forms that the skill's "Names that changed from 4.1.4 to 4.2.1"
 // table says no longer compile. controls/names-4.2.ts has the 4.2.1 forms.

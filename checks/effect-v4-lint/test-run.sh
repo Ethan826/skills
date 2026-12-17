@@ -71,7 +71,7 @@ expect() {
   fi
 }
 
-ok_re='^effect-v4-lint check: OK \(51 must-fail fixtures \(105 expected reports, 4 expected notices\), 13 clean controls\)$'
+ok_re='^effect-v4-lint check: OK \(53 must-fail fixtures \(107 expected reports, 4 expected notices\), 14 clean controls\)$'
 run() { "$c/run.sh" --repo "$r" --deps "$scratch/deps"; }
 
 setup clean
@@ -101,6 +101,11 @@ plant "$r/$rules" 's/, parsing, literalSchemas\]/, parsing]/'
 expect fail 'literals-inline-array\.ts: expected no-restricted-syntax "Schema\.Literals takes a named"' \
   "Schema.Literals ban removed" run
 
+setup literals-record-values-allowed
+plant "$r/$rules" "s/\\[callee\\.property\\.name='values'\\]/[callee.property.name='none']/"
+expect fail 'literals-record-values\.ts: expected no-restricted-syntax "Schema\.Literals over Record\.values"' \
+  "Schema.Literals over Record.values allowed" run
+
 setup alias-ignored
 plant "$r/$rules" 's/const named = \(module\) => nameRegExp\(\[module, \.\.\.aliasesOf\(module\)\]\)/const named = (module) => nameRegExp([module])/'
 expect fail 'literals-alias\.ts: expected no-restricted-syntax' \
@@ -108,7 +113,7 @@ expect fail 'literals-alias\.ts: expected no-restricted-syntax' \
 
 setup vocabulary-exemption-too-wide
 plant "$r/$rules" 's/\.filter\(\(v\) => v\.module !== module\)/.filter((v) => module === null)/'
-expect fail 'sources\.ts: expected no-restricted-syntax "Bare closed-vocabulary string: use Channels"' \
+expect fail 'sources\.ts: expected no-restricted-syntax "Bare closed-vocabulary string: use Channel"' \
   "a vocabulary module may spell every vocabulary" run
 
 setup core-null-ban-removed

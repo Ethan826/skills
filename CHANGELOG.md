@@ -17,6 +17,38 @@ Under "Behavior changes" are the changes that make an agent following the
 skill act differently. Under "Other changes" are changes to wording,
 records or checks only.
 
+## v2.4.0
+
+### effect-v4
+
+Behavior changes:
+
+- A closed vocabulary is defined as a `Schema.Enum`, and its type, member
+  names, record keys, defaults, order and text form derive from that
+  schema. The skill used to define a plain `as const` record and derive
+  the schema from it with `Schema.Literals(Record.values(...))`, which
+  made plain data the definition and lost the members' order from the
+  type (issue 13).
+- An order on a vocabulary is exported as an `Order`, built from the
+  schema's own member order, instead of numeric ranks for callers to
+  compare.
+- The reference lint config bans `Schema.Literals(Record.values(...))`. A
+  project that copies the new config has to convert its vocabularies
+  first.
+
+Other changes:
+
+- The checks compile and run the new example, lint it, and reject the old
+  form with and without import aliases.
+
+### decision-core-architecture
+
+Other changes:
+
+- "Define each closed vocabulary once" asks for a definition with named
+  members in whatever form the language gives a closed union, and lists
+  orders among the things that derive from it.
+
 ## v2.3.0
 
 ### compose-published-primitives

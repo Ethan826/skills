@@ -56,7 +56,8 @@ as `[line, whole message]`. The contract fails closed:
 
 `test-run.sh` plants a defect per case, in the config or in a copy of the
 check, and requires the named failure: a rule removed, a native method
-removed, the `Schema.Literals` ban removed, aliases ignored, a vocabulary
+removed, the `Schema.Literals` ban removed, `Schema.Literals` over `Record.values`
+allowed, aliases ignored, a vocabulary
 module allowed to spell every vocabulary, the null-check ban removed, a layer
 edge opened, the vocabulary ban dropped from tests, an Effect module missing
 from or added to `effectModules`, an unlisted fixture, a dirty control, a
