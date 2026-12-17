@@ -343,7 +343,7 @@ export const buildConfig = ({
       allowObjects,
       message: "Native string method; use the String module (String.split, String.trim, ...).",
     })),
-    { object: "Object", message: "Native Object functions; use the Record and Struct modules." },
+    { object: "Object", allowProperties: ["freeze"], message: "Native Object functions; use the Record and Struct modules." },
   ]
 
   const throwingImports = {

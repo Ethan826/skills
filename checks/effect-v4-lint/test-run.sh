@@ -71,7 +71,7 @@ expect() {
   fi
 }
 
-ok_re='^effect-v4-lint check: OK \(53 must-fail fixtures \(107 expected reports, 4 expected notices\), 14 clean controls\)$'
+ok_re='^effect-v4-lint check: OK \(53 must-fail fixtures \(108 expected reports, 4 expected notices\), 15 clean controls\)$'
 run() { "$c/run.sh" --repo "$r" --deps "$scratch/deps"; }
 
 setup clean
@@ -95,6 +95,15 @@ setup method-removed
 plant "$r/$rules" 's/"findLastIndex", //'
 expect fail "native-array-iterate\\.ts: expected no-restricted-properties \"'findLastIndex' is restricted\"" \
   "native method removed from the list" run
+
+setup object-freeze-banned
+plant "$r/$rules" 's/ allowProperties: \["freeze"\],//'
+expect fail 'object-freeze\.ts' "the Object.freeze exception removed" run
+
+setup object-ban-widened
+plant "$r/$rules" 's/allowProperties: \["freeze"\]/allowProperties: ["freeze", "assign"]/'
+expect fail "native-object\\.ts: expected no-restricted-properties \"'Object\\.assign' is restricted\"" \
+  "a second native Object function allowed" run
 
 setup literal-group-removed
 plant "$r/$rules" 's/, parsing, literalSchemas\]/, parsing]/'

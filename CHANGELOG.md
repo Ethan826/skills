@@ -17,6 +17,23 @@ Under "Behavior changes" are the changes that make an agent following the
 skill act differently. Under "Other changes" are changes to wording,
 records or checks only.
 
+## v2.5.0
+
+### effect-v4
+
+Behavior changes:
+
+- Core code may call `Object.freeze`. The reference lint config banned
+  every native `Object` function in core layers and pointed to the Record
+  and Struct modules, but effect 4.2.1 has nothing that freezes a value.
+  The other native `Object` functions are still banned.
+
+Other changes:
+
+- The lint check has a clean fixture for `Object.freeze`, requires a
+  report for `Object.assign`, and plants two defects: the exception
+  removed, and a second function allowed.
+
 ## v2.4.0
 
 ### effect-v4

@@ -9,7 +9,8 @@
   "mustFail": {
     "src/domain/native-object.ts": [
       ["no-restricted-properties", "'Object.keys' is restricted"],
-      ["no-restricted-properties", "'Object.entries' is restricted"]
+      ["no-restricted-properties", "'Object.entries' is restricted"],
+      ["no-restricted-properties", "'Object.assign' is restricted"]
     ],
     "src/domain/native-set.ts": [["no-restricted-syntax", "Native Set and Map"]],
     "src/domain/eq-undefined.ts": [["no-restricted-syntax", "Comparing with undefined"]],
@@ -95,6 +96,7 @@
     "src/domain/member-order.ts",
     "src/domain/channels.ts",
     "src/domain/priorities.ts",
+    "src/domain/object-freeze.ts",
     "src/domain/effect-modules.ts",
     "src/features/names-ok.ts",
     "src/format/kinds.ts",

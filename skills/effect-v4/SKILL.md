@@ -766,7 +766,10 @@ that a machine can check, add a test that fails the build:
   `==` or `!=` against `null` or `undefined`. ESLint's core
   `no-restricted-properties` rule (checked in ESLint 10.16.0) does the
   first with `allowObjects` set to the names of the Effect modules. It matches names and not types, so
-  a local variable named like a module escapes. `no-restricted-syntax`
+  a local variable named like a module escapes. The same rule bans the
+  native `Object` functions, with one exception: effect 4.2.1 has no
+  function that freezes a value, so core code may call `Object.freeze` on
+  a value it has just built. `no-restricted-syntax`
   does the second. A lint config copied from another project must be
   checked against the table in "Reach for the combinator" row by row. One
   that bans only `array[0]`, `.push` and `.length` lets every native
