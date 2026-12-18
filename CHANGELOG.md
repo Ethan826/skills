@@ -17,6 +17,30 @@ Under "Behavior changes" are the changes that make an agent following the
 skill act differently. Under "Other changes" are changes to wording,
 records or checks only.
 
+## v2.6.0
+
+### effect-v4
+
+Behavior changes:
+
+- A pure operation named `push`, such as a persistent stack's, is
+  allowed. The reference lint config banned every call of a method named
+  `push`, whatever the receiver, so a stack whose `push` returns a new
+  stack could not use the idiomatic name. Array mutation is now judged by
+  the receiver's type, through `functional/immutable-data`, which already
+  flagged `push` on an array.
+- `functional/immutable-data` uses `ignoreClasses: "fieldsOnly"` in place
+  of `true`: a class may assign its own fields, but a mutating array call
+  inside a class is now flagged, which the name ban used to catch.
+
+Other changes:
+
+- The lint config's blind spots name the mutable tuple type, which the
+  rule does not treat as an array.
+- The lint check has a clean fixture for a pure `push` and a must-fail
+  fixture for `push` inside a class, and plants two defects: `push`
+  banned by name again, and classes ignored again.
+
 ## v2.5.0
 
 ### effect-v4

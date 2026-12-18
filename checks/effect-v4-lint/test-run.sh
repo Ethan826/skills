@@ -71,7 +71,7 @@ expect() {
   fi
 }
 
-ok_re='^effect-v4-lint check: OK \(53 must-fail fixtures \(108 expected reports, 4 expected notices\), 15 clean controls\)$'
+ok_re='^effect-v4-lint check: OK \(54 must-fail fixtures \(109 expected reports, 4 expected notices\), 16 clean controls\)$'
 run() { "$c/run.sh" --repo "$r" --deps "$scratch/deps"; }
 
 setup clean
@@ -104,6 +104,15 @@ setup object-ban-widened
 plant "$r/$rules" 's/allowProperties: \["freeze"\]/allowProperties: ["freeze", "assign"]/'
 expect fail "native-object\\.ts: expected no-restricted-properties \"'Object\\.assign' is restricted\"" \
   "a second native Object function allowed" run
+
+setup push-banned-by-name
+plant "$r/$rules" 's/(const collections = \[\n)/$1  message("CallExpression[callee.property.name=\x27push\x27]", "Use Array.append instead of .push()."),\n/'
+expect fail 'pure-push\.ts' "push banned by name, whatever the receiver" run
+
+setup classes-ignored
+plant "$r/$rules" 's/\{ ignoreClasses: "fieldsOnly" \}/{ ignoreClasses: true }/'
+expect fail 'class-push\.ts: expected functional/immutable-data' \
+  "array mutation inside a class ignored" run
 
 setup literal-group-removed
 plant "$r/$rules" 's/, parsing, literalSchemas\]/, parsing]/'
