@@ -17,6 +17,18 @@ Under "Behavior changes" are the changes that make an agent following the
 skill act differently. Under "Other changes" are changes to wording,
 records or checks only.
 
+## v3.0.0
+
+### agent-baseline
+
+Behavior changes:
+
+- When a check, review or the user finds a defect, agents must identify
+  which rule, skill or gate should have caught it, ask why it got
+  through, report the cause and fix it along with the defect.
+  The baseline block moves from v3 to v4. Every project that uses the
+  block must reinstall it and check for drift.
+
 ## v2.7.0
 
 ### effect-v4
