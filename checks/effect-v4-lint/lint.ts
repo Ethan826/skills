@@ -97,7 +97,9 @@ for (const [file, list] of Object.entries(notices)) {
 }
 for (const [file, r] of linted) {
   for (const m of r.messages) {
-    if (m.fatal === true) {
+    if (m.ruleId === "rigor/no-unbounded-recursion") {
+      problems.push(`unexpected recursion diagnostic in ${file}: ${m.message}`)
+    } else if (m.fatal === true) {
       problems.push(`parse error in ${file}: ${m.message} (line ${m.line})`)
     } else if (m.ruleId === null && !claimed.has(m)) {
       problems.push(`unexpected notice in ${file} line ${m.line}: ${m.message}`)

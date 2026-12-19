@@ -1,0 +1,21 @@
+{
+  "exit": 1,
+  "scanned": [],
+  "unscanned": [
+    "src/domain/note.txt"
+  ],
+  "files": [],
+  "findings": [
+    {
+      "file": "",
+      "category": "scan-floor",
+      "reason": "too few scoped files"
+    },
+    {
+      "file": "src/domain/known.ts",
+      "category": "expected-file",
+      "reason": "missing named file"
+    }
+  ],
+  "otherReports": []
+}

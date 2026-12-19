@@ -1,0 +1,192 @@
+{
+  "exit": 1,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 2,
+      "edgeCount": 2,
+      "cycleCount": 1,
+      "nodes": [
+        {
+          "start": 46,
+          "end": 61
+        },
+        {
+          "start": 82,
+          "end": 150
+        }
+      ],
+      "edges": [
+        {
+          "from": {
+            "start": 82,
+            "end": 150
+          },
+          "to": {
+            "start": 46,
+            "end": 61
+          },
+          "site": {
+            "start": 129,
+            "end": 133
+          },
+          "origin": {
+            "start": 129,
+            "end": 133
+          },
+          "kind": "callback"
+        },
+        {
+          "from": {
+            "start": 82,
+            "end": 150
+          },
+          "to": {
+            "start": 82,
+            "end": 150
+          },
+          "site": {
+            "start": 143,
+            "end": 147
+          },
+          "origin": {
+            "start": 143,
+            "end": 147
+          },
+          "kind": "callback"
+        }
+      ],
+      "components": [
+        {
+          "members": [
+            {
+              "start": 82,
+              "end": 150
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 82,
+                "end": 150
+              },
+              "to": {
+                "start": 82,
+                "end": 150
+              },
+              "site": {
+                "start": 143,
+                "end": 147
+              },
+              "origin": {
+                "start": 143,
+                "end": 147
+              },
+              "kind": "callback"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 82,
+                "end": 150
+              },
+              "to": {
+                "start": 82,
+                "end": 150
+              },
+              "site": {
+                "start": 143,
+                "end": 147
+              },
+              "origin": {
+                "start": 143,
+                "end": 147
+              },
+              "kind": "callback"
+            }
+          ]
+        }
+      ],
+      "diagnostics": [
+        {
+          "ruleId": "rigor/no-unbounded-recursion",
+          "category": "unapproved-scc",
+          "severity": 2,
+          "site": {
+            "start": 82,
+            "end": 150
+          },
+          "line": 3,
+          "column": 21,
+          "members": [
+            {
+              "start": 82,
+              "end": 150
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 82,
+                "end": 150
+              },
+              "to": {
+                "start": 82,
+                "end": 150
+              },
+              "site": {
+                "start": 143,
+                "end": 147
+              },
+              "origin": {
+                "start": 143,
+                "end": 147
+              },
+              "kind": "callback"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 82,
+                "end": 150
+              },
+              "to": {
+                "start": 82,
+                "end": 150
+              },
+              "site": {
+                "start": 143,
+                "end": 147
+              },
+              "origin": {
+                "start": 143,
+                "end": 147
+              },
+              "kind": "callback"
+            }
+          ]
+        }
+      ],
+      "limits": [
+        {
+          "file": "src/domain/known.ts",
+          "kind": "library",
+          "reason": "external library call",
+          "span": {
+            "start": 98,
+            "end": 150
+          }
+        }
+      ]
+    }
+  ],
+  "otherReports": []
+}

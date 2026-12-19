@@ -1,0 +1,50 @@
+{
+  "exit": 0,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 2,
+      "edgeCount": 1,
+      "cycleCount": 0,
+      "nodes": [
+        {
+          "start": 22,
+          "end": 56
+        },
+        {
+          "start": 59,
+          "end": 96
+        }
+      ],
+      "edges": [
+        {
+          "from": {
+            "start": 59,
+            "end": 96
+          },
+          "to": {
+            "start": 22,
+            "end": 56
+          },
+          "site": {
+            "start": 83,
+            "end": 94
+          },
+          "origin": {
+            "start": 83,
+            "end": 94
+          },
+          "kind": "call"
+        }
+      ],
+      "components": [],
+      "diagnostics": [],
+      "limits": []
+    }
+  ],
+  "otherReports": []
+}

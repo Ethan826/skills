@@ -1,0 +1,164 @@
+{
+  "exit": 0,
+  "scanned": [
+    "src/domain/declaration.d.ts",
+    "src/domain/known.ts"
+  ],
+  "unscanned": [
+    "src/domain/note.txt"
+  ],
+  "files": [
+    {
+      "file": "src/domain/declaration.d.ts",
+      "nodeCount": 0,
+      "edgeCount": 0,
+      "cycleCount": 0,
+      "nodes": [],
+      "edges": [],
+      "components": [],
+      "diagnostics": [],
+      "limits": []
+    },
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 2,
+      "edgeCount": 4,
+      "cycleCount": 0,
+      "nodes": [
+        {
+          "start": 62,
+          "end": 170
+        },
+        {
+          "start": 183,
+          "end": 222
+        }
+      ],
+      "edges": [
+        {
+          "from": "module",
+          "to": {
+            "start": 62,
+            "end": 170
+          },
+          "site": {
+            "start": 261,
+            "end": 265
+          },
+          "origin": {
+            "start": 261,
+            "end": 265
+          },
+          "kind": "callback"
+        },
+        {
+          "from": "module",
+          "to": {
+            "start": 183,
+            "end": 222
+          },
+          "site": {
+            "start": 310,
+            "end": 313
+          },
+          "origin": {
+            "start": 310,
+            "end": 313
+          },
+          "kind": "callback"
+        },
+        {
+          "from": "module",
+          "to": {
+            "start": 183,
+            "end": 222
+          },
+          "site": {
+            "start": 365,
+            "end": 368
+          },
+          "origin": {
+            "start": 365,
+            "end": 368
+          },
+          "kind": "callback"
+        },
+        {
+          "from": "module",
+          "to": {
+            "start": 62,
+            "end": 170
+          },
+          "site": {
+            "start": 413,
+            "end": 417
+          },
+          "origin": {
+            "start": 413,
+            "end": 417
+          },
+          "kind": "callback"
+        }
+      ],
+      "components": [],
+      "diagnostics": [],
+      "limits": [
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 131,
+            "end": 144
+          },
+          "kind": "library",
+          "reason": "external library call"
+        },
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 147,
+            "end": 170
+          },
+          "kind": "library",
+          "reason": "external library call"
+        },
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 245,
+            "end": 266
+          },
+          "kind": "library",
+          "reason": "external library call"
+        },
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 286,
+            "end": 314
+          },
+          "kind": "library",
+          "reason": "external library call"
+        },
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 336,
+            "end": 369
+          },
+          "kind": "library",
+          "reason": "external library call"
+        },
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 394,
+            "end": 418
+          },
+          "kind": "library",
+          "reason": "external library call"
+        }
+      ]
+    }
+  ],
+  "otherReports": []
+}

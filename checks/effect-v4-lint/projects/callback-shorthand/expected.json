@@ -1,0 +1,201 @@
+{
+  "exit": 1,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 2,
+      "edgeCount": 2,
+      "cycleCount": 1,
+      "nodes": [
+        {
+          "start": 15,
+          "end": 83
+        },
+        {
+          "start": 104,
+          "end": 134
+        }
+      ],
+      "edges": [
+        {
+          "from": {
+            "start": 104,
+            "end": 134
+          },
+          "to": {
+            "start": 15,
+            "end": 83
+          },
+          "site": {
+            "start": 118,
+            "end": 134
+          },
+          "origin": {
+            "start": 118,
+            "end": 134
+          },
+          "kind": "call"
+        },
+        {
+          "from": {
+            "start": 104,
+            "end": 134
+          },
+          "to": {
+            "start": 104,
+            "end": 134
+          },
+          "site": {
+            "start": 127,
+            "end": 131
+          },
+          "origin": {
+            "start": 127,
+            "end": 131
+          },
+          "kind": "callback"
+        }
+      ],
+      "components": [
+        {
+          "members": [
+            {
+              "start": 104,
+              "end": 134
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 104,
+                "end": 134
+              },
+              "to": {
+                "start": 104,
+                "end": 134
+              },
+              "site": {
+                "start": 127,
+                "end": 131
+              },
+              "origin": {
+                "start": 127,
+                "end": 131
+              },
+              "kind": "callback"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 104,
+                "end": 134
+              },
+              "to": {
+                "start": 104,
+                "end": 134
+              },
+              "site": {
+                "start": 127,
+                "end": 131
+              },
+              "origin": {
+                "start": 127,
+                "end": 131
+              },
+              "kind": "callback"
+            }
+          ]
+        }
+      ],
+      "diagnostics": [
+        {
+          "ruleId": "rigor/no-unbounded-recursion",
+          "category": "unapproved-scc",
+          "severity": 2,
+          "site": {
+            "start": 104,
+            "end": 134
+          },
+          "line": 2,
+          "column": 21,
+          "members": [
+            {
+              "start": 104,
+              "end": 134
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 104,
+                "end": 134
+              },
+              "to": {
+                "start": 104,
+                "end": 134
+              },
+              "site": {
+                "start": 127,
+                "end": 131
+              },
+              "origin": {
+                "start": 127,
+                "end": 131
+              },
+              "kind": "callback"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 104,
+                "end": 134
+              },
+              "to": {
+                "start": 104,
+                "end": 134
+              },
+              "site": {
+                "start": 127,
+                "end": 131
+              },
+              "origin": {
+                "start": 127,
+                "end": 131
+              },
+              "kind": "callback"
+            }
+          ]
+        }
+      ],
+      "limits": [
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 69,
+            "end": 83
+          },
+          "kind": "open-virtual-dispatch",
+          "reason": "additional virtual targets may exist"
+        },
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 69,
+            "end": 83
+          },
+          "kind": "structural-implementation",
+          "reason": "arbitrary structural member flow"
+        }
+      ]
+    }
+  ],
+  "otherReports": []
+}

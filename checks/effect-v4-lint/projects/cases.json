@@ -1,0 +1,455 @@
+[
+  {
+    "case": "tail",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "mutual",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "alias",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "callback",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "aggregate",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "default-parameter",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "clean",
+    "exit": 0,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "non-tail",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "nested",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "named-expression",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "overload",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "parenthesized",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "multi-edge",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "shadowing",
+    "exit": 0,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "iife",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "static",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "object-member",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "constructor",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "static-init",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "option-flatmap",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "declaration-only",
+    "exit": 0,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "array-map-first",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "array-map-curried",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "option-match",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "boolean-match",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "callback-inline",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "callback-conditional",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "callback-array",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "callback-satisfies",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "async",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "generator",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "static-reference",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "object-method",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "static-instance-near-miss",
+    "exit": 0,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "readonly-field",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "unresolved",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "this-method",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "virtual-override",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "super-method",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "interface-implementation",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "virtual-near-miss",
+    "exit": 0,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "explicit-instance",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "tagged-template",
+    "exit": 0,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "returned-callable",
+    "exit": 0,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "call-apply-bind",
+    "exit": 0,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "cross-module",
+    "exit": 0,
+    "expectFile": "src/domain/known.ts",
+    "cleanType": true
+  },
+  {
+    "case": "evaluation-extra",
+    "exit": 0,
+    "expectFile": "src/domain/known.ts",
+    "cleanType": true
+  },
+  {
+    "case": "implicit-field",
+    "exit": 0,
+    "expectFile": "src/domain/known.ts",
+    "cleanType": true
+  },
+  {
+    "case": "stored-mutable-computed",
+    "exit": 0,
+    "expectFile": "src/domain/known.ts",
+    "cleanType": true
+  },
+  {
+    "case": "safe-combinators",
+    "exit": 0,
+    "expectFile": "src/domain/known.ts",
+    "cleanType": true
+  },
+  {
+    "case": "match-tags",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "callback-logical",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "aggregate-origins",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "scope-nondefault",
+    "exit": 1,
+    "expectFile": "core/domain/known.ts",
+    "sourceRoot": "core",
+    "minFiles": 6
+  },
+  {
+    "case": "scan-floor",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts",
+    "minFiles": 2
+  },
+  {
+    "case": "missing-member",
+    "exit": 1,
+    "expectFile": "src/domain/missing.ts"
+  },
+  {
+    "case": "empty-root",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "rule-off",
+    "exit": 2,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "rule-warn",
+    "exit": 2,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "inline-config",
+    "exit": 2,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "no-types",
+    "exit": 2,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "ignored",
+    "exit": 2,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "source-bom",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts",
+    "prepare": "bom"
+  },
+  {
+    "case": "invalid-utf8",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts",
+    "prepare": "invalid-utf8"
+  },
+  {
+    "case": "parse-failure",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "tsconfig-excluded",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "nested-rule-off",
+    "exit": 2,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "invalid-config-root",
+    "exit": 2,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "plain-mentions",
+    "exit": 0,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "callback-alias",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "callback-shorthand",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "callbacks-near-miss",
+    "exit": 0,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "reflection",
+    "exit": 0,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "accessor",
+    "exit": 0,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "prototype",
+    "exit": 0,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "nested-approval",
+    "exit": 2,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "source-symlink",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts",
+    "prepare": "symlink"
+  },
+  {
+    "case": "inline-directive",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "binding-default",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts",
+    "cleanType": true
+  },
+  {
+    "case": "static-override",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "structural-boundary",
+    "exit": 0,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "shortest-cycle",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "typed-object",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts",
+    "cleanType": true
+  },
+  {
+    "case": "typed-object-clean",
+    "exit": 0,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "structural-flow",
+    "exit": 0,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "declaration-flow",
+    "exit": 0,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "imported-unresolved",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts"
+  },
+  {
+    "case": "member-boundaries",
+    "exit": 0,
+    "expectFile": "src/features/known.ts"
+  }
+]

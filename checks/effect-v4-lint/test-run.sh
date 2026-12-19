@@ -28,6 +28,7 @@ fi
 rm -rf "$scratch/deps/cache"
 
 rules=skills/effect-v4/lint/eslint.rules.js
+bundle=skills/effect-v4/lint
 
 # setup NAME: fresh fake repo at $scratch/NAME/repo and check copy at
 # $scratch/NAME/check; sets $r and $c.
@@ -36,7 +37,7 @@ setup() {
   c="$scratch/$1/check"
   mkdir -p "$r/skills/effect-v4/lint"
   cp "$repo/anchors.json" "$r/"
-  cp "$repo/$rules" "$r/$rules"
+  cp "$repo/$bundle"/*.js "$repo/$bundle/bundle.json" "$r/$bundle/"
   mkdir -p "$c"
   (cd "$here" && tar -cf - --exclude node_modules .) | (cd "$c" && tar -xf -)
 }
@@ -44,12 +45,19 @@ setup() {
 # plant FILE PERL-EXPR: apply a perl substitution and fail the case setup if it
 # changed nothing, so a stale pattern cannot leave a mutant unplanted.
 plant() {
-  cp "$1" "$1.orig"
+  cp "$1" "$scratch/original"
   perl -0pi -e "$2" "$1"
-  if cmp -s "$1" "$1.orig"; then
+  if cmp -s "$1" "$scratch/original"; then
     echo "FAIL  planting into $1 changed nothing: $2"
     exit 1
   fi
+  case "$1" in
+    "$r/$bundle/"*.js)
+      # Deliberately changed bytes in a fresh fake repository only.
+      # Integrity cases below bypass plant so the original lock applies.
+      python3 "$here/plant-bundle-digest.py" "$scratch" "$1" || exit 1
+      ;;
+  esac
 }
 
 # expect WANT REGEX NAME CMD...: run CMD; WANT is 0 or "fail" (any non-zero);
@@ -71,8 +79,12 @@ expect() {
   fi
 }
 
-ok_re='^effect-v4-lint check: OK \(54 must-fail fixtures \(109 expected reports, 4 expected notices\), 16 clean controls\)$'
+ok_re='^effect-v4-lint check: OK \(54 must-fail fixtures \(109 expected reports, 4 expected notices\), 16 clean controls; 88 recursion projects, 177 nodes, 125 edges, 53 cycles, 61 recursion diagnostics; 34 recursion command and consumer-layout cases\)$'
 run() { "$c/run.sh" --repo "$r" --deps "$scratch/deps"; }
+run_case() { "$c/run.sh" --repo "$r" --deps "$scratch/deps" --recursion-case "$1"; }
+run_pressure() { "$c/run.sh" --repo "$r" --deps "$scratch/deps" --pressure-only; }
+run_reversions() { "$c/run.sh" --repo "$r" --deps "$scratch/deps" --reversions-only; }
+run_commands() { "$c/run.sh" --repo "$r" --deps "$scratch/deps" --commands-only; }
 
 setup clean
 expect 0 "$ok_re" "clean (fresh install)" "$c/run.sh" --repo "$r"
@@ -311,6 +323,158 @@ expect fail 'bun install --frozen-lockfile failed' \
 setup config-missing
 rm "$r/$rules"
 expect fail 'no reference config at' "reference config missing" run
+
+# These mutants are valid bundle artifacts in their isolated fake repos.
+# Each selects the project that distinguishes the planted semantic change.
+setup recursion-registration
+plant "$r/$rules" 's/^\s*"rigor\/no-unbounded-recursion": \["error", \{ projectRoot, sourceRoot, boundedRecursions \}\],\n//m'
+expect fail 'tail: exact graph|recursion-rule-severity' "recursion registration removed" run_case tail
+
+setup recursion-severity
+plant "$r/$rules" 's/"rigor\/no-unbounded-recursion": \["error"/"rigor\/no-unbounded-recursion": ["warn"/'
+expect fail 'tail: exact graph|recursion-rule-severity' "recursion severity weakened" run_case tail
+
+setup recursion-library-member
+plant "$r/$bundle/recursion.boundaries.js" 's/limit\(analysis, site, "unresolved-external-flow",\s*"unresolved library receiver member"\)/unresolved(analysis, site)/'
+expect fail 'unexpected recursion diagnostic in src/features/native-array-access\.ts:.*"category":"unresolved-supported-target"' "missing library member misclassified" run_case unresolved
+
+setup recursion-local-member
+plant "$r/$bundle/recursion.boundaries.js" 's/if \(libraryReceiver\(analysis, expression.expression\)\)/if (true)/'
+expect fail 'unresolved: exact graph' "missing local member treated as library flow" run_case unresolved
+
+setup recursion-contextual-literal
+plant "$r/$bundle/recursion.receivers.js" 's/if \(literal\) \{/if (false) {/'
+expect fail 'typed-object: exact graph' "contextual literal member omitted" run_case typed-object
+
+setup recursion-mapped-flow
+plant "$r/$bundle/recursion.boundaries.js" 's/else if \(literalReceiver\(analysis, expression.expression\) \|\|/else if ((receiver \&\& !ts.isParameter(receiver)) ||/'
+expect fail 'structural-flow: exact graph' "arbitrary receiver treated as a missing local target" run_case structural-flow
+
+setup recursion-signature-flow
+plant "$r/$bundle/recursion.resolve.js" 's/limit\(analysis, site, "structural-implementation",\s*ts.isInterfaceDeclaration\(declaration.parent\)\s*\? "structural implementations may exist"\s*: "arbitrary structural member flow"\)/limit(analysis, site, "parameter-call", "parameter invocation")/'
+expect fail 'structural-flow: exact graph' "structural member mislabeled as parameter invocation" run_case structural-flow
+
+setup recursion-readonly-field-flow
+plant "$r/$bundle/recursion.resolve.js" 's/\s*limit\(analysis, site, "field-accessor-dispatch",\s*"readonly field has no initializer"\)//'
+expect fail 'declaration-flow: exact graph' "initializer-less readonly field omitted" run_case declaration-flow
+
+setup recursion-self
+plant "$r/$bundle/recursion.analyze.js" 's/return unique\(edges\)\.sort\(compareEdge\)/return unique(edges).filter(edge => edge.from === "module" || edge.from.start !== edge.to.start).sort(compareEdge)/'
+expect fail 'tail: exact graph' "self edge omitted" run_case tail
+
+setup recursion-callback
+plant "$r/$bundle/recursion.analyze.js" 's/callbackTargets\(analysis, node.arguments \?\? \[\]\)/[]/'
+expect fail 'callback: exact graph' "callback edge omitted" run_case callback
+
+setup recursion-handler-record
+plant "$r/$bundle/recursion.callbacks.js" 's/if \(ts.isObjectLiteralExpression\(node\)\) return \[\.\.\.node.properties\]/if (ts.isObjectLiteralExpression(node)) return []/'
+expect fail 'aggregate: exact graph' "handler record referents omitted" run_case aggregate
+
+setup recursion-alias
+plant "$r/$bundle/recursion.resolve.js" 's/if \(value\) work.push\(value\)/if (value \&\& !ts.isIdentifier(value)) work.push(value)/'
+expect fail 'alias: exact graph' "immutable alias omitted" run_case alias
+
+setup recursion-override
+plant "$r/$bundle/recursion.dispatch.js" 's/\[\.\.\.selected, \.\.\.overrides\]/[...selected]/'
+expect fail 'virtual-override: exact graph' "virtual override omitted" run_case virtual-override
+
+setup recursion-field-context
+plant "$r/$bundle/recursion.walk.js" 's/from: constructor \? span\(constructor\) : region.from/from: region.from/'
+expect fail 'constructor: exact graph' "field initialization context lost" run_case constructor
+
+setup recursion-parameter-context
+plant "$r/$bundle/recursion.walk.js" 's/else if \(ts.isParameter\(child\)\) \{/else if (false) {/'
+expect fail 'default-parameter: exact graph' "parameter initialization omitted" run_case default-parameter
+
+setup recursion-implicit-evidence
+plant "$r/$bundle/recursion.analyze.js" 's/"invocation in implicit constructor",\s*edges.sort\(compareEdge\).map\(\(\{ to, site, origin, kind \}\) =>\s*\(\{ to, site, origin, kind \}\)\)\)/"invocation in implicit constructor")/'
+expect fail 'implicit-field: exact graph' "implicit constructor targets omitted" run_case implicit-field
+
+setup recursion-entry
+plant "$r/$bundle/recursion.graph.js" 's/return \{ members, edges, entries, witness:/return { members, edges, entries: [], witness:/'
+expect fail 'mutual: exact graph' "incoming entry omitted" run_case mutual
+
+setup recursion-witness
+plant "$r/$bundle/recursion.graph.js" 's/shortestCycle\(first, edges\)/shortestCycle(first, edges.slice().reverse())/'
+expect fail 'multi-edge: exact graph' "witness tie order reversed" run_case multi-edge
+
+setup recursion-member
+plant "$r/$bundle/recursion.graph.js" 's/return \{ members, edges, entries, witness:/return { members: members.slice(0, 1), edges, entries, witness:/'
+expect fail 'mutual: exact graph' "component member omitted" run_case mutual
+
+setup recursion-untyped
+plant "$r/$bundle/recursion.adapter.js" 's/return analyze\(program, source, file\)/return failedInventory(file, "missing-program", "missing typed program")/'
+expect fail 'unexpected recursion diagnostic.*"category":"missing-program"' "typed analysis bypassed" run_case tail
+
+setup recursion-scan
+plant "$r/$bundle/recursion.audit-files.js" 's/if \(file.endsWith\("\.ts"\)\)/if (file.endsWith(".ts") \&\& !file.endsWith(".d.ts"))/'
+expect fail 'safe-combinators: scanned' "declaration file omitted from scan" run_case safe-combinators
+
+setup recursion-scan-floor
+plant "$r/$bundle/recursion.audit-engine.js" 's/if \(report.scanned.length < inputs.minFiles\)/if (false)/'
+expect fail 'scan-floor: findings' "source scan floor omitted" run_case scan-floor
+
+setup recursion-config-severity
+plant "$r/$bundle/recursion.audit-engine.js" 's/setting\[0\] !== 2 \|\| //'
+expect fail 'rule-warn: findings' "effective severity check omitted" run_case rule-warn
+
+setup recursion-config-relocation
+plant "$r/$bundle/recursion.audit-engine.js" 's/\{ \.\.\.options, projectRoot: "\." \}/options/'
+expect fail 'relocation exact report including effective configuration digest' "absolute rule root leaked into digest" run_commands
+
+setup recursion-census
+plant "$c/projects/cases.json" 's/\{\s*"case": "tail",\s*"exit": 1,\s*"expectFile": "src\/domain\/known.ts"\s*\},//'
+expect fail 'recursion case inventory' "case missing from census" run_case clean
+
+setup recursion-census-duplicate
+plant "$c/projects/cases.json" 's/(\{\s*"case": "tail",\s*"exit": 1,\s*"expectFile": "src\/domain\/known.ts"\s*\},)/$1$1/'
+expect fail 'duplicate recursion case' "duplicate recursion census member" run_case clean
+
+# The original manifest stays in force for integrity mutations.
+setup bundle-dependency-missing
+rm "$r/$bundle/recursion.resolve.js"
+expect fail 'bundle-preflight: missing-bundle-file.*recursion.resolve.js' "bundle dependency missing" run
+
+setup bundle-bootstrap-missing
+rm "$r/$bundle/bundle.verify.js"
+expect fail 'bundle-preflight: missing-bundle-file.*bundle.verify.js' "bundle verifier missing" run
+
+setup bundle-extra
+cp "$r/$bundle/recursion.graph.js" "$r/$bundle/extra.js"
+expect fail 'bundle-preflight: extra-bundle-file: extra.js' "bundle module added" run
+
+setup bundle-changed
+printf '\n// Changed verifier bytes\n' >>"$r/$bundle/bundle.verify.js"
+expect fail 'bundle-preflight: bundle-digest-mismatch: bundle.verify.js' "changed verifier bytes" run
+
+setup bundle-graph-changed
+printf '\n// Changed graph bytes\n' >>"$r/$bundle/recursion.graph.js"
+expect fail 'bundle-preflight: bundle-digest-mismatch: recursion.graph.js' "changed graph bytes" run
+
+setup bundle-invalid-manifest
+perl -0pi -e 's/"schemaVersion": 1/"schemaVersion": 1, "schemaVersion": 1/' "$r/$bundle/bundle.json"
+expect fail 'bundle-preflight: duplicate-json-key: schemaVersion' "duplicate manifest key" run
+
+# Both planted verifier weakenings reach the direct command assertions on
+# a bad copy. Initial preflight uses the intact bundle inventory.
+setup bundle-preflight-weakened
+plant "$c/bundle-preflight.py" 's/elif entry.suffix != "\.md":/elif False:/'
+expect fail 'bundle preflight extra: exact exit' "preflight misses extra runtime file" run_commands
+
+setup bundle-audit-weakened
+plant "$r/$bundle/bundle.verify.js" 's/if \(!entry.name.endsWith\("\.md"\)\)/if (false)/'
+expect fail 'audit bundle extra: exact exit' "audit verifier misses extra runtime file" run_commands
+
+setup recursion-stack-scc
+plant "$r/$bundle/recursion.graph.js" 's/const finish = \(root, outbound, visited, order\) => \{.*?\n\}/const finish = (root, outbound, visited, order) => {\n  if (visited.has(root)) return\n  visited.add(root)\n  for (const edge of outbound.get(root) ?? []) finish(key(edge.to), outbound, visited, order)\n  order.push(root)\n}/s'
+expect fail '^graph traversal exhausted stack$' "non-tail SCC traversal exhausts stack" run_pressure
+
+setup recursion-stack-witness
+plant "$r/$bundle/recursion.graph.js" 's/const reconstruct = \(origin, closing, parents\) => \{.*?\n\}/const reconstruct = (origin, closing, parents) => {\n  const current = key(closing.from)\n  if (current === origin) return [closing]\n  const previous = parents.get(current)\n  if (!previous) throw new Error("missing witness predecessor")\n  return [...reconstruct(origin, previous, parents), closing]\n}/s'
+expect fail '^graph traversal exhausted stack$' "non-tail witness traversal exhausts stack" run_pressure
+
+setup recursion-reversions
+expect 0 '^65 recursion case reversions$' "all recursion case reversions" run_reversions
 
 echo "$passed passed, $failed failed"
 [ "$failed" -eq 0 ]

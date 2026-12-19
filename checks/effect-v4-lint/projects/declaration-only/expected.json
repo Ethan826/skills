@@ -1,0 +1,21 @@
+{
+  "exit": 0,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 0,
+      "edgeCount": 0,
+      "cycleCount": 0,
+      "nodes": [],
+      "edges": [],
+      "components": [],
+      "diagnostics": [],
+      "limits": []
+    }
+  ],
+  "otherReports": []
+}

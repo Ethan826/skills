@@ -1,0 +1,184 @@
+{
+  "exit": 1,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 1,
+      "edgeCount": 1,
+      "cycleCount": 1,
+      "nodes": [
+        {
+          "start": 20,
+          "end": 61
+        }
+      ],
+      "edges": [
+        {
+          "from": {
+            "start": 20,
+            "end": 61
+          },
+          "to": {
+            "start": 20,
+            "end": 61
+          },
+          "site": {
+            "start": 55,
+            "end": 61
+          },
+          "origin": {
+            "start": 55,
+            "end": 61
+          },
+          "kind": "call"
+        }
+      ],
+      "components": [
+        {
+          "members": [
+            {
+              "start": 20,
+              "end": 61
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 20,
+                "end": 61
+              },
+              "to": {
+                "start": 20,
+                "end": 61
+              },
+              "site": {
+                "start": 55,
+                "end": 61
+              },
+              "origin": {
+                "start": 55,
+                "end": 61
+              },
+              "kind": "call"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 20,
+                "end": 61
+              },
+              "to": {
+                "start": 20,
+                "end": 61
+              },
+              "site": {
+                "start": 55,
+                "end": 61
+              },
+              "origin": {
+                "start": 55,
+                "end": 61
+              },
+              "kind": "call"
+            }
+          ]
+        }
+      ],
+      "diagnostics": [
+        {
+          "ruleId": "rigor/no-unbounded-recursion",
+          "category": "unapproved-scc",
+          "severity": 2,
+          "site": {
+            "start": 20,
+            "end": 61
+          },
+          "line": 1,
+          "column": 21,
+          "members": [
+            {
+              "start": 20,
+              "end": 61
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 20,
+                "end": 61
+              },
+              "to": {
+                "start": 20,
+                "end": 61
+              },
+              "site": {
+                "start": 55,
+                "end": 61
+              },
+              "origin": {
+                "start": 55,
+                "end": 61
+              },
+              "kind": "call"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 20,
+                "end": 61
+              },
+              "to": {
+                "start": 20,
+                "end": 61
+              },
+              "site": {
+                "start": 55,
+                "end": 61
+              },
+              "origin": {
+                "start": 55,
+                "end": 61
+              },
+              "kind": "call"
+            }
+          ]
+        }
+      ],
+      "limits": []
+    }
+  ],
+  "otherReports": [
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "no-restricted-syntax",
+      "severity": 2,
+      "line": 1,
+      "column": 21,
+      "message": "No async function in core code."
+    },
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "no-restricted-syntax",
+      "severity": 2,
+      "line": 1,
+      "column": 31,
+      "message": "No Promise in core code."
+    },
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "no-restricted-syntax",
+      "severity": 2,
+      "line": 1,
+      "column": 50,
+      "message": "No await in core code."
+    }
+  ]
+}

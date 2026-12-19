@@ -1,0 +1,71 @@
+{
+  "exit": 0,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 3,
+      "edgeCount": 0,
+      "cycleCount": 0,
+      "nodes": [
+        {
+          "start": 22,
+          "end": 49
+        },
+        {
+          "start": 74,
+          "end": 89
+        },
+        {
+          "start": 139,
+          "end": 168
+        }
+      ],
+      "edges": [],
+      "components": [],
+      "diagnostics": [],
+      "limits": [
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 52,
+            "end": 89
+          },
+          "kind": "prototype-mutation",
+          "reason": "prototype write"
+        },
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 107,
+            "end": 117
+          },
+          "kind": "implicit-constructor",
+          "reason": "class has no explicit constructor"
+        },
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 153,
+            "end": 168
+          },
+          "kind": "mutable-alias",
+          "reason": "written local binding or member"
+        }
+      ]
+    }
+  ],
+  "otherReports": [
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "functional/immutable-data",
+      "severity": 2,
+      "line": 4,
+      "column": 1,
+      "message": "Modifying an existing object/array is not allowed."
+    }
+  ]
+}

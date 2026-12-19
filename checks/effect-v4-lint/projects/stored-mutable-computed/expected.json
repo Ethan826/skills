@@ -1,0 +1,109 @@
+{
+  "exit": 0,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 4,
+      "edgeCount": 1,
+      "cycleCount": 0,
+      "nodes": [
+        {
+          "start": 13,
+          "end": 28
+        },
+        {
+          "start": 116,
+          "end": 177
+        },
+        {
+          "start": 194,
+          "end": 220
+        },
+        {
+          "start": 267,
+          "end": 289
+        }
+      ],
+      "edges": [
+        {
+          "from": "module",
+          "to": {
+            "start": 194,
+            "end": 220
+          },
+          "site": {
+            "start": 236,
+            "end": 245
+          },
+          "origin": {
+            "start": 236,
+            "end": 245
+          },
+          "kind": "call"
+        }
+      ],
+      "components": [],
+      "diagnostics": [],
+      "limits": [
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 146,
+            "end": 153
+          },
+          "kind": "mutable-alias",
+          "reason": "mutable or destructured binding"
+        },
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 156,
+            "end": 170
+          },
+          "kind": "computed-alias",
+          "reason": "computed target name"
+        },
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 173,
+            "end": 177
+          },
+          "kind": "parameter-call",
+          "reason": "parameter invocation"
+        },
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 281,
+            "end": 289
+          },
+          "kind": "stored-reference",
+          "reason": "stored callable invocation"
+        }
+      ]
+    }
+  ],
+  "otherReports": [
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "functional/no-let",
+      "severity": 2,
+      "line": 2,
+      "column": 1,
+      "message": "Unexpected let, use const instead."
+    },
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "prefer-const",
+      "severity": 2,
+      "line": 2,
+      "column": 5,
+      "message": "'alias' is never reassigned. Use 'const' instead."
+    }
+  ]
+}

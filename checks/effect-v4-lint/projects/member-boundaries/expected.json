@@ -1,0 +1,482 @@
+{
+  "exit": 0,
+  "scanned": [
+    "src/features/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/features/known.ts",
+      "nodeCount": 23,
+      "edgeCount": 6,
+      "cycleCount": 0,
+      "nodes": [
+        {
+          "start": 13,
+          "end": 28
+        },
+        {
+          "start": 110,
+          "end": 137
+        },
+        {
+          "start": 218,
+          "end": 247
+        },
+        {
+          "start": 261,
+          "end": 283
+        },
+        {
+          "start": 309,
+          "end": 336
+        },
+        {
+          "start": 406,
+          "end": 440
+        },
+        {
+          "start": 491,
+          "end": 511
+        },
+        {
+          "start": 527,
+          "end": 586
+        },
+        {
+          "start": 616,
+          "end": 649
+        },
+        {
+          "start": 681,
+          "end": 749
+        },
+        {
+          "start": 706,
+          "end": 746
+        },
+        {
+          "start": 790,
+          "end": 832
+        },
+        {
+          "start": 835,
+          "end": 890
+        },
+        {
+          "start": 893,
+          "end": 928
+        },
+        {
+          "start": 961,
+          "end": 987
+        },
+        {
+          "start": 1006,
+          "end": 1030
+        },
+        {
+          "start": 1061,
+          "end": 1092
+        },
+        {
+          "start": 1130,
+          "end": 1163
+        },
+        {
+          "start": 1189,
+          "end": 1234
+        },
+        {
+          "start": 1254,
+          "end": 1294
+        },
+        {
+          "start": 1298,
+          "end": 1339
+        },
+        {
+          "start": 1372,
+          "end": 1399
+        },
+        {
+          "start": 1443,
+          "end": 1479
+        }
+      ],
+      "edges": [
+        {
+          "from": {
+            "start": 309,
+            "end": 336
+          },
+          "to": {
+            "start": 261,
+            "end": 283
+          },
+          "site": {
+            "start": 323,
+            "end": 329
+          },
+          "origin": {
+            "start": 323,
+            "end": 329
+          },
+          "kind": "call"
+        },
+        {
+          "from": {
+            "start": 616,
+            "end": 649
+          },
+          "to": {
+            "start": 527,
+            "end": 586
+          },
+          "site": {
+            "start": 630,
+            "end": 649
+          },
+          "origin": {
+            "start": 630,
+            "end": 649
+          },
+          "kind": "call"
+        },
+        {
+          "from": {
+            "start": 681,
+            "end": 749
+          },
+          "to": {
+            "start": 527,
+            "end": 586
+          },
+          "site": {
+            "start": 697,
+            "end": 749
+          },
+          "origin": {
+            "start": 697,
+            "end": 749
+          },
+          "kind": "call"
+        },
+        {
+          "from": {
+            "start": 1061,
+            "end": 1092
+          },
+          "to": {
+            "start": 1006,
+            "end": 1030
+          },
+          "site": {
+            "start": 1075,
+            "end": 1086
+          },
+          "origin": {
+            "start": 1075,
+            "end": 1086
+          },
+          "kind": "call"
+        },
+        {
+          "from": {
+            "start": 1061,
+            "end": 1092
+          },
+          "to": {
+            "start": 835,
+            "end": 890
+          },
+          "site": {
+            "start": 1075,
+            "end": 1092
+          },
+          "origin": {
+            "start": 1075,
+            "end": 1092
+          },
+          "kind": "call"
+        },
+        {
+          "from": {
+            "start": 1130,
+            "end": 1163
+          },
+          "to": {
+            "start": 13,
+            "end": 28
+          },
+          "site": {
+            "start": 1155,
+            "end": 1161
+          },
+          "origin": {
+            "start": 1155,
+            "end": 1161
+          },
+          "kind": "call"
+        }
+      ],
+      "components": [],
+      "diagnostics": [],
+      "limits": [
+        {
+          "file": "src/features/known.ts",
+          "span": {
+            "start": 124,
+            "end": 137
+          },
+          "kind": "computed-alias",
+          "reason": "spread or computed member flow"
+        },
+        {
+          "file": "src/features/known.ts",
+          "span": {
+            "start": 232,
+            "end": 247
+          },
+          "kind": "computed-alias",
+          "reason": "spread or computed member flow"
+        },
+        {
+          "file": "src/features/known.ts",
+          "span": {
+            "start": 323,
+            "end": 336
+          },
+          "kind": "stored-reference",
+          "reason": "arbitrary object receiver"
+        },
+        {
+          "file": "src/features/known.ts",
+          "span": {
+            "start": 420,
+            "end": 435
+          },
+          "kind": "stored-reference",
+          "reason": "absent literal member"
+        },
+        {
+          "file": "src/features/known.ts",
+          "span": {
+            "start": 505,
+            "end": 511
+          },
+          "kind": "unresolved-external-flow",
+          "reason": "no executable local target"
+        },
+        {
+          "file": "src/features/known.ts",
+          "span": {
+            "start": 572,
+            "end": 586
+          },
+          "kind": "open-virtual-dispatch",
+          "reason": "additional virtual targets may exist"
+        },
+        {
+          "file": "src/features/known.ts",
+          "span": {
+            "start": 572,
+            "end": 586
+          },
+          "kind": "structural-implementation",
+          "reason": "arbitrary structural member flow"
+        },
+        {
+          "file": "src/features/known.ts",
+          "span": {
+            "start": 639,
+            "end": 646
+          },
+          "kind": "computed-alias",
+          "reason": "spread or computed aggregate flow"
+        },
+        {
+          "file": "src/features/known.ts",
+          "span": {
+            "start": 706,
+            "end": 746
+          },
+          "kind": "field-accessor-dispatch",
+          "reason": "accessor handler"
+        },
+        {
+          "file": "src/features/known.ts",
+          "span": {
+            "start": 783,
+            "end": 787
+          },
+          "kind": "implicit-constructor",
+          "reason": "instance field initializer without explicit constructor"
+        },
+        {
+          "file": "src/features/known.ts",
+          "span": {
+            "start": 858,
+            "end": 872
+          },
+          "kind": "field-accessor-dispatch",
+          "reason": "mutable or computed field"
+        },
+        {
+          "file": "src/features/known.ts",
+          "span": {
+            "start": 858,
+            "end": 872
+          },
+          "kind": "open-virtual-dispatch",
+          "reason": "additional virtual targets may exist"
+        },
+        {
+          "file": "src/features/known.ts",
+          "span": {
+            "start": 875,
+            "end": 886
+          },
+          "kind": "field-accessor-dispatch",
+          "reason": "accessor execution"
+        },
+        {
+          "file": "src/features/known.ts",
+          "span": {
+            "start": 875,
+            "end": 888
+          },
+          "kind": "field-accessor-dispatch",
+          "reason": "accessor invocation"
+        },
+        {
+          "file": "src/features/known.ts",
+          "span": {
+            "start": 875,
+            "end": 888
+          },
+          "kind": "open-virtual-dispatch",
+          "reason": "additional virtual targets may exist"
+        },
+        {
+          "file": "src/features/known.ts",
+          "span": {
+            "start": 975,
+            "end": 987
+          },
+          "kind": "computed-alias",
+          "reason": "computed method name"
+        },
+        {
+          "file": "src/features/known.ts",
+          "span": {
+            "start": 1019,
+            "end": 1030
+          },
+          "kind": "implicit-constructor",
+          "reason": "class has no explicit constructor"
+        },
+        {
+          "file": "src/features/known.ts",
+          "span": {
+            "start": 1075,
+            "end": 1092
+          },
+          "kind": "open-virtual-dispatch",
+          "reason": "additional virtual targets may exist"
+        },
+        {
+          "file": "src/features/known.ts",
+          "span": {
+            "start": 1075,
+            "end": 1092
+          },
+          "kind": "stored-reference",
+          "reason": "arbitrary class receiver flow"
+        },
+        {
+          "file": "src/features/known.ts",
+          "span": {
+            "start": 1146,
+            "end": 1153
+          },
+          "kind": "implicit-constructor",
+          "reason": "super constructor invocation"
+        },
+        {
+          "file": "src/features/known.ts",
+          "span": {
+            "start": 1204,
+            "end": 1234
+          },
+          "kind": "prototype-mutation",
+          "reason": "reflective prototype write"
+        },
+        {
+          "file": "src/features/known.ts",
+          "span": {
+            "start": 1204,
+            "end": 1234
+          },
+          "kind": "reflection",
+          "reason": "reflective invocation"
+        },
+        {
+          "file": "src/features/known.ts",
+          "span": {
+            "start": 1330,
+            "end": 1337
+          },
+          "kind": "parameter-call",
+          "reason": "parameter invocation"
+        },
+        {
+          "file": "src/features/known.ts",
+          "span": {
+            "start": 1386,
+            "end": 1397
+          },
+          "kind": "field-accessor-dispatch",
+          "reason": "accessor execution"
+        },
+        {
+          "file": "src/features/known.ts",
+          "span": {
+            "start": 1386,
+            "end": 1399
+          },
+          "kind": "stored-reference",
+          "reason": "ambiguous object member"
+        },
+        {
+          "file": "src/features/known.ts",
+          "span": {
+            "start": 1466,
+            "end": 1477
+          },
+          "kind": "computed-alias",
+          "reason": "computed property name"
+        },
+        {
+          "file": "src/features/known.ts",
+          "span": {
+            "start": 1514,
+            "end": 1533
+          },
+          "kind": "computed-alias",
+          "reason": "computed mutation target"
+        }
+      ]
+    }
+  ],
+  "otherReports": [
+    {
+      "file": "src/features/known.ts",
+      "ruleId": "functional/immutable-data",
+      "severity": 2,
+      "line": 41,
+      "column": 1,
+      "message": "Modifying an existing object/array is not allowed."
+    }
+  ]
+}

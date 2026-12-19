@@ -1,0 +1,285 @@
+{
+  "exit": 1,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 2,
+      "edgeCount": 2,
+      "cycleCount": 1,
+      "nodes": [
+        {
+          "start": 64,
+          "end": 105
+        },
+        {
+          "start": 146,
+          "end": 183
+        }
+      ],
+      "edges": [
+        {
+          "from": {
+            "start": 64,
+            "end": 105
+          },
+          "to": {
+            "start": 146,
+            "end": 183
+          },
+          "site": {
+            "start": 92,
+            "end": 105
+          },
+          "origin": {
+            "start": 92,
+            "end": 105
+          },
+          "kind": "call"
+        },
+        {
+          "from": {
+            "start": 146,
+            "end": 183
+          },
+          "to": {
+            "start": 64,
+            "end": 105
+          },
+          "site": {
+            "start": 170,
+            "end": 181
+          },
+          "origin": {
+            "start": 170,
+            "end": 181
+          },
+          "kind": "call"
+        }
+      ],
+      "components": [
+        {
+          "members": [
+            {
+              "start": 64,
+              "end": 105
+            },
+            {
+              "start": 146,
+              "end": 183
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 64,
+                "end": 105
+              },
+              "to": {
+                "start": 146,
+                "end": 183
+              },
+              "site": {
+                "start": 92,
+                "end": 105
+              },
+              "origin": {
+                "start": 92,
+                "end": 105
+              },
+              "kind": "call"
+            },
+            {
+              "from": {
+                "start": 146,
+                "end": 183
+              },
+              "to": {
+                "start": 64,
+                "end": 105
+              },
+              "site": {
+                "start": 170,
+                "end": 181
+              },
+              "origin": {
+                "start": 170,
+                "end": 181
+              },
+              "kind": "call"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 64,
+                "end": 105
+              },
+              "to": {
+                "start": 146,
+                "end": 183
+              },
+              "site": {
+                "start": 92,
+                "end": 105
+              },
+              "origin": {
+                "start": 92,
+                "end": 105
+              },
+              "kind": "call"
+            },
+            {
+              "from": {
+                "start": 146,
+                "end": 183
+              },
+              "to": {
+                "start": 64,
+                "end": 105
+              },
+              "site": {
+                "start": 170,
+                "end": 181
+              },
+              "origin": {
+                "start": 170,
+                "end": 181
+              },
+              "kind": "call"
+            }
+          ]
+        }
+      ],
+      "diagnostics": [
+        {
+          "ruleId": "rigor/no-unbounded-recursion",
+          "category": "unapproved-scc",
+          "severity": 2,
+          "site": {
+            "start": 64,
+            "end": 105
+          },
+          "line": 2,
+          "column": 22,
+          "members": [
+            {
+              "start": 64,
+              "end": 105
+            },
+            {
+              "start": 146,
+              "end": 183
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 64,
+                "end": 105
+              },
+              "to": {
+                "start": 146,
+                "end": 183
+              },
+              "site": {
+                "start": 92,
+                "end": 105
+              },
+              "origin": {
+                "start": 92,
+                "end": 105
+              },
+              "kind": "call"
+            },
+            {
+              "from": {
+                "start": 146,
+                "end": 183
+              },
+              "to": {
+                "start": 64,
+                "end": 105
+              },
+              "site": {
+                "start": 170,
+                "end": 181
+              },
+              "origin": {
+                "start": 170,
+                "end": 181
+              },
+              "kind": "call"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 64,
+                "end": 105
+              },
+              "to": {
+                "start": 146,
+                "end": 183
+              },
+              "site": {
+                "start": 92,
+                "end": 105
+              },
+              "origin": {
+                "start": 92,
+                "end": 105
+              },
+              "kind": "call"
+            },
+            {
+              "from": {
+                "start": 146,
+                "end": 183
+              },
+              "to": {
+                "start": 64,
+                "end": 105
+              },
+              "site": {
+                "start": 170,
+                "end": 181
+              },
+              "origin": {
+                "start": 170,
+                "end": 181
+              },
+              "kind": "call"
+            }
+          ]
+        }
+      ],
+      "limits": [
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 92,
+            "end": 105
+          },
+          "kind": "open-virtual-dispatch",
+          "reason": "additional virtual targets may exist"
+        },
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 92,
+            "end": 105
+          },
+          "kind": "structural-implementation",
+          "reason": "structural implementations may exist"
+        }
+      ]
+    }
+  ],
+  "otherReports": []
+}

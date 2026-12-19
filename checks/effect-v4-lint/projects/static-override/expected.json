@@ -1,0 +1,317 @@
+{
+  "exit": 1,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 3,
+      "edgeCount": 3,
+      "cycleCount": 1,
+      "nodes": [
+        {
+          "start": 22,
+          "end": 67
+        },
+        {
+          "start": 70,
+          "end": 104
+        },
+        {
+          "start": 145,
+          "end": 199
+        }
+      ],
+      "edges": [
+        {
+          "from": {
+            "start": 22,
+            "end": 67
+          },
+          "to": {
+            "start": 70,
+            "end": 104
+          },
+          "site": {
+            "start": 54,
+            "end": 65
+          },
+          "origin": {
+            "start": 54,
+            "end": 65
+          },
+          "kind": "call"
+        },
+        {
+          "from": {
+            "start": 22,
+            "end": 67
+          },
+          "to": {
+            "start": 145,
+            "end": 199
+          },
+          "site": {
+            "start": 54,
+            "end": 65
+          },
+          "origin": {
+            "start": 54,
+            "end": 65
+          },
+          "kind": "call"
+        },
+        {
+          "from": {
+            "start": 145,
+            "end": 199
+          },
+          "to": {
+            "start": 22,
+            "end": 67
+          },
+          "site": {
+            "start": 185,
+            "end": 197
+          },
+          "origin": {
+            "start": 185,
+            "end": 197
+          },
+          "kind": "call"
+        }
+      ],
+      "components": [
+        {
+          "members": [
+            {
+              "start": 22,
+              "end": 67
+            },
+            {
+              "start": 145,
+              "end": 199
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 22,
+                "end": 67
+              },
+              "to": {
+                "start": 145,
+                "end": 199
+              },
+              "site": {
+                "start": 54,
+                "end": 65
+              },
+              "origin": {
+                "start": 54,
+                "end": 65
+              },
+              "kind": "call"
+            },
+            {
+              "from": {
+                "start": 145,
+                "end": 199
+              },
+              "to": {
+                "start": 22,
+                "end": 67
+              },
+              "site": {
+                "start": 185,
+                "end": 197
+              },
+              "origin": {
+                "start": 185,
+                "end": 197
+              },
+              "kind": "call"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 22,
+                "end": 67
+              },
+              "to": {
+                "start": 145,
+                "end": 199
+              },
+              "site": {
+                "start": 54,
+                "end": 65
+              },
+              "origin": {
+                "start": 54,
+                "end": 65
+              },
+              "kind": "call"
+            },
+            {
+              "from": {
+                "start": 145,
+                "end": 199
+              },
+              "to": {
+                "start": 22,
+                "end": 67
+              },
+              "site": {
+                "start": 185,
+                "end": 197
+              },
+              "origin": {
+                "start": 185,
+                "end": 197
+              },
+              "kind": "call"
+            }
+          ]
+        }
+      ],
+      "diagnostics": [
+        {
+          "ruleId": "rigor/no-unbounded-recursion",
+          "category": "unapproved-scc",
+          "severity": 2,
+          "site": {
+            "start": 22,
+            "end": 67
+          },
+          "line": 2,
+          "column": 3,
+          "members": [
+            {
+              "start": 22,
+              "end": 67
+            },
+            {
+              "start": 145,
+              "end": 199
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 22,
+                "end": 67
+              },
+              "to": {
+                "start": 145,
+                "end": 199
+              },
+              "site": {
+                "start": 54,
+                "end": 65
+              },
+              "origin": {
+                "start": 54,
+                "end": 65
+              },
+              "kind": "call"
+            },
+            {
+              "from": {
+                "start": 145,
+                "end": 199
+              },
+              "to": {
+                "start": 22,
+                "end": 67
+              },
+              "site": {
+                "start": 185,
+                "end": 197
+              },
+              "origin": {
+                "start": 185,
+                "end": 197
+              },
+              "kind": "call"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 22,
+                "end": 67
+              },
+              "to": {
+                "start": 145,
+                "end": 199
+              },
+              "site": {
+                "start": 54,
+                "end": 65
+              },
+              "origin": {
+                "start": 54,
+                "end": 65
+              },
+              "kind": "call"
+            },
+            {
+              "from": {
+                "start": 145,
+                "end": 199
+              },
+              "to": {
+                "start": 22,
+                "end": 67
+              },
+              "site": {
+                "start": 185,
+                "end": 197
+              },
+              "origin": {
+                "start": 185,
+                "end": 197
+              },
+              "kind": "call"
+            }
+          ]
+        }
+      ],
+      "limits": [
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 54,
+            "end": 65
+          },
+          "kind": "open-virtual-dispatch",
+          "reason": "additional virtual targets may exist"
+        },
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 185,
+            "end": 197
+          },
+          "kind": "open-virtual-dispatch",
+          "reason": "additional virtual targets may exist"
+        }
+      ]
+    }
+  ],
+  "otherReports": [
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "@typescript-eslint/no-extraneous-class",
+      "severity": 2,
+      "line": 1,
+      "column": 14,
+      "message": "Unexpected class with only static properties."
+    }
+  ]
+}

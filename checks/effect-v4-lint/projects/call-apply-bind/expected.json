@@ -1,0 +1,58 @@
+{
+  "exit": 0,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 2,
+      "edgeCount": 0,
+      "cycleCount": 0,
+      "nodes": [
+        {
+          "start": 20,
+          "end": 54
+        },
+        {
+          "start": 76,
+          "end": 111
+        }
+      ],
+      "edges": [],
+      "components": [],
+      "diagnostics": [],
+      "limits": [
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 34,
+            "end": 54
+          },
+          "kind": "call-apply-bind",
+          "reason": "unsupported indirect invocation"
+        },
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 90,
+            "end": 111
+          },
+          "kind": "call-apply-bind",
+          "reason": "unsupported indirect invocation"
+        },
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 133,
+            "end": 153
+          },
+          "kind": "call-apply-bind",
+          "reason": "unsupported indirect invocation"
+        }
+      ]
+    }
+  ],
+  "otherReports": []
+}

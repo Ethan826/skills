@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "checkJs": true,
+    "allowJs": true,
+    "noEmit": true,
+    "types": [],
+    "skipLibCheck": true
+  },
+  "files": [
+    "bundle/recursion.adapter.js",
+    "bundle/recursion.analyze.js",
+    "bundle/recursion.boundaries.js",
+    "bundle/recursion.callbacks.js",
+    "bundle/recursion.construct.js",
+    "bundle/recursion.dispatch.js",
+    "bundle/recursion.graph.js",
+    "bundle/recursion.model.js",
+    "bundle/recursion.mutations.js",
+    "bundle/recursion.receivers.js",
+    "bundle/recursion.resolve.js",
+    "bundle/recursion.validation.js",
+    "bundle/recursion.walk.js"
+  ]
+}

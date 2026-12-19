@@ -1,7 +1,7 @@
 # effect-v4-lint check
 
 Lints the fixtures in `fixtures/` with the reference ESLint config,
-`skills/effect-v4/lint/eslint.rules.js`, at the versions in `package.json`
+`skills/effect-v4/lint/bundle.json`, at the versions in `package.json`
 and `bun.lock` (eslint 10.16.0, @eslint/js 10.0.1, typescript-eslint 8.74.0,
 eslint-plugin-functional 10.0.1, TypeScript 6.0.3, effect 4.2.1).
 typescript-eslint 8.74.0 declares support for TypeScript below 6.1 and throws
@@ -35,6 +35,92 @@ check fails when:
 - an expected notice does not match exactly one message, or any other
   message with no rule id is reported (the notice contract below);
 - a clean control reports anything, or any fixture has a parse error.
+
+The producer verifies the exact runtime inventory and every SHA-256
+with the independent `bundle-preflight.py` before importing the bundle.
+It repeats verification on the copied bundle in the temporary consumer
+directory. All 54 must-fail fixtures (109 expected reports and four
+notices) and 16 clean controls also expect zero recursion-rule reports.
+
+## Recursion detector projects
+
+The independent project census is `projects/cases.json`. Each case has
+its own config, TypeScript project, source tree, external empty approvals
+file and structural graph expectation. The normal check audits all
+88 projects. The expectations contain 177 callable nodes, 125 supported
+edges, 53 cyclic components, 61 recursion diagnostics and 120 limit
+sites.
+The full run also checks the exact counts by kind and reason in
+`limit-census.json`. Every emitted limit kind and reason has a named site
+in the project expectations.
+The case runner checks the exact inventory, graph, diagnostics, outcome
+and audit findings, and type-checks the clean source controls with the
+pinned compiler. Each audit invocation has a 120-second subprocess
+timeout.
+
+`baseline.ts` compares the tail-recursion project's independent
+diagnostic expectation with an unchanged baseline configuration. The
+coordinator observed the missing diagnostic on the v3.0.0 baseline.
+
+`recursion-commands.ts` covers invalid CLI and approval inputs, direct
+audit and preflight bundle verification failures, and the ordinary copied
+consumer layout. `graph-pressure.ts` exercises the same
+100,000-node chain and ring with iterative Kosaraju-Sharir traversal and
+breadth-first witness construction. It also covers a flat parsed source
+and deep synthetic AST. The graph subprocess has a 300-second timeout.
+`recursion-checkjs.json` checks the pure compiler, graph, validation and
+adapter modules with strict TypeScript 6.0.3 checking.
+
+The command cases include identical copied consumer configurations
+evaluated at different physical roots. They require equal structured
+reports, including the effective configuration digest. The audit checks
+the actual canonical roots before normalizing their representation.
+The implicit field case records the local call and callback sites and
+targets in its limit inventory.
+
+`test-run.sh` uses fresh isolated copies for planted defects and updates
+only the fake manifest when changing the semantics of a bundle module.
+Integrity mutations keep the original manifest. Its targeted case
+dispatch exercises the distinguishing project for a checker mutation.
+The two graph traversal mutations must report the named stack-exhaustion
+assertion. The case-reversion runner checks residual recursion
+diagnostics after repairing each failed project in a fresh copy.
+
+The dispatch switches are for targeted test runs. All still perform
+bundle verification, version and module checks, and the original lint
+regression suite first.
+
+- `--repo DIR` selects the reference bundle and anchors.
+- `--deps DIR` reuses pinned dependencies from `DIR/node_modules`.
+- `--verbose` prints temporary directory sizes.
+- `--recursion-case NAME` selects one project from the census.
+- `--pressure-only` selects the graph and AST pressure tests.
+- `--reversions-only` selects the independent case repairs.
+- `--commands-only` selects the command and consumer-layout probes.
+
+Use the ordinary commands without a dispatch switch for full evidence.
+The coordinator's prior Bun 1.3.6 logs give approximate elapsed times
+from log creation to last write.
+
+| Tree | run.sh | test-run.sh |
+| --- | ---: | ---: |
+| v3.0.0 baseline (passing) | 5 s | 117 s |
+| Initial detector candidate (failing) | 8 s | 393 s |
+
+The corrected candidate needs fresh elapsed times measured with a
+monotonic clock. The coordinator records those times, the exact tree,
+command exits, named assertions and resulting CI budget in the execution
+record. The proposed initial job budgets are 5 minutes for the ordinary
+check and 15 minutes for the mutation suite, subject to those measurements.
+Individual audit and type-check subprocesses have a 120-second timeout,
+and graph pressure has a 300-second timeout.
+
+The authoritative consumer command and the local analysis claim are
+documented in the [reference lint README](../../skills/effect-v4/lint/README.md).
+Limit inventories are review evidence and must be recorded and disposed
+by the coordinator. They cover unsupported runtime dispatch and other
+source-kind boundaries. Analysis failures, missing files and mismatched
+effective configurations or recursion diagnostics fail the audit.
 
 Notices. With `noInlineConfig`, ESLint ignores each inline directive and
 reports, on the directive's line, a message with no rule id: `'<the whole

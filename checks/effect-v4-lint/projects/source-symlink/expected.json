@@ -1,0 +1,14 @@
+{
+  "exit": 1,
+  "scanned": [],
+  "unscanned": [],
+  "files": [],
+  "findings": [
+    {
+      "file": "src/domain/link.ts",
+      "category": "source-inventory",
+      "reason": "nonregular-source-entry: src/domain/link.ts"
+    }
+  ],
+  "otherReports": []
+}

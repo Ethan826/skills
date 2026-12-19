@@ -1,0 +1,187 @@
+{
+  "exit": 1,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 1,
+      "edgeCount": 1,
+      "cycleCount": 1,
+      "nodes": [
+        {
+          "start": 51,
+          "end": 101
+        }
+      ],
+      "edges": [
+        {
+          "from": {
+            "start": 51,
+            "end": 101
+          },
+          "to": {
+            "start": 51,
+            "end": 101
+          },
+          "site": {
+            "start": 84,
+            "end": 88
+          },
+          "origin": {
+            "start": 84,
+            "end": 88
+          },
+          "kind": "callback"
+        }
+      ],
+      "components": [
+        {
+          "members": [
+            {
+              "start": 51,
+              "end": 101
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 51,
+                "end": 101
+              },
+              "to": {
+                "start": 51,
+                "end": 101
+              },
+              "site": {
+                "start": 84,
+                "end": 88
+              },
+              "origin": {
+                "start": 84,
+                "end": 88
+              },
+              "kind": "callback"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 51,
+                "end": 101
+              },
+              "to": {
+                "start": 51,
+                "end": 101
+              },
+              "site": {
+                "start": 84,
+                "end": 88
+              },
+              "origin": {
+                "start": 84,
+                "end": 88
+              },
+              "kind": "callback"
+            }
+          ]
+        }
+      ],
+      "diagnostics": [
+        {
+          "ruleId": "rigor/no-unbounded-recursion",
+          "category": "unapproved-scc",
+          "severity": 2,
+          "site": {
+            "start": 51,
+            "end": 101
+          },
+          "line": 2,
+          "column": 21,
+          "members": [
+            {
+              "start": 51,
+              "end": 101
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 51,
+                "end": 101
+              },
+              "to": {
+                "start": 51,
+                "end": 101
+              },
+              "site": {
+                "start": 84,
+                "end": 88
+              },
+              "origin": {
+                "start": 84,
+                "end": 88
+              },
+              "kind": "callback"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 51,
+                "end": 101
+              },
+              "to": {
+                "start": 51,
+                "end": 101
+              },
+              "site": {
+                "start": 84,
+                "end": 88
+              },
+              "origin": {
+                "start": 84,
+                "end": 88
+              },
+              "kind": "callback"
+            }
+          ]
+        }
+      ],
+      "limits": [
+        {
+          "file": "src/domain/known.ts",
+          "kind": "library",
+          "reason": "external library call",
+          "span": {
+            "start": 74,
+            "end": 89
+          }
+        },
+        {
+          "file": "src/domain/known.ts",
+          "kind": "returned-callable",
+          "reason": "returned callable invocation",
+          "span": {
+            "start": 74,
+            "end": 94
+          }
+        }
+      ]
+    }
+  ],
+  "otherReports": [
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "no-restricted-syntax",
+      "severity": 2,
+      "line": 2,
+      "column": 44,
+      "message": "Use Array.isReadonlyArrayEmpty / Array.isReadonlyArrayNonEmpty / Array.length."
+    }
+  ]
+}

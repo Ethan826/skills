@@ -1,0 +1,59 @@
+{
+  "exit": 0,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 2,
+      "edgeCount": 1,
+      "cycleCount": 0,
+      "nodes": [
+        {
+          "start": 51,
+          "end": 77
+        },
+        {
+          "start": 105,
+          "end": 120
+        }
+      ],
+      "edges": [
+        {
+          "from": {
+            "start": 51,
+            "end": 77
+          },
+          "to": {
+            "start": 105,
+            "end": 120
+          },
+          "site": {
+            "start": 65,
+            "end": 77
+          },
+          "origin": {
+            "start": 65,
+            "end": 77
+          },
+          "kind": "call"
+        }
+      ],
+      "components": [],
+      "diagnostics": [],
+      "limits": []
+    }
+  ],
+  "otherReports": [
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "@typescript-eslint/consistent-type-definitions",
+      "severity": 2,
+      "line": 1,
+      "column": 6,
+      "message": "Use an `interface` instead of a `type`."
+    }
+  ]
+}

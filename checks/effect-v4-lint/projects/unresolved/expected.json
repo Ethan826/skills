@@ -1,0 +1,118 @@
+{
+  "exit": 1,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 3,
+      "edgeCount": 0,
+      "cycleCount": 0,
+      "nodes": [
+        {
+          "start": 20,
+          "end": 43
+        },
+        {
+          "start": 135,
+          "end": 165
+        },
+        {
+          "start": 188,
+          "end": 217
+        }
+      ],
+      "edges": [],
+      "components": [],
+      "diagnostics": [
+        {
+          "ruleId": "rigor/no-unbounded-recursion",
+          "category": "unresolved-supported-target",
+          "severity": 2,
+          "site": {
+            "start": 34,
+            "end": 43
+          },
+          "line": 1,
+          "column": 35,
+          "reason": "unresolved local target"
+        },
+        {
+          "ruleId": "rigor/no-unbounded-recursion",
+          "category": "unresolved-supported-target",
+          "severity": 2,
+          "site": {
+            "start": 202,
+            "end": 217
+          },
+          "line": 5,
+          "column": 37,
+          "reason": "unresolved local target"
+        }
+      ],
+      "limits": [
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 149,
+            "end": 165
+          },
+          "kind": "unresolved-external-flow",
+          "reason": "unresolved library receiver member"
+        }
+      ]
+    }
+  ],
+  "otherReports": [
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "@typescript-eslint/no-unsafe-call",
+      "severity": 2,
+      "line": 1,
+      "column": 35,
+      "message": "Unsafe call of a type that could not be resolved."
+    },
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "@typescript-eslint/no-unsafe-return",
+      "severity": 2,
+      "line": 1,
+      "column": 35,
+      "message": "Unsafe return of a value of type error."
+    },
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "@typescript-eslint/no-unsafe-call",
+      "severity": 2,
+      "line": 4,
+      "column": 38,
+      "message": "Unsafe call of a type that could not be resolved."
+    },
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "@typescript-eslint/no-unsafe-return",
+      "severity": 2,
+      "line": 4,
+      "column": 38,
+      "message": "Unsafe return of a value of type error."
+    },
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "@typescript-eslint/no-unsafe-call",
+      "severity": 2,
+      "line": 5,
+      "column": 37,
+      "message": "Unsafe call of a type that could not be resolved."
+    },
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "@typescript-eslint/no-unsafe-return",
+      "severity": 2,
+      "line": 5,
+      "column": 37,
+      "message": "Unsafe return of a value of type error."
+    }
+  ]
+}

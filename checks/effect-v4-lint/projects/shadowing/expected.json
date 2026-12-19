@@ -1,0 +1,73 @@
+{
+  "exit": 0,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 3,
+      "edgeCount": 2,
+      "cycleCount": 0,
+      "nodes": [
+        {
+          "start": 13,
+          "end": 28
+        },
+        {
+          "start": 69,
+          "end": 139
+        },
+        {
+          "start": 100,
+          "end": 121
+        }
+      ],
+      "edges": [
+        {
+          "from": {
+            "start": 100,
+            "end": 121
+          },
+          "to": {
+            "start": 13,
+            "end": 28
+          },
+          "site": {
+            "start": 114,
+            "end": 121
+          },
+          "origin": {
+            "start": 114,
+            "end": 121
+          },
+          "kind": "call"
+        },
+        {
+          "from": {
+            "start": 69,
+            "end": 139
+          },
+          "to": {
+            "start": 100,
+            "end": 121
+          },
+          "site": {
+            "start": 131,
+            "end": 137
+          },
+          "origin": {
+            "start": 131,
+            "end": 137
+          },
+          "kind": "call"
+        }
+      ],
+      "components": [],
+      "diagnostics": [],
+      "limits": []
+    }
+  ],
+  "otherReports": []
+}

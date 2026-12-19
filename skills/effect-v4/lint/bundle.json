@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    {
+      "path": "bundle.verify.js",
+      "sha256": "8cc97255749576327212c9c0356c73bc8778ad19a59efff4f4fb686d829c943c"
+    },
+    {
+      "path": "eslint.rules.js",
+      "sha256": "6e749afb69308f55080bf5b868a6677714dd50bba8e305a98037c6c3affe0960"
+    },
+    {
+      "path": "recursion.adapter.js",
+      "sha256": "d99b8713b95962de799fa0ea9e6f62836d9fdef3a99618107a56a53cb5603923"
+    },
+    {
+      "path": "recursion.analyze.js",
+      "sha256": "e3975e0b5327865850258a32e0f3fea668d27dfc8fee947a41056af6da3d6735"
+    },
+    {
+      "path": "recursion.audit-compare.js",
+      "sha256": "7baeeeb2ac26a343aea2fb7e8e133cfba74d0198fafcb6a69dac2c9c1a4cbeae"
+    },
+    {
+      "path": "recursion.audit-engine.js",
+      "sha256": "c5166602877e21b955b530a3493fbfce3adf233563b30c75e10be7c3b2212330"
+    },
+    {
+      "path": "recursion.audit-files.js",
+      "sha256": "0e99a3128dd01908bfcd0cc0c6d6b17df29ff24ba9026b0c0c0b2996f71beebb"
+    },
+    {
+      "path": "recursion.audit.js",
+      "sha256": "07dcfb1728177eb8d06e0fc5fa16370f32fde2ce7a79212d827c380cefaa4548"
+    },
+    {
+      "path": "recursion.boundaries.js",
+      "sha256": "f69087d30bfaa562b5ce2fcfbeacc8b4c78af2f26dd1c82e513429de50108976"
+    },
+    {
+      "path": "recursion.callbacks.js",
+      "sha256": "64f809328314fed948f6acc39cdc5392cb57cea67f9ff9110098b2e923f1097a"
+    },
+    {
+      "path": "recursion.construct.js",
+      "sha256": "0d7a3061d64ac7df49bc6c6698e1b4aed26a6fc8e64483facbc9d35f3ad3248b"
+    },
+    {
+      "path": "recursion.dispatch.js",
+      "sha256": "52050b9ce10821fcbdf416f870ea8293fcbee683113fcfb54476ba20fa53cd6d"
+    },
+    {
+      "path": "recursion.graph.js",
+      "sha256": "de612495fe3b15c2cf957ac4e22a4bb1c46984e405d159e48378c0bba73d9caf"
+    },
+    {
+      "path": "recursion.model.js",
+      "sha256": "8108a86f264c2bb6bbf765b46758b4aa6d3559c6bb186aafe6cf7f3ecde59763"
+    },
+    {
+      "path": "recursion.mutations.js",
+      "sha256": "2779773387d6ea98c3275a86fda04153f8ef162e9a23a58d69399670ffc9d235"
+    },
+    {
+      "path": "recursion.receivers.js",
+      "sha256": "968c71c8b256183358b473ae601157f2d69035c37feabc13c971d36d1dd845b4"
+    },
+    {
+      "path": "recursion.resolve.js",
+      "sha256": "7354dc2a6e5dfadf650bc1ce98f88d92e9ac4804e3b36a1de8e06e0e1bf79049"
+    },
+    {
+      "path": "recursion.rule.js",
+      "sha256": "6c63025700f4a2ecbf7b99eb1fd569e2e17f760ecf32bc39080cb7ff86093b99"
+    },
+    {
+      "path": "recursion.validation.js",
+      "sha256": "aefa4d969fa678d057b365d68b601052b28ab5542686d37ceaa217a5a34cb005"
+    },
+    {
+      "path": "recursion.walk.js",
+      "sha256": "bb6468ef219c6d8c455e7e7067ae4b13e30da5b343ee21b722d263775ffa7957"
+    }
+  ]
+}

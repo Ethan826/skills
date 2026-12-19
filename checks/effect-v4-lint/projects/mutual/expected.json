@@ -1,0 +1,316 @@
+{
+  "exit": 1,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 2,
+      "edgeCount": 3,
+      "cycleCount": 1,
+      "nodes": [
+        {
+          "start": 20,
+          "end": 51
+        },
+        {
+          "start": 73,
+          "end": 103
+        }
+      ],
+      "edges": [
+        {
+          "from": {
+            "start": 20,
+            "end": 51
+          },
+          "to": {
+            "start": 73,
+            "end": 103
+          },
+          "site": {
+            "start": 43,
+            "end": 51
+          },
+          "origin": {
+            "start": 43,
+            "end": 51
+          },
+          "kind": "call"
+        },
+        {
+          "from": {
+            "start": 73,
+            "end": 103
+          },
+          "to": {
+            "start": 20,
+            "end": 51
+          },
+          "site": {
+            "start": 96,
+            "end": 103
+          },
+          "origin": {
+            "start": 96,
+            "end": 103
+          },
+          "kind": "call"
+        },
+        {
+          "from": "module",
+          "to": {
+            "start": 20,
+            "end": 51
+          },
+          "site": {
+            "start": 125,
+            "end": 132
+          },
+          "origin": {
+            "start": 125,
+            "end": 132
+          },
+          "kind": "call"
+        }
+      ],
+      "components": [
+        {
+          "members": [
+            {
+              "start": 20,
+              "end": 51
+            },
+            {
+              "start": 73,
+              "end": 103
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 20,
+                "end": 51
+              },
+              "to": {
+                "start": 73,
+                "end": 103
+              },
+              "site": {
+                "start": 43,
+                "end": 51
+              },
+              "origin": {
+                "start": 43,
+                "end": 51
+              },
+              "kind": "call"
+            },
+            {
+              "from": {
+                "start": 73,
+                "end": 103
+              },
+              "to": {
+                "start": 20,
+                "end": 51
+              },
+              "site": {
+                "start": 96,
+                "end": 103
+              },
+              "origin": {
+                "start": 96,
+                "end": 103
+              },
+              "kind": "call"
+            }
+          ],
+          "entries": [
+            {
+              "from": "module",
+              "to": {
+                "start": 20,
+                "end": 51
+              },
+              "site": {
+                "start": 125,
+                "end": 132
+              },
+              "origin": {
+                "start": 125,
+                "end": 132
+              },
+              "kind": "call"
+            }
+          ],
+          "witness": [
+            {
+              "from": {
+                "start": 20,
+                "end": 51
+              },
+              "to": {
+                "start": 73,
+                "end": 103
+              },
+              "site": {
+                "start": 43,
+                "end": 51
+              },
+              "origin": {
+                "start": 43,
+                "end": 51
+              },
+              "kind": "call"
+            },
+            {
+              "from": {
+                "start": 73,
+                "end": 103
+              },
+              "to": {
+                "start": 20,
+                "end": 51
+              },
+              "site": {
+                "start": 96,
+                "end": 103
+              },
+              "origin": {
+                "start": 96,
+                "end": 103
+              },
+              "kind": "call"
+            }
+          ]
+        }
+      ],
+      "diagnostics": [
+        {
+          "ruleId": "rigor/no-unbounded-recursion",
+          "category": "unapproved-scc",
+          "severity": 2,
+          "site": {
+            "start": 20,
+            "end": 51
+          },
+          "line": 1,
+          "column": 21,
+          "members": [
+            {
+              "start": 20,
+              "end": 51
+            },
+            {
+              "start": 73,
+              "end": 103
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 20,
+                "end": 51
+              },
+              "to": {
+                "start": 73,
+                "end": 103
+              },
+              "site": {
+                "start": 43,
+                "end": 51
+              },
+              "origin": {
+                "start": 43,
+                "end": 51
+              },
+              "kind": "call"
+            },
+            {
+              "from": {
+                "start": 73,
+                "end": 103
+              },
+              "to": {
+                "start": 20,
+                "end": 51
+              },
+              "site": {
+                "start": 96,
+                "end": 103
+              },
+              "origin": {
+                "start": 96,
+                "end": 103
+              },
+              "kind": "call"
+            }
+          ],
+          "entries": [
+            {
+              "from": "module",
+              "to": {
+                "start": 20,
+                "end": 51
+              },
+              "site": {
+                "start": 125,
+                "end": 132
+              },
+              "origin": {
+                "start": 125,
+                "end": 132
+              },
+              "kind": "call"
+            }
+          ],
+          "witness": [
+            {
+              "from": {
+                "start": 20,
+                "end": 51
+              },
+              "to": {
+                "start": 73,
+                "end": 103
+              },
+              "site": {
+                "start": 43,
+                "end": 51
+              },
+              "origin": {
+                "start": 43,
+                "end": 51
+              },
+              "kind": "call"
+            },
+            {
+              "from": {
+                "start": 73,
+                "end": 103
+              },
+              "to": {
+                "start": 20,
+                "end": 51
+              },
+              "site": {
+                "start": 96,
+                "end": 103
+              },
+              "origin": {
+                "start": 96,
+                "end": 103
+              },
+              "kind": "call"
+            }
+          ]
+        }
+      ],
+      "limits": []
+    }
+  ],
+  "otherReports": []
+}

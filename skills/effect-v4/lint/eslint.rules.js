@@ -86,6 +86,9 @@ import js from "@eslint/js"
 import functional from "eslint-plugin-functional"
 import { defineConfig } from "eslint/config"
 import tseslint from "typescript-eslint"
+import { realpathSync } from "node:fs"
+import { recursionRule } from "./recursion.rule.js"
+import { requireApprovals, requireSourceRoot } from "./recursion.validation.js"
 
 const message = (selector, text) => ({ selector, message: text })
 const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")
@@ -255,6 +258,7 @@ const requireArray = (name, value) => {
  * @param {string[]} [options.project]  tsconfig paths (default
  *   ["./tsconfig.json"])
  * @param {string[]} [options.ignores]  extra ignore globs
+ * @param {[]} [options.boundedRecursions]  empty approvals in detector v1
  */
 export const buildConfig = ({
   tsconfigRootDir,
@@ -267,7 +271,11 @@ export const buildConfig = ({
   platformImports = ["node:*", "bun", "bun:*"],
   project = ["./tsconfig.json"],
   ignores = [],
+  boundedRecursions = [],
 }) => {
+  requireSourceRoot(sourceRoot)
+  requireApprovals(boundedRecursions)
+  const projectRoot = realpathSync(tsconfigRootDir)
   const layerNames = Object.keys(layers ?? {})
   if (layerNames.length === 0) throw new TypeError("buildConfig: layers must name at least one layer")
   for (const layer of layerNames) {
@@ -386,7 +394,7 @@ export const buildConfig = ({
         ...tseslint.configs.strictTypeChecked,
         ...tseslint.configs.stylisticTypeChecked,
       ],
-      languageOptions: { parserOptions: { project, tsconfigRootDir } },
+      languageOptions: { parserOptions: { project, tsconfigRootDir: projectRoot } },
       // An inline directive has no effect and is reported as a notice.
       linterOptions: { noInlineConfig: true },
       plugins: { functional },
@@ -410,7 +418,9 @@ export const buildConfig = ({
     },
     {
       files: [`${sourceRoot}/**/*.ts`],
+      plugins: { rigor: { rules: { "no-unbounded-recursion": recursionRule } } },
       rules: {
+        "rigor/no-unbounded-recursion": ["error", { projectRoot, sourceRoot, boundedRecursions }],
         "@typescript-eslint/no-magic-numbers": ["error", {
           ignore: [0, 1],
           detectObjects: true,

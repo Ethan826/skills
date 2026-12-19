@@ -1,0 +1,461 @@
+{
+  "exit": 1,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 4,
+      "edgeCount": 5,
+      "cycleCount": 1,
+      "nodes": [
+        {
+          "start": 21,
+          "end": 73
+        },
+        {
+          "start": 87,
+          "end": 109
+        },
+        {
+          "start": 125,
+          "end": 151
+        },
+        {
+          "start": 166,
+          "end": 191
+        }
+      ],
+      "edges": [
+        {
+          "from": {
+            "start": 21,
+            "end": 73
+          },
+          "to": {
+            "start": 87,
+            "end": 109
+          },
+          "site": {
+            "start": 57,
+            "end": 63
+          },
+          "origin": {
+            "start": 57,
+            "end": 63
+          },
+          "kind": "call"
+        },
+        {
+          "from": {
+            "start": 21,
+            "end": 73
+          },
+          "to": {
+            "start": 166,
+            "end": 191
+          },
+          "site": {
+            "start": 66,
+            "end": 73
+          },
+          "origin": {
+            "start": 66,
+            "end": 73
+          },
+          "kind": "call"
+        },
+        {
+          "from": {
+            "start": 87,
+            "end": 109
+          },
+          "to": {
+            "start": 125,
+            "end": 151
+          },
+          "site": {
+            "start": 101,
+            "end": 109
+          },
+          "origin": {
+            "start": 101,
+            "end": 109
+          },
+          "kind": "call"
+        },
+        {
+          "from": {
+            "start": 125,
+            "end": 151
+          },
+          "to": {
+            "start": 21,
+            "end": 73
+          },
+          "site": {
+            "start": 139,
+            "end": 151
+          },
+          "origin": {
+            "start": 139,
+            "end": 151
+          },
+          "kind": "call"
+        },
+        {
+          "from": {
+            "start": 166,
+            "end": 191
+          },
+          "to": {
+            "start": 21,
+            "end": 73
+          },
+          "site": {
+            "start": 180,
+            "end": 191
+          },
+          "origin": {
+            "start": 180,
+            "end": 191
+          },
+          "kind": "call"
+        }
+      ],
+      "components": [
+        {
+          "members": [
+            {
+              "start": 21,
+              "end": 73
+            },
+            {
+              "start": 87,
+              "end": 109
+            },
+            {
+              "start": 125,
+              "end": 151
+            },
+            {
+              "start": 166,
+              "end": 191
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 21,
+                "end": 73
+              },
+              "to": {
+                "start": 87,
+                "end": 109
+              },
+              "site": {
+                "start": 57,
+                "end": 63
+              },
+              "origin": {
+                "start": 57,
+                "end": 63
+              },
+              "kind": "call"
+            },
+            {
+              "from": {
+                "start": 21,
+                "end": 73
+              },
+              "to": {
+                "start": 166,
+                "end": 191
+              },
+              "site": {
+                "start": 66,
+                "end": 73
+              },
+              "origin": {
+                "start": 66,
+                "end": 73
+              },
+              "kind": "call"
+            },
+            {
+              "from": {
+                "start": 87,
+                "end": 109
+              },
+              "to": {
+                "start": 125,
+                "end": 151
+              },
+              "site": {
+                "start": 101,
+                "end": 109
+              },
+              "origin": {
+                "start": 101,
+                "end": 109
+              },
+              "kind": "call"
+            },
+            {
+              "from": {
+                "start": 125,
+                "end": 151
+              },
+              "to": {
+                "start": 21,
+                "end": 73
+              },
+              "site": {
+                "start": 139,
+                "end": 151
+              },
+              "origin": {
+                "start": 139,
+                "end": 151
+              },
+              "kind": "call"
+            },
+            {
+              "from": {
+                "start": 166,
+                "end": 191
+              },
+              "to": {
+                "start": 21,
+                "end": 73
+              },
+              "site": {
+                "start": 180,
+                "end": 191
+              },
+              "origin": {
+                "start": 180,
+                "end": 191
+              },
+              "kind": "call"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 21,
+                "end": 73
+              },
+              "to": {
+                "start": 166,
+                "end": 191
+              },
+              "site": {
+                "start": 66,
+                "end": 73
+              },
+              "origin": {
+                "start": 66,
+                "end": 73
+              },
+              "kind": "call"
+            },
+            {
+              "from": {
+                "start": 166,
+                "end": 191
+              },
+              "to": {
+                "start": 21,
+                "end": 73
+              },
+              "site": {
+                "start": 180,
+                "end": 191
+              },
+              "origin": {
+                "start": 180,
+                "end": 191
+              },
+              "kind": "call"
+            }
+          ]
+        }
+      ],
+      "diagnostics": [
+        {
+          "ruleId": "rigor/no-unbounded-recursion",
+          "category": "unapproved-scc",
+          "severity": 2,
+          "site": {
+            "start": 21,
+            "end": 73
+          },
+          "line": 1,
+          "column": 22,
+          "members": [
+            {
+              "start": 21,
+              "end": 73
+            },
+            {
+              "start": 87,
+              "end": 109
+            },
+            {
+              "start": 125,
+              "end": 151
+            },
+            {
+              "start": 166,
+              "end": 191
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 21,
+                "end": 73
+              },
+              "to": {
+                "start": 87,
+                "end": 109
+              },
+              "site": {
+                "start": 57,
+                "end": 63
+              },
+              "origin": {
+                "start": 57,
+                "end": 63
+              },
+              "kind": "call"
+            },
+            {
+              "from": {
+                "start": 21,
+                "end": 73
+              },
+              "to": {
+                "start": 166,
+                "end": 191
+              },
+              "site": {
+                "start": 66,
+                "end": 73
+              },
+              "origin": {
+                "start": 66,
+                "end": 73
+              },
+              "kind": "call"
+            },
+            {
+              "from": {
+                "start": 87,
+                "end": 109
+              },
+              "to": {
+                "start": 125,
+                "end": 151
+              },
+              "site": {
+                "start": 101,
+                "end": 109
+              },
+              "origin": {
+                "start": 101,
+                "end": 109
+              },
+              "kind": "call"
+            },
+            {
+              "from": {
+                "start": 125,
+                "end": 151
+              },
+              "to": {
+                "start": 21,
+                "end": 73
+              },
+              "site": {
+                "start": 139,
+                "end": 151
+              },
+              "origin": {
+                "start": 139,
+                "end": 151
+              },
+              "kind": "call"
+            },
+            {
+              "from": {
+                "start": 166,
+                "end": 191
+              },
+              "to": {
+                "start": 21,
+                "end": 73
+              },
+              "site": {
+                "start": 180,
+                "end": 191
+              },
+              "origin": {
+                "start": 180,
+                "end": 191
+              },
+              "kind": "call"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 21,
+                "end": 73
+              },
+              "to": {
+                "start": 166,
+                "end": 191
+              },
+              "site": {
+                "start": 66,
+                "end": 73
+              },
+              "origin": {
+                "start": 66,
+                "end": 73
+              },
+              "kind": "call"
+            },
+            {
+              "from": {
+                "start": 166,
+                "end": 191
+              },
+              "to": {
+                "start": 21,
+                "end": 73
+              },
+              "site": {
+                "start": 180,
+                "end": 191
+              },
+              "origin": {
+                "start": 180,
+                "end": 191
+              },
+              "kind": "call"
+            }
+          ]
+        }
+      ],
+      "limits": []
+    }
+  ],
+  "otherReports": []
+}

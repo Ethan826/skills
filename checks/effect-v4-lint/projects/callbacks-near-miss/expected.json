@@ -1,0 +1,83 @@
+{
+  "exit": 0,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 3,
+      "edgeCount": 2,
+      "cycleCount": 0,
+      "nodes": [
+        {
+          "start": 15,
+          "end": 49
+        },
+        {
+          "start": 63,
+          "end": 78
+        },
+        {
+          "start": 167,
+          "end": 194
+        }
+      ],
+      "edges": [
+        {
+          "from": {
+            "start": 167,
+            "end": 194
+          },
+          "to": {
+            "start": 15,
+            "end": 49
+          },
+          "site": {
+            "start": 181,
+            "end": 194
+          },
+          "origin": {
+            "start": 181,
+            "end": 194
+          },
+          "kind": "call"
+        },
+        {
+          "from": {
+            "start": 167,
+            "end": 194
+          },
+          "to": {
+            "start": 63,
+            "end": 78
+          },
+          "site": {
+            "start": 188,
+            "end": 193
+          },
+          "origin": {
+            "start": 188,
+            "end": 193
+          },
+          "kind": "callback"
+        }
+      ],
+      "components": [],
+      "diagnostics": [],
+      "limits": [
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 45,
+            "end": 49
+          },
+          "kind": "parameter-call",
+          "reason": "parameter invocation"
+        }
+      ]
+    }
+  ],
+  "otherReports": []
+}

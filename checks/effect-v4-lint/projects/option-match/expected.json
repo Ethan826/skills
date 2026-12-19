@@ -1,0 +1,201 @@
+{
+  "exit": 1,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 2,
+      "edgeCount": 2,
+      "cycleCount": 1,
+      "nodes": [
+        {
+          "start": 45,
+          "end": 60
+        },
+        {
+          "start": 81,
+          "end": 166
+        }
+      ],
+      "edges": [
+        {
+          "from": {
+            "start": 81,
+            "end": 166
+          },
+          "to": {
+            "start": 45,
+            "end": 60
+          },
+          "site": {
+            "start": 145,
+            "end": 149
+          },
+          "origin": {
+            "start": 145,
+            "end": 149
+          },
+          "kind": "callback"
+        },
+        {
+          "from": {
+            "start": 81,
+            "end": 166
+          },
+          "to": {
+            "start": 81,
+            "end": 166
+          },
+          "site": {
+            "start": 159,
+            "end": 163
+          },
+          "origin": {
+            "start": 159,
+            "end": 163
+          },
+          "kind": "callback"
+        }
+      ],
+      "components": [
+        {
+          "members": [
+            {
+              "start": 81,
+              "end": 166
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 81,
+                "end": 166
+              },
+              "to": {
+                "start": 81,
+                "end": 166
+              },
+              "site": {
+                "start": 159,
+                "end": 163
+              },
+              "origin": {
+                "start": 159,
+                "end": 163
+              },
+              "kind": "callback"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 81,
+                "end": 166
+              },
+              "to": {
+                "start": 81,
+                "end": 166
+              },
+              "site": {
+                "start": 159,
+                "end": 163
+              },
+              "origin": {
+                "start": 159,
+                "end": 163
+              },
+              "kind": "callback"
+            }
+          ]
+        }
+      ],
+      "diagnostics": [
+        {
+          "ruleId": "rigor/no-unbounded-recursion",
+          "category": "unapproved-scc",
+          "severity": 2,
+          "site": {
+            "start": 81,
+            "end": 166
+          },
+          "line": 3,
+          "column": 21,
+          "members": [
+            {
+              "start": 81,
+              "end": 166
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 81,
+                "end": 166
+              },
+              "to": {
+                "start": 81,
+                "end": 166
+              },
+              "site": {
+                "start": 159,
+                "end": 163
+              },
+              "origin": {
+                "start": 159,
+                "end": 163
+              },
+              "kind": "callback"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 81,
+                "end": 166
+              },
+              "to": {
+                "start": 81,
+                "end": 166
+              },
+              "site": {
+                "start": 159,
+                "end": 163
+              },
+              "origin": {
+                "start": 159,
+                "end": 163
+              },
+              "kind": "callback"
+            }
+          ]
+        }
+      ],
+      "limits": [
+        {
+          "file": "src/domain/known.ts",
+          "kind": "library",
+          "reason": "external library call",
+          "span": {
+            "start": 106,
+            "end": 166
+          }
+        },
+        {
+          "file": "src/domain/known.ts",
+          "kind": "library",
+          "reason": "external library call",
+          "span": {
+            "start": 119,
+            "end": 133
+          }
+        }
+      ]
+    }
+  ],
+  "otherReports": []
+}

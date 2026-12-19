@@ -1,0 +1,192 @@
+{
+  "exit": 1,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 2,
+      "edgeCount": 2,
+      "cycleCount": 1,
+      "nodes": [
+        {
+          "start": 15,
+          "end": 49
+        },
+        {
+          "start": 70,
+          "end": 96
+        }
+      ],
+      "edges": [
+        {
+          "from": {
+            "start": 70,
+            "end": 96
+          },
+          "to": {
+            "start": 15,
+            "end": 49
+          },
+          "site": {
+            "start": 84,
+            "end": 96
+          },
+          "origin": {
+            "start": 84,
+            "end": 96
+          },
+          "kind": "call"
+        },
+        {
+          "from": {
+            "start": 70,
+            "end": 96
+          },
+          "to": {
+            "start": 70,
+            "end": 96
+          },
+          "site": {
+            "start": 91,
+            "end": 95
+          },
+          "origin": {
+            "start": 91,
+            "end": 95
+          },
+          "kind": "callback"
+        }
+      ],
+      "components": [
+        {
+          "members": [
+            {
+              "start": 70,
+              "end": 96
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 70,
+                "end": 96
+              },
+              "to": {
+                "start": 70,
+                "end": 96
+              },
+              "site": {
+                "start": 91,
+                "end": 95
+              },
+              "origin": {
+                "start": 91,
+                "end": 95
+              },
+              "kind": "callback"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 70,
+                "end": 96
+              },
+              "to": {
+                "start": 70,
+                "end": 96
+              },
+              "site": {
+                "start": 91,
+                "end": 95
+              },
+              "origin": {
+                "start": 91,
+                "end": 95
+              },
+              "kind": "callback"
+            }
+          ]
+        }
+      ],
+      "diagnostics": [
+        {
+          "ruleId": "rigor/no-unbounded-recursion",
+          "category": "unapproved-scc",
+          "severity": 2,
+          "site": {
+            "start": 70,
+            "end": 96
+          },
+          "line": 2,
+          "column": 21,
+          "members": [
+            {
+              "start": 70,
+              "end": 96
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 70,
+                "end": 96
+              },
+              "to": {
+                "start": 70,
+                "end": 96
+              },
+              "site": {
+                "start": 91,
+                "end": 95
+              },
+              "origin": {
+                "start": 91,
+                "end": 95
+              },
+              "kind": "callback"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 70,
+                "end": 96
+              },
+              "to": {
+                "start": 70,
+                "end": 96
+              },
+              "site": {
+                "start": 91,
+                "end": 95
+              },
+              "origin": {
+                "start": 91,
+                "end": 95
+              },
+              "kind": "callback"
+            }
+          ]
+        }
+      ],
+      "limits": [
+        {
+          "file": "src/domain/known.ts",
+          "kind": "parameter-call",
+          "reason": "parameter invocation",
+          "span": {
+            "start": 45,
+            "end": 49
+          }
+        }
+      ]
+    }
+  ],
+  "otherReports": []
+}

@@ -1,0 +1,16 @@
+{
+  "exit": 2,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [],
+  "findings": [
+    {
+      "file": "src/domain/known.ts",
+      "category": "effective-config",
+      "reason": "missing-type-services"
+    }
+  ],
+  "otherReports": []
+}

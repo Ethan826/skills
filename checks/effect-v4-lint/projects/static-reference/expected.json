@@ -1,0 +1,209 @@
+{
+  "exit": 1,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 2,
+      "edgeCount": 2,
+      "cycleCount": 1,
+      "nodes": [
+        {
+          "start": 15,
+          "end": 49
+        },
+        {
+          "start": 72,
+          "end": 122
+        }
+      ],
+      "edges": [
+        {
+          "from": {
+            "start": 72,
+            "end": 122
+          },
+          "to": {
+            "start": 15,
+            "end": 49
+          },
+          "site": {
+            "start": 103,
+            "end": 120
+          },
+          "origin": {
+            "start": 103,
+            "end": 120
+          },
+          "kind": "call"
+        },
+        {
+          "from": {
+            "start": 72,
+            "end": 122
+          },
+          "to": {
+            "start": 72,
+            "end": 122
+          },
+          "site": {
+            "start": 110,
+            "end": 119
+          },
+          "origin": {
+            "start": 110,
+            "end": 119
+          },
+          "kind": "callback"
+        }
+      ],
+      "components": [
+        {
+          "members": [
+            {
+              "start": 72,
+              "end": 122
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 72,
+                "end": 122
+              },
+              "to": {
+                "start": 72,
+                "end": 122
+              },
+              "site": {
+                "start": 110,
+                "end": 119
+              },
+              "origin": {
+                "start": 110,
+                "end": 119
+              },
+              "kind": "callback"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 72,
+                "end": 122
+              },
+              "to": {
+                "start": 72,
+                "end": 122
+              },
+              "site": {
+                "start": 110,
+                "end": 119
+              },
+              "origin": {
+                "start": 110,
+                "end": 119
+              },
+              "kind": "callback"
+            }
+          ]
+        }
+      ],
+      "diagnostics": [
+        {
+          "ruleId": "rigor/no-unbounded-recursion",
+          "category": "unapproved-scc",
+          "severity": 2,
+          "site": {
+            "start": 72,
+            "end": 122
+          },
+          "line": 3,
+          "column": 3,
+          "members": [
+            {
+              "start": 72,
+              "end": 122
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 72,
+                "end": 122
+              },
+              "to": {
+                "start": 72,
+                "end": 122
+              },
+              "site": {
+                "start": 110,
+                "end": 119
+              },
+              "origin": {
+                "start": 110,
+                "end": 119
+              },
+              "kind": "callback"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 72,
+                "end": 122
+              },
+              "to": {
+                "start": 72,
+                "end": 122
+              },
+              "site": {
+                "start": 110,
+                "end": 119
+              },
+              "origin": {
+                "start": 110,
+                "end": 119
+              },
+              "kind": "callback"
+            }
+          ]
+        }
+      ],
+      "limits": [
+        {
+          "file": "src/domain/known.ts",
+          "kind": "parameter-call",
+          "reason": "parameter invocation",
+          "span": {
+            "start": 45,
+            "end": 49
+          }
+        }
+      ]
+    }
+  ],
+  "otherReports": [
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "@typescript-eslint/no-extraneous-class",
+      "severity": 2,
+      "line": 2,
+      "column": 14,
+      "message": "Unexpected class with only static properties."
+    },
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "@typescript-eslint/unbound-method",
+      "severity": 2,
+      "line": 3,
+      "column": 41,
+      "message": "A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.\nConsider using an arrow function or explicitly `.bind()`ing the method to avoid calling the method with an unintended `this` value. \nIf a function does not access `this`, it can be annotated with `this: void`."
+    }
+  ]
+}

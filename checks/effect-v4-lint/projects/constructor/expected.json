@@ -1,0 +1,176 @@
+{
+  "exit": 1,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 1,
+      "edgeCount": 1,
+      "cycleCount": 1,
+      "nodes": [
+        {
+          "start": 51,
+          "end": 67
+        }
+      ],
+      "edges": [
+        {
+          "from": {
+            "start": 51,
+            "end": 67
+          },
+          "to": {
+            "start": 51,
+            "end": 67
+          },
+          "site": {
+            "start": 38,
+            "end": 48
+          },
+          "origin": {
+            "start": 38,
+            "end": 48
+          },
+          "kind": "construct"
+        }
+      ],
+      "components": [
+        {
+          "members": [
+            {
+              "start": 51,
+              "end": 67
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 51,
+                "end": 67
+              },
+              "to": {
+                "start": 51,
+                "end": 67
+              },
+              "site": {
+                "start": 38,
+                "end": 48
+              },
+              "origin": {
+                "start": 38,
+                "end": 48
+              },
+              "kind": "construct"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 51,
+                "end": 67
+              },
+              "to": {
+                "start": 51,
+                "end": 67
+              },
+              "site": {
+                "start": 38,
+                "end": 48
+              },
+              "origin": {
+                "start": 38,
+                "end": 48
+              },
+              "kind": "construct"
+            }
+          ]
+        }
+      ],
+      "diagnostics": [
+        {
+          "ruleId": "rigor/no-unbounded-recursion",
+          "category": "unapproved-scc",
+          "severity": 2,
+          "site": {
+            "start": 51,
+            "end": 67
+          },
+          "line": 3,
+          "column": 3,
+          "members": [
+            {
+              "start": 51,
+              "end": 67
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 51,
+                "end": 67
+              },
+              "to": {
+                "start": 51,
+                "end": 67
+              },
+              "site": {
+                "start": 38,
+                "end": 48
+              },
+              "origin": {
+                "start": 38,
+                "end": 48
+              },
+              "kind": "construct"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 51,
+                "end": 67
+              },
+              "to": {
+                "start": 51,
+                "end": 67
+              },
+              "site": {
+                "start": 38,
+                "end": 48
+              },
+              "origin": {
+                "start": 38,
+                "end": 48
+              },
+              "kind": "construct"
+            }
+          ]
+        }
+      ],
+      "limits": []
+    }
+  ],
+  "otherReports": [
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "@typescript-eslint/no-useless-constructor",
+      "severity": 2,
+      "line": 3,
+      "column": 3,
+      "message": "Useless constructor."
+    },
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "@typescript-eslint/no-empty-function",
+      "severity": 2,
+      "line": 3,
+      "column": 17,
+      "message": "Unexpected empty constructor."
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "exit": 0,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 2,
+      "edgeCount": 1,
+      "cycleCount": 0,
+      "nodes": [
+        {
+          "start": 64,
+          "end": 105
+        },
+        {
+          "start": 128,
+          "end": 165
+        }
+      ],
+      "edges": [
+        {
+          "from": {
+            "start": 128,
+            "end": 165
+          },
+          "to": {
+            "start": 64,
+            "end": 105
+          },
+          "site": {
+            "start": 152,
+            "end": 163
+          },
+          "origin": {
+            "start": 152,
+            "end": 163
+          },
+          "kind": "call"
+        }
+      ],
+      "components": [],
+      "diagnostics": [],
+      "limits": [
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 92,
+            "end": 105
+          },
+          "kind": "open-virtual-dispatch",
+          "reason": "additional virtual targets may exist"
+        },
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 92,
+            "end": 105
+          },
+          "kind": "structural-implementation",
+          "reason": "structural implementations may exist"
+        }
+      ]
+    }
+  ],
+  "otherReports": []
+}

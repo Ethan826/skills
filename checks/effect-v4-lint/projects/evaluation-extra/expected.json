@@ -1,0 +1,217 @@
+{
+  "exit": 0,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 5,
+      "edgeCount": 7,
+      "cycleCount": 0,
+      "nodes": [
+        {
+          "start": 14,
+          "end": 35
+        },
+        {
+          "start": 49,
+          "end": 63
+        },
+        {
+          "start": 81,
+          "end": 117
+        },
+        {
+          "start": 103,
+          "end": 117
+        },
+        {
+          "start": 168,
+          "end": 206
+        }
+      ],
+      "edges": [
+        {
+          "from": "module",
+          "to": {
+            "start": 81,
+            "end": 117
+          },
+          "site": {
+            "start": 119,
+            "end": 129
+          },
+          "origin": {
+            "start": 119,
+            "end": 129
+          },
+          "kind": "call"
+        },
+        {
+          "from": "module",
+          "to": {
+            "start": 49,
+            "end": 63
+          },
+          "site": {
+            "start": 157,
+            "end": 163
+          },
+          "origin": {
+            "start": 157,
+            "end": 163
+          },
+          "kind": "call"
+        },
+        {
+          "from": "module",
+          "to": {
+            "start": 14,
+            "end": 35
+          },
+          "site": {
+            "start": 169,
+            "end": 176
+          },
+          "origin": {
+            "start": 169,
+            "end": 176
+          },
+          "kind": "call"
+        },
+        {
+          "from": {
+            "start": 168,
+            "end": 206
+          },
+          "to": {
+            "start": 14,
+            "end": 35
+          },
+          "site": {
+            "start": 197,
+            "end": 204
+          },
+          "origin": {
+            "start": 197,
+            "end": 204
+          },
+          "kind": "call"
+        },
+        {
+          "from": "module",
+          "to": {
+            "start": 14,
+            "end": 35
+          },
+          "site": {
+            "start": 218,
+            "end": 225
+          },
+          "origin": {
+            "start": 218,
+            "end": 225
+          },
+          "kind": "call"
+        },
+        {
+          "from": "module",
+          "to": {
+            "start": 14,
+            "end": 35
+          },
+          "site": {
+            "start": 252,
+            "end": 259
+          },
+          "origin": {
+            "start": 252,
+            "end": 259
+          },
+          "kind": "call"
+        },
+        {
+          "from": "module",
+          "to": {
+            "start": 14,
+            "end": 35
+          },
+          "site": {
+            "start": 314,
+            "end": 321
+          },
+          "origin": {
+            "start": 314,
+            "end": 321
+          },
+          "kind": "call"
+        }
+      ],
+      "components": [],
+      "diagnostics": [],
+      "limits": [
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 118,
+            "end": 129
+          },
+          "kind": "reflection",
+          "reason": "decorator dispatch"
+        }
+      ]
+    }
+  ],
+  "otherReports": [
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "@typescript-eslint/no-extraneous-class",
+      "severity": 2,
+      "line": 2,
+      "column": 20,
+      "message": "Unexpected empty class."
+    },
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "@typescript-eslint/no-unused-vars",
+      "severity": 2,
+      "line": 3,
+      "column": 41,
+      "message": "'_klass' is defined but never used."
+    },
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "@typescript-eslint/no-empty-function",
+      "severity": 2,
+      "line": 3,
+      "column": 52,
+      "message": "Unexpected empty arrow function."
+    },
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "@typescript-eslint/prefer-literal-enum-member",
+      "severity": 2,
+      "line": 9,
+      "column": 15,
+      "message": "Explicit enum value must only be a literal value (string or number)."
+    },
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "no-restricted-syntax",
+      "severity": 2,
+      "line": 9,
+      "column": 23,
+      "message": "Use Array.isReadonlyArrayEmpty / Array.isReadonlyArrayNonEmpty / Array.length."
+    },
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "@typescript-eslint/no-namespace",
+      "severity": 2,
+      "line": 10,
+      "column": 8,
+      "message": "ES2015 module syntax is preferred over namespaces."
+    }
+  ]
+}

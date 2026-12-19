@@ -42,15 +42,18 @@ each linted file rather than from the working directory.
 
 ## Copying it into a project
 
-1. Copy `eslint.rules.js` to the project root. Record where it came from (the
-   skills repository commit) in a comment at its top, and keep the copy
-   unchanged apart from that line, so it can be compared with this one.
+1. Copy `bundle.json` and every runtime file it lists, byte for byte, into a
+   dedicated directory such as `lint-bundle/`. Record the skills repository
+   commit, the manifest SHA-256 and each runtime file's SHA-256 in an
+   owner-trusted lock outside that directory. Verify the complete inventory
+   and hashes against the lock before importing any of the bundle, including
+   its verifier. The manifest excludes its own digest.
 2. Install the five packages above at exact versions, plus `effect`.
 3. Write `eslint.config.js`:
 
 ```js
 import { fileURLToPath } from "node:url"
-import { buildConfig } from "./eslint.rules.js"
+import { buildConfig } from "./lint-bundle/eslint.rules.js"
 
 export default buildConfig({
   tsconfigRootDir: fileURLToPath(new URL(".", import.meta.url)),
@@ -88,14 +91,75 @@ export default buildConfig({
 | `coreLayers` | yes | Layers that also ban native methods, null checks, native `Set` and `Map`, and platform imports. |
 | `vocabularies` | no | `{ constant, module, names }` for each closed vocabulary. The names may appear as string literals only in `module`. Add a vocabulary's names when you add the vocabulary. |
 | `aliases` | no | Names Effect modules are imported under, such as `{ Array: ["Arr"], Schema: ["S"] }`. They are exempt from the native-method ban and count as `Schema`, `Effect`, `Option` and `Result` in the other bans. |
-| `sourceRoot` | no | Directory holding the layer directories; default `src`. |
+| `sourceRoot` | no | Directory holding the layer directories; default `src`. Use a nonempty project-relative POSIX path without empty segments, `.`, `..`, glob syntax or backslashes. |
 | `testFiles` | no | Test globs; default `test/**/*.ts`. Tests keep the failure, asynchrony, Effect and vocabulary bans and drop the rest. Both comment rules apply to `.ts` tests too: an inline directive has no effect there, and `@ts-expect-error`, `@ts-ignore` and `@ts-nocheck` are errors. A glob that matches another extension (such as `test/**/*.js`) gets the test rules without either comment rule. |
 | `platformImports` | no | Import patterns banned in core layers; default `node:*`, `bun`, `bun:*`. |
 | `project` | no | tsconfig paths; default `./tsconfig.json`. |
 | `ignores` | no | Extra ignore globs. |
+| `boundedRecursions` | no | Empty array. This detector version rejects every resolved cyclic component. |
 
 `buildConfig` throws on a layer table that names an unknown layer and on a
 vocabulary with no names.
+
+## Local callable cycles
+
+`rigor/no-unbounded-recursion` is a severity-2 rule on every regular
+`.ts` file under `sourceRoot`, including declaration files and files
+matched by a test glob. It uses the TypeScript compiler program from
+the typed ESLint parser. It records executable callable identities,
+direct and constructor calls, and potential callback invocations
+within the same module. Tail position also forms an invocation edge.
+Each cyclic strongly connected component yields an error at its first
+member with the full internal and incoming edge inventories and a
+shortest cycle witness. Missing type information or an unresolved
+supported target fails analysis.
+
+Run the project audit from the project root after verifying the bundle.
+Here the approvals file is outside the project and contains exactly the
+v1 empty manifest, `{"schemaVersion":1,"boundedRecursions":[]}`.
+
+```sh
+bun lint-bundle/recursion.audit.js --root . --source-root src \
+  --approvals ../approved.json --min-files 25 \
+  --expect-file src/domain/known.ts
+bun node_modules/eslint/bin/eslint.js --max-warnings 0 "src/**/*.ts" "test/**/*.ts"
+```
+
+Use the project's reviewed scan floor and named members. Repeat
+`--expect-file` for each named member. The audit enumerates the physical
+source tree independently, rejects symbolic links and nonregular entries,
+reads strict UTF-8 without a byte-order mark, and inventories other
+extensions. It uses ESLint's ordinary file-relative configuration lookup
+for each exact scoped file, checks the effective rule, options and typed
+parser, and compares independently analyzed diagnostics with actual
+uncached lint results. Exit 0 means the scoped audit passed, exit 1 means
+a scoped obligation failed, and exit 2 means invalid tool, command or
+configuration input. The ordinary lint command also enforces the other
+rules and zero warnings.
+
+The audit report includes the file census, per-file nodes, edges,
+components, diagnostics, configuration and bundle identity, and limit
+sites. The coordinator records the candidate tree and command, pinned
+versions, exact report, dispositions of the limits and unscanned source
+kinds, and unresolved review obligations.
+The effective configuration identity uses project-relative parser paths
+and rule root after checking their actual canonical values. Raw tool
+failure messages are kept in classified tool details.
+
+The detector's claim is confined to the supported local graph. Limit
+sites include external calls, parameters and stored or returned
+callables, mutable or computed targets, implicit constructors, accessors,
+open virtual dispatch, structural implementations, reflection and
+tagged templates. Explicit local inheritance relationships contribute
+possible override targets. Further runtime dispatch is a review
+boundary. A complete graph can contain reviewed limits. A missing
+member on a receiver with a resolved library type is an external-flow
+limit. Implicit constructor invocation limits include the inspected
+local call and callback targets, sites and origins. A missing
+program, unreadable source or unresolved supported target makes the
+analysis incomplete and fails the gate. A clean graph establishes the
+absence of cycles in the supported graph. Termination and runtime
+call-stack bounds require further evidence.
 
 ## What it misses
 

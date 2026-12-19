@@ -1,0 +1,299 @@
+{
+  "exit": 1,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 3,
+      "edgeCount": 3,
+      "cycleCount": 1,
+      "nodes": [
+        {
+          "start": 15,
+          "end": 49
+        },
+        {
+          "start": 70,
+          "end": 104
+        },
+        {
+          "start": 91,
+          "end": 103
+        }
+      ],
+      "edges": [
+        {
+          "from": {
+            "start": 70,
+            "end": 104
+          },
+          "to": {
+            "start": 15,
+            "end": 49
+          },
+          "site": {
+            "start": 84,
+            "end": 104
+          },
+          "origin": {
+            "start": 84,
+            "end": 104
+          },
+          "kind": "call"
+        },
+        {
+          "from": {
+            "start": 70,
+            "end": 104
+          },
+          "to": {
+            "start": 91,
+            "end": 103
+          },
+          "site": {
+            "start": 91,
+            "end": 103
+          },
+          "origin": {
+            "start": 91,
+            "end": 103
+          },
+          "kind": "callback"
+        },
+        {
+          "from": {
+            "start": 91,
+            "end": 103
+          },
+          "to": {
+            "start": 70,
+            "end": 104
+          },
+          "site": {
+            "start": 97,
+            "end": 103
+          },
+          "origin": {
+            "start": 97,
+            "end": 103
+          },
+          "kind": "call"
+        }
+      ],
+      "components": [
+        {
+          "members": [
+            {
+              "start": 70,
+              "end": 104
+            },
+            {
+              "start": 91,
+              "end": 103
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 70,
+                "end": 104
+              },
+              "to": {
+                "start": 91,
+                "end": 103
+              },
+              "site": {
+                "start": 91,
+                "end": 103
+              },
+              "origin": {
+                "start": 91,
+                "end": 103
+              },
+              "kind": "callback"
+            },
+            {
+              "from": {
+                "start": 91,
+                "end": 103
+              },
+              "to": {
+                "start": 70,
+                "end": 104
+              },
+              "site": {
+                "start": 97,
+                "end": 103
+              },
+              "origin": {
+                "start": 97,
+                "end": 103
+              },
+              "kind": "call"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 70,
+                "end": 104
+              },
+              "to": {
+                "start": 91,
+                "end": 103
+              },
+              "site": {
+                "start": 91,
+                "end": 103
+              },
+              "origin": {
+                "start": 91,
+                "end": 103
+              },
+              "kind": "callback"
+            },
+            {
+              "from": {
+                "start": 91,
+                "end": 103
+              },
+              "to": {
+                "start": 70,
+                "end": 104
+              },
+              "site": {
+                "start": 97,
+                "end": 103
+              },
+              "origin": {
+                "start": 97,
+                "end": 103
+              },
+              "kind": "call"
+            }
+          ]
+        }
+      ],
+      "diagnostics": [
+        {
+          "ruleId": "rigor/no-unbounded-recursion",
+          "category": "unapproved-scc",
+          "severity": 2,
+          "site": {
+            "start": 70,
+            "end": 104
+          },
+          "line": 2,
+          "column": 21,
+          "members": [
+            {
+              "start": 70,
+              "end": 104
+            },
+            {
+              "start": 91,
+              "end": 103
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 70,
+                "end": 104
+              },
+              "to": {
+                "start": 91,
+                "end": 103
+              },
+              "site": {
+                "start": 91,
+                "end": 103
+              },
+              "origin": {
+                "start": 91,
+                "end": 103
+              },
+              "kind": "callback"
+            },
+            {
+              "from": {
+                "start": 91,
+                "end": 103
+              },
+              "to": {
+                "start": 70,
+                "end": 104
+              },
+              "site": {
+                "start": 97,
+                "end": 103
+              },
+              "origin": {
+                "start": 97,
+                "end": 103
+              },
+              "kind": "call"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 70,
+                "end": 104
+              },
+              "to": {
+                "start": 91,
+                "end": 103
+              },
+              "site": {
+                "start": 91,
+                "end": 103
+              },
+              "origin": {
+                "start": 91,
+                "end": 103
+              },
+              "kind": "callback"
+            },
+            {
+              "from": {
+                "start": 91,
+                "end": 103
+              },
+              "to": {
+                "start": 70,
+                "end": 104
+              },
+              "site": {
+                "start": 97,
+                "end": 103
+              },
+              "origin": {
+                "start": 97,
+                "end": 103
+              },
+              "kind": "call"
+            }
+          ]
+        }
+      ],
+      "limits": [
+        {
+          "file": "src/domain/known.ts",
+          "kind": "parameter-call",
+          "reason": "parameter invocation",
+          "span": {
+            "start": 45,
+            "end": 49
+          }
+        }
+      ]
+    }
+  ],
+  "otherReports": []
+}

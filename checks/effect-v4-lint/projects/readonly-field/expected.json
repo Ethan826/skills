@@ -1,0 +1,178 @@
+{
+  "exit": 1,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 1,
+      "edgeCount": 1,
+      "cycleCount": 1,
+      "nodes": [
+        {
+          "start": 38,
+          "end": 63
+        }
+      ],
+      "edges": [
+        {
+          "from": {
+            "start": 38,
+            "end": 63
+          },
+          "to": {
+            "start": 38,
+            "end": 63
+          },
+          "site": {
+            "start": 52,
+            "end": 63
+          },
+          "origin": {
+            "start": 52,
+            "end": 63
+          },
+          "kind": "call"
+        }
+      ],
+      "components": [
+        {
+          "members": [
+            {
+              "start": 38,
+              "end": 63
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 38,
+                "end": 63
+              },
+              "to": {
+                "start": 38,
+                "end": 63
+              },
+              "site": {
+                "start": 52,
+                "end": 63
+              },
+              "origin": {
+                "start": 52,
+                "end": 63
+              },
+              "kind": "call"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 38,
+                "end": 63
+              },
+              "to": {
+                "start": 38,
+                "end": 63
+              },
+              "site": {
+                "start": 52,
+                "end": 63
+              },
+              "origin": {
+                "start": 52,
+                "end": 63
+              },
+              "kind": "call"
+            }
+          ]
+        }
+      ],
+      "diagnostics": [
+        {
+          "ruleId": "rigor/no-unbounded-recursion",
+          "category": "unapproved-scc",
+          "severity": 2,
+          "site": {
+            "start": 38,
+            "end": 63
+          },
+          "line": 2,
+          "column": 19,
+          "members": [
+            {
+              "start": 38,
+              "end": 63
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 38,
+                "end": 63
+              },
+              "to": {
+                "start": 38,
+                "end": 63
+              },
+              "site": {
+                "start": 52,
+                "end": 63
+              },
+              "origin": {
+                "start": 52,
+                "end": 63
+              },
+              "kind": "call"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 38,
+                "end": 63
+              },
+              "to": {
+                "start": 38,
+                "end": 63
+              },
+              "site": {
+                "start": 52,
+                "end": 63
+              },
+              "origin": {
+                "start": 52,
+                "end": 63
+              },
+              "kind": "call"
+            }
+          ]
+        }
+      ],
+      "limits": [
+        {
+          "file": "src/domain/known.ts",
+          "kind": "implicit-constructor",
+          "reason": "instance field initializer without explicit constructor",
+          "span": {
+            "start": 38,
+            "end": 63
+          }
+        },
+        {
+          "file": "src/domain/known.ts",
+          "kind": "open-virtual-dispatch",
+          "reason": "additional virtual targets may exist",
+          "span": {
+            "start": 52,
+            "end": 63
+          }
+        }
+      ]
+    }
+  ],
+  "otherReports": []
+}

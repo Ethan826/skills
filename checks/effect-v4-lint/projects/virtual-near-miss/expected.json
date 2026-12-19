@@ -1,0 +1,83 @@
+{
+  "exit": 0,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 3,
+      "edgeCount": 2,
+      "cycleCount": 0,
+      "nodes": [
+        {
+          "start": 22,
+          "end": 60
+        },
+        {
+          "start": 63,
+          "end": 90
+        },
+        {
+          "start": 131,
+          "end": 167
+        }
+      ],
+      "edges": [
+        {
+          "from": {
+            "start": 22,
+            "end": 60
+          },
+          "to": {
+            "start": 63,
+            "end": 90
+          },
+          "site": {
+            "start": 47,
+            "end": 58
+          },
+          "origin": {
+            "start": 47,
+            "end": 58
+          },
+          "kind": "call"
+        },
+        {
+          "from": {
+            "start": 22,
+            "end": 60
+          },
+          "to": {
+            "start": 131,
+            "end": 167
+          },
+          "site": {
+            "start": 47,
+            "end": 58
+          },
+          "origin": {
+            "start": 47,
+            "end": 58
+          },
+          "kind": "call"
+        }
+      ],
+      "components": [],
+      "diagnostics": [],
+      "limits": [
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 47,
+            "end": 58
+          },
+          "kind": "open-virtual-dispatch",
+          "reason": "additional virtual targets may exist"
+        }
+      ]
+    }
+  ],
+  "otherReports": []
+}

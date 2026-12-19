@@ -1,0 +1,316 @@
+{
+  "typed-object": [
+    [
+      "=> walk()",
+      "=> 0"
+    ]
+  ],
+  "imported-unresolved": [
+    [
+      "=> missing()",
+      "=> 0"
+    ],
+    [
+      "this.missing()",
+      "0"
+    ]
+  ],
+  "aggregate": [
+    [
+      "next: walk",
+      "next: () => 0"
+    ]
+  ],
+  "aggregate-origins": [
+    [
+      "[walk, walk]",
+      "[() => 0, () => 0]"
+    ]
+  ],
+  "alias": [
+    [
+      "alias(n)",
+      "n"
+    ]
+  ],
+  "array-map-curried": [
+    [
+      "Array.map(walk)",
+      "Array.map((value: number): number => value)"
+    ]
+  ],
+  "array-map-first": [
+    [
+      "Array.map([n], walk)",
+      "Array.map([n], (value): number => value)"
+    ]
+  ],
+  "async": [
+    [
+      "await walk()",
+      "await Promise.resolve(0)"
+    ]
+  ],
+  "boolean-match": [
+    [
+      "onTrue: walk",
+      "onTrue: stop"
+    ]
+  ],
+  "binding-default": [
+    [
+      "walk({})",
+      "0"
+    ]
+  ],
+  "callback": [
+    [
+      "invoke(walk)",
+      "invoke(() => 0)"
+    ]
+  ],
+  "callback-alias": [
+    [
+      "invoke(alias)",
+      "invoke(() => 0)"
+    ]
+  ],
+  "callback-array": [
+    [
+      "[walk]",
+      "[() => 0]"
+    ]
+  ],
+  "callback-conditional": [
+    [
+      "walk(again)",
+      "0"
+    ]
+  ],
+  "callback-inline": [
+    [
+      "() => walk()",
+      "() => 0"
+    ]
+  ],
+  "callback-logical": [
+    [
+      "walk(again)",
+      "0"
+    ]
+  ],
+  "callback-satisfies": [
+    [
+      "walk satisfies () => number",
+      "(() => 0) satisfies () => number"
+    ]
+  ],
+  "callback-shorthand": [
+    [
+      "invoke({ walk })",
+      "invoke({ walk: () => 0 })"
+    ]
+  ],
+  "constructor": [
+    [
+      "new Walk()",
+      "0"
+    ]
+  ],
+  "default-parameter": [
+    [
+      "number = walk()",
+      "number = 0"
+    ]
+  ],
+  "explicit-instance": [
+    [
+      "return entry()",
+      "return 0"
+    ]
+  ],
+  "generator": [
+    [
+      "yield* walk()",
+      "yield 0"
+    ]
+  ],
+  "iife": [
+    [
+      "() => outer()",
+      "() => 0"
+    ]
+  ],
+  "inline-directive": [
+    [
+      "=> walk()",
+      "=> 0"
+    ]
+  ],
+  "interface-implementation": [
+    [
+      "return entry(this)",
+      "return 0"
+    ]
+  ],
+  "match-tags": [
+    [
+      "Again: walk",
+      "Again: () => 0"
+    ]
+  ],
+  "multi-edge": [
+    [
+      "walk(0)",
+      "0"
+    ],
+    [
+      "walk(n - 1)",
+      "n"
+    ],
+    [
+      "=> again()",
+      "=> 0"
+    ]
+  ],
+  "mutual": [
+    [
+      "=> left(n)",
+      "=> n"
+    ]
+  ],
+  "named-expression": [
+    [
+      "return inner()",
+      "return 0"
+    ]
+  ],
+  "nested": [
+    [
+      "=> outer()",
+      "=> 0"
+    ]
+  ],
+  "non-tail": [
+    [
+      "walk(n - 1)",
+      "n"
+    ]
+  ],
+  "object-member": [
+    [
+      "steps.walk()",
+      "0"
+    ]
+  ],
+  "object-method": [
+    [
+      "return walk()",
+      "return 0"
+    ]
+  ],
+  "option-flatmap": [
+    [
+      "Option.some(n - 1), walk",
+      "Option.some(n - 1), Option.some"
+    ]
+  ],
+  "option-match": [
+    [
+      "onSome: walk",
+      "onSome: stop"
+    ]
+  ],
+  "overload": [
+    [
+      "return walk(n)",
+      "return n"
+    ]
+  ],
+  "parenthesized": [
+    [
+      "(walk)?.()",
+      "0"
+    ]
+  ],
+  "readonly-field": [
+    [
+      "this.walk()",
+      "0"
+    ]
+  ],
+  "scope-nondefault": [
+    [
+      "=> walk()",
+      "=> 0"
+    ]
+  ],
+  "static": [
+    [
+      "return Walk.walk()",
+      "return 0"
+    ]
+  ],
+  "static-init": [
+    [
+      "=> walk()",
+      "=> 0"
+    ]
+  ],
+  "static-reference": [
+    [
+      "invoke(Walk.walk)",
+      "invoke(() => 0)"
+    ]
+  ],
+  "static-override": [
+    [
+      "return this.entry()",
+      "return 0"
+    ]
+  ],
+  "shortest-cycle": [
+    [
+      "outer(false)",
+      "0"
+    ],
+    [
+      "outer(true)",
+      "0"
+    ]
+  ],
+  "super-method": [
+    [
+      "return super.step()",
+      "return 0"
+    ]
+  ],
+  "tail": [
+    [
+      "walk(n - 1)",
+      "n"
+    ]
+  ],
+  "this-method": [
+    [
+      "return this.walk()",
+      "return 0"
+    ]
+  ],
+  "unresolved": [
+    [
+      "=> missing()",
+      "=> 0"
+    ],
+    [
+      "local.missing()",
+      "local.value"
+    ]
+  ],
+  "virtual-override": [
+    [
+      "return this.entry()",
+      "return 0"
+    ]
+  ]
+}

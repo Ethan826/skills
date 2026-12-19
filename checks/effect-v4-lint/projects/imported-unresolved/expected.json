@@ -1,0 +1,230 @@
+{
+  "exit": 1,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 7,
+      "edgeCount": 1,
+      "cycleCount": 0,
+      "nodes": [
+        {
+          "start": 58,
+          "end": 80
+        },
+        {
+          "start": 102,
+          "end": 125
+        },
+        {
+          "start": 191,
+          "end": 240
+        },
+        {
+          "start": 266,
+          "end": 295
+        },
+        {
+          "start": 356,
+          "end": 386
+        },
+        {
+          "start": 461,
+          "end": 487
+        },
+        {
+          "start": 511,
+          "end": 553
+        }
+      ],
+      "edges": [
+        {
+          "from": {
+            "start": 266,
+            "end": 295
+          },
+          "to": {
+            "start": 191,
+            "end": 240
+          },
+          "site": {
+            "start": 281,
+            "end": 295
+          },
+          "origin": {
+            "start": 281,
+            "end": 295
+          },
+          "kind": "call"
+        }
+      ],
+      "components": [],
+      "diagnostics": [
+        {
+          "ruleId": "rigor/no-unbounded-recursion",
+          "category": "unresolved-supported-target",
+          "severity": 2,
+          "site": {
+            "start": 116,
+            "end": 125
+          },
+          "line": 3,
+          "column": 36,
+          "reason": "unresolved local target"
+        },
+        {
+          "ruleId": "rigor/no-unbounded-recursion",
+          "category": "unresolved-supported-target",
+          "severity": 2,
+          "site": {
+            "start": 537,
+            "end": 551
+          },
+          "line": 12,
+          "column": 29,
+          "reason": "unresolved local target"
+        }
+      ],
+      "limits": [
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 72,
+            "end": 80
+          },
+          "kind": "unresolved-external-flow",
+          "reason": "unresolved imported target"
+        },
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 167,
+            "end": 172
+          },
+          "kind": "stored-reference",
+          "reason": "cyclic aggregate alias"
+        },
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 370,
+            "end": 386
+          },
+          "kind": "unresolved-external-flow",
+          "reason": "unresolved receiver"
+        },
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 475,
+            "end": 487
+          },
+          "kind": "unresolved-external-flow",
+          "reason": "unresolved receiver"
+        },
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 537,
+            "end": 551
+          },
+          "kind": "open-virtual-dispatch",
+          "reason": "additional virtual targets may exist"
+        }
+      ]
+    }
+  ],
+  "otherReports": [
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "@typescript-eslint/no-unsafe-call",
+      "severity": 2,
+      "line": 2,
+      "column": 39,
+      "message": "Unsafe call of a type that could not be resolved."
+    },
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "@typescript-eslint/no-unsafe-return",
+      "severity": 2,
+      "line": 2,
+      "column": 39,
+      "message": "Unsafe return of a value of type error."
+    },
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "@typescript-eslint/no-unsafe-call",
+      "severity": 2,
+      "line": 3,
+      "column": 36,
+      "message": "Unsafe call of a type that could not be resolved."
+    },
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "@typescript-eslint/no-unsafe-return",
+      "severity": 2,
+      "line": 3,
+      "column": 36,
+      "message": "Unsafe return of a value of type error."
+    },
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "@typescript-eslint/no-unsafe-call",
+      "severity": 2,
+      "line": 8,
+      "column": 42,
+      "message": "Unsafe call of a type that could not be resolved."
+    },
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "@typescript-eslint/no-unsafe-return",
+      "severity": 2,
+      "line": 8,
+      "column": 42,
+      "message": "Unsafe return of a value of type error."
+    },
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "@typescript-eslint/no-unsafe-call",
+      "severity": 2,
+      "line": 10,
+      "column": 38,
+      "message": "Unsafe call of an `any` typed value."
+    },
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "@typescript-eslint/no-unsafe-return",
+      "severity": 2,
+      "line": 10,
+      "column": 38,
+      "message": "Unsafe return of a value of type `any`."
+    },
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "@typescript-eslint/no-unsafe-member-access",
+      "severity": 2,
+      "line": 10,
+      "column": 44,
+      "message": "Unsafe member access .next on an `any` value."
+    },
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "@typescript-eslint/no-unsafe-call",
+      "severity": 2,
+      "line": 12,
+      "column": 29,
+      "message": "Unsafe call of a type that could not be resolved."
+    },
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "@typescript-eslint/no-unsafe-return",
+      "severity": 2,
+      "line": 12,
+      "column": 22,
+      "message": "Unsafe return of a value of type error."
+    }
+  ]
+}

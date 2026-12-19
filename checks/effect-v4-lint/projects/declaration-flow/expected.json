@@ -1,0 +1,84 @@
+{
+  "exit": 0,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 4,
+      "edgeCount": 0,
+      "cycleCount": 0,
+      "nodes": [
+        {
+          "start": 82,
+          "end": 97
+        },
+        {
+          "start": 118,
+          "end": 151
+        },
+        {
+          "start": 179,
+          "end": 230
+        },
+        {
+          "start": 292,
+          "end": 328
+        }
+      ],
+      "edges": [],
+      "components": [],
+      "diagnostics": [],
+      "limits": [
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 132,
+            "end": 139
+          },
+          "kind": "unresolved-external-flow",
+          "reason": "binding has no initializer"
+        },
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 142,
+            "end": 151
+          },
+          "kind": "unresolved-external-flow",
+          "reason": "ambient or declaration-only callable"
+        },
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 207,
+            "end": 230
+          },
+          "kind": "unsupported-dispatch",
+          "reason": "unsupported invocation target"
+        },
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 315,
+            "end": 326
+          },
+          "kind": "field-accessor-dispatch",
+          "reason": "readonly field has no initializer"
+        },
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 315,
+            "end": 326
+          },
+          "kind": "open-virtual-dispatch",
+          "reason": "additional virtual targets may exist"
+        }
+      ]
+    }
+  ],
+  "otherReports": []
+}

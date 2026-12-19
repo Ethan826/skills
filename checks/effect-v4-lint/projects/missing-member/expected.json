@@ -1,0 +1,28 @@
+{
+  "exit": 1,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 0,
+      "edgeCount": 0,
+      "cycleCount": 0,
+      "nodes": [],
+      "edges": [],
+      "components": [],
+      "diagnostics": [],
+      "limits": []
+    }
+  ],
+  "findings": [
+    {
+      "file": "src/domain/missing.ts",
+      "category": "expected-file",
+      "reason": "missing named file"
+    }
+  ],
+  "otherReports": []
+}

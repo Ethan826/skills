@@ -1,0 +1,214 @@
+{
+  "exit": 1,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 1,
+      "edgeCount": 1,
+      "cycleCount": 1,
+      "nodes": [
+        {
+          "start": 91,
+          "end": 189
+        }
+      ],
+      "edges": [
+        {
+          "from": {
+            "start": 91,
+            "end": 189
+          },
+          "to": {
+            "start": 91,
+            "end": 189
+          },
+          "site": {
+            "start": 163,
+            "end": 167
+          },
+          "origin": {
+            "start": 163,
+            "end": 167
+          },
+          "kind": "callback"
+        }
+      ],
+      "components": [
+        {
+          "members": [
+            {
+              "start": 91,
+              "end": 189
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 91,
+                "end": 189
+              },
+              "to": {
+                "start": 91,
+                "end": 189
+              },
+              "site": {
+                "start": 163,
+                "end": 167
+              },
+              "origin": {
+                "start": 163,
+                "end": 167
+              },
+              "kind": "callback"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 91,
+                "end": 189
+              },
+              "to": {
+                "start": 91,
+                "end": 189
+              },
+              "site": {
+                "start": 163,
+                "end": 167
+              },
+              "origin": {
+                "start": 163,
+                "end": 167
+              },
+              "kind": "callback"
+            }
+          ]
+        }
+      ],
+      "diagnostics": [
+        {
+          "ruleId": "rigor/no-unbounded-recursion",
+          "category": "unapproved-scc",
+          "severity": 2,
+          "site": {
+            "start": 91,
+            "end": 189
+          },
+          "line": 3,
+          "column": 21,
+          "members": [
+            {
+              "start": 91,
+              "end": 189
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 91,
+                "end": 189
+              },
+              "to": {
+                "start": 91,
+                "end": 189
+              },
+              "site": {
+                "start": 163,
+                "end": 167
+              },
+              "origin": {
+                "start": 163,
+                "end": 167
+              },
+              "kind": "callback"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 91,
+                "end": 189
+              },
+              "to": {
+                "start": 91,
+                "end": 189
+              },
+              "site": {
+                "start": 163,
+                "end": 167
+              },
+              "origin": {
+                "start": 163,
+                "end": 167
+              },
+              "kind": "callback"
+            }
+          ]
+        }
+      ],
+      "limits": [
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 119,
+            "end": 137
+          },
+          "kind": "library",
+          "reason": "external library call"
+        },
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 119,
+            "end": 189
+          },
+          "kind": "library",
+          "reason": "external library call"
+        },
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 143,
+            "end": 170
+          },
+          "kind": "library",
+          "reason": "external library call"
+        },
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 143,
+            "end": 170
+          },
+          "kind": "returned-callable",
+          "reason": "returned callable invocation"
+        },
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 172,
+            "end": 188
+          },
+          "kind": "library",
+          "reason": "external library call"
+        }
+      ]
+    }
+  ],
+  "otherReports": [
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "@typescript-eslint/consistent-type-definitions",
+      "severity": 2,
+      "line": 2,
+      "column": 6,
+      "message": "Use an `interface` instead of a `type`."
+    }
+  ]
+}

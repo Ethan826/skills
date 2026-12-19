@@ -1,0 +1,218 @@
+{
+  "exit": 1,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 1,
+      "edgeCount": 2,
+      "cycleCount": 1,
+      "nodes": [
+        {
+          "start": 20,
+          "end": 40
+        }
+      ],
+      "edges": [
+        {
+          "from": {
+            "start": 20,
+            "end": 40
+          },
+          "to": {
+            "start": 20,
+            "end": 40
+          },
+          "site": {
+            "start": 34,
+            "end": 40
+          },
+          "origin": {
+            "start": 34,
+            "end": 40
+          },
+          "kind": "call"
+        },
+        {
+          "from": "module",
+          "to": {
+            "start": 20,
+            "end": 40
+          },
+          "site": {
+            "start": 87,
+            "end": 93
+          },
+          "origin": {
+            "start": 87,
+            "end": 93
+          },
+          "kind": "call"
+        }
+      ],
+      "components": [
+        {
+          "members": [
+            {
+              "start": 20,
+              "end": 40
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 20,
+                "end": 40
+              },
+              "to": {
+                "start": 20,
+                "end": 40
+              },
+              "site": {
+                "start": 34,
+                "end": 40
+              },
+              "origin": {
+                "start": 34,
+                "end": 40
+              },
+              "kind": "call"
+            }
+          ],
+          "entries": [
+            {
+              "from": "module",
+              "to": {
+                "start": 20,
+                "end": 40
+              },
+              "site": {
+                "start": 87,
+                "end": 93
+              },
+              "origin": {
+                "start": 87,
+                "end": 93
+              },
+              "kind": "call"
+            }
+          ],
+          "witness": [
+            {
+              "from": {
+                "start": 20,
+                "end": 40
+              },
+              "to": {
+                "start": 20,
+                "end": 40
+              },
+              "site": {
+                "start": 34,
+                "end": 40
+              },
+              "origin": {
+                "start": 34,
+                "end": 40
+              },
+              "kind": "call"
+            }
+          ]
+        }
+      ],
+      "diagnostics": [
+        {
+          "ruleId": "rigor/no-unbounded-recursion",
+          "category": "unapproved-scc",
+          "severity": 2,
+          "site": {
+            "start": 20,
+            "end": 40
+          },
+          "line": 1,
+          "column": 21,
+          "members": [
+            {
+              "start": 20,
+              "end": 40
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 20,
+                "end": 40
+              },
+              "to": {
+                "start": 20,
+                "end": 40
+              },
+              "site": {
+                "start": 34,
+                "end": 40
+              },
+              "origin": {
+                "start": 34,
+                "end": 40
+              },
+              "kind": "call"
+            }
+          ],
+          "entries": [
+            {
+              "from": "module",
+              "to": {
+                "start": 20,
+                "end": 40
+              },
+              "site": {
+                "start": 87,
+                "end": 93
+              },
+              "origin": {
+                "start": 87,
+                "end": 93
+              },
+              "kind": "call"
+            }
+          ],
+          "witness": [
+            {
+              "from": {
+                "start": 20,
+                "end": 40
+              },
+              "to": {
+                "start": 20,
+                "end": 40
+              },
+              "site": {
+                "start": 34,
+                "end": 40
+              },
+              "origin": {
+                "start": 34,
+                "end": 40
+              },
+              "kind": "call"
+            }
+          ]
+        }
+      ],
+      "limits": []
+    }
+  ],
+  "otherReports": [
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "@typescript-eslint/no-extraneous-class",
+      "severity": 2,
+      "line": 2,
+      "column": 14,
+      "message": "Unexpected class with only static properties."
+    }
+  ]
+}

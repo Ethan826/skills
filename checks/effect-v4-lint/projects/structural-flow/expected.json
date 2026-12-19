@@ -1,0 +1,187 @@
+{
+  "exit": 0,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 5,
+      "edgeCount": 1,
+      "cycleCount": 0,
+      "nodes": [
+        {
+          "start": 106,
+          "end": 140
+        },
+        {
+          "start": 161,
+          "end": 186
+        },
+        {
+          "start": 211,
+          "end": 242
+        },
+        {
+          "start": 379,
+          "end": 408
+        },
+        {
+          "start": 528,
+          "end": 574
+        }
+      ],
+      "edges": [
+        {
+          "from": {
+            "start": 211,
+            "end": 242
+          },
+          "to": {
+            "start": 106,
+            "end": 140
+          },
+          "site": {
+            "start": 225,
+            "end": 242
+          },
+          "origin": {
+            "start": 225,
+            "end": 242
+          },
+          "kind": "call"
+        }
+      ],
+      "components": [],
+      "diagnostics": [],
+      "limits": [
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 84,
+            "end": 90
+          },
+          "kind": "unresolved-external-flow",
+          "reason": "ambient or declaration-only callable"
+        },
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 136,
+            "end": 140
+          },
+          "kind": "parameter-call",
+          "reason": "parameter invocation"
+        },
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 175,
+            "end": 186
+          },
+          "kind": "open-virtual-dispatch",
+          "reason": "additional virtual targets may exist"
+        },
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 175,
+            "end": 186
+          },
+          "kind": "structural-implementation",
+          "reason": "arbitrary structural member flow"
+        },
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 232,
+            "end": 241
+          },
+          "kind": "open-virtual-dispatch",
+          "reason": "additional virtual targets may exist"
+        },
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 232,
+            "end": 241
+          },
+          "kind": "structural-implementation",
+          "reason": "arbitrary structural member flow"
+        },
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 344,
+            "end": 352
+          },
+          "kind": "unresolved-external-flow",
+          "reason": "ambient or declaration-only callable"
+        },
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 393,
+            "end": 408
+          },
+          "kind": "unresolved-external-flow",
+          "reason": "unresolved receiver"
+        },
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 559,
+            "end": 574
+          },
+          "kind": "open-virtual-dispatch",
+          "reason": "additional virtual targets may exist"
+        },
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 559,
+            "end": 574
+          },
+          "kind": "structural-implementation",
+          "reason": "structural implementations may exist"
+        },
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 559,
+            "end": 574
+          },
+          "kind": "unresolved-external-flow",
+          "reason": "no executable local target"
+        }
+      ]
+    }
+  ],
+  "otherReports": [
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "@typescript-eslint/consistent-type-definitions",
+      "severity": 2,
+      "line": 1,
+      "column": 6,
+      "message": "Use an `interface` instead of a `type`."
+    },
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "@typescript-eslint/consistent-indexed-object-style",
+      "severity": 2,
+      "line": 7,
+      "column": 17,
+      "message": "A record is preferred over an index signature."
+    },
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "@typescript-eslint/no-invalid-void-type",
+      "severity": 2,
+      "line": 1,
+      "column": 26,
+      "message": "void is only valid as a return type or generic type argument."
+    }
+  ]
+}

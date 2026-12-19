@@ -1,0 +1,258 @@
+{
+  "exit": 1,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 2,
+      "edgeCount": 3,
+      "cycleCount": 1,
+      "nodes": [
+        {
+          "start": 15,
+          "end": 89
+        },
+        {
+          "start": 110,
+          "end": 140
+        }
+      ],
+      "edges": [
+        {
+          "from": {
+            "start": 110,
+            "end": 140
+          },
+          "to": {
+            "start": 15,
+            "end": 89
+          },
+          "site": {
+            "start": 124,
+            "end": 140
+          },
+          "origin": {
+            "start": 124,
+            "end": 140
+          },
+          "kind": "call"
+        },
+        {
+          "from": {
+            "start": 110,
+            "end": 140
+          },
+          "to": {
+            "start": 110,
+            "end": 140
+          },
+          "site": {
+            "start": 131,
+            "end": 139
+          },
+          "origin": {
+            "start": 159,
+            "end": 163
+          },
+          "kind": "callback"
+        },
+        {
+          "from": {
+            "start": 110,
+            "end": 140
+          },
+          "to": {
+            "start": 110,
+            "end": 140
+          },
+          "site": {
+            "start": 131,
+            "end": 139
+          },
+          "origin": {
+            "start": 165,
+            "end": 169
+          },
+          "kind": "callback"
+        }
+      ],
+      "components": [
+        {
+          "members": [
+            {
+              "start": 110,
+              "end": 140
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 110,
+                "end": 140
+              },
+              "to": {
+                "start": 110,
+                "end": 140
+              },
+              "site": {
+                "start": 131,
+                "end": 139
+              },
+              "origin": {
+                "start": 159,
+                "end": 163
+              },
+              "kind": "callback"
+            },
+            {
+              "from": {
+                "start": 110,
+                "end": 140
+              },
+              "to": {
+                "start": 110,
+                "end": 140
+              },
+              "site": {
+                "start": 131,
+                "end": 139
+              },
+              "origin": {
+                "start": 165,
+                "end": 169
+              },
+              "kind": "callback"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 110,
+                "end": 140
+              },
+              "to": {
+                "start": 110,
+                "end": 140
+              },
+              "site": {
+                "start": 131,
+                "end": 139
+              },
+              "origin": {
+                "start": 159,
+                "end": 163
+              },
+              "kind": "callback"
+            }
+          ]
+        }
+      ],
+      "diagnostics": [
+        {
+          "ruleId": "rigor/no-unbounded-recursion",
+          "category": "unapproved-scc",
+          "severity": 2,
+          "site": {
+            "start": 110,
+            "end": 140
+          },
+          "line": 2,
+          "column": 21,
+          "members": [
+            {
+              "start": 110,
+              "end": 140
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 110,
+                "end": 140
+              },
+              "to": {
+                "start": 110,
+                "end": 140
+              },
+              "site": {
+                "start": 131,
+                "end": 139
+              },
+              "origin": {
+                "start": 159,
+                "end": 163
+              },
+              "kind": "callback"
+            },
+            {
+              "from": {
+                "start": 110,
+                "end": 140
+              },
+              "to": {
+                "start": 110,
+                "end": 140
+              },
+              "site": {
+                "start": 131,
+                "end": 139
+              },
+              "origin": {
+                "start": 165,
+                "end": 169
+              },
+              "kind": "callback"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 110,
+                "end": 140
+              },
+              "to": {
+                "start": 110,
+                "end": 140
+              },
+              "site": {
+                "start": 131,
+                "end": 139
+              },
+              "origin": {
+                "start": 159,
+                "end": 163
+              },
+              "kind": "callback"
+            }
+          ]
+        }
+      ],
+      "limits": [
+        {
+          "file": "src/domain/known.ts",
+          "span": {
+            "start": 76,
+            "end": 89
+          },
+          "kind": "computed-alias",
+          "reason": "computed target name"
+        }
+      ]
+    }
+  ],
+  "otherReports": [
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "no-restricted-syntax",
+      "severity": 2,
+      "line": 1,
+      "column": 77,
+      "message": "Use Array.head (returns Option) instead of array[0]."
+    }
+  ]
+}

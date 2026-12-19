@@ -1,0 +1,159 @@
+{
+  "exit": 1,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 1,
+      "edgeCount": 1,
+      "cycleCount": 1,
+      "nodes": [
+        {
+          "start": 40,
+          "end": 98
+        }
+      ],
+      "edges": [
+        {
+          "from": {
+            "start": 40,
+            "end": 98
+          },
+          "to": {
+            "start": 40,
+            "end": 98
+          },
+          "site": {
+            "start": 89,
+            "end": 96
+          },
+          "origin": {
+            "start": 89,
+            "end": 96
+          },
+          "kind": "call"
+        }
+      ],
+      "components": [
+        {
+          "members": [
+            {
+              "start": 40,
+              "end": 98
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 40,
+                "end": 98
+              },
+              "to": {
+                "start": 40,
+                "end": 98
+              },
+              "site": {
+                "start": 89,
+                "end": 96
+              },
+              "origin": {
+                "start": 89,
+                "end": 96
+              },
+              "kind": "call"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 40,
+                "end": 98
+              },
+              "to": {
+                "start": 40,
+                "end": 98
+              },
+              "site": {
+                "start": 89,
+                "end": 96
+              },
+              "origin": {
+                "start": 89,
+                "end": 96
+              },
+              "kind": "call"
+            }
+          ]
+        }
+      ],
+      "diagnostics": [
+        {
+          "ruleId": "rigor/no-unbounded-recursion",
+          "category": "unapproved-scc",
+          "severity": 2,
+          "site": {
+            "start": 40,
+            "end": 98
+          },
+          "line": 2,
+          "column": 1,
+          "members": [
+            {
+              "start": 40,
+              "end": 98
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 40,
+                "end": 98
+              },
+              "to": {
+                "start": 40,
+                "end": 98
+              },
+              "site": {
+                "start": 89,
+                "end": 96
+              },
+              "origin": {
+                "start": 89,
+                "end": 96
+              },
+              "kind": "call"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 40,
+                "end": 98
+              },
+              "to": {
+                "start": 40,
+                "end": 98
+              },
+              "site": {
+                "start": 89,
+                "end": 96
+              },
+              "origin": {
+                "start": 89,
+                "end": 96
+              },
+              "kind": "call"
+            }
+          ]
+        }
+      ],
+      "limits": []
+    }
+  ],
+  "otherReports": []
+}

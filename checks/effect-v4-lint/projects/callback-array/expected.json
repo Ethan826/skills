@@ -1,0 +1,191 @@
+{
+  "exit": 1,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 2,
+      "edgeCount": 2,
+      "cycleCount": 1,
+      "nodes": [
+        {
+          "start": 15,
+          "end": 63
+        },
+        {
+          "start": 84,
+          "end": 112
+        }
+      ],
+      "edges": [
+        {
+          "from": {
+            "start": 84,
+            "end": 112
+          },
+          "to": {
+            "start": 15,
+            "end": 63
+          },
+          "site": {
+            "start": 98,
+            "end": 112
+          },
+          "origin": {
+            "start": 98,
+            "end": 112
+          },
+          "kind": "call"
+        },
+        {
+          "from": {
+            "start": 84,
+            "end": 112
+          },
+          "to": {
+            "start": 84,
+            "end": 112
+          },
+          "site": {
+            "start": 106,
+            "end": 110
+          },
+          "origin": {
+            "start": 106,
+            "end": 110
+          },
+          "kind": "callback"
+        }
+      ],
+      "components": [
+        {
+          "members": [
+            {
+              "start": 84,
+              "end": 112
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 84,
+                "end": 112
+              },
+              "to": {
+                "start": 84,
+                "end": 112
+              },
+              "site": {
+                "start": 106,
+                "end": 110
+              },
+              "origin": {
+                "start": 106,
+                "end": 110
+              },
+              "kind": "callback"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 84,
+                "end": 112
+              },
+              "to": {
+                "start": 84,
+                "end": 112
+              },
+              "site": {
+                "start": 106,
+                "end": 110
+              },
+              "origin": {
+                "start": 106,
+                "end": 110
+              },
+              "kind": "callback"
+            }
+          ]
+        }
+      ],
+      "diagnostics": [
+        {
+          "ruleId": "rigor/no-unbounded-recursion",
+          "category": "unapproved-scc",
+          "severity": 2,
+          "site": {
+            "start": 84,
+            "end": 112
+          },
+          "line": 2,
+          "column": 21,
+          "members": [
+            {
+              "start": 84,
+              "end": 112
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 84,
+                "end": 112
+              },
+              "to": {
+                "start": 84,
+                "end": 112
+              },
+              "site": {
+                "start": 106,
+                "end": 110
+              },
+              "origin": {
+                "start": 106,
+                "end": 110
+              },
+              "kind": "callback"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 84,
+                "end": 112
+              },
+              "to": {
+                "start": 84,
+                "end": 112
+              },
+              "site": {
+                "start": 106,
+                "end": 110
+              },
+              "origin": {
+                "start": 106,
+                "end": 110
+              },
+              "kind": "callback"
+            }
+          ]
+        }
+      ],
+      "limits": []
+    }
+  ],
+  "otherReports": [
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "@typescript-eslint/no-unused-vars",
+      "severity": 2,
+      "line": 1,
+      "column": 17,
+      "message": "'_fns' is defined but never used."
+    }
+  ]
+}

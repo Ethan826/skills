@@ -1,0 +1,168 @@
+{
+  "exit": 1,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 1,
+      "edgeCount": 1,
+      "cycleCount": 1,
+      "nodes": [
+        {
+          "start": 70,
+          "end": 90
+        }
+      ],
+      "edges": [
+        {
+          "from": {
+            "start": 70,
+            "end": 90
+          },
+          "to": {
+            "start": 70,
+            "end": 90
+          },
+          "site": {
+            "start": 84,
+            "end": 90
+          },
+          "origin": {
+            "start": 84,
+            "end": 90
+          },
+          "kind": "call"
+        }
+      ],
+      "components": [
+        {
+          "members": [
+            {
+              "start": 70,
+              "end": 90
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 70,
+                "end": 90
+              },
+              "to": {
+                "start": 70,
+                "end": 90
+              },
+              "site": {
+                "start": 84,
+                "end": 90
+              },
+              "origin": {
+                "start": 84,
+                "end": 90
+              },
+              "kind": "call"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 70,
+                "end": 90
+              },
+              "to": {
+                "start": 70,
+                "end": 90
+              },
+              "site": {
+                "start": 84,
+                "end": 90
+              },
+              "origin": {
+                "start": 84,
+                "end": 90
+              },
+              "kind": "call"
+            }
+          ]
+        }
+      ],
+      "diagnostics": [
+        {
+          "ruleId": "rigor/no-unbounded-recursion",
+          "category": "unapproved-scc",
+          "severity": 2,
+          "site": {
+            "start": 70,
+            "end": 90
+          },
+          "line": 2,
+          "column": 21,
+          "members": [
+            {
+              "start": 70,
+              "end": 90
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 70,
+                "end": 90
+              },
+              "to": {
+                "start": 70,
+                "end": 90
+              },
+              "site": {
+                "start": 84,
+                "end": 90
+              },
+              "origin": {
+                "start": 84,
+                "end": 90
+              },
+              "kind": "call"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 70,
+                "end": 90
+              },
+              "to": {
+                "start": 70,
+                "end": 90
+              },
+              "site": {
+                "start": 84,
+                "end": 90
+              },
+              "origin": {
+                "start": 84,
+                "end": 90
+              },
+              "kind": "call"
+            }
+          ]
+        }
+      ],
+      "limits": []
+    }
+  ],
+  "otherReports": [
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": null,
+      "severity": 1,
+      "line": 1,
+      "column": 1,
+      "message": "'/* eslint-disable rigor/no-unbounded-recursion */' has no effect because you have 'noInlineConfig' setting in your config."
+    }
+  ]
+}

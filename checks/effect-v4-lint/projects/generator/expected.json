@@ -1,0 +1,168 @@
+{
+  "exit": 1,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 1,
+      "edgeCount": 1,
+      "cycleCount": 1,
+      "nodes": [
+        {
+          "start": 0,
+          "end": 60
+        }
+      ],
+      "edges": [
+        {
+          "from": {
+            "start": 0,
+            "end": 60
+          },
+          "to": {
+            "start": 0,
+            "end": 60
+          },
+          "site": {
+            "start": 52,
+            "end": 58
+          },
+          "origin": {
+            "start": 52,
+            "end": 58
+          },
+          "kind": "call"
+        }
+      ],
+      "components": [
+        {
+          "members": [
+            {
+              "start": 0,
+              "end": 60
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 0,
+                "end": 60
+              },
+              "to": {
+                "start": 0,
+                "end": 60
+              },
+              "site": {
+                "start": 52,
+                "end": 58
+              },
+              "origin": {
+                "start": 52,
+                "end": 58
+              },
+              "kind": "call"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 0,
+                "end": 60
+              },
+              "to": {
+                "start": 0,
+                "end": 60
+              },
+              "site": {
+                "start": 52,
+                "end": 58
+              },
+              "origin": {
+                "start": 52,
+                "end": 58
+              },
+              "kind": "call"
+            }
+          ]
+        }
+      ],
+      "diagnostics": [
+        {
+          "ruleId": "rigor/no-unbounded-recursion",
+          "category": "unapproved-scc",
+          "severity": 2,
+          "site": {
+            "start": 0,
+            "end": 60
+          },
+          "line": 1,
+          "column": 1,
+          "members": [
+            {
+              "start": 0,
+              "end": 60
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 0,
+                "end": 60
+              },
+              "to": {
+                "start": 0,
+                "end": 60
+              },
+              "site": {
+                "start": 52,
+                "end": 58
+              },
+              "origin": {
+                "start": 52,
+                "end": 58
+              },
+              "kind": "call"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 0,
+                "end": 60
+              },
+              "to": {
+                "start": 0,
+                "end": 60
+              },
+              "site": {
+                "start": 52,
+                "end": 58
+              },
+              "origin": {
+                "start": 52,
+                "end": 58
+              },
+              "kind": "call"
+            }
+          ]
+        }
+      ],
+      "limits": []
+    }
+  ],
+  "otherReports": [
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "func-style",
+      "severity": 2,
+      "line": 1,
+      "column": 8,
+      "message": "Expected a function expression."
+    }
+  ]
+}

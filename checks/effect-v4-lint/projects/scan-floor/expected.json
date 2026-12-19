@@ -1,0 +1,28 @@
+{
+  "exit": 1,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 0,
+      "edgeCount": 0,
+      "cycleCount": 0,
+      "nodes": [],
+      "edges": [],
+      "components": [],
+      "diagnostics": [],
+      "limits": []
+    }
+  ],
+  "findings": [
+    {
+      "file": "",
+      "category": "scan-floor",
+      "reason": "too few scoped files"
+    }
+  ],
+  "otherReports": []
+}

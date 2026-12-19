@@ -1,8 +1,7 @@
 // The reference config with the example parameters the fixtures are written
-// against. run.sh copies skills/effect-v4/lint/eslint.rules.js to the parent
-// of this directory.
+// against. run.sh copies the verified runtime bundle beside this directory.
 import { fileURLToPath } from "node:url"
-import { buildConfig } from "../eslint.rules.js"
+import { buildConfig } from "../bundle/eslint.rules.js"
 
 export default buildConfig({
   tsconfigRootDir: fileURLToPath(new URL(".", import.meta.url)),

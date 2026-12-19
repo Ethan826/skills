@@ -1,0 +1,176 @@
+{
+  "exit": 1,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 1,
+      "edgeCount": 1,
+      "cycleCount": 1,
+      "nodes": [
+        {
+          "start": 20,
+          "end": 44
+        }
+      ],
+      "edges": [
+        {
+          "from": {
+            "start": 20,
+            "end": 44
+          },
+          "to": {
+            "start": 20,
+            "end": 44
+          },
+          "site": {
+            "start": 34,
+            "end": 44
+          },
+          "origin": {
+            "start": 34,
+            "end": 44
+          },
+          "kind": "call"
+        }
+      ],
+      "components": [
+        {
+          "members": [
+            {
+              "start": 20,
+              "end": 44
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 20,
+                "end": 44
+              },
+              "to": {
+                "start": 20,
+                "end": 44
+              },
+              "site": {
+                "start": 34,
+                "end": 44
+              },
+              "origin": {
+                "start": 34,
+                "end": 44
+              },
+              "kind": "call"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 20,
+                "end": 44
+              },
+              "to": {
+                "start": 20,
+                "end": 44
+              },
+              "site": {
+                "start": 34,
+                "end": 44
+              },
+              "origin": {
+                "start": 34,
+                "end": 44
+              },
+              "kind": "call"
+            }
+          ]
+        }
+      ],
+      "diagnostics": [
+        {
+          "ruleId": "rigor/no-unbounded-recursion",
+          "category": "unapproved-scc",
+          "severity": 2,
+          "site": {
+            "start": 20,
+            "end": 44
+          },
+          "line": 1,
+          "column": 21,
+          "members": [
+            {
+              "start": 20,
+              "end": 44
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 20,
+                "end": 44
+              },
+              "to": {
+                "start": 20,
+                "end": 44
+              },
+              "site": {
+                "start": 34,
+                "end": 44
+              },
+              "origin": {
+                "start": 34,
+                "end": 44
+              },
+              "kind": "call"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 20,
+                "end": 44
+              },
+              "to": {
+                "start": 20,
+                "end": 44
+              },
+              "site": {
+                "start": 34,
+                "end": 44
+              },
+              "origin": {
+                "start": 34,
+                "end": 44
+              },
+              "kind": "call"
+            }
+          ]
+        }
+      ],
+      "limits": []
+    }
+  ],
+  "otherReports": [
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "no-restricted-syntax",
+      "severity": 2,
+      "line": 1,
+      "column": 35,
+      "message": "Optional chaining on a nullable value: use Option.map / Option.flatMap."
+    },
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "@typescript-eslint/no-unnecessary-condition",
+      "severity": 2,
+      "line": 1,
+      "column": 41,
+      "message": "Unnecessary optional chain on a non-nullish value."
+    }
+  ]
+}
