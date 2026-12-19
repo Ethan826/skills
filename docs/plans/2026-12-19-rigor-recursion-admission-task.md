@@ -6,7 +6,10 @@ S01a candidate. Tranche `rigor-recursion-admission`. Base commit
 42b22d972737e93f36d2f1970a5364d314af8f6b) on the unpublished local
 branch `rigor-recursion-integration`. Main is still
 b2de7fbf1ca97975361b148814604c1d75eb8ee2 (v3.0.0). This is the second
-of two independently gated slices; the pair is one major release,
+of three independently gated slices (owner, 2026-12-19, splitting the
+former S01b): S01b admits reviewed bounds; S01c adds the Effect
+runtime claims, normative skill prose, the v4.0.0 changelog and the
+coordinator's Heald validation. All three are one major release,
 v4.0.0. The draft this replaces is
 `2026-12-18-rigor-recursion-admission-task.local.md`; the disposition
 of the external Claude S01 task review (findings F09, F10, F11, F14,
@@ -29,7 +32,7 @@ cycles and rejects all of them. It has no way to admit one:
 - `skills/effect-v4/lint/README.md:99` and the "Local callable cycles"
   section say this detector version rejects every cyclic component.
 
-Normative guidance still points the other way:
+Normative guidance still points the other way (S01c fixes it):
 `skills/readable-functional-code` (description, "Lint, or review",
 rule 10, checklist and its no-allowlist sentence) recommends tail
 recursion, `skills/exact-and-total/SKILL.md` rule 5 and its review
@@ -101,25 +104,38 @@ line:
 - The line, after the ordinary TSDoc ` * ` prefix is removed, is the
   tag token, one ASCII space, the depth, one ASCII space and the
   reason, and nothing else.
-- Depth matches `[1-9][0-9]*` and is at most `Number.MAX_SAFE_INTEGER`:
-  no sign, leading zero, separator, fraction, exponent or zero.
+- Depth matches `[1-9][0-9]*` and is at most 64 (owner, 2026-12-19):
+  no sign, leading zero, separator, fraction, exponent, zero or value
+  above 64. The cap covers any halving recursion over a safe-integer
+  range (at most 54) and keeps every approved bound far below an
+  engine's stack. A larger bound needs a future task.
 - The reason is nonempty single-line text with no leading or trailing
   whitespace and no continuation on a following line. Reasons compare
   by exact code points.
-- Attachment: the TSDoc comment immediately preceding the
-  implementation declaration. For a `const` bound to an arrow or
-  function expression, that is the single-declarator variable
-  statement; for a function, method or constructor, the
-  implementation declaration (never an overload signature). A tag on
-  an overload signature, on a multi-declarator statement or on
-  unattached documentation is a diagnostic. A callable with no
-  attachable named declaration (an inline callback, an IIFE) cannot be
-  approved; name it first.
+- Recognition: a tag candidate is a line inside a `/** ... */` block
+  comment whose first token, after the optional leading ` * ` prefix,
+  is exactly `@recursionBound`. Nothing else is a candidate: text in
+  strings, template literals, `//` comments, `/* */` comments, or a
+  line where the token is not first, is ignored and grants nothing.
+- Approvable declarations are exactly: a function declaration's
+  implementation; a class method or constructor implementation; a
+  class property declaration whose initializer is one arrow or
+  function expression; a `const` variable statement with a single
+  declarator whose initializer is one arrow or function expression.
+  An object-literal member, inline callback or IIFE is not approvable;
+  move it to an approvable declaration first.
+- Attachment: a candidate is attached when its block is the last
+  leading comment of an approvable declaration, with only whitespace
+  between them. A candidate in a single-line `/** ... */` block is
+  malformed, since the tag needs its own line.
+- Every candidate is either attached or a `misplaced-tag` diagnostic
+  at the candidate: on an overload signature, a multi-declarator
+  statement, a non-approvable node, a block followed by another
+  comment, or documentation attached to nothing.
 - Every member of one component carries the same depth and reason.
-- A tag on an acyclic declaration, a second tag on one declaration,
-  and text that only looks like a tag (in a string, an ordinary
-  comment or a non-attached block) are handled as: the first two are
-  diagnostics, the last grants nothing and reports nothing.
+- A second candidate on one declaration is `duplicate-tag`. An
+  attached tag on a declaration that is not a member of a cyclic
+  component is `acyclic-tag`.
 
 Source bytes keep S01a's strict UTF-8, no-BOM identity. The rule
 hashes the UTF-8 encoding of the linted text, which that identity
@@ -130,10 +146,30 @@ There is no separate tag hash: the source hash pins the tag bytes.
 
 The external manifest stays `{"schemaVersion": 1,
 "boundedRecursions": [...]}`, ordered by `file`, then by first member
-span. One strict structural decoder, shared by the rule options and
-the audit, rejects duplicate JSON keys, unknown fields, wrong types,
-unsorted or duplicate entries and spans, malformed hashes and invalid
-paths.
+span. One structural decoder, shared by the rule options and the
+audit, rejects unknown fields, wrong types, unsorted or duplicate
+entries and spans, malformed hashes and invalid paths. The audit also
+rejects duplicate keys in the raw manifest JSON before decoding; the
+rule options are an evaluated JavaScript value and get the structural
+check only.
+
+Constraints on every record:
+
+- A span is `{start, end}` with safe nonnegative integers,
+  `start < end`, inside the file's UTF-16 length.
+- `members` and `recursiveEdges` are nonempty; `entryEdges` may be
+  empty (an exported function with no local caller has none).
+- Edge identity is all five fields. Edge arrays use S01a's
+  `compareEdge` order (`recursion.graph.js:25-29`); spans sort by
+  `compareSpan`.
+- `recursiveEdges` equals the S01a component's `edges` and
+  `entryEdges` equals its `entries`; `witness` is not recorded.
+- `reason`, `invariant`, `decrease` and `evidence` are nonempty
+  strings with no leading or trailing whitespace; `reason` is one
+  line.
+- `invariantFiles` paths follow the `file` path grammar, are distinct
+  from `file`, and name regular, non-symlink files inside the root.
+- Two records selecting the same component are a decode error.
 
 | Field | Meaning |
 |---|---|
@@ -142,7 +178,7 @@ paths.
 | `members` | Sorted, unique S01a node spans in `file` selecting exactly one cyclic component. |
 | `recursiveEdges` | Sorted exact inventory of the component's internal edges, S01a edge format. |
 | `entryEdges` | Sorted exact inventory of its incoming edges from other local nodes or `"module"`, S01a edge format. |
-| `maxDepth` | Positive safe integer: the most simultaneous activations of component members, initial and base-case frames included. Equals every member tag's depth. |
+| `maxDepth` | Integer 1 to 64: a proved upper bound on simultaneous activations of component members, initial and base-case frames included. It may be a conservative ceiling rather than a tight count. Equals every member tag's depth. |
 | `reason` | The exact reason shared by every member tag. |
 | `invariant` | The complete declared entry domain, including any closed type-construction invariant relied upon. |
 | `decrease` | The finite measure, why each recursive step decreases it, and the worst-case bound argument. |
@@ -150,7 +186,11 @@ paths.
 | `invariantFiles` | Sorted unique `{file, sha256}` for every other project file the proof relies on (types, constructors, configuration, proof artifacts). Empty only for a self-contained proof. |
 
 The proof must hold for every valid value of every entry's declared
-parameter types, including entries reached from other modules. An
+parameter types, including entries reached from other modules, and
+for every state the recursion reads: receiver (`this`) state, captured
+bindings, module state, and any path by which a callback or other
+code can re-enter the component. State that code outside the proof
+can change is ineligible unless a pinned invariant closes it. An
 assumption about today's callers is ineligible: a new caller cannot
 widen the approved domain. A closed representation invariant enforced
 by a reviewed constructor or type boundary is allowed; pin each
@@ -178,6 +218,14 @@ accept strictly valid records. Same-file checking by the rule:
   a record with no matching component.
 - A component that cannot be admitted still yields the S01a
   `unapproved-scc` error at its first member.
+- An untagged component with no record yields only `unapproved-scc`,
+  so all 61 S01a diagnostics stay exactly as they are. A record whose
+  component has an untagged member adds `missing-tag` at that member.
+- Configuration faults (a mirror that fails decoding, or two records
+  for one component) make `buildConfig` throw, as S01a does for
+  nonempty arrays today. A well-formed record that matches no
+  component in its file is `unmatched-record`, reported at line 1,
+  column 1 of that file.
 
 Same-count edge replacement, moved declarations, changed inbound
 edges and removed recursion with a surviving tag or record are all
@@ -190,7 +238,19 @@ and is the only component that establishes authorization.
 
 - The `--approvals` file's canonical realpath is outside
   realpath(`--root`). A zero-approval project still passes the file
-  explicitly.
+  explicitly. The owner selects that path in the project's routine
+  check command, which the owner controls; the record's owner review
+  is named by `evidence`. Until the program's independent trusted
+  runner provides host isolation, this check shows the project agrees
+  with the manifest the owner's command names. It does not stop a
+  process with write access from editing that manifest, and the
+  report says so.
+- Order of decisions: a malformed command or manifest exits 2 first;
+  an effective-config failure exits 2 next, as S01a does
+  (`recursion.audit-engine.js:177-187`), but the report also lists
+  every record whose file was not analyzed (ignored, unparseable or
+  unreadable) as `record-not-analyzed`; otherwise reconciliation
+  failures exit 1.
 - Every scoped file's effective config mirror, nested-config
   overrides included, structurally equals the manifest's
   `boundedRecursions`.
@@ -210,7 +270,11 @@ and is the only component that establishes authorization.
   reported as in S01a.
 
 Reuse the S01a analyzer and one local admission matcher; write no
-second detector. Keep S01a's flags, exit codes and schema conventions.
+second detector. New focused modules (for example tag parsing, record
+decoding and matching) are authorized. Add each one to `bundle.json`,
+to the independent `RUNTIME` list in
+`checks/effect-v4-lint/bundle-preflight.py`, to
+`recursion-checkjs.json` if it is pure, and to the runner wiring. Keep S01a's flags, exit codes and schema conventions.
 A record or hash the candidate itself writes has no owner authority;
 fixture approvals are synthetic test inputs, never a real approval.
 
@@ -224,114 +288,40 @@ copy with the full bundle.
 | Fact | Distinguishing inputs |
 |---|---|
 | An approved bound is admitted | A self-contained countdown over a closed typed domain 0..3, `maxDepth` 4, tagged and recorded: no lint report and exactly one approved component in the audit. A finite mutual component with all member tags. The same source with an empty manifest still fails `unapproved-scc`. |
-| Tag syntax is exact | Missing, extra, unattached and duplicate tag; tag on an acyclic declaration, an overload signature, a multi-declarator statement; leading zero, sign, `0`, fraction, exponent, unsafe depth; missing, multiline or padded reason; mismatched member tags. String and comment look-alikes stay clean. Each has its exact category. |
+| Tag syntax is exact | Missing, extra, unattached and duplicate tag; tag on an acyclic declaration, an overload signature, a multi-declarator statement; leading zero, sign, `0`, fraction, exponent, `65` and an unsafe integer (64 is accepted); missing, multiline or padded reason; mismatched member tags. String and comment look-alikes stay clean. Each has its exact category. |
 | The record is strict | Invalid JSON, duplicate keys, unknown fields, wrong types, unsorted or duplicate entries and spans, bad hash, invalid path, symlink escape, wrong `ruleId`, empty `evidence`, `invariant` or `decrease`. Exact category and exit. |
 | The local match is exact | No mirror record; missing or extra member, edge or entry; moved declaration; changed reason or depth; changed recursive or initial call; equal-count edge replacement; one changed source byte; recursion removed with tag and record left. Named rule errors and the exact audit residual. |
 | Authority is external | A valid-looking tag and mirror with no manifest record; a per-file or nested-config mirror that differs; the manifest inside the project, directly or through an alias; the manifest changed without the mirror. Each fails the audit even when lint alone is clean. |
 | Proof identity spans files | Change only a pinned invariant file, remove it, redirect its path, change it at the same length: the audit fails although the local match passes. Paired controls: a caller-dependent synthetic bound that a new external caller breaks, against a closed declared type that prevents it. The former stays an `unapproved-scc` failure with the empty manifest; record why it cannot be approved even with a valid-looking record. |
+| Admission is per component | One file with two components, one approved and one not: only the second reports. Several approved records across several files. A passing approval whose invariant lives in a pinned second file. An orphan record for a file outside the scan, with the scan floor still met. |
 | Scope covers every record | Delete, ignore, move or drop from tsconfig coverage an approved file: its record fails. A zero-record, zero-cycle control with nonempty source passes. |
-| The bound holds when run | Derive an instrumented copy of the approved countdown and the mutual component from their actual source. Count member activations on entry and exit, base case and return included; run every admitted input. The observed maximum equals `maxDepth` and the final count is zero. A mutant needing one more activation fails the named assertion `activation N exceeds recorded maximum M`. Never read `maxDepth` back as the observation or count traceback lines. |
-| Each fault is caught | In clean twins, remove or change each tag, field, site and inventory entry and assert the exact residual. Checker mutants that weaken the tag decoder, source hash, entry match, duplicate check, manifest-to-mirror equality or invariant digest, or drop the approved-component report, each fail their named structural assertion. |
-| The bundle still works | Full approved policy in the S01a consumer layout, with a fresh bundle install and verified lock provenance. A missing, changed or stale bundle file or record is a named failure. |
+| The bound holds when run | Derive an instrumented copy of the approved countdown and the mutual component from their actual source. Count member activations on entry and exit, base case and return included. Call every entry member with every value of its finite domain. Check that each call returns the same result as the uninstrumented source, that entries and exits balance, that every member was instrumented and entered, that the observed maximum equals `maxDepth` (the synthetic fixtures are tight), and that the final count is zero. A mutant needing one more activation fails the named assertion `activation N exceeds recorded maximum M`. Never read `maxDepth` back as the observation or count traceback lines. |
+| Each fault is caught | In clean twins, remove or change each tag, field, site and inventory entry and assert the exact residual. Each twin's fixture setup recomputes the `sha256` of its changed source, so a tag or inventory defect is not masked by a stale hash; hash staleness has its own twin. Checker mutants that weaken the tag decoder, source hash, member match, recursive-edge match, entry match, duplicate check, manifest-to-mirror equality or invariant digest, or drop the approved-component report, each fail their named structural assertion. |
+| The bundle still works | Full approved policy in the S01a consumer layout, with a fresh bundle install. The consumer's lock pins the manifest SHA-256 and each file's SHA-256 independently of the copied `bundle.json`; the consumer case compares the copy against the lock. A mutant that changes runtime bytes and rewrites the copied manifest to match is killed by the lock comparison. A missing, changed or stale bundle file or record is a named failure. |
 
-A thrown error, an unrelated compile error or a stale hash is not a
-mutant kill. The extra-activation runtime mutant is synthetic test
+Extend the reversion census in `recursion-reversions.ts` to every new
+failing project, with an exact residual for each, and keep the 65
+original reversions. A thrown error, an unrelated compile error or a
+stale hash is not a mutant kill. The extra-activation runtime mutant is synthetic test
 instrumentation and gets no owner approval; static validation of its
 stale record is a separate mutant.
 
-## Stack-safe idioms in effect-v4
+## Documentation in this slice
 
-Checked by the coordinator on 2026-12-19 in the pinned effect 4.2.1
-install:
-
-- `src/Array.ts:9515-9528`: `unfold` is a `while` loop.
-- `src/Array.ts:8730-8734` and `8817-8821`: `reduce` and
-  `reduceRight` call the native array methods after `fromIterable`
-  (`426-427`), which returns an array unchanged.
-- `src/Iterable.ts:4450-4469`: `unfold` is an iterator whose `next`
-  advances its state once per step.
-
-These bound their own traversal stack for ordinary arrays and
-nonreentrant callbacks and iterators. Add four named runtime claims to
-`checks/effect-v4/runtime/` on 100,000-element inputs: `Array.unfold`,
-`Array.reduce`, `Array.reduceRight`, `Iterable.unfold`. Each asserts
-its exact output, count or fold result and that its callback or
-iteration ran. Raise `runtimeClaims` in `checks/effect-v4/expected.json`
-from 14 to 18. Add one mutant per new claim that targets its
-assertion, keeping every existing mutant. Bun 1.3.6 only here; Node
-evidence belongs to Heald's enrollment gate. Do not claim that a clean
-lint proves stack safety.
-
-## Normative rule and documentation
-
-- `skills/exact-and-total/SKILL.md`: harmonize rule 5 and the review
-  termination clause with a source-neutral stack-depth obligation,
-  labeled as program and owner policy, and add an enforcement-table
-  row for `rigor/no-unbounded-recursion`: its same-module claim,
-  supported grammar, review-only limits, approval evidence and the
-  separate termination obligation.
-- `skills/readable-functional-code/SKILL.md`: update the description,
-  "Lint, or review", rule 10, the checklist and the no-allowlist
-  sentence for the owner-approved exact bound. PureScript compiler
-  self-tail calls and `tailRecM`, and Haskell strict-accumulator
-  guidance, keep their language-specific meaning.
-- `skills/readable-functional-code/typescript.md`: the no-disable
-  guidance names the owner-controlled approval and the required audit
-  command. A tag cannot switch a check off.
-- `skills/effect-v4/SKILL.md`: enforcement and allowlist paragraphs and
-  the loop suggestions in the rule groups.
-- `skills/effect-v4/lint/README.md` and `checks/effect-v4-lint/README.md`:
-  the admission grammar, record, commands and counts. Consumer config
-  examples live in `lint/README.md` or compiled skill fences;
-  `checks/effect-v4` rejects unchecked `js` and `typescript` fences.
-- ESLint inline suppression stays forbidden.
-- `CHANGELOG.md`: one `## v4.0.0` section above `## v3.0.0` covering
-  both slices. Bump the skill versions the edits require, under
-  skill-update and the anchors gate.
-
-## Heald: coordinator validation and the enrollment gate
-
-The coordinator, not the implementer, runs this after the candidate
-gates. Heald was rechecked 2026-12-19 (read-only):
-
-- Heald main is 4532c36. T08b landed in e13be2f; ba28ac8 records the
-  Bun tail-call gap and the owner's choice to run stack-safety tests
-  under Node as well (`docs/backlog.md:191-201`). CI still pins only
-  Bun 1.4.5; the Node run is pending.
-- `src/format/codePoints.ts` is unchanged since c5c3837: private
-  `search` at 77-90, recursive sites 87-88, one entry at 173 with
-  `[0, Arr.length(ranges))`. With canonical disjoint nonempty ranges
-  over Unicode scalars (length at most 1,112,064) each branch halves
-  the interval, so 22 activations is a conservative bound; the genuine
-  array-length bound gives 33. A figure without proof is insufficient.
-
-Coordinator steps: lint and audit a scratch export of Heald's landed
-revision with its real config, the full candidate bundle, pinned
-packages and its `sourceRoot`; compare base and candidate; record
-source, candidate and config hashes, versions, the actual file census,
-new recursion findings and limit sites. Plant the owner's `flatMap`
-walk and the original `positionAt` walk as separate static checks,
-with nonreentrant combinator controls. Never edit Heald's live
-worktrees. Any Heald approval record needs the owner's separate
-authorization; if the `search` proof is inadequate, Heald switches to
-an iterative implementation in its own session.
-
-Heald's post-T08b dual-runtime stack-safety task blocks Heald's
-enrollment, not this release. Before re-vendoring, Heald's coordinator
-validates the landed source with the released lint and audit, runs
-the same named stack-safety tests under pinned Bun and pinned Node
-(recording executables, versions, stack options, test names and
-exits, refusing empty selections and stack-size boosts), and plants
-the tail-recursive `positionAt` walk and the reduced `flatMap` form,
-asserting the Node stack failure and the static finding, with clean
-loops passing under both engines.
+Update `skills/effect-v4/lint/README.md` (the `boundedRecursions`
+option row at line 99 and "Local callable cycles") and
+`checks/effect-v4-lint/README.md` for the tag grammar, record, depth
+cap, audit decision order, commands and counts. Consumer config
+examples live in `lint/README.md`. The normative skills, the Effect
+runtime claims and the changelog are S01c.
 
 ## Rulings
 
 Owner, settled: reviewed exact fixed-bound exceptions only; verified
 stack-safe mechanisms; maximum applicable rigor; separate Node and Bun
 evidence in Heald; Codex implements and corrects, Claude reviews
-whole-tree (2026-12-18).
+whole-tree (2026-12-18); maxDepth capped at 64 and the former S01b
+split into S01b and S01c (2026-12-19).
 
 Coordinator, settled:
 
@@ -341,7 +331,8 @@ Coordinator, settled:
    constructor invariants; caller-dependent bounds are ineligible.
 3. Exact source and invariant digests; the external manifest is the
    only authority; mirrors must equal it structurally.
-4. The Heald enrollment gate is separate from the producer release.
+4. The Heald enrollment gate is separate from the producer release;
+   the coordinator's Heald validation runs after S01c.
 5. The delegated runner permits Python tests only. The implementer
    writes Bun fixtures and checks without running them and does not
    stop for that; the coordinator runs the dedicated checks on the
@@ -354,11 +345,11 @@ Coordinator, settled:
 
 ## Scope and rules
 
-Edit only S01a's rule, audit, validation and bundle modules, their
-fixtures and check files, `checks/effect-v4` runtime claims, mutants
-and expectations, the four normative files above, the two lint
-READMEs, `CHANGELOG.md` and the skill version and anchor entries the
-changes require. Do not change tool or dependency pins, Tarlatan
+Edit only S01a's rule, audit, validation and bundle modules (and new
+focused admission modules), their fixtures and check files in
+`checks/effect-v4-lint`, and the two lint READMEs. Do not edit
+`checks/effect-v4`, the normative skills, `CHANGELOG.md` or
+`anchors.json` (S01c), tool or dependency pins, Tarlatan
 configuration, other skills or other projects. Do not loosen any
 existing assertion; where an S01a assertion must change because
 empty-only became valid-record, say which and why in the handoff.
@@ -367,34 +358,52 @@ mutants update only their fake manifest.
 
 ## Steps and done
 
-1. Write approval fixtures, expectations, the depth harness, the four
-   runtime claims and each distinguishing mutant first. Before
-   launch, the coordinator records the S01a base rejecting the
-   approved fixture with `unapproved-scc`.
+1. Write approval fixtures, expectations, the depth harness and each
+   distinguishing mutant first. The coordinator recorded the S01a
+   base before launch on the tagged countdown source (ruling R1):
+   with empty arrays the audit exits 1 with `unapproved-scc`; with
+   the matching record in the manifest it exits 2 with
+   `invalid-bounded-recursions`; with that record in the mirror,
+   `buildConfig` throws the same reason.
 2. Implement tag and record decoding, rule admission, the audit's
    authority checks and bundle integrity.
-3. Finish the normative skills, consumer documentation and the
-   v4.0.0 changelog section.
+3. Update the two lint READMEs.
 4. Coordinator checks on the exact tree: both
    `checks/effect-v4-lint/run.sh` and `test-run.sh`, both
-   `checks/effect-v4/run.sh` and `test-run.sh`, `tl check` with typed
-   Passed and every ending green, the changelog gate and README and
-   changelog prose. Old and new counts, case and mutant assertions
-   and test-path changes recorded as rulings.
+   `checks/effect-v4/run.sh` and `test-run.sh` (unchanged, must stay
+   green), `tl check` with typed Passed and every ending green, and
+   README prose. Old and new counts, case and mutant assertions and
+   test-path changes recorded as rulings.
 5. Whole-tree Claude reviews, Codex corrections with refreshed checks,
    a clean final Claude gate.
 
 Done when the admission, audit and depth checks, the old and new
 corpus, the structural inventories and every mutant pass; the full
 vendor layout works; the producer suite is green on the exact final
-tree; every limit obligation and Heald static finding has a recorded
-disposition; and the final gate is clean. The handoff reports both
-slice trees, the release candidate, check and review evidence, cost
-and the enrollment work Heald owes. Finished close, transfer, landing
-on main, push, tag, release and any Heald approval each need the
-owner's separate authorization.
+tree; and the final gate is clean. The handoff reports the candidate
+tree, check and review evidence, cost, and every S01a assertion it
+changed. Finished close and transfer to the integration branch each
+need the owner's separate authorization; nothing is published before
+S01c gates.
 
 ## Task review
+
+Codex task review mxut25yt-xv6dec (2026-12-19) raised 17 findings, 13
+major. The coordinator checked each claim about the code against the
+base tree, and they hold. Dispositions: F01 step 1 now names the
+empty-array twin; F02 new modules and both bundle inventories; F03
+disjoint recognition and attachment; F04 missing-tag, legacy residuals
+and configuration faults; F05 audit decision order; F06 the owner's
+command selects the manifest, and the host-isolation limit is stated;
+F07 proof covers receiver, captured, module state and re-entry; F08
+record constraints and the separate duplicate-key check; F09 refreshed
+hashes and member and edge mutants; F10 per-component and multi-record
+controls; F11 exhaustive entry coverage with result and balance
+checks; F13 independent lock identity; F14 the reversion census. F12 (fold
+order and full consumption), F15 (runtime summary migration) and F16
+(repository release, unchanged anchors) move with their sections to
+S01c's staged draft. F17: the owner capped maxDepth at 64 and allowed
+a proved conservative ceiling (2026-12-19).
 
 The admission findings of the external Claude S01 task review (F09,
 F10, F11, F14, F18, F19, F22, F23) are disposed in the draft and
