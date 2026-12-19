@@ -17,6 +17,38 @@ Under "Behavior changes" are the changes that make an agent following the
 skill act differently. Under "Other changes" are changes to wording,
 records or checks only.
 
+## v2.7.0
+
+### effect-v4
+
+Behavior changes:
+
+- A bare identity value is a magic constant: `""`, `[]`, `{}`, `0` at the
+  start of a sum, `1` at the start of a product, and `true` or `false` at
+  the start of an all or an any. The new section "Identity values have
+  names" takes each from the module that names it (`String.empty`,
+  `Arr.empty()`, `Record.empty()`) or from a `Reducer`. It writes a
+  concatenation as `String.ReducerConcat.combineAll`, an optional piece as
+  `Arr.getSomes` folded the same way, and a piece a flag decides with
+  `Boolean.match`, never `flag ? "*" : ""`. A fourth-out review found the
+  bare forms in a writer that followed every other rule here.
+
+Other changes:
+
+- The section has one compiled example, so the check counts 13 blocks, the
+  preludes after it are renumbered, and the check's own tests expect the new
+  count and plant their orphan prelude at 14.
+
+### readable-functional-code
+
+Behavior changes:
+
+- Rule 5 now names identities too: `mempty` and a fold, never a bare `""`
+  or a fold from a bare start, with `guard` in PureScript and `bool` in
+  Haskell for a piece a flag decides. A 0, 1 or 2 that is a count, an index
+  or a bound stays bare. In TypeScript without Effect, each identity is
+  named once, beside its operation.
+
 ## v2.6.0
 
 ### effect-v4
