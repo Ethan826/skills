@@ -12,6 +12,11 @@ and `Schema.Literal`, `Schema.Literals` over `Record.values`, and the
 names of each closed vocabulary outside the
 module that defines it.
 
+Loop statements are errors outside configured test files. Replace
+recursive traversals with stack-safe combinators such as `Array.unfold`,
+`Array.reduce`, `Array.reduceRight` and `Iterable.unfold`. The fixed-bound
+admission procedure below applies to `rigor/no-unbounded-recursion`.
+
 In a `.ts` file, no comment can switch a check off. The config sets
 `linterOptions.noInlineConfig`, so an inline ESLint directive
 (`/* eslint-disable */`, `eslint-disable-line`, `eslint-disable-next-line`,
@@ -24,7 +29,8 @@ another extension (such as `test/**/*.js`), that object's rules apply there
 without either comment rule, so an inline directive in such a file can
 still silence a ban such as the one on `throw`. ESLint reports the notice
 as a warning, so run it with `--max-warnings 0` for the notice to fail the
-run.
+run. The house style forbids inline suppression in every file, including
+extensions these settings do not cover.
 
 It was checked with eslint 10.16.0, @eslint/js 10.0.1, typescript-eslint
 8.74.0, eslint-plugin-functional 10.0.1, TypeScript 6.0.3 and effect 4.2.1;
@@ -81,6 +87,9 @@ export default buildConfig({
    (gate-integrity). Remove the project's inline ESLint directives and its
    `@ts-expect-error`, `@ts-ignore` and `@ts-nocheck` comments, and fix
    what they hid.
+5. Have the owner review any remaining recursion and select the external
+   approval manifest. Run the mandatory uncached recursion audit and the
+   ordinary lint command below on every project check.
 
 ## Options
 
@@ -92,7 +101,7 @@ export default buildConfig({
 | `vocabularies` | no | `{ constant, module, names }` for each closed vocabulary. The names may appear as string literals only in `module`. Add a vocabulary's names when you add the vocabulary. |
 | `aliases` | no | Names Effect modules are imported under, such as `{ Array: ["Arr"], Schema: ["S"] }`. They are exempt from the native-method ban and count as `Schema`, `Effect`, `Option` and `Result` in the other bans. |
 | `sourceRoot` | no | Directory holding the layer directories; default `src`. Use a nonempty project-relative POSIX path without empty segments, `.`, `..`, glob syntax or backslashes. |
-| `testFiles` | no | Test globs; default `test/**/*.ts`. Tests keep the failure, asynchrony, Effect and vocabulary bans and drop the rest. Both comment rules apply to `.ts` tests too: an inline directive has no effect there, and `@ts-expect-error`, `@ts-ignore` and `@ts-nocheck` are errors. A glob that matches another extension (such as `test/**/*.js`) gets the test rules without either comment rule. |
+| `testFiles` | no | Test globs; default `test/**/*.ts`. Tests keep the failure, asynchrony, Effect and vocabulary bans. The recursion rule still applies to `.ts` files under `sourceRoot`. Both comment rules apply to `.ts` tests too: an inline directive has no effect there, and `@ts-expect-error`, `@ts-ignore` and `@ts-nocheck` are errors. A glob that matches another extension (such as `test/**/*.js`) gets the test rules without either comment rule. |
 | `platformImports` | no | Import patterns banned in core layers; default `node:*`, `bun`, `bun:*`. |
 | `project` | no | tsconfig paths; default `./tsconfig.json`. |
 | `ignores` | no | Extra ignore globs. |
@@ -131,12 +140,12 @@ Use exactly one ASCII space between the tag token, decimal depth and
 reason. Depth is an integer from 1 through 64 without a sign or leading
 zero. The reason is nonempty, single-line text without surrounding
 whitespace. All member tags must agree exactly. The tag block must be
-the last leading comment of a function declaration implementation,
+the last leading comment before a function declaration implementation,
 class method or constructor implementation, class property initialized
 with an arrow or function expression, or single-declarator `const`
 variable statement initialized with an arrow or function expression.
 Overload signatures, object members, inline callbacks and IIFEs
-cannot carry an approval. Move such recursion to an approvable
+cannot hold an approval tag. Move such recursion to an approvable
 declaration. Tag-like text in strings and ordinary comments grants
 no approval.
 
@@ -169,7 +178,8 @@ cannot bound a declared wider domain. Pin closed constructor invariants
 and the files that enforce them. A conservative ceiling is acceptable
 if the proof establishes it and it is at most 64. The owner reviews
 the invariant, decrease and worst case. The checker verifies the
-record's identity and structure.
+record's identity and structure. The proof must also establish
+termination. A fixed activation bound alone is insufficient.
 
 The synthetic countdown record in the check suite illustrates the
 full format with concrete spans and digests. Fixture evidence is

@@ -79,7 +79,7 @@ twins. The tag syntax is exact, with depths from 1 to 64 and the same
 single-line reason for all members. The record pins members, recursive
 and entry edges, source bytes and every proof dependency. Tag and
 inventory changes refresh the source digest to isolate their faults.
-Eleven additional span twins check member and edge limits against
+Eleven of the 113 admission twins check member and edge limits against
 UTF-16 source length, including unmatched and external-only records.
 The audit checks the external manifest before effective configurations,
 then reconciles all scoped records and verifies the digests. Invalid
@@ -110,10 +110,15 @@ the actual canonical roots before normalizing their representation.
 The implicit field case records the local call and callback sites and
 targets in its limit inventory.
 
-`test-run.sh` uses fresh isolated copies for planted defects and updates
-only the fake manifest when changing the semantics of a bundle module.
-Integrity mutations keep the original manifest. Its targeted case
-dispatch exercises the distinguishing project for a checker mutation.
+`test-run.sh` uses fresh isolated copies for planted defects. For
+bundle changes made through `plant`, the helper always refreshes the
+fake `bundle.json`. The default `refresh-lock` mode also refreshes the
+fake `check/consumer-lock.json` for the semantic mutants. The
+`keep-lock` mode refreshes the fake manifest and keeps the original
+consumer lock, so the lock catches consistent producer rewrites. Raw
+integrity mutations bypass `plant` and keep both the original manifest
+and original consumer lock. The targeted dispatch in `test-run.sh`
+exercises the distinguishing project for a checker mutation.
 The two graph traversal mutations must report the named stack-exhaustion
 assertion. The case-reversion runner checks residual recursion
 diagnostics after repairing each failed project in a fresh copy.
@@ -136,19 +141,15 @@ regression suite first.
 - `--depth-mutant` runs the extra-activation runtime mutant.
 
 Use the ordinary commands without a dispatch switch for full evidence.
-The coordinator's prior Bun 1.3.6 logs give approximate elapsed times
-from log creation to last write.
+The coordinator's Bun 1.5.0 logs on tree `f607d07` give approximate
+elapsed times from log creation to last write.
 
 | Tree | run.sh | test-run.sh |
 | --- | ---: | ---: |
-| v3.0.0 baseline (passing) | 5 s | 117 s |
-| Initial detector candidate (failing) | 8 s | 393 s |
+| `f607d07` (passing) | 126 s | 553 s |
 
-The corrected candidate needs fresh elapsed times measured with a
-monotonic clock. The coordinator records those times, the exact tree,
-command exits, named assertions and resulting CI budget in the execution
-record. The proposed initial job budgets are 5 minutes for the ordinary
-check and 15 minutes for the mutation suite, subject to those measurements.
+The job budgets are 5 minutes for the ordinary check and 15 minutes
+for the mutation suite.
 Individual audit and type-check subprocesses have a 120-second timeout,
 and graph pressure has a 300-second timeout.
 

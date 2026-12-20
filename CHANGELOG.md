@@ -17,6 +17,62 @@ Under "Behavior changes" are the changes that make an agent following the
 skill act differently. Under "Other changes" are changes to wording,
 records or checks only.
 
+## v4.0.0
+
+### effect-v4
+
+Behavior changes:
+
+- Projects that vendor the lint bundle must update it and run the
+  recursion audit on every project check. The new severity-2
+  `rigor/no-unbounded-recursion` rule fails resolved same-module callable
+  cycles in the supported grammar, including tail calls and potential
+  callback invocations. Replace recursion with a stack-safe combinator.
+- To keep a recursive component, the owner must review a proof of a
+  fixed activation bound from 1 to 64, including the initial and
+  base-case activations. Each member needs the matching
+  `@recursionBound` tag, and the owner-controlled external manifest needs
+  a `boundedRecursions` record pinning source and proof dependency hashes,
+  members and edges. Mirror the records in the config and run
+  `recursion.audit.js` as documented in the lint README. The audit is
+  mandatory even with an empty manifest. Review its limit sites and
+  establish termination separately.
+- The loop diagnostics direct users to combinators. The reference config
+  forbids loop statements outside configured test files.
+
+Other changes:
+
+- The lint check covers 96 recursion projects, 36 command and layout
+  cases, 113 admission twins and two activation checks, in addition to
+  the original fixtures and controls. Its mutation suite expects 95
+  passing cases.
+- Four runtime claims exercise `Array.unfold`, `Array.reduce`,
+  `Array.reduceRight` and `Iterable.unfold` on 100,000-element inputs with
+  nonreentrant callbacks. The effect-v4 check now expects 18 runtime
+  claims and 57 passing mutation cases.
+
+### exact-and-total
+
+Behavior changes:
+
+- Rule 5 requires a call-stack depth bounded independently of input
+  size. Review establishes progress and stack depth, including the
+  limit sites identified by the TypeScript recursion audit.
+
+### readable-functional-code
+
+Behavior changes:
+
+- Rule 10 directs TypeScript code to stack-safe combinators or
+  owner-approved fixed recursion bounds. The TypeScript house style
+  requires the external approval manifest and audit for admission.
+
+### Repository checks
+
+Other changes:
+
+- The Bun pin moves to 1.5.0.
+
 ## v3.0.0
 
 ### agent-baseline

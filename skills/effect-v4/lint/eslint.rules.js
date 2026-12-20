@@ -147,8 +147,8 @@ const loops = [
   message("ForStatement", "Use Array.map / filter / Effect.forEach, not for."),
   message("ForInStatement", "Use Record.keys / Record.toEntries, not for...in."),
   message("ForOfStatement", "Use Array.map / Effect.forEach, not for...of."),
-  message("WhileStatement", "Use a combinator or recursion, not while."),
-  message("DoWhileStatement", "Use a combinator or recursion, not do...while."),
+  message("WhileStatement", "Use Array.unfold / Array.reduce or another combinator, not while."),
+  message("DoWhileStatement", "Use Array.unfold / Array.reduce or another combinator, not do...while."),
 ]
 
 const collections = [

@@ -7,7 +7,7 @@
     },
     {
       "path": "eslint.rules.js",
-      "sha256": "e311cc704a4657c40113c62561455ad849d08a5592064a8ff839e980b297baad"
+      "sha256": "e1fb1e81eb74ee1d7dccd3904443b8c17010baf253b19190817087a35eeb92a4"
     },
     {
       "path": "recursion.adapter.js",

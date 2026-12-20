@@ -7,7 +7,7 @@
 #
 # Usage: run.sh [--repo DIR] [--deps DIR] [--verbose]
 #               [--recursion-case NAME | --pressure-only | --reversions-only]
-#               [--commands-only | --admission-case NAME | --depth-mutant]
+#               [--commands-only | --admissions-only | --admission-case NAME | --depth-mutant]
 #   --repo DIR  repository whose skill and anchors.json are checked
 #               (default: the repository containing this script)
 #   --deps DIR  reuse DIR/node_modules instead of a fresh install (test-run.sh)

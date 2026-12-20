@@ -27,7 +27,7 @@ removes the directory on exit. A run uses about 260 MB at peak. It fails when:
   line and code;
 - a file in `runtime/` exits non-zero, prints a `FAILS:` line or does not end
   with `CLAIM HOLDS`, or the `holds:` lines across all of them differ in
-  number from `runtimeClaims` in `expected.json` (14). They run with
+  number from `runtimeClaims` in `expected.json` (18). They run with
   `TZ=America/New_York`, so the zoneless `DateTime` claim can tell UTC from
   local time.
 
@@ -55,6 +55,15 @@ no longer compiles, that form is in `mustfail-raw/must-fail.ts`.
 Each block is compiled as its own module. A file in `preludes/` with the same
 name supplies stubs for the names a block uses without declaring them.
 
+`runtime/stack-safe-idioms.ts` checks four combinators on 100,000-element
+inputs under Bun 1.5.0. It checks the full sequences and terminal steps
+of `Array.unfold` and `Iterable.unfold`, and the exact order-sensitive
+fold results and callback counts for `Array.reduce` and
+`Array.reduceRight`. The iterator check consumes to exhaustion and
+checks that another call stays done without advancing the step function.
+The claims cover ordinary arrays and nonreentrant callbacks. The eight
+isolated mutants bring the expected mutation summary to 57 passing cases.
+
 ## Adding or removing a block
 
 Update the count in `expected.json`. If the block uses undeclared names, add
@@ -78,8 +87,7 @@ on that line or claim.
   is too loose can let a wrong block compile; `controls/types.ts` pins the
   inferred types of block 02 only.
 - Fences in other files of either skill.
-- Behavior at runtime, except for the `Effect.promise` claim and the
-  behavior rows above.
+- Behavior at runtime beyond the claims in `runtime/`.
 - The 4.1.4 column of "Names that changed from 4.1.4 to 4.2.1" and the
   release each change came in: the check installs only 4.2.1. The must-fail
   lines and runtime claims were run once by hand against 4.1.4: the
