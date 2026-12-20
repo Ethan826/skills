@@ -10,7 +10,7 @@ TypeScript 6.0.3, the newest release in that range, while `checks/effect-v4`
 compiles the skill's examples with 7.0.2.
 
 ```bash
-checks/effect-v4-lint/run.sh        # the check; needs bun 1.3.6 on PATH
+checks/effect-v4-lint/run.sh        # the check; needs bun 1.5.0 on PATH
 checks/effect-v4-lint/test-run.sh   # the check's own tests (planted defects)
 ```
 

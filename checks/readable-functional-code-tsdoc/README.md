@@ -6,7 +6,7 @@ the version in `package.json` and `bun.lock` (7.0.2), which must equal the
 `anchors.json` tool entry for this check.
 
 ```bash
-checks/readable-functional-code-tsdoc/run.sh        # the check; needs bun 1.3.6
+checks/readable-functional-code-tsdoc/run.sh        # the check; needs bun 1.5.0
 checks/readable-functional-code-tsdoc/test-run.sh   # the check's own tests
 ```
 

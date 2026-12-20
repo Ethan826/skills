@@ -6,7 +6,7 @@ Compiles the TypeScript examples in `skills/effect-v4/SKILL.md` and
 vitest 5.1.0, TypeScript 7.0.2).
 
 ```bash
-checks/effect-v4/run.sh            # the check; needs bun 1.3.6 on PATH
+checks/effect-v4/run.sh            # the check; needs bun 1.5.0 on PATH
 checks/effect-v4/test-run.sh       # the check's own tests (planted defects)
 ```
 
