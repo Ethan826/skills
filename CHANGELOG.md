@@ -42,10 +42,19 @@ Behavior changes:
 
 Other changes:
 
-- The lint check covers 96 recursion projects, 36 command and layout
-  cases, 113 admission twins and two activation checks, in addition to
-  the original fixtures and controls. Its mutation suite expects 95
-  passing cases.
+- The lint check covers 96 recursion projects in each of three parser
+  modes, four environment and configuration probes, 172 CLI rule runs,
+  36 command and layout cases, 113 admission twins and two activation
+  checks, in addition to the original fixtures and controls. Its
+  mutation suite expects 103 passing cases.
+- The audit's independent parse sets `disallowAutomaticSingleRunInference: true`
+  and temporarily sets `TSESTREE_SINGLE_RUN=false`, restoring its original
+  value or absence after each synchronous call. ESLint lints with the
+  consumer's effective configuration and environment. The audit and both
+  CLI modes agree across environments, except for the text of fatal
+  `Parsing error:` messages with a null rule ID that typescript-eslint can
+  word differently. The CLI check compares the reviewed diagnostics and
+  all result fields across single-run and watch modes.
 - Four runtime claims exercise `Array.unfold`, `Array.reduce`,
   `Array.reduceRight` and `Iterable.unfold` on 100,000-element inputs with
   nonreentrant callbacks. The effect-v4 check now expects 18 runtime

@@ -60,6 +60,60 @@ and type-checks the clean source controls with the
 pinned compiler. Each audit invocation has a 120-second subprocess
 timeout.
 
+The runner copies the pristine project fixtures for each of three modes.
+Before preparation, it checks each project's directory inventory and
+file bytes against the source fixture.
+Each performs the complete 96-project census, including 187 nodes,
+136 edges, 62 cycles, 65 recursion diagnostics and 121 limit sites.
+
+| Mode | subprocess environment | Inferred single run |
+| --- | --- | --- |
+| A | `CI` and `TSESTREE_SINGLE_RUN` unset | false |
+| B | `CI=true`, `TSESTREE_SINGLE_RUN` unset | true |
+| C | `CI` unset, `TSESTREE_SINGLE_RUN=true` | true |
+
+A preload calls the pinned typescript-estree inference function inside
+each audit subprocess. The runner asserts its observed value, then
+compares the 96 complete JSON reports byte for byte across modes after
+normalizing the physical project roots. The sole exception is the text
+of a fatal message with a null rule ID that starts with `Parsing error:`
+in both reports. The runner requires the exception at exactly one lint
+message and its copy in the tool details for `tsconfig-excluded` in each
+single-run mode. All other fields, including the presence and locations
+of fatal messages, tool details and the effective configuration identity,
+must match. The audit's private parse passes
+`disallowAutomaticSingleRunInference: true` and temporarily sets
+`TSESTREE_SINGLE_RUN=false` to avoid leaving a single-run TypeScript
+program for ESLint to reuse. It restores the variable's previous value
+or absence in `finally` after each synchronous parser call.
+
+Four probes use `approved-multi-file`. Three set `CI=false`, `CI=1`, or
+`CI=true TSESTREE_SINGLE_RUN=false` and compare with A. The fourth sets
+`disallowAutomaticSingleRunInference: false` in the consumer config and
+compares modes A, B and C with that same configuration.
+
+The CLI check runs ESLint with `--no-cache --format json` on the exact
+scoped files of 86 projects, once with `TSESTREE_SINGLE_RUN=true` and
+once with `TSESTREE_SINGLE_RUN=false`. Each of the 172 runs checks the
+inferred mode, the scoped file inventory, the reviewed `expected.json`
+recursion diagnostics, other-rule messages and fatal parse findings.
+The two CLI runs must agree on every result and message field, with the
+same fatal parse text exception, required exactly once for
+`tsconfig-excluded`. Ten projects are excluded for the following reasons.
+
+| Project | Reason |
+| --- | --- |
+| `empty-root` | No scoped files |
+| `source-symlink` | Source inventory rejects the symbolic link before lint |
+| `rule-off` | Recursion rule disabled |
+| `rule-warn` | Recursion rule at warning severity |
+| `inline-config` | Inline configuration enabled |
+| `no-types` | Type services missing |
+| `ignored` | Scoped file ignored |
+| `nested-rule-off` | Nested effective configuration disables the rule |
+| `invalid-config-root` | Invalid effective source root |
+| `nested-approval` | Invalid bounded recursion options |
+
 `baseline.ts` compares the tail-recursion project's independent
 diagnostic expectation with an unchanged baseline configuration. The
 coordinator observed the missing diagnostic on the v3.0.0 baseline.
@@ -123,7 +177,15 @@ The two graph traversal mutations must report the named stack-exhaustion
 assertion. The case-reversion runner checks residual recursion
 diagnostics after repairing each failed project in a fresh copy.
 The reversion census is 65 + 4.
-The expected mutation summary is 82 + 13 passing cases.
+Six further mutants remove the private parse option and scoped environment
+override, give mode B the
+environment of A, give the single-run CLI the watch-mode environment,
+reuse mode A's prepared fixture in B, change one report field
+in B, and change one CLI message ID in single-run mode. The private parse
+mutant must fail in both B and C. The prepared-copy mutant must fail the
+named pristine-project assertion for the BOM, invalid UTF-8 and symlink
+fixtures in three separate cases. The expected mutation summary is
+103 passing cases.
 
 The dispatch switches are for targeted test runs. All still perform
 bundle verification, version and module checks, and the original lint
@@ -133,6 +195,7 @@ regression suite first.
 - `--deps DIR` reuses pinned dependencies from `DIR/node_modules`.
 - `--verbose` prints temporary directory sizes.
 - `--recursion-case NAME` selects one project from the census.
+- `--recursion-mode MODE` selects A, B or C for that named project.
 - `--pressure-only` selects the graph and AST pressure tests.
 - `--reversions-only` selects the independent case repairs.
 - `--commands-only` selects the command and consumer-layout probes.
@@ -147,9 +210,15 @@ elapsed times from log creation to last write.
 | Tree | run.sh | test-run.sh |
 | --- | ---: | ---: |
 | `f607d07` (passing) | 126 s | 553 s |
+| S01d candidate (`750bd56`, mode variables unset) | 458 s | 1117 s |
+| S01d candidate (`750bd56`, `CI=true`) | 344 s | 1255 s |
 
 The job budgets are 5 minutes for the ordinary check and 15 minutes
 for the mutation suite.
+The coordinator measured both S01d commands under Bun 1.5.0 on Apple
+silicon. Both the 5-minute check budget and the 15-minute mutation
+suite budget are exceeded in both environments. The budgets remain
+unchanged.
 Individual audit and type-check subprocesses have a 120-second timeout,
 and graph pressure has a 300-second timeout.
 

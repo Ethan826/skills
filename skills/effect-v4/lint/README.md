@@ -245,6 +245,22 @@ the scoped graph. It rejects ignored, deleted, unreadable or excluded
 record files with `record-not-analyzed`. Every record must match an
 observed component.
 
+The audit gives the same report in CI and locally, except for the text
+of fatal `Parsing error:` messages with a null rule ID. typescript-eslint
+can word these messages differently when a tsconfig excludes a file.
+Every other report field remains identical.
+
+The private analysis parse passes `disallowAutomaticSingleRunInference: true`
+to typescript-eslint and sets `TSESTREE_SINGLE_RUN=false` for the duration
+of each synchronous parser call. An explicit environment override takes
+precedence over the parser option. A single-run program created by the
+private parse can otherwise be reused by ESLint's subsequent lint and cause
+incorrect typed-rule results or a lint failure. The audit restores the
+original environment value in `finally`, deleting the variable if it was
+absent. ESLint uses the consumer's effective parser options and environment
+for its own lint, and the audit records the consumer's options in the
+configuration identity.
+
 The audit is mandatory and uncached on every routine project check.
 Invalid command or manifest input exits 2 first. Effective configuration
 failure exits 2 next, with a finding for every record file that was

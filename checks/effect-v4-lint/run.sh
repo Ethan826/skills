@@ -13,6 +13,7 @@
 #   --deps DIR  reuse DIR/node_modules instead of a fresh install (test-run.sh)
 #   --verbose   print the work directory's size before it is removed
 #   --recursion-case NAME  run one named recursion project for a mutant
+#   --recursion-mode MODE  select A, B or C with --recursion-case
 #   --pressure-only       run only the graph pressure probes after lint
 #   --reversions-only     run only the isolated project repairs after lint
 #   --commands-only       run only command and layout probes after lint
@@ -26,6 +27,7 @@ repo=$(cd "$here/../.." && pwd)
 deps=""
 verbose=0
 recursion_case=""
+recursion_mode=""
 pressure_only=0
 reversions_only=0
 commands_only=0
@@ -38,17 +40,19 @@ while [ $# -gt 0 ]; do
     --deps) deps=$(cd "${2:?--deps needs a directory}" && pwd) || exit 2; shift 2 ;;
     --verbose) verbose=1; shift ;;
     --recursion-case) recursion_case="${2:?--recursion-case needs a name}"; shift 2 ;;
+    --recursion-mode) recursion_mode="${2:?--recursion-mode needs a mode}"; shift 2 ;;
     --pressure-only) pressure_only=1; shift ;;
     --reversions-only) reversions_only=1; shift ;;
     --commands-only) commands_only=1; shift ;;
     --admissions-only) admissions_only=1; shift ;;
     --admission-case) admission_case="${2:?--admission-case needs a name}"; shift 2 ;;
     --depth-mutant) depth_mutant=1; shift ;;
-    *) echo "usage: run.sh [--repo DIR] [--deps DIR] [--verbose] [--recursion-case NAME | --pressure-only | --reversions-only | --commands-only | --admissions-only | --admission-case NAME | --depth-mutant]" >&2; exit 2 ;;
+    *) echo "usage: run.sh [--repo DIR] [--deps DIR] [--verbose] [--recursion-case NAME [--recursion-mode MODE] | --pressure-only | --reversions-only | --commands-only | --admissions-only | --admission-case NAME | --depth-mutant]" >&2; exit 2 ;;
   esac
 done
 
 fail() { echo "effect-v4-lint check: FAIL: $*" >&2; exit 1; }
+[ -z "$recursion_mode" ] || [ -n "$recursion_case" ] || fail "--recursion-mode requires --recursion-case"
 command -v bun >/dev/null || fail "bun is not on PATH"
 
 rules="$repo/skills/effect-v4/lint/eslint.rules.js"
@@ -62,7 +66,7 @@ cleanup() {
 trap cleanup EXIT
 
 cp "$here"/{package.json,bun.lock,expected.json,lint.ts,modules.ts,versions.ts,recursion-cases.ts,graph-pressure.ts,pressure-run.ts,recursion-checkjs.json,recursion-commands.ts,bundle-preflight.py,recursion-reversions.ts,reversions.json} "$work/" || fail "copying the check"
-cp "$here"/{recursion-case-inputs.ts,limit-census.json} "$work/" || fail "copying the case census"
+cp "$here"/{recursion-case-inputs.ts,recursion-mode-probe.ts,limit-census.json} "$work/" || fail "copying the case census"
 cp "$here"/{recursion-admissions.ts,recursion-depth.ts,consumer-lock.json} "$work/" || fail "copying admission checks"
 cp -R "$here/fixtures" "$work/" || fail "copying the fixtures"
 cp -R "$here/projects" "$work/" || fail "copying recursion projects"
@@ -92,7 +96,11 @@ summary=$(bun lint.ts "$work/fixtures" expected.json) || fail "lint fixtures"
 
 # 4. Independently inventoried local callable graphs.
 if [ -n "$recursion_case" ]; then
-  bun recursion-cases.ts "$recursion_case" || fail "recursion projects"
+  if [ -n "$recursion_mode" ]; then
+    bun recursion-cases.ts "$recursion_case" "$recursion_mode" || fail "recursion projects"
+  else
+    bun recursion-cases.ts "$recursion_case" || fail "recursion projects"
+  fi
   exit 0
 fi
 if [ "$pressure_only" -eq 1 ]; then

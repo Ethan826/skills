@@ -137,6 +137,23 @@ const failedParse = (file, category, reason) => ({
   accepted: [], analyzed: false,
 })
 
+const parseForAnalysis = (language, text, absolute) => {
+  // Explicit environment overrides take precedence over parser options.
+  const previous = process.env.TSESTREE_SINGLE_RUN
+  process.env.TSESTREE_SINGLE_RUN = "false"
+  try {
+    return language.parser.parseForESLint(text, {
+      ...language.parserOptions, filePath: absolute,
+      disallowAutomaticSingleRunInference: true,
+      sourceType: language.sourceType, ecmaVersion: language.ecmaVersion,
+      loc: true, range: true, tokens: true, comment: true,
+    })
+  } finally {
+    if (previous === undefined) delete process.env.TSESTREE_SINGLE_RUN
+    else process.env.TSESTREE_SINGLE_RUN = previous
+  }
+}
+
 const parseFile = (effective, absolute, file, report, manifest) => {
   const { language, options } = effective
   let source
@@ -148,11 +165,7 @@ const parseFile = (effective, absolute, file, report, manifest) => {
   const { text, sha256 } = source
   report.sources.push({ file, sha256 })
   try {
-    const result = language.parser.parseForESLint(text, {
-      ...language.parserOptions, filePath: absolute,
-      sourceType: language.sourceType, ecmaVersion: language.ecmaVersion,
-      loc: true, range: true, tokens: true, comment: true,
-    })
+    const result = parseForAnalysis(language, text, absolute)
     return admitInput(result.services?.program, absolute, file, text,
       options.boundedRecursions, sha256, manifest)
   } catch (error) {

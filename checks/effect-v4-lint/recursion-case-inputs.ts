@@ -22,6 +22,10 @@ export type OtherReport = {
   column: number
   message: string
 }
+export type LintReport = {
+  file: string
+  messages: (Omit<OtherReport, "file"> & { fatal?: boolean })[]
+}
 export type Expected = {
   exit: number
   scanned: string[]

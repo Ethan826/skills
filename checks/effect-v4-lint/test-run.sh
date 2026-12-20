@@ -81,9 +81,10 @@ expect() {
   fi
 }
 
-ok_re='^effect-v4-lint check: OK \(54 must-fail fixtures \(109 expected reports, 4 expected notices\), 16 clean controls; 96 recursion projects, 187 nodes, 136 edges, 62 cycles, 65 recursion diagnostics; 36 recursion command and consumer-layout cases; 113 admission twins; 2 finite-domain activation checks\)$'
+ok_re='^effect-v4-lint check: OK \(54 must-fail fixtures \(109 expected reports, 4 expected notices\), 16 clean controls; mode A: 96 recursion projects, 187 nodes, 136 edges, 62 cycles, 65 recursion diagnostics; mode B: 96 recursion projects, 187 nodes, 136 edges, 62 cycles, 65 recursion diagnostics; mode C: 96 recursion projects, 187 nodes, 136 edges, 62 cycles, 65 recursion diagnostics; 4 environment/config probes; 172 CLI rule runs; 36 recursion command and consumer-layout cases; 113 admission twins; 2 finite-domain activation checks\)$'
 run() { "$c/run.sh" --repo "$r" --deps "$scratch/deps"; }
 run_case() { "$c/run.sh" --repo "$r" --deps "$scratch/deps" --recursion-case "$1"; }
+run_case_mode() { "$c/run.sh" --repo "$r" --deps "$scratch/deps" --recursion-case "$1" --recursion-mode "$2"; }
 run_pressure() { "$c/run.sh" --repo "$r" --deps "$scratch/deps" --pressure-only; }
 run_reversions() { "$c/run.sh" --repo "$r" --deps "$scratch/deps" --reversions-only; }
 run_commands() { "$c/run.sh" --repo "$r" --deps "$scratch/deps" --commands-only; }
@@ -433,6 +434,51 @@ expect fail 'recursion case inventory' "case missing from census" run_case clean
 setup recursion-census-duplicate
 plant "$c/projects/cases.json" 's/(\{\s*"case": "tail",\s*"exit": 1,\s*"expectFile": "src\/domain\/known.ts"\s*\},)/$1$1/'
 expect fail 'duplicate recursion case' "duplicate recursion census member" run_case clean
+
+# Both single-run audit modes must expose the original failure independently.
+run_parse_mode_mutant() {
+  local mode status
+  for mode in B C; do
+    run_case_mode approved-multi-file "$mode" >"$scratch/mode-$mode" 2>&1
+    status=$?
+    cat "$scratch/mode-$mode"
+    if [ "$status" -eq 0 ] ||
+        ! grep -Eq 'approved-multi-file: findings' "$scratch/mode-$mode" ||
+        ! grep -Eq 'eslint-failure' "$scratch/mode-$mode"; then
+      return 0
+    fi
+  done
+  return 1
+}
+
+setup recursion-single-run-parse
+plant "$r/$bundle/recursion.audit-engine.js" 's/^  const previous = process\.env\.TSESTREE_SINGLE_RUN\n  process\.env\.TSESTREE_SINGLE_RUN = "false"\n  try \{\n(.*?)  \} finally \{\n    if \(previous === undefined\) delete process\.env\.TSESTREE_SINGLE_RUN\n    else process\.env\.TSESTREE_SINGLE_RUN = previous\n  \}\n/$1/ms'
+plant "$r/$bundle/recursion.audit-engine.js" 's/^      disallowAutomaticSingleRunInference: true,\n//m'
+expect fail 'approved-multi-file: findings' "single-run program left by independent parse" run_parse_mode_mutant
+
+setup recursion-single-run-audit-env
+plant "$c/recursion-cases.ts" 's/label: "B", env: \{ \.\.\.baseEnv, CI: "true" \}/label: "B", env: baseEnv/'
+expect fail 'clean audit: inferred single-run mode \(B\)' "mode B receives mode A environment" run_case clean
+
+setup recursion-single-run-cli-env
+# The CLI path also infers a single run with both variables unset.
+# Give this run the other CLI environment to force watch-mode inference.
+plant "$c/recursion-cases.ts" 's/label: "CLI-single", env: \{ \.\.\.baseEnv, TSESTREE_SINGLE_RUN: "true" \}/label: "CLI-single", env: { ...baseEnv, TSESTREE_SINGLE_RUN: "false" }/'
+expect fail 'tail CLI: inferred single-run mode \(CLI-single\)' "single-run CLI receives watch-mode environment" run_case tail
+
+setup recursion-single-run-prepared-copy
+plant "$c/recursion-cases.ts" 's/const directory = join\(modeProjects, entry.case\)/const directory = join(mode.label === "B" ? join(root, "projects-A") : modeProjects, entry.case)/'
+expect fail 'source-bom: mode B: pristine project' "mode B reuses prepared mode A BOM" run_case source-bom
+expect fail 'invalid-utf8: mode B: pristine project' "mode B reuses prepared mode A invalid UTF-8" run_case invalid-utf8
+expect fail 'source-symlink: mode B: pristine project' "mode B reuses prepared mode A symlink" run_case source-symlink
+
+setup recursion-single-run-report-drift
+plant "$r/$bundle/recursion.audit.js" 's/report.authority = authorityNotice/report.authority = authorityNotice + (process.env.CI === "true" ? " changed" : "")/'
+expect fail 'clean: mode B: identical report' "one field of the audit report differs by mode" run_case clean
+
+setup recursion-single-run-cli-oracle
+plant "$c/recursion-cases.ts" 's/(        reconcileParseText\(fullResults, watchResults!, "CLI", exceptions\))/        fullResults[0].messages[0].messageId = "changed"\n$1/'
+expect fail 'tail: CLI-single full lint oracle' "one field of the CLI message oracle differs" run_case tail
 
 # The original manifest stays in force for integrity mutations.
 setup bundle-dependency-missing
