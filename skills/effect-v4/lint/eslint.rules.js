@@ -232,6 +232,8 @@ const requireArray = (name, value) => {
   return value
 }
 
+/** @typedef {import("./recursion.records.js").Approval} Approval */
+
 /**
  * Builds the flat config.
  *
@@ -258,7 +260,7 @@ const requireArray = (name, value) => {
  * @param {string[]} [options.project]  tsconfig paths (default
  *   ["./tsconfig.json"])
  * @param {string[]} [options.ignores]  extra ignore globs
- * @param {[]} [options.boundedRecursions]  empty approvals in detector v1
+ * @param {Approval[]} [options.boundedRecursions] external manifest mirror
  */
 export const buildConfig = ({
   tsconfigRootDir,

@@ -29,6 +29,7 @@ export type Expected = {
   files: unknown[]
   findings?: unknown[]
   otherReports: OtherReport[]
+  approved?: unknown[]
 }
 const uniqueKeys = (node: ts.ObjectLiteralExpression, file: string) => {
   const keys = new Set<string>()
@@ -95,7 +96,7 @@ const validPath = (value: unknown): value is string =>
 export const expectedFor = (directory: string): Expected => {
   const value = readJson(join(directory, "expected.json")) as Expected
   const fields = ["exit", "scanned", "unscanned", "files", "findings",
-    "otherReports"]
+    "otherReports", "approved"]
   strictEqual(Object.keys(value).every(key => fields.includes(key)), true,
     "unknown expectation field")
   for (const names of [value.scanned, value.unscanned]) {

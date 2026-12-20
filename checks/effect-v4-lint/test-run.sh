@@ -42,8 +42,9 @@ setup() {
   (cd "$here" && tar -cf - --exclude node_modules .) | (cd "$c" && tar -xf -)
 }
 
-# plant FILE PERL-EXPR: apply a perl substitution and fail the case setup if it
-# changed nothing, so a stale pattern cannot leave a mutant unplanted.
+# plant FILE PERL-EXPR [keep-lock]: apply a perl substitution and fail the case
+# setup if it changed nothing, so a stale pattern cannot leave a mutant
+# unplanted. Semantic bundle mutants refresh both fake digest inventories.
 plant() {
   cp "$1" "$scratch/original"
   perl -0pi -e "$2" "$1"
@@ -54,8 +55,9 @@ plant() {
   case "$1" in
     "$r/$bundle/"*.js)
       # Deliberately changed bytes in a fresh fake repository only.
-      # Integrity cases below bypass plant so the original lock applies.
-      python3 "$here/plant-bundle-digest.py" "$scratch" "$1" || exit 1
+      # Integrity cases bypass plant or explicitly retain the original lock.
+      python3 "$here/plant-bundle-digest.py" "$scratch" "$1" \
+        "${3:-refresh-lock}" || exit 1
       ;;
   esac
 }
@@ -79,12 +81,14 @@ expect() {
   fi
 }
 
-ok_re='^effect-v4-lint check: OK \(54 must-fail fixtures \(109 expected reports, 4 expected notices\), 16 clean controls; 88 recursion projects, 177 nodes, 125 edges, 53 cycles, 61 recursion diagnostics; 34 recursion command and consumer-layout cases\)$'
+ok_re='^effect-v4-lint check: OK \(54 must-fail fixtures \(109 expected reports, 4 expected notices\), 16 clean controls; 96 recursion projects, 187 nodes, 136 edges, 62 cycles, 65 recursion diagnostics; 36 recursion command and consumer-layout cases; 113 admission twins; 2 finite-domain activation checks\)$'
 run() { "$c/run.sh" --repo "$r" --deps "$scratch/deps"; }
 run_case() { "$c/run.sh" --repo "$r" --deps "$scratch/deps" --recursion-case "$1"; }
 run_pressure() { "$c/run.sh" --repo "$r" --deps "$scratch/deps" --pressure-only; }
 run_reversions() { "$c/run.sh" --repo "$r" --deps "$scratch/deps" --reversions-only; }
 run_commands() { "$c/run.sh" --repo "$r" --deps "$scratch/deps" --commands-only; }
+run_admission() { "$c/run.sh" --repo "$r" --deps "$scratch/deps" --admission-case "$1"; }
+run_depth_mutant() { "$c/run.sh" --repo "$r" --deps "$scratch/deps" --depth-mutant; }
 
 setup clean
 expect 0 "$ok_re" "clean (fresh install)" "$c/run.sh" --repo "$r"
@@ -462,7 +466,7 @@ plant "$c/bundle-preflight.py" 's/elif entry.suffix != "\.md":/elif False:/'
 expect fail 'bundle preflight extra: exact exit' "preflight misses extra runtime file" run_commands
 
 setup bundle-audit-weakened
-plant "$r/$bundle/bundle.verify.js" 's/if \(!entry.name.endsWith\("\.md"\)\)/if (false)/'
+plant "$r/$bundle/bundle.verify.js" 's/if \(!entry.name.endsWith\("\.md"\)\)/if (false)/' keep-lock
 expect fail 'audit bundle extra: exact exit' "audit verifier misses extra runtime file" run_commands
 
 setup recursion-stack-scc
@@ -474,7 +478,57 @@ plant "$r/$bundle/recursion.graph.js" 's/const reconstruct = \(origin, closing, 
 expect fail '^graph traversal exhausted stack$' "non-tail witness traversal exhausts stack" run_pressure
 
 setup recursion-reversions
-expect 0 '^65 recursion case reversions$' "all recursion case reversions" run_reversions
+expect 0 '^69 recursion case reversions$' "all recursion case reversions" run_reversions
+
+setup admission-tag-decoder
+plant "$r/$bundle/recursion.tags.js" 's/\[1-9\]\[0-9\]\*/[0-9]+/'
+expect fail 'depth-04: exact diagnostic categories' "leading-zero tag admitted" run_admission depth-04
+
+setup admission-source-hash
+plant "$r/$bundle/recursion.admission.js" 's/if \(record.sha256 !== match.sha256\)/if (false)/'
+expect fail 'changed-source: exact diagnostic categories' "source hash ignored" run_admission changed-source
+
+setup admission-members
+plant "$r/$bundle/recursion.admission.js" 's/if \(!identical\(record.members, component.members, compareSpan\)\)/if (false)/'
+expect fail 'wrong-member: exact diagnostic categories' "member inventory ignored" run_admission wrong-member
+
+setup admission-edges
+plant "$r/$bundle/recursion.admission.js" 's/if \(!identical\(record.recursiveEdges, component.edges, compareEdge\)\)/if (false)/'
+expect fail 'wrong-edge-site: exact diagnostic categories' "recursive edge identity ignored" run_admission wrong-edge-site
+
+setup admission-entries
+plant "$r/$bundle/recursion.admission.js" 's/if \(!identical\(record.entryEdges, component.entries, compareEdge\)\)/if (false)/'
+expect fail 'missing-entry-edge: exact diagnostic categories' "incoming inventory ignored" run_admission missing-entry-edge
+
+setup admission-duplicates
+plant "$r/$bundle/recursion.records.js" 's/  requireUniqueMembers\(value\)\n//'
+expect fail 'duplicate-selected-component: exact diagnostic categories' "duplicate components decoded" run_admission duplicate-selected-component
+
+setup admission-mirror
+plant "$r/$bundle/recursion.authority.js" 's/if \(isDeepStrictEqual\(options.boundedRecursions, inputs.records\)\)/if (true)/'
+expect fail 'mirror-only: exact findings' "external manifest equality ignored" run_admission mirror-only
+
+setup admission-invariant
+plant "$r/$bundle/recursion.authority.js" 's/if \(exactDigest\(inputs.root, dependency\)\)/if (true)/'
+expect fail 'invariant-changed: exact findings' "pinned invariant digest ignored" run_admission invariant-changed
+
+setup admission-report
+plant "$r/$bundle/recursion.authority.js" 's/    report.approved.push\(summary\(record\)\)\n//'
+expect fail 'approved-countdown: approved components' "approved report omitted" run_case approved-countdown
+
+setup admission-depth
+expect fail 'activation 5 exceeds recorded maximum 4' "extra synthetic activation" run_depth_mutant
+
+setup admission-static-depth
+expect 0 '^1 admission twins$' "extra activation source has stale approval" run_admission extra-activation-stale-record
+
+setup consumer-lock
+plant "$c/recursion-commands.ts" 's/deepStrictEqual\(lock\(directory\), consumerLock, "consumer-lock-mismatch"\)/void directory/'
+expect fail 'consistent rewrite rejected by independent lock' "consumer lock skipped" run_commands
+
+setup consumer-producer-rewrite
+plant "$r/$bundle/recursion.graph.js" 's/\z/\n\/\/ Consistent producer rewrite\n/' keep-lock
+expect fail 'consumer-lock-mismatch' "consistent producer rewrite rejected by independent lock" run_commands
 
 echo "$passed passed, $failed failed"
 [ "$failed" -eq 0 ]

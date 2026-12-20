@@ -1,9 +1,11 @@
 // CLI and ordinary consumer-layout contracts. All writes are to run.sh's
 // disposable work directory. Expectations name the failure and exact exit.
-import { deepStrictEqual, strictEqual } from "node:assert/strict"
+import { deepStrictEqual, strictEqual, throws } from "node:assert/strict"
 import { spawnSync } from "node:child_process"
+import { createHash } from "node:crypto"
 import {
-  appendFileSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync,
+  appendFileSync, cpSync, mkdirSync, readFileSync, readdirSync, rmSync,
+  writeFileSync,
 } from "node:fs"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
@@ -121,6 +123,7 @@ const invalidBundle = (name: string, reason: string,
     findings: [{ file: "", category: "tool-input", reason }],
     lintReports: [], toolDetails: [], sources: [],
     bundle: null, outcome: "invalid",
+    approved: [], approvalCount: 0, authority: null,
   }, `audit bundle ${name}: exact report`)
   const preflight = run("python3",
     [join(work, "bundle-preflight.py"), directory])
@@ -154,11 +157,21 @@ invalidBundle("manifest", "invalid-bundle-manifest", directory => {
 
 // The consumer only needs its copied files, installed package pins, project
 // configuration and external approvals. No producer-private import paths.
+const hash = (file: string) =>
+  createHash("sha256").update(readFileSync(file)).digest("hex")
+const lock = (directory: string) => readdirSync(directory).sort()
+  .map(file => ({ file, sha256: hash(join(directory, file)) }))
+const consumerLock = JSON.parse(
+  readFileSync(join(work, "consumer-lock.json"), "utf8"))
+const compareLock = (directory: string) =>
+  deepStrictEqual(lock(directory), consumerLock, "consumer-lock-mismatch")
+
 const prepareConsumer = (vendor: string) => {
   const vendorBundle = join(vendor, "lint-bundle")
   mkdirSync(vendor)
   cpSync(root, vendor, { recursive: true })
   cpSync(join(work, "bundle"), vendorBundle, { recursive: true })
+  compareLock(vendorBundle)
   const preflight = run("python3",
     [join(work, "bundle-preflight.py"), vendorBundle])
   strictEqual(preflight.status, 0, "consumer-layout bundle preflight")
@@ -195,6 +208,7 @@ const checkConsumer = (vendor: string) => {
 const checkRelocation = (vendor: string, report: unknown) => {
   const relocated = join(work, "relocated-consumer")
   cpSync(vendor, relocated, { recursive: true })
+  compareLock(join(relocated, "lint-bundle"))
   const relocation = run("bun", [
     join(relocated, "lint-bundle", "recursion.audit.js"),
     ...replace("--root", relocated),
@@ -207,4 +221,43 @@ const checkRelocation = (vendor: string, report: unknown) => {
 const vendor = join(work, "consumer")
 prepareConsumer(vendor)
 checkRelocation(vendor, checkConsumer(vendor))
-console.log(`${cases + 2} recursion command and consumer-layout cases`)
+
+const approved = join(work, "projects", "approved-multi-file")
+const approvedVendor = join(work, "approved-consumer")
+cpSync(join(approved, "project"), approvedVendor, { recursive: true })
+const installed = join(approvedVendor, "lint-bundle")
+cpSync(join(work, "bundle"), installed, { recursive: true })
+compareLock(installed)
+const config = join(approvedVendor, "eslint.config.js")
+writeFileSync(config, readFileSync(config, "utf8")
+  .replace("../../../bundle/", "./lint-bundle/"))
+const approvedResult = run("bun", [
+  join(installed, "recursion.audit.js"), "--root", approvedVendor,
+  "--source-root", "src", "--approvals", join(approved, "approvals.json"),
+  "--min-files", "3", "--expect-file", file,
+])
+strictEqual(approvedResult.status, 0, "approved consumer audit exit")
+const approvedReport = JSON.parse(approvedResult.stdout)
+const approvedExpected = JSON.parse(
+  readFileSync(join(approved, "expected.json"), "utf8"))
+deepStrictEqual(approvedReport.files, approvedExpected.files,
+  "approved consumer exact graph")
+deepStrictEqual(approvedReport.approved, approvedExpected.approved,
+  "approved consumer approved components")
+strictEqual(approvedReport.approvalCount, 2, "approved consumer count")
+deepStrictEqual(approvedReport.findings, [], "approved consumer findings")
+
+const rewritten = join(work, "rewritten-bundle")
+cpSync(installed, rewritten, { recursive: true })
+const changed = "recursion.graph.js"
+appendFileSync(join(rewritten, changed), "\n// Mutated runtime bytes\n")
+const copiedManifest = join(rewritten, "bundle.json")
+const rewrittenManifest = JSON.parse(readFileSync(copiedManifest, "utf8"))
+rewrittenManifest.files.find((entry: { path: string }) =>
+  entry.path === changed).sha256 = hash(join(rewritten, changed))
+writeFileSync(copiedManifest, JSON.stringify(rewrittenManifest))
+strictEqual(run("python3", [join(work, "bundle-preflight.py"),
+  rewritten]).status, 0, "consistent rewrite passes internal preflight")
+throws(() => compareLock(rewritten), /consumer-lock-mismatch/,
+  "consistent rewrite rejected by independent lock")
+console.log(`${cases + 4} recursion command and consumer-layout cases`)

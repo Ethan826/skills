@@ -2,14 +2,17 @@ import { readFileSync, realpathSync } from "node:fs"
 import { isAbsolute, join } from "node:path"
 import { ESLint } from "eslint"
 import tseslint from "typescript-eslint"
-import { analyzeInput, failedInventory } from "./recursion.adapter.js"
+import { admitInput, failedInventory } from "./recursion.adapter.js"
 import { digest } from "./bundle.verify.js"
 import { ruleId } from "./recursion.model.js"
-import { readSource, recursionRule } from "./recursion.rule.js"
+import { readSourceIdentity, recursionRule } from "./recursion.rule.js"
 import { ruleOptions } from "./recursion.validation.js"
 import { enumerate, relativeFile } from "./recursion.audit-files.js"
 
 import { compareResults, finding } from "./recursion.audit-compare.js"
+import {
+  authorize, matchMirror, reconcileExternal, reconcileScope,
+} from "./recursion.authority.js"
 
 const effectiveRule = (config, inputs) => {
   const setting = config?.rules?.[ruleId]
@@ -105,7 +108,7 @@ const toolFailure = (inputs, report, file, category, error) => {
     message.replaceAll(inputs.root, ".")))
 }
 
-const inspect = async (eslint, inputs, file, report) => {
+const inspect = async (eslint, inputs, file, report, analyzed) => {
   const absolute = join(inputs.root, file)
   let effective
   try {
@@ -118,28 +121,44 @@ const inspect = async (eslint, inputs, file, report) => {
     toolFailure(inputs, report, file, "effective-config", error)
     return
   }
-  report.files.push(parseFile(effective.language, absolute, file, report))
+  const mirrorMatches = matchMirror(inputs, report, file, effective.options)
+  const manifest = mirrorMatches ? undefined : inputs.records
+  const result = parseFile(effective, absolute, file, report, manifest)
+  report.files.push(result.inventory)
+  if (result.analyzed) analyzed.add(file)
+  if (result.external) {
+    reconcileExternal(report, result.inventory, result.external.inventory)
+  }
+  authorize(inputs, report, result.accepted, mirrorMatches)
 }
 
-const parseFile = (language, absolute, file, report) => {
-  let text
+const failedParse = (file, category, reason) => ({
+  inventory: failedInventory(file, category, reason),
+  accepted: [], analyzed: false,
+})
+
+const parseFile = (effective, absolute, file, report, manifest) => {
+  const { language, options } = effective
+  let source
   try {
-    text = readSource(absolute)
+    source = readSourceIdentity(absolute)
   } catch (error) {
-    return failedInventory(file, "invalid-source", String(error.message))
+    return failedParse(file, "invalid-source", String(error.message))
   }
-  report.sources.push({ file, sha256: digest(text) })
+  const { text, sha256 } = source
+  report.sources.push({ file, sha256 })
   try {
     const result = language.parser.parseForESLint(text, {
       ...language.parserOptions, filePath: absolute,
       sourceType: language.sourceType, ecmaVersion: language.ecmaVersion,
       loc: true, range: true, tokens: true, comment: true,
     })
-    return analyzeInput(result.services?.program, absolute, file, text)
+    return admitInput(result.services?.program, absolute, file, text,
+      options.boundedRecursions, sha256, manifest)
   } catch (error) {
     report.toolDetails.push({ file, category: "parser-analysis",
       message: String(error.message) })
-    return failedInventory(file, "parse-or-analysis-failure",
+    return failedParse(file, "parse-or-analysis-failure",
       "parser or analyzer refused source")
   }
 }
@@ -163,19 +182,25 @@ const sortFindings = (left, right) => {
 }
 
 export const audit = async (inputs, report) => {
+  const analyzed = new Set()
   try {
     Object.assign(report, enumerate(inputs.root, inputs.sourceRoot))
   } catch (error) {
     report.findings.push(finding(error.file ?? inputs.sourceRoot,
       "source-inventory", String(error.message)))
+    reconcileScope(inputs, report, analyzed)
     return 1
   }
   requirements(inputs, report)
   const eslint = new ESLint({
     cwd: inputs.root, cache: false, globInputPaths: false,
   })
-  for (const file of report.scanned) await inspect(eslint, inputs, file, report)
+  for (const file of report.scanned) {
+    await inspect(eslint, inputs, file, report, analyzed)
+  }
+  reconcileScope(inputs, report, analyzed)
   if (report.findings.some(entry => entry.category === "effective-config")) {
+    report.findings.sort(sortFindings)
     return 2
   }
   if (report.scanned.length) {

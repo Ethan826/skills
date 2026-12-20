@@ -1,0 +1,229 @@
+{
+  "exit": 0,
+  "scanned": [
+    "src/domain/known.ts",
+    "src/domain/second.ts",
+    "src/domain/types.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 1,
+      "edgeCount": 1,
+      "cycleCount": 1,
+      "nodes": [
+        {
+          "start": 154,
+          "end": 255
+        }
+      ],
+      "edges": [
+        {
+          "from": {
+            "start": 154,
+            "end": 255
+          },
+          "to": {
+            "start": 154,
+            "end": 255
+          },
+          "site": {
+            "start": 205,
+            "end": 253
+          },
+          "origin": {
+            "start": 205,
+            "end": 253
+          },
+          "kind": "call"
+        }
+      ],
+      "components": [
+        {
+          "members": [
+            {
+              "start": 154,
+              "end": 255
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 154,
+                "end": 255
+              },
+              "to": {
+                "start": 154,
+                "end": 255
+              },
+              "site": {
+                "start": 205,
+                "end": 253
+              },
+              "origin": {
+                "start": 205,
+                "end": 253
+              },
+              "kind": "call"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 154,
+                "end": 255
+              },
+              "to": {
+                "start": 154,
+                "end": 255
+              },
+              "site": {
+                "start": 205,
+                "end": 253
+              },
+              "origin": {
+                "start": 205,
+                "end": 253
+              },
+              "kind": "call"
+            }
+          ]
+        }
+      ],
+      "diagnostics": [],
+      "limits": []
+    },
+    {
+      "file": "src/domain/second.ts",
+      "nodeCount": 1,
+      "edgeCount": 1,
+      "cycleCount": 1,
+      "nodes": [
+        {
+          "start": 151,
+          "end": 249
+        }
+      ],
+      "edges": [
+        {
+          "from": {
+            "start": 151,
+            "end": 249
+          },
+          "to": {
+            "start": 151,
+            "end": 249
+          },
+          "site": {
+            "start": 202,
+            "end": 247
+          },
+          "origin": {
+            "start": 202,
+            "end": 247
+          },
+          "kind": "call"
+        }
+      ],
+      "components": [
+        {
+          "members": [
+            {
+              "start": 151,
+              "end": 249
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 151,
+                "end": 249
+              },
+              "to": {
+                "start": 151,
+                "end": 249
+              },
+              "site": {
+                "start": 202,
+                "end": 247
+              },
+              "origin": {
+                "start": 202,
+                "end": 247
+              },
+              "kind": "call"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 151,
+                "end": 249
+              },
+              "to": {
+                "start": 151,
+                "end": 249
+              },
+              "site": {
+                "start": 202,
+                "end": 247
+              },
+              "origin": {
+                "start": 202,
+                "end": 247
+              },
+              "kind": "call"
+            }
+          ]
+        }
+      ],
+      "diagnostics": [],
+      "limits": []
+    },
+    {
+      "file": "src/domain/types.ts",
+      "nodeCount": 0,
+      "edgeCount": 0,
+      "cycleCount": 0,
+      "nodes": [],
+      "edges": [],
+      "components": [],
+      "diagnostics": [],
+      "limits": []
+    }
+  ],
+  "otherReports": [],
+  "approved": [
+    {
+      "file": "src/domain/known.ts",
+      "members": [
+        {
+          "start": 154,
+          "end": 255
+        }
+      ],
+      "maxDepth": 4,
+      "evidence": "synthetic-fixture",
+      "memberCount": 1,
+      "recursiveEdgeCount": 1,
+      "entryEdgeCount": 0
+    },
+    {
+      "file": "src/domain/second.ts",
+      "members": [
+        {
+          "start": 151,
+          "end": 249
+        }
+      ],
+      "maxDepth": 4,
+      "evidence": "synthetic-fixture",
+      "memberCount": 1,
+      "recursiveEdgeCount": 1,
+      "entryEdgeCount": 0
+    }
+  ]
+}

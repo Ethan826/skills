@@ -20,7 +20,10 @@ mkdirSync(repaired)
 const known = "src/domain/known.ts"
 
 const oracle = (name: string) => readJson(join(projects, name, "expected.json"))
+const admissionCases = new Set(["tagged-unapproved", "partial-approval",
+  "caller-dependent", "orphan-record"])
 const diagnosticFiles = (name: string): string[] =>
+  admissionCases.has(name) ? [] :
   oracle(name).files.filter((file: {
     diagnostics: { category: string }[]
   }) => file.diagnostics.some(diagnostic =>
@@ -65,7 +68,8 @@ const configCycles = new Set(["rule-off", "rule-warn", "inline-config",
 const scopeCases = new Set(["scan-floor", "missing-member", "empty-root",
   "parse-failure", "tsconfig-excluded", "source-bom", "invalid-utf8",
   "source-symlink", ...replaceConfig, ...nestedConfig])
-const covered = new Set([...Object.keys(reversions), ...scopeCases])
+const covered = new Set([...Object.keys(reversions), ...scopeCases,
+  ...admissionCases])
 deepStrictEqual([...covered].sort(),
   census.filter(entry => entry.exit !== 0).map(entry => entry.case).sort(),
   "all failed project reversions covered")
@@ -97,7 +101,18 @@ const prepareReversion = (entry: ReversionCase) => {
   const directory = join(repaired, entry.case)
   cpSync(join(projects, entry.case), directory, { recursive: true })
   const project = join(directory, "project")
-  if (reversions[entry.case]) repairGraph(entry.case, project)
+  if (entry.case === "tagged-unapproved" ||
+      entry.case === "partial-approval") {
+    cpSync(join(projects, "approved-countdown"), directory, { recursive: true })
+  } else if (entry.case === "caller-dependent") {
+    writeFileSync(join(project, known),
+      "export const walk = (n: number): number => n\n")
+  } else if (entry.case === "orphan-record") {
+    cpSync(join(cleanProject, "eslint.config.js"),
+      join(project, "eslint.config.js"))
+    cpSync(join(projects, "clean", "approvals.json"),
+      join(directory, "approvals.json"))
+  } else if (reversions[entry.case]) repairGraph(entry.case, project)
   else repairScope(entry.case, project)
   return directory
 }
@@ -125,6 +140,9 @@ const assertReversion = (entry: ReversionCase,
   deepStrictEqual(report.findings, [], `${entry.case}: reversion findings`)
   deepStrictEqual(report.files.flatMap((file: { diagnostics: unknown[] }) =>
     file.diagnostics), residual, `${entry.case}: exact residual diagnostics`)
+  strictEqual(report.approvalCount,
+    entry.case === "tagged-unapproved" || entry.case === "partial-approval"
+      ? 1 : 0, `${entry.case}: exact residual approval count`)
   strictEqual(result.status, residual.length ? 1 : 0,
     `${entry.case}: reversion exit`)
 }

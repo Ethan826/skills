@@ -96,7 +96,7 @@ export default buildConfig({
 | `platformImports` | no | Import patterns banned in core layers; default `node:*`, `bun`, `bun:*`. |
 | `project` | no | tsconfig paths; default `./tsconfig.json`. |
 | `ignores` | no | Extra ignore globs. |
-| `boundedRecursions` | no | Empty array. This detector version rejects every resolved cyclic component. |
+| `boundedRecursions` | no | Mirror of the owner-reviewed external approval manifest's array. Defaults to an empty array. Each record identifies one cyclic component and its fixed maximum depth. |
 
 `buildConfig` throws on a layer table that names an unknown layer and on a
 vocabulary with no names.
@@ -109,14 +109,110 @@ matched by a test glob. It uses the TypeScript compiler program from
 the typed ESLint parser. It records executable callable identities,
 direct and constructor calls, and potential callback invocations
 within the same module. Tail position also forms an invocation edge.
-Each cyclic strongly connected component yields an error at its first
-member with the full internal and incoming edge inventories and a
-shortest cycle witness. Missing type information or an unresolved
-supported target fails analysis.
+Each cyclic strongly connected component requires an exact reviewed
+approval. An unapproved component yields an error at its first member
+with the full internal and incoming edge inventories and a shortest cycle
+witness. Missing type information or an unresolved supported target
+fails analysis.
+
+Every member of an approved component has one attached TSDoc tag on
+its own line. A countdown has this form.
+
+```ts
+/**
+ * @recursionBound 4 finite digit domain
+ */
+export const countdown = (n: Digit): number => {
+  return n === 0 ? 0 : 1 + countdown(n === three ? two : n === two ? 1 : 0)
+}
+```
+
+Use exactly one ASCII space between the tag token, decimal depth and
+reason. Depth is an integer from 1 through 64 without a sign or leading
+zero. The reason is nonempty, single-line text without surrounding
+whitespace. All member tags must agree exactly. The tag block must be
+the last leading comment of a function declaration implementation,
+class method or constructor implementation, class property initialized
+with an arrow or function expression, or single-declarator `const`
+variable statement initialized with an arrow or function expression.
+Overload signatures, object members, inline callbacks and IIFEs
+cannot carry an approval. Move such recursion to an approvable
+declaration. Tag-like text in strings and ordinary comments grants
+no approval.
+
+The external JSON manifest has schema version 1 and an array
+`boundedRecursions`. Each record contains the following fields.
+
+| Field | Required identity or proof |
+|---|---|
+| `ruleId` | `rigor/no-unbounded-recursion` |
+| `file`, `sha256` | Project-relative POSIX source path and lowercase SHA-256 of its exact UTF-8 bytes. |
+| `members` | Sorted, unique nonempty array of half-open UTF-16 callable spans `{start, end}`. |
+| `recursiveEdges`, `entryEdges` | Exact sorted internal and incoming edge arrays from the audit's component. Each edge includes `from`, `to`, `site`, `origin` and `kind`. The module evaluation context is `"module"`. Incoming edges may be empty. |
+| `maxDepth`, `reason` | The fixed ceiling and exact reason in every member tag. The depth includes initial and base-case activations. |
+| `invariant` | Universal declared entry domain and closed representation invariants. |
+| `decrease` | Finite measure, strict decrease and worst-case activation bound. |
+| `evidence` | Identifier of the owner's review or proof record. |
+| `invariantFiles` | Sorted unique array of other project-relative regular files and their SHA-256 digests, as `{file, sha256}`. Include every proof dependency. |
+
+Order records by file and first member span. Order members by start
+then end, and edges by site, origin, kind, target and source context.
+The decoder rejects unknown fields, invalid paths, malformed hashes,
+duplicate or unsorted records and inventories, and invalid proof text.
+`buildConfig` throws on a malformed mirror. The audit also checks for
+duplicate JSON keys in the external manifest.
+
+The proof must cover every valid value of every declared entry type,
+including other modules' calls, and all receiver, captured and module
+state and potential re-entry. An assumption about current callers
+cannot bound a declared wider domain. Pin closed constructor invariants
+and the files that enforce them. A conservative ceiling is acceptable
+if the proof establishes it and it is at most 64. The owner reviews
+the invariant, decrease and worst case. The checker verifies the
+record's identity and structure.
+
+The synthetic countdown record in the check suite illustrates the
+full format with concrete spans and digests. Fixture evidence is
+synthetic. [Manifest](../../../checks/effect-v4-lint/projects/approved-countdown/approvals.json)
+
+For a consumer, pass the reviewed array to the config. This example
+reads the external manifest selected by the owner's command.
+
+```js
+import { readFileSync } from "node:fs"
+import { fileURLToPath } from "node:url"
+import { buildConfig } from "./lint-bundle/eslint.rules.js"
+
+const approvals = JSON.parse(
+  readFileSync(new URL("../approved.json", import.meta.url), "utf8")
+)
+
+export default buildConfig({
+  tsconfigRootDir: fileURLToPath(new URL(".", import.meta.url)),
+  layers: { domain: [], features: ["domain"] },
+  coreLayers: ["domain"],
+  boundedRecursions: approvals.boundedRecursions,
+})
+```
+
+The local rule checks the source digest, tags and exact member and
+edge inventories against this mirror. Faults have named severity-2
+categories, including `malformed-tag`, `misplaced-tag`,
+`duplicate-tag`, `acyclic-tag`, `missing-tag`,
+`member-tag-mismatch`, `missing-record`, `stale-record` and
+`unmatched-record`. Every member and edge span must end within the
+source's UTF-16 length. The rule and audit report
+`record-span-out-of-range` at line 1, column 1 for a span past that
+length. The audit exits 1 for this source-dependent fault.
+An unapproved component still reports
+`unapproved-scc`. Records for the same file sharing any member span
+fail decoding with `duplicate-record`. Disjoint incomplete member
+sets fail local reconciliation as stale or unmatched records.
 
 Run the project audit from the project root after verifying the bundle.
-Here the approvals file is outside the project and contains exactly the
-v1 empty manifest, `{"schemaVersion":1,"boundedRecursions":[]}`.
+The owner selects a manifest outside the project's canonical realpath.
+A project without approvals still supplies
+`{"schemaVersion":1,"boundedRecursions":[]}` explicitly.
 
 ```sh
 bun lint-bundle/recursion.audit.js --root . --source-root src \
@@ -132,14 +228,31 @@ reads strict UTF-8 without a byte-order mark, and inventories other
 extensions. It uses ESLint's ordinary file-relative configuration lookup
 for each exact scoped file, checks the effective rule, options and typed
 parser, and compares independently analyzed diagnostics with actual
-uncached lint results. Exit 0 means the scoped audit passed, exit 1 means
-a scoped obligation failed, and exit 2 means invalid tool, command or
-configuration input. The ordinary lint command also enforces the other
-rules and zero warnings.
+uncached lint results. It checks each effective mirror against the
+external manifest, independently verifies exact record and physical
+source and invariant file digests, and reconciles every record with
+the scoped graph. It rejects ignored, deleted, unreadable or excluded
+record files with `record-not-analyzed`. Every record must match an
+observed component.
+
+The audit is mandatory and uncached on every routine project check.
+Invalid command or manifest input exits 2 first. Effective configuration
+failure exits 2 next, with a finding for every record file that was
+not analyzed. Reconciliation and other scoped obligation failures exit
+1. Exit 0 means the scoped audit passed. The ordinary lint command
+also enforces the other rules and zero warnings.
+
+The external manifest selected by the owner's command establishes
+authority. Until an independent trusted runner supplies host isolation,
+the audit demonstrates agreement with that manifest. A process with
+write access can edit the manifest. The report states this boundary.
 
 The audit report includes the file census, per-file nodes, edges,
-components, diagnostics, configuration and bundle identity, and limit
-sites. The coordinator records the candidate tree and command, pinned
+components, diagnostics, configuration and bundle identity, approved
+components and approval count (including zero), and limit sites.
+Each approved component lists its file, members, maximum depth, evidence
+identifier and member, recursive-edge and incoming-edge counts.
+The coordinator records the candidate tree and command, pinned
 versions, exact report, dispositions of the limits and unscanned source
 kinds, and unresolved review obligations.
 The effective configuration identity uses project-relative parser paths
@@ -157,9 +270,9 @@ member on a receiver with a resolved library type is an external-flow
 limit. Implicit constructor invocation limits include the inspected
 local call and callback targets, sites and origins. A missing
 program, unreadable source or unresolved supported target makes the
-analysis incomplete and fails the gate. A clean graph establishes the
-absence of cycles in the supported graph. Termination and runtime
-call-stack bounds require further evidence.
+analysis incomplete and fails the gate. A successful audit establishes
+that every supported cyclic component agrees with an exact reviewed
+record. Runtime bounds and unsupported dispatch require review evidence.
 
 ## What it misses
 

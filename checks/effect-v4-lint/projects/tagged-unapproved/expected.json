@@ -1,0 +1,172 @@
+{
+  "exit": 1,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 1,
+      "edgeCount": 1,
+      "cycleCount": 1,
+      "nodes": [
+        {
+          "start": 151,
+          "end": 252
+        }
+      ],
+      "edges": [
+        {
+          "from": {
+            "start": 151,
+            "end": 252
+          },
+          "to": {
+            "start": 151,
+            "end": 252
+          },
+          "site": {
+            "start": 202,
+            "end": 250
+          },
+          "origin": {
+            "start": 202,
+            "end": 250
+          },
+          "kind": "call"
+        }
+      ],
+      "components": [
+        {
+          "members": [
+            {
+              "start": 151,
+              "end": 252
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 151,
+                "end": 252
+              },
+              "to": {
+                "start": 151,
+                "end": 252
+              },
+              "site": {
+                "start": 202,
+                "end": 250
+              },
+              "origin": {
+                "start": 202,
+                "end": 250
+              },
+              "kind": "call"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 151,
+                "end": 252
+              },
+              "to": {
+                "start": 151,
+                "end": 252
+              },
+              "site": {
+                "start": 202,
+                "end": 250
+              },
+              "origin": {
+                "start": 202,
+                "end": 250
+              },
+              "kind": "call"
+            }
+          ]
+        }
+      ],
+      "diagnostics": [
+        {
+          "ruleId": "rigor/no-unbounded-recursion",
+          "severity": 2,
+          "site": {
+            "start": 151,
+            "end": 252
+          },
+          "line": 7,
+          "column": 26,
+          "category": "unapproved-scc",
+          "members": [
+            {
+              "start": 151,
+              "end": 252
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 151,
+                "end": 252
+              },
+              "to": {
+                "start": 151,
+                "end": 252
+              },
+              "site": {
+                "start": 202,
+                "end": 250
+              },
+              "origin": {
+                "start": 202,
+                "end": 250
+              },
+              "kind": "call"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 151,
+                "end": 252
+              },
+              "to": {
+                "start": 151,
+                "end": 252
+              },
+              "site": {
+                "start": 202,
+                "end": 250
+              },
+              "origin": {
+                "start": 202,
+                "end": 250
+              },
+              "kind": "call"
+            }
+          ]
+        },
+        {
+          "ruleId": "rigor/no-unbounded-recursion",
+          "severity": 2,
+          "site": {
+            "start": 151,
+            "end": 252
+          },
+          "line": 7,
+          "column": 26,
+          "category": "missing-record",
+          "reason": "tagged component has no record"
+        }
+      ],
+      "limits": []
+    }
+  ],
+  "otherReports": [],
+  "approved": []
+}

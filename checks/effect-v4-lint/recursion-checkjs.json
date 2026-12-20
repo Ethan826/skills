@@ -12,6 +12,7 @@
   },
   "files": [
     "bundle/recursion.adapter.js",
+    "bundle/recursion.admission.js",
     "bundle/recursion.analyze.js",
     "bundle/recursion.boundaries.js",
     "bundle/recursion.callbacks.js",
@@ -21,7 +22,9 @@
     "bundle/recursion.model.js",
     "bundle/recursion.mutations.js",
     "bundle/recursion.receivers.js",
+    "bundle/recursion.records.js",
     "bundle/recursion.resolve.js",
+    "bundle/recursion.tags.js",
     "bundle/recursion.validation.js",
     "bundle/recursion.walk.js"
   ]

@@ -1,0 +1,249 @@
+{
+  "exit": 1,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 2,
+      "edgeCount": 2,
+      "cycleCount": 2,
+      "nodes": [
+        {
+          "start": 151,
+          "end": 252
+        },
+        {
+          "start": 279,
+          "end": 368
+        }
+      ],
+      "edges": [
+        {
+          "from": {
+            "start": 151,
+            "end": 252
+          },
+          "to": {
+            "start": 151,
+            "end": 252
+          },
+          "site": {
+            "start": 202,
+            "end": 250
+          },
+          "origin": {
+            "start": 202,
+            "end": 250
+          },
+          "kind": "call"
+        },
+        {
+          "from": {
+            "start": 279,
+            "end": 368
+          },
+          "to": {
+            "start": 279,
+            "end": 368
+          },
+          "site": {
+            "start": 319,
+            "end": 368
+          },
+          "origin": {
+            "start": 319,
+            "end": 368
+          },
+          "kind": "call"
+        }
+      ],
+      "components": [
+        {
+          "members": [
+            {
+              "start": 151,
+              "end": 252
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 151,
+                "end": 252
+              },
+              "to": {
+                "start": 151,
+                "end": 252
+              },
+              "site": {
+                "start": 202,
+                "end": 250
+              },
+              "origin": {
+                "start": 202,
+                "end": 250
+              },
+              "kind": "call"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 151,
+                "end": 252
+              },
+              "to": {
+                "start": 151,
+                "end": 252
+              },
+              "site": {
+                "start": 202,
+                "end": 250
+              },
+              "origin": {
+                "start": 202,
+                "end": 250
+              },
+              "kind": "call"
+            }
+          ]
+        },
+        {
+          "members": [
+            {
+              "start": 279,
+              "end": 368
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 279,
+                "end": 368
+              },
+              "to": {
+                "start": 279,
+                "end": 368
+              },
+              "site": {
+                "start": 319,
+                "end": 368
+              },
+              "origin": {
+                "start": 319,
+                "end": 368
+              },
+              "kind": "call"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 279,
+                "end": 368
+              },
+              "to": {
+                "start": 279,
+                "end": 368
+              },
+              "site": {
+                "start": 319,
+                "end": 368
+              },
+              "origin": {
+                "start": 319,
+                "end": 368
+              },
+              "kind": "call"
+            }
+          ]
+        }
+      ],
+      "diagnostics": [
+        {
+          "ruleId": "rigor/no-unbounded-recursion",
+          "category": "unapproved-scc",
+          "severity": 2,
+          "site": {
+            "start": 279,
+            "end": 368
+          },
+          "line": 10,
+          "column": 27,
+          "members": [
+            {
+              "start": 279,
+              "end": 368
+            }
+          ],
+          "edges": [
+            {
+              "from": {
+                "start": 279,
+                "end": 368
+              },
+              "to": {
+                "start": 279,
+                "end": 368
+              },
+              "site": {
+                "start": 319,
+                "end": 368
+              },
+              "origin": {
+                "start": 319,
+                "end": 368
+              },
+              "kind": "call"
+            }
+          ],
+          "entries": [],
+          "witness": [
+            {
+              "from": {
+                "start": 279,
+                "end": 368
+              },
+              "to": {
+                "start": 279,
+                "end": 368
+              },
+              "site": {
+                "start": 319,
+                "end": 368
+              },
+              "origin": {
+                "start": 319,
+                "end": 368
+              },
+              "kind": "call"
+            }
+          ]
+        }
+      ],
+      "limits": []
+    }
+  ],
+  "otherReports": [],
+  "approved": [
+    {
+      "file": "src/domain/known.ts",
+      "members": [
+        {
+          "start": 151,
+          "end": 252
+        }
+      ],
+      "maxDepth": 4,
+      "evidence": "synthetic-fixture",
+      "memberCount": 1,
+      "recursiveEdgeCount": 1,
+      "entryEdgeCount": 0
+    }
+  ]
+}

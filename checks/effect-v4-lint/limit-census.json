@@ -20,7 +20,7 @@
   "mutable-alias: written local binding or member": 1,
   "open-virtual-dispatch: additional virtual targets may exist": 23,
   "parameter-call: parameter invocation": 12,
-  "project-other-module: call outside local module": 2,
+  "project-other-module: call outside local module": 3,
   "prototype-mutation: prototype write": 1,
   "prototype-mutation: reflective prototype write": 1,
   "reflection: decorator dispatch": 1,

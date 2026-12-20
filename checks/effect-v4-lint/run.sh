@@ -7,7 +7,7 @@
 #
 # Usage: run.sh [--repo DIR] [--deps DIR] [--verbose]
 #               [--recursion-case NAME | --pressure-only | --reversions-only]
-#               [--commands-only]
+#               [--commands-only | --admission-case NAME | --depth-mutant]
 #   --repo DIR  repository whose skill and anchors.json are checked
 #               (default: the repository containing this script)
 #   --deps DIR  reuse DIR/node_modules instead of a fresh install (test-run.sh)
@@ -16,6 +16,9 @@
 #   --pressure-only       run only the graph pressure probes after lint
 #   --reversions-only     run only the isolated project repairs after lint
 #   --commands-only       run only command and layout probes after lint
+#   --admissions-only     run only admission twins after lint
+#   --admission-case NAME run one named admission twin after lint
+#   --depth-mutant        run the synthetic extra-activation mutant
 set -uo pipefail
 
 here=$(cd "$(dirname "$0")" && pwd)
@@ -26,6 +29,9 @@ recursion_case=""
 pressure_only=0
 reversions_only=0
 commands_only=0
+admissions_only=0
+admission_case=""
+depth_mutant=0
 while [ $# -gt 0 ]; do
   case $1 in
     --repo) repo=$(cd "${2:?--repo needs a directory}" && pwd) || exit 2; shift 2 ;;
@@ -35,7 +41,10 @@ while [ $# -gt 0 ]; do
     --pressure-only) pressure_only=1; shift ;;
     --reversions-only) reversions_only=1; shift ;;
     --commands-only) commands_only=1; shift ;;
-    *) echo "usage: run.sh [--repo DIR] [--deps DIR] [--verbose] [--recursion-case NAME | --pressure-only | --reversions-only | --commands-only]" >&2; exit 2 ;;
+    --admissions-only) admissions_only=1; shift ;;
+    --admission-case) admission_case="${2:?--admission-case needs a name}"; shift 2 ;;
+    --depth-mutant) depth_mutant=1; shift ;;
+    *) echo "usage: run.sh [--repo DIR] [--deps DIR] [--verbose] [--recursion-case NAME | --pressure-only | --reversions-only | --commands-only | --admissions-only | --admission-case NAME | --depth-mutant]" >&2; exit 2 ;;
   esac
 done
 
@@ -54,6 +63,7 @@ trap cleanup EXIT
 
 cp "$here"/{package.json,bun.lock,expected.json,lint.ts,modules.ts,versions.ts,recursion-cases.ts,graph-pressure.ts,pressure-run.ts,recursion-checkjs.json,recursion-commands.ts,bundle-preflight.py,recursion-reversions.ts,reversions.json} "$work/" || fail "copying the check"
 cp "$here"/{recursion-case-inputs.ts,limit-census.json} "$work/" || fail "copying the case census"
+cp "$here"/{recursion-admissions.ts,recursion-depth.ts,consumer-lock.json} "$work/" || fail "copying admission checks"
 cp -R "$here/fixtures" "$work/" || fail "copying the fixtures"
 cp -R "$here/projects" "$work/" || fail "copying recursion projects"
 python3 "$here/bundle-preflight.py" "$(dirname "$rules")" || fail "bundle preflight"
@@ -97,9 +107,23 @@ if [ "$commands_only" -eq 1 ]; then
   bun recursion-commands.ts || fail "recursion commands"
   exit 0
 fi
+if [ "$admissions_only" -eq 1 ]; then
+  bun recursion-admissions.ts || fail "recursion admission twins"
+  exit 0
+fi
+if [ -n "$admission_case" ]; then
+  bun recursion-admissions.ts "$admission_case" || fail "recursion admission twin"
+  exit 0
+fi
+if [ "$depth_mutant" -eq 1 ]; then
+  bun recursion-depth.ts --extra-activation || fail "recursion activation bound"
+  exit 0
+fi
 recursion_summary=$(bun recursion-cases.ts) || fail "recursion projects"
 command_summary=$(bun recursion-commands.ts) || fail "recursion commands"
+admission_summary=$(bun recursion-admissions.ts) || fail "recursion admission twins"
+depth_summary=$(bun recursion-depth.ts) || fail "recursion activation bound"
 bun pressure-run.ts || fail "graph traversal pressure"
 bun node_modules/typescript/bin/tsc -p recursion-checkjs.json || fail "strict recursion checker types"
 
-echo "effect-v4-lint check: OK ($summary; $recursion_summary; $command_summary)"
+echo "effect-v4-lint check: OK ($summary; $recursion_summary; $command_summary; $admission_summary; $depth_summary)"

@@ -1,9 +1,10 @@
 import { readFileSync, realpathSync } from "node:fs"
 import { relative, sep } from "node:path"
-import { analyzeInput, failedInventory } from "./recursion.adapter.js"
+import { admitInput, failedInventory } from "./recursion.adapter.js"
+import { digest } from "./bundle.verify.js"
 import { ruleOptions } from "./recursion.validation.js"
 
-export const readSource = file => {
+export const readSourceIdentity = file => {
   let bytes
   try { bytes = readFileSync(file) } catch {
     throw new Error("unreadable-source")
@@ -11,10 +12,15 @@ export const readSource = file => {
   if (bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf) {
     throw new Error("source-bom")
   }
-  try { return new TextDecoder("utf-8", { fatal: true }).decode(bytes) } catch {
+  try {
+    const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes)
+    return { text, sha256: digest(bytes) }
+  } catch {
     throw new Error("invalid-utf8")
   }
 }
+
+export const readSource = file => readSourceIdentity(file).text
 
 const inspect = (context, options) => {
   let file = ""
@@ -32,8 +38,8 @@ const inspect = (context, options) => {
       return failedInventory(file, "source-mismatch",
         "linter and physical source differ")
     }
-    return analyzeInput(context.sourceCode.parserServices?.program,
-      absolute, file, text)
+    return admitInput(context.sourceCode.parserServices?.program,
+      absolute, file, text, options.boundedRecursions, digest(text)).inventory
   } catch (error) {
     return failedInventory(file, "analysis-failure",
       String(error.message ?? error))
@@ -50,7 +56,7 @@ export const recursionRule = {
       properties: {
         projectRoot: { type: "string", minLength: 1 },
         sourceRoot: { type: "string", minLength: 1 },
-        boundedRecursions: { type: "array", maxItems: 0 },
+        boundedRecursions: { type: "array" },
       },
     }],
     messages: { diagnostic: "{{diagnostic}}" },

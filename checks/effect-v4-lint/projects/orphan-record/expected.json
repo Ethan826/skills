@@ -1,0 +1,33 @@
+{
+  "exit": 1,
+  "scanned": [
+    "src/domain/known.ts"
+  ],
+  "unscanned": [],
+  "files": [
+    {
+      "file": "src/domain/known.ts",
+      "nodeCount": 0,
+      "edgeCount": 0,
+      "cycleCount": 0,
+      "nodes": [],
+      "edges": [],
+      "components": [],
+      "diagnostics": [],
+      "limits": []
+    }
+  ],
+  "otherReports": [],
+  "approved": [],
+  "findings": [
+    {
+      "file": "outside/known.ts",
+      "category": "record-not-analyzed",
+      "reason": "record file was not analyzed",
+      "site": {
+        "start": 151,
+        "end": 252
+      }
+    }
+  ]
+}

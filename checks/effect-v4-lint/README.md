@@ -45,16 +45,18 @@ notices) and 16 clean controls also expect zero recursion-rule reports.
 ## Recursion detector projects
 
 The independent project census is `projects/cases.json`. Each case has
-its own config, TypeScript project, source tree, external empty approvals
-file and structural graph expectation. The normal check audits all
-88 projects. The expectations contain 177 callable nodes, 125 supported
-edges, 53 cyclic components, 61 recursion diagnostics and 120 limit
-sites.
+its own config, TypeScript project, source tree, external approvals
+file and structural graph expectation. S01b adds eight projects to the
+88 S01a projects, for 96 expected projects, 177 + 10 callable nodes,
+125 + 11 supported edges, 53 + 9 cyclic components, 61 + 4 recursion
+diagnostics and 120 + 1 limit sites. The coordinator verifies the
+expected counts on the candidate tree.
 The full run also checks the exact counts by kind and reason in
 `limit-census.json`. Every emitted limit kind and reason has a named site
 in the project expectations.
 The case runner checks the exact inventory, graph, diagnostics, outcome
-and audit findings, and type-checks the clean source controls with the
+and audit findings, including approved component counts and identities,
+and type-checks the clean source controls with the
 pinned compiler. Each audit invocation has a 120-second subprocess
 timeout.
 
@@ -64,7 +66,37 @@ coordinator observed the missing diagnostic on the v3.0.0 baseline.
 
 `recursion-commands.ts` covers invalid CLI and approval inputs, direct
 audit and preflight bundle verification failures, and the ordinary copied
-consumer layout. `graph-pressure.ts` exercises the same
+consumer layout. The approved consumer installs the whole bundle and
+compares its manifest and runtime bytes to the recorded
+`consumer-lock.json` before running its audit. Consistent rewrites of
+either the producer bundle or the copied bundle and their manifests must
+fail with `consumer-lock-mismatch`. When changing reviewed bundle bytes,
+update both the bundle manifest and the recorded consumer lock.
+The expected command and consumer-layout census
+is 34 + 2.
+`recursion-admissions.ts` plants 113 isolated synthetic fault and control
+twins. The tag syntax is exact, with depths from 1 to 64 and the same
+single-line reason for all members. The record pins members, recursive
+and entry edges, source bytes and every proof dependency. Tag and
+inventory changes refresh the source digest to isolate their faults.
+Eleven additional span twins check member and edge limits against
+UTF-16 source length, including unmatched and external-only records.
+The audit checks the external manifest before effective configurations,
+then reconciles all scoped records and verifies the digests. Invalid
+inputs or configurations exit 2, scoped failures exit 1 and success
+exits 0. The caller-dependent fixture accepts a number of arbitrary
+magnitude and has an external caller. A fixed bound inferred from
+earlier callers is ineligible even if a record looks structurally valid.
+The closed Digit-domain fixtures constrain every entry by its type.
+
+`recursion-depth.ts` derives instrumented copies from the actual
+countdown and mutual source, checks every entry member at all four
+Digit values against the original, and counts balanced activations
+including base cases. Its extra-activation mutant extends the synthetic
+domain by one step. It must fail with
+`activation 5 exceeds recorded maximum 4`.
+
+`graph-pressure.ts` exercises the same
 100,000-node chain and ring with iterative Kosaraju-Sharir traversal and
 breadth-first witness construction. It also covers a flat parsed source
 and deep synthetic AST. The graph subprocess has a 300-second timeout.
@@ -85,6 +117,8 @@ dispatch exercises the distinguishing project for a checker mutation.
 The two graph traversal mutations must report the named stack-exhaustion
 assertion. The case-reversion runner checks residual recursion
 diagnostics after repairing each failed project in a fresh copy.
+The reversion census is 65 + 4.
+The expected mutation summary is 82 + 13 passing cases.
 
 The dispatch switches are for targeted test runs. All still perform
 bundle verification, version and module checks, and the original lint
@@ -97,6 +131,9 @@ regression suite first.
 - `--pressure-only` selects the graph and AST pressure tests.
 - `--reversions-only` selects the independent case repairs.
 - `--commands-only` selects the command and consumer-layout probes.
+- `--admissions-only` selects the admission twins.
+- `--admission-case NAME` selects a named admission twin.
+- `--depth-mutant` runs the extra-activation runtime mutant.
 
 Use the ordinary commands without a dispatch switch for full evidence.
 The coordinator's prior Bun 1.3.6 logs give approximate elapsed times

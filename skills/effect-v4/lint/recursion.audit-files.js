@@ -23,8 +23,20 @@ export const auditInputs = flags => {
   if (!lstatSync(root).isDirectory()) throw new Error("invalid-project-root")
   const approvals = realpathSync(flags.approvals)
   if (inside(root, approvals)) throw new Error("approvals-inside-project")
-  approvalManifest(readJson(approvals))
-  return { ...flags, root, approvals }
+  if (!lstatSync(approvals).isFile()) throw new Error("invalid-approvals-file")
+  const records = approvalManifest(readApprovals(approvals))
+  return { ...flags, root, approvals, records }
+}
+
+const readApprovals = path => {
+  try {
+    return readJson(path)
+  } catch (error) {
+    if (error instanceof SyntaxError || error instanceof TypeError) {
+      throw new Error("invalid-approvals-json")
+    }
+    throw error
+  }
 }
 
 const canonicalSource = (root, sourceRoot) => {

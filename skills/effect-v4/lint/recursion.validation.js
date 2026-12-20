@@ -1,10 +1,8 @@
-/** @param {unknown} value @returns {value is string} */
-export const validPath = value =>
-  typeof value === "string" && value.length > 0 &&
-  !/[\\*?{}\[\]!\u0000-\u001f\u007f]/u.test(value) &&
-  !/[@+]\(/u.test(value) && !/^[A-Za-z]:/u.test(value) &&
-  value.split("/").every(segment =>
-    segment !== "" && segment !== "." && segment !== "..")
+import {
+  decodeApprovals, exactKeys, record, validPath,
+} from "./recursion.records.js"
+
+export { exactKeys, record, validPath }
 
 /** @param {unknown} value */
 export const requireSourceRoot = value => {
@@ -12,24 +10,8 @@ export const requireSourceRoot = value => {
   return value
 }
 
-/** @param {unknown} value @returns {value is []} */
-export const emptyApprovals = value =>
-  Array.isArray(value) && value.length === 0 && Object.keys(value).length === 0
-
 /** @param {unknown} value */
-export const requireApprovals = value => {
-  if (!emptyApprovals(value)) throw new TypeError("invalid-bounded-recursions")
-  return value
-}
-
-/** @param {unknown} value @returns {value is Record<string, unknown>} */
-export const record = value =>
-  typeof value === "object" && value !== null && !Array.isArray(value)
-
-/** @param {unknown} value @param {string[]} names */
-export const exactKeys = (value, names) =>
-  record(value) && Object.keys(value).length === names.length &&
-  names.every(name => Object.hasOwn(value, name))
+export const requireApprovals = decodeApprovals
 
 /** @param {unknown} value */
 export const approvalManifest = value => {
@@ -41,7 +23,8 @@ export const approvalManifest = value => {
   return requireApprovals(value.boundedRecursions)
 }
 
-/** @typedef {{projectRoot: string, sourceRoot: string, boundedRecursions: []}}
+/** @typedef {{projectRoot: string, sourceRoot: string,
+ * boundedRecursions: import("./recursion.records.js").Approval[]}}
  * Options */
 
 /** @param {unknown} value @returns {Options} */

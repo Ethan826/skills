@@ -1,5 +1,53 @@
 [
   {
+    "case": "approved-entry",
+    "exit": 0,
+    "expectFile": "src/domain/known.ts",
+    "cleanType": true
+  },
+  {
+    "case": "partial-approval",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts",
+    "cleanType": true
+  },
+  {
+    "case": "approved-multi-file",
+    "exit": 0,
+    "expectFile": "src/domain/known.ts",
+    "cleanType": true
+  },
+  {
+    "case": "caller-dependent",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts",
+    "cleanType": true
+  },
+  {
+    "case": "orphan-record",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts",
+    "cleanType": true
+  },
+  {
+    "case": "approved-countdown",
+    "exit": 0,
+    "expectFile": "src/domain/known.ts",
+    "cleanType": true
+  },
+  {
+    "case": "approved-mutual",
+    "exit": 0,
+    "expectFile": "src/domain/known.ts",
+    "cleanType": true
+  },
+  {
+    "case": "tagged-unapproved",
+    "exit": 1,
+    "expectFile": "src/domain/known.ts",
+    "cleanType": true
+  },
+  {
     "case": "tail",
     "exit": 1,
     "expectFile": "src/domain/known.ts"

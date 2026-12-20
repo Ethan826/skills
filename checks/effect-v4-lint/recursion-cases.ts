@@ -26,6 +26,8 @@ type Report = {
   unscanned: string[]
   files: Graph[]
   outcome: string
+  approved?: unknown[]
+  approvalCount?: number
   lintReports: {
     file: string
     messages: (Omit<OtherReport, "file"> & { fatal?: boolean })[]
@@ -73,6 +75,10 @@ const assertReport = (name: string, expected: Expected,
       `${name}: tool or configuration failure`)
   }
   deepStrictEqual(report.files, expected.files, `${name}: exact graph`)
+  deepStrictEqual(report.approved, expected.approved ?? [],
+    `${name}: approved components`)
+  strictEqual(report.approvalCount, expected.approved?.length ?? 0,
+    `${name}: approval count`)
   strictEqual(status, expected.exit, `${name}: audit exit (${output})`)
   strictEqual(report.outcome, ["pass", "fail", "invalid"][expected.exit],
     `${name}: outcome`)
