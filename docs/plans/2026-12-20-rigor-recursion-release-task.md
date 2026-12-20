@@ -29,6 +29,12 @@ reads still describe the old world:
 - `skills/effect-v4/SKILL.md` enforcement and allowlist paragraphs
   (lines 279, 867-869) and its loop suggestions (around 183 and 290)
   predate the rule.
+- The reference config bans every loop statement in ordinary source
+  (`skills/effect-v4/lint/eslint.rules.js:146-152`) and relaxes the ban
+  only in configured test files, yet its `WhileStatement` and
+  `DoWhileStatement` messages (lines 150-151) still say "Use a
+  combinator or recursion". Under the new rule that advice sends a
+  user from one error to the other.
 - `skills/readable-functional-code/typescript.md` forbids lint-disable
   comments but does not say how a bounded recursion is admitted.
 - `CHANGELOG.md` has no entry for S01a, S01b or the Bun pin move.
@@ -37,12 +43,17 @@ Two documentation defects carried from S01b review mxvzmxbb-kerkw5
 (owner overruled them for S01b on 2026-12-20, to be fixed here):
 
 - F1: `checks/effect-v4-lint/README.md:113-115` says semantic mutants
-  update "only the fake manifest" and integrity mutants "keep the
-  original manifest". In fact `test-run.sh:45-60` calls
-  `plant-bundle-digest.py` with `refresh-lock` by default, which also
-  refreshes the fake `check/consumer-lock.json`
-  (`plant-bundle-digest.py:40-41`), and `keep-lock` keeps both the
-  original manifest and the original lock.
+  update "only the fake manifest" and integrity mutations "keep the
+  original manifest". In fact `plant` (`test-run.sh:45-60`) always calls
+  `plant-bundle-digest.py`, which always refreshes the fake
+  `bundle.json` entry (`plant-bundle-digest.py:31-38`). With
+  `refresh-lock`, the default, it also refreshes the fake
+  `check/consumer-lock.json` (`:40-41`); with `keep-lock` the fake
+  manifest is refreshed and the original consumer lock is kept, which
+  is how the consistent producer rewrites (`test-run.sh:469,530`) are
+  caught by the lock. Raw integrity mutations bypass `plant` and keep
+  both the original manifest and the original lock. The README must
+  describe these three cases exactly.
 - F2: the usage synopsis at `checks/effect-v4-lint/run.sh:8-10` omits
   `--admissions-only`, which line 44 parses and the error usage line
   47 lists.
@@ -80,23 +91,36 @@ Checked by the coordinator in the pinned effect 4.2.1 install
    in the style of `runtime/vocabularies.ts` (a `claim` helper printing
    `holds:` or `FAILS:`, ending `CLAIM HOLDS` only when all hold). Four
    named claims on 100,000-element inputs:
-   - `Array.unfold` builds 0..99,999: exact length, first and last
-     element, and its step ran exactly 100,000 times before the `None`.
+   - `Array.unfold` builds 0..99,999: exact length, first element 0
+     and last element 99,999; its step function ran exactly 100,001
+     times (100,000 productive steps returning `Some` plus one terminal
+     step returning `None`).
    - `Array.reduce` and `Array.reduceRight` each fold the same 100,000
      integers with one order-sensitive step (for example a polynomial
      hash modulo a prime, computed in `number` within safe integers),
      assert their exact precomputed results, assert the two results
      differ, and that each callback ran 100,000 times.
-   - `Iterable.unfold` consumed to exhaustion: length 100,000 and last
-     element 99,999.
+   - `Iterable.unfold` consumed to exhaustion by driving its iterator
+     with `next()` until `done`: 100,000 values, last element 99,999,
+     the step function ran exactly 100,001 times (the last returning
+     `None`), and one further `next()` after exhaustion still returns
+     `done: true` without calling the step again. Taking a fixed prefix
+     of the iterator must fail this claim.
 2. In `checks/effect-v4/expected.json` raise `runtimeClaims` from 14 to
    18, and migrate the exact summaries: `test-run.sh:62` (`ok_re`, 18
    runtime claims), `test-run.sh:206` (`rt-claim-deleted` now expects
    "expected 18 runtime claims to hold, found 17"), and
    `checks/effect-v4/README.md:30` (18).
-3. Add one mutant per new claim to `checks/effect-v4/test-run.sh`,
-   each altering the expected value its assertion checks and expecting
-   that claim's `FAILS:` line. Keep every existing mutant.
+3. Add eight isolated mutants to `checks/effect-v4/test-run.sh`, each
+   changing one expected value or one consumption step and expecting
+   the named claim's `FAILS:` line: `Array.unfold` result (length or
+   last element), `Array.unfold` step count, `Array.reduce` exact
+   result, `Array.reduce` callback count, `Array.reduceRight` exact
+   result, `Array.reduceRight` callback count, `Iterable.unfold`
+   result, and `Iterable.unfold` termination (the claim's consumer
+   replaced by a fixed 100,000-value prefix). Each mutant must fail on
+   an assertion, not a thrown error. Keep every existing mutant. The
+   suite then has 49 + 8 = 57 cases.
 4. Normative prose:
    - `skills/exact-and-total/SKILL.md`: in rule 5 state a
      source-neutral stack-depth obligation (recursion whose depth grows
@@ -113,8 +137,10 @@ Checked by the coordinator in the pinned effect 4.2.1 install
    - `skills/readable-functional-code/SKILL.md`: update the
      description, "Lint, or review", rule 10, checklist item 10 and the
      no-allowlist sentence so that TypeScript recursion is either
-     replaced by a stack-safe combinator or loop, or admitted by an
-     owner-approved fixed bound; the approval record is not an
+     replaced by a stack-safe combinator, or admitted by an
+     owner-approved fixed bound. Do not offer a loop as the alternative
+     for core code: where the project uses effect-v4's reference
+     config, loop statements are errors outside configured test files; the approval record is not an
      allowlist entry that switches a check off. PureScript compiler
      self-tail calls and `tailRecM`, and Haskell strict-accumulator
      guidance, keep their language-specific meaning.
@@ -124,15 +150,30 @@ Checked by the coordinator in the pinned effect 4.2.1 install
    - `skills/effect-v4/SKILL.md`: the enforcement and allowlist
      paragraphs and the loop suggestions name the rule, point to
      `lint/README.md` for admission, and name the four combinators the
-     runtime claims cover.
+     runtime claims cover. State that the reference config forbids loop
+     statements outside configured test files, so core code replaces
+     recursion with a combinator, not a loop.
+   - `skills/effect-v4/lint/eslint.rules.js:150-151`: change the
+     `WhileStatement` and `DoWhileStatement` messages so they no longer
+     recommend recursion (for example "Use Array.unfold / Array.reduce
+     or another combinator, not while."). This is the only lint source
+     change in this slice. Refresh its SHA-256 in
+     `skills/effect-v4/lint/bundle.json` and the `eslint.rules.js` and
+     `bundle.json` entries in `checks/effect-v4-lint/consumer-lock.json`;
+     the bundle preflight and the lint check must pass with them.
    - `skills/effect-v4/lint/README.md` and
      `checks/effect-v4-lint/README.md`: make sure the admission
      grammar, record, commands and counts match the S01b tree and the
      table below; fix F1 and F2. Consumer config examples live in
      `lint/README.md` or compiled skill fences; `checks/effect-v4`
      rejects unchecked `js` and `typescript` fences.
-   - Refresh the timing paragraph at `checks/effect-v4-lint/README.md:139`
-     with the Bun 1.5.0 times in the evidence section below.
+   - Replace the Bun 1.3.6 timing paragraph and table at
+     `checks/effect-v4-lint/README.md:139-152` with the coordinator's
+     Bun 1.5.0 times on f607d07's tree, measured from log creation to
+     last write: `run.sh` 126 s, `test-run.sh` 553 s. Keep the stated
+     job budgets (5 and 15 minutes) and the subprocess timeouts.
+   - At `checks/effect-v4-lint/README.md:77-83`, say that the eleven
+     span twins are among the 113 admission twins, not in addition.
 5. `CHANGELOG.md`: one `## v4.0.0` section above `## v3.0.0`, covering
    S01a, S01b, S01c and the Bun 1.5.0 pin move. Major because consumer
    projects that vendor the lint bundle must act: the new severity-2
@@ -155,19 +196,24 @@ Checked by the coordinator in the pinned effect 4.2.1 install
 - ESLint inline suppression stays forbidden everywhere.
 - Do not change lint code, the bundle (`skills/effect-v4/lint/*.js`,
   `bundle.json`), fixtures or `checks/effect-v4-lint/test-run.sh` and
-  `run.sh` beyond the F2 synopsis comment. The bundle manifest SHA-256
-  must stay as on the base.
+  `run.sh`, except the two diagnostic messages, the two digest
+  refreshes they require, and the F2 synopsis comment.
 
 ## Tests
 
 | Fact | Counterexample the test must catch |
 |---|---|
-| `Array.unfold` produces exactly 100,000 elements | a mutant expecting 99,999 or a different last element fails the claim |
-| `reduce` and `reduceRight` are distinguished | a mutant that swaps the expected values fails both claims |
-| Each fold's callback ran once per element | a mutant expecting 99,999 calls fails |
-| `Iterable.unfold` is consumed to exhaustion | a mutant expecting a different length or last element fails |
+| `Array.unfold` produces exactly 0..99,999 | a mutant expecting a different length or last element fails the result claim |
+| `Array.unfold` stops after one terminal step | a mutant expecting 100,000 step calls fails |
+| `reduce` has its exact left-to-right result | a mutant expecting `reduceRight`'s value fails |
+| `reduceRight` has its exact right-to-left result | a mutant expecting `reduce`'s value fails |
+| Each fold's callback ran once per element | a mutant expecting 99,999 calls fails, one per fold |
+| `Iterable.unfold` yields 0..99,999 | a mutant expecting a different length or last element fails |
+| `Iterable.unfold` terminates and stays done | a consumer that takes a fixed 100,000-value prefix fails the termination claim |
+| The new `while` message does not recommend recursion | `grep` finds no "recursion" in the loop messages; the lint check passes with the refreshed digests |
 | The claim count is enforced | deleting one claim reports "expected 18 runtime claims to hold, found 17" |
-| The changelog gate accepts v4.0.0 | `scripts/changelog_gate.py` exits 0 with v4.0.0 on top, and `scripts/prose_gate.py` reports zero blocking findings on the changed prose |
+| The changelog gate accepts v4.0.0 | `scripts/changelog_gate.py` exits 0 with v4.0.0 on top |
+| Changed prose has no blocking tells | `skills/humanized-prose-review/scripts/tell_lint.py` reports 0 blocking on each changed prose file, including those `prose_gate.py` does not select (`CHANGELOG.md`, `skills/readable-functional-code/typescript.md`, `skills/effect-v4/lint/README.md`) |
 
 No existing test may be loosened or deleted. The only existing test
 lines changed are the three count migrations in step 2.
@@ -180,10 +226,14 @@ lines changed are the three count migrations in step 2.
   1a41a4c12c8d5ea97ae760da50fdd914a8c912214ac12581026530f75f3a3a00),
   on an exact export of the kept tree: effect-v4 `run.sh` (13 + 4
   blocks, 21 must-fail errors, 18 runtime claims) and `test-run.sh`
-  (49 + 4 = 53 passed), effect-v4-lint `run.sh` and `test-run.sh` with
-  base counts unchanged, the other checks' `run.sh` and `test-run.sh`,
-  and the repository gates of `.github/workflows/gates.yml` and
-  `prose.yml` (spelling, changelog, anchors, prose); then `tl check`.
+  (57 passed), effect-v4-lint `run.sh` and `test-run.sh` with base
+  counts unchanged, and the other checks' `run.sh` and `test-run.sh`.
+  The export is a git checkout of the kept tree (a scratch clone with
+  the kept commit checked out), not a metadata-free archive, because
+  the spelling and prose gates list files with `git ls-files`. The
+  repository gates of `.github/workflows/gates.yml` and `prose.yml` run
+  in that checkout and through `tl check`, and `tell_lint.py` runs
+  directly on every changed prose file.
 - The handoff lists each changed file, the claim and mutant names, and
   the exact counts it expects.
 
@@ -219,4 +269,20 @@ Heald's enrollment, not this release.
 
 ## Task review
 
-(Filled after the task review.)
+Codex task review mxw0e70f-z53ae5 (2026-12-20): 8 findings, 4 major.
+The coordinator verified each against the code; all were real.
+
+- F1 (major): the carried F1 wording was itself wrong;
+  `plant-bundle-digest.py` always refreshes the fake manifest, and
+  `keep-lock` keeps only the consumer lock. Problem text corrected.
+- F2 (minor): Bun 1.5.0 times supplied (126 s and 553 s).
+- F3 (major): the reference config bans loops and its while messages
+  recommend recursion. Coordinator ruling: fix the two messages here,
+  with the digest refreshes; prose names combinators, not loops.
+- F4 (minor): eleven span twins clarified as part of the 113.
+- F5 (major): eight isolated mutants, suite 57.
+- F6 (major): step counts include the terminal step; `Iterable.unfold`
+  asserts termination and a prefix-only mutant.
+- F7 (minor): `tell_lint.py` runs on every changed prose file.
+- F8 (minor): coordinator verification uses a git checkout of the kept
+  tree.
