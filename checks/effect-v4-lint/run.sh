@@ -92,6 +92,7 @@ bun versions.ts "$repo/anchors.json" package.json node_modules || fail "versions
 bun modules.ts bundle/eslint.rules.js node_modules || fail "effectModules disagrees with effect"
 
 # 3. Lint the fixtures and compare with expected.json.
+bun node_modules/typescript/bin/tsc -p fixtures/tsconfig.identities.json || fail "identity fixture types"
 summary=$(bun lint.ts "$work/fixtures" expected.json) || fail "lint fixtures"
 
 # 4. Independently inventoried local callable graphs.
@@ -134,4 +135,4 @@ depth_summary=$(bun recursion-depth.ts) || fail "recursion activation bound"
 bun pressure-run.ts || fail "graph traversal pressure"
 bun node_modules/typescript/bin/tsc -p recursion-checkjs.json || fail "strict recursion checker types"
 
-echo "effect-v4-lint check: OK ($summary; $recursion_summary; $command_summary; $admission_summary; $depth_summary)"
+echo "effect-v4-lint check: OK ($summary; identity fixture types; $recursion_summary; $command_summary; $admission_summary; $depth_summary)"

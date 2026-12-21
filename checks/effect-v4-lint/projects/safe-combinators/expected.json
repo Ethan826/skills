@@ -160,5 +160,22 @@
       ]
     }
   ],
-  "otherReports": []
+  "otherReports": [
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "no-restricted-syntax",
+      "severity": 2,
+      "line": 6,
+      "column": 41,
+      "message": "Use the reducer's combineAll (such as Number.ReducerSum or Number.ReducerMax), or a named seed fixed by the domain."
+    },
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "no-restricted-syntax",
+      "severity": 2,
+      "line": 7,
+      "column": 48,
+      "message": "Use the reducer's combineAll (such as Number.ReducerSum or Number.ReducerMax), or a named seed fixed by the domain."
+    }
+  ]
 }

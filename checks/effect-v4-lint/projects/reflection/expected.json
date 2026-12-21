@@ -56,5 +56,14 @@
       ]
     }
   ],
-  "otherReports": []
+  "otherReports": [
+    {
+      "file": "src/domain/known.ts",
+      "ruleId": "no-restricted-syntax",
+      "severity": 2,
+      "line": 2,
+      "column": 69,
+      "message": "Use Arr.empty() (the Array module or its configured alias)."
+    }
+  ]
 }

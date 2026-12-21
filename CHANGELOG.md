@@ -17,6 +17,25 @@ Under "Behavior changes" are the changes that make an agent following the
 skill act differently. Under "Other changes" are changes to wording,
 records or checks only.
 
+## v5.0.0
+
+### effect-v4
+
+Behavior changes:
+
+- Projects that re-vendor the lint bundle will get new errors for empty
+  string values, empty array expressions and bare identity seeds in
+  recognized folds. Fix those errors in the same change by using
+  `String.empty`, `Arr.empty()`, the appropriate reducer or a named
+  seed. Keep `testFiles` restricted to test code so production tools
+  receive the identity rules.
+
+Other changes:
+
+- The lint check expects 78 must-fail fixtures (145 reports and four
+  notices), 20 clean controls and 141 passing mutation cases, and
+  compiles the identity replacements with Effect 4.2.1.
+
 ## v4.1.0
 
 ### gate-integrity

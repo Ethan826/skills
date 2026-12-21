@@ -81,7 +81,7 @@ expect() {
   fi
 }
 
-ok_re='^effect-v4-lint check: OK \(54 must-fail fixtures \(109 expected reports, 4 expected notices\), 16 clean controls; mode A: 96 recursion projects, 187 nodes, 136 edges, 62 cycles, 65 recursion diagnostics; mode B: 96 recursion projects, 187 nodes, 136 edges, 62 cycles, 65 recursion diagnostics; mode C: 96 recursion projects, 187 nodes, 136 edges, 62 cycles, 65 recursion diagnostics; 4 environment/config probes; 172 CLI rule runs; 36 recursion command and consumer-layout cases; 113 admission twins; 2 finite-domain activation checks\)$'
+ok_re='^effect-v4-lint check: OK \(78 must-fail fixtures \(145 expected reports, 4 expected notices\), 20 clean controls; identity fixture types; mode A: 96 recursion projects, 187 nodes, 136 edges, 62 cycles, 65 recursion diagnostics; mode B: 96 recursion projects, 187 nodes, 136 edges, 62 cycles, 65 recursion diagnostics; mode C: 96 recursion projects, 187 nodes, 136 edges, 62 cycles, 65 recursion diagnostics; 4 environment/config probes; 172 CLI rule runs; 36 recursion command and consumer-layout cases; 113 admission twins; 2 finite-domain activation checks\)$'
 run() { "$c/run.sh" --repo "$r" --deps "$scratch/deps"; }
 run_case() { "$c/run.sh" --repo "$r" --deps "$scratch/deps" --recursion-case "$1"; }
 run_case_mode() { "$c/run.sh" --repo "$r" --deps "$scratch/deps" --recursion-case "$1" --recursion-mode "$2"; }
@@ -132,9 +132,195 @@ expect fail 'class-push\.ts: expected functional/immutable-data' \
   "array mutation inside a class ignored" run
 
 setup literal-group-removed
-plant "$r/$rules" 's/, parsing, literalSchemas\]/, parsing]/'
+plant "$r/$rules" 's/, parsing, literalSchemas, identities\]/, parsing, identities]/'
 expect fail 'literals-inline-array\.ts: expected no-restricted-syntax "Schema\.Literals takes a named"' \
   "Schema.Literals ban removed" run
+
+# Each identity alternative is distinguished by an exact report fixture.
+
+setup identity-literal
+plant "$r/$rules" 's/Literal\[value=\x27\x27\], //'
+expect fail 'src/domain/identity-fallback\.ts: expected no-restricted-syntax' \
+  "empty string literal selector removed" run
+
+setup identity-template
+plant "$r/$rules" 's/, TemplateLiteral\[expressions\.length=0\]\[quasis\.0\.value\.raw=\x27\x27\]//'
+expect fail 'tools/identity-template\.ts: expected no-restricted-syntax' \
+  "empty template selector removed" run
+
+setup identity-type-position
+plant "$r/$rules" 's/TSLiteralType > \.literal, //'
+expect fail 'clean control src/domain/identity-clean\.ts: no-restricted-syntax' \
+  "empty string type literal treated as a value" run
+
+setup identity-method-signature
+plant "$r/$rules" 's/TSPropertySignature, TSMethodSignature/TSPropertySignature/'
+expect fail 'clean control src/domain/identity-clean\.ts: no-restricted-syntax: Use String\.empty\.' \
+  "empty string method signature key treated as a value" run
+
+setup identity-array
+plant "$r/$rules" 's/ArrayExpression\[elements\.length=0\]/ArrayExpression[elements.length=99]/'
+expect fail 'src/domain/identity-array\.ts: expected no-restricted-syntax' \
+  "empty array value selector removed" run
+
+setup identity-seed-0
+plant "$r/$rules" 's/^    "Literal\[value=0\]\[value=type\(number\)\]",\n//m'
+expect fail 'tools/identity-fold-zero\.ts: expected no-restricted-syntax' \
+  "fold seed 0 omitted" run
+
+setup identity-seed-1
+plant "$r/$rules" 's/^    "Literal\[value=1\]\[value=type\(number\)\]",\n//m'
+expect fail 'tools/identity-fold-one\.ts: expected no-restricted-syntax' \
+  "fold seed 1 omitted" run
+
+setup identity-seed-true
+plant "$r/$rules" 's/^    "Literal\[value=true\]\[value=type\(boolean\)\]",\n//m'
+expect fail 'tools/identity-fold-true\.ts: expected no-restricted-syntax' \
+  "fold seed true omitted" run
+
+setup identity-seed-false
+plant "$r/$rules" 's/^    "Literal\[value=false\]\[value=type\(boolean\)\]",\n//m'
+expect fail 'tools/identity-fold-false\.ts: expected no-restricted-syntax' \
+  "fold seed false omitted" run
+
+setup identity-seed-string
+plant "$r/$rules" 's/^    emptyString,\n//m'
+expect fail 'tools/identity-fold-string\.ts: expected no-restricted-syntax' \
+  "empty string fold seed omitted" run
+
+setup identity-seed-array
+plant "$r/$rules" 's/^    emptyArray,\n//m'
+expect fail 'tools/identity-fold-array\.ts: expected no-restricted-syntax' \
+  "empty array fold seed omitted" run
+
+setup identity-seed-object
+plant "$r/$rules" 's/^    "ObjectExpression\[properties\.length=0\]",\n//m'
+expect fail 'tools/identity-fold-object\.ts: expected no-restricted-syntax' \
+  "empty object fold seed omitted" run
+
+setup identity-method-seed
+plant "$r/$rules" 's/^    `\$\{foldCall\}:not[^\n]+\n//m'
+expect fail 'tools/identity-fold-one\.ts: expected no-restricted-syntax' \
+  "method seed position omitted" run
+
+setup identity-data-first-seed
+plant "$r/$rules" 's/^    `\$\{moduleFold\}\[arguments\.length=3\][^\n]+\n//m'
+expect fail 'tools/identity-fold-true\.ts: expected no-restricted-syntax' \
+  "data-first seed position omitted" run
+
+setup identity-data-last-seed
+plant "$r/$rules" 's/^    `\$\{moduleFold\}\[arguments\.length=2\][^\n]+\n//m'
+expect fail 'tools/identity-fold-zero\.ts: expected no-restricted-syntax' \
+  "data-last seed position omitted" run
+
+setup identity-reduce
+plant "$r/$rules" 's/reduce\|reduceRight/reduceRight/'
+expect fail 'tools/identity-fold-one\.ts: expected no-restricted-syntax' \
+  "reduce omitted" run
+
+setup identity-reduce-right
+plant "$r/$rules" 's/reduce\|reduceRight/reduce/'
+expect fail 'tools/identity-fold-right\.ts: expected no-restricted-syntax' \
+  "reduceRight omitted" run
+
+setup identity-module-array
+plant "$r/$rules" 's/nameRegExp\(\["Array", "Iterable"/nameRegExp(["Iterable"/'
+expect fail 'tools/identity-fold-true\.ts: expected no-restricted-syntax' \
+  "Array module name omitted" run
+
+setup identity-module-iterable
+plant "$r/$rules" 's/nameRegExp\(\["Array", "Iterable"/nameRegExp(["Array"/'
+expect fail 'tools/identity-fold-false\.ts: expected no-restricted-syntax' \
+  "Iterable module name omitted" run
+
+setup identity-module-array-alias
+plant "$r/$rules" 's/, \.\.\.aliasesOf\("Array"\)//'
+expect fail 'tools/identity-fold-zero\.ts: expected no-restricted-syntax' \
+  "Array alias omitted" run
+
+setup identity-module-iterable-alias
+plant "$r/$rules" 's/, \.\.\.aliasesOf\("Iterable"\)//'
+expect fail 'tools/identity-fold-iterable-alias\.ts: expected no-restricted-syntax' \
+  "Iterable alias omitted" run
+
+setup identity-emptiness-test
+plant "$r/$rules" 's/const emptinessTest = "BinaryExpression/const emptinessTest = "NeverExpression/'
+expect fail 'tools/identity-emptiness\.ts: expected no-restricted-syntax' \
+  "emptiness test message missing" run
+
+setup identity-join-method
+plant "$r/$rules" 's/^    `\$\{joinCall\}:not[^\n]+\n//m'
+expect fail 'tools/identity-join\.ts: expected no-restricted-syntax' \
+  "native join separator omitted" run
+
+setup identity-join-data-first
+plant "$r/$rules" 's/^    `\$\{joinCall\}\[callee\.object\.name=\$\{named\("Array"\)\}\]\[arguments\.length=2\][^\n]+\n//m'
+expect fail 'tools/identity-join\.ts: expected no-restricted-syntax' \
+  "data-first join separator omitted" run
+
+setup identity-join-data-last
+plant "$r/$rules" 's/^    `\$\{joinCall\}\[callee\.object\.name=\$\{named\("Array"\)\}\]\[arguments\.length=1\][^\n]+\n//m'
+expect fail 'tools/identity-join\.ts: expected no-restricted-syntax' \
+  "data-last join separator omitted" run
+
+setup identity-conditional
+plant "$r/$rules" 's/const conditionalBranch = "ConditionalExpression/const conditionalBranch = "NeverExpression/'
+expect fail 'src/domain/identity-conditional\.ts: expected no-restricted-syntax' \
+  "conditional branch message missing" run
+
+setup identity-nullish
+plant "$r/$rules" 's/const nullishFallback = "LogicalExpression/const nullishFallback = "NeverExpression/'
+expect fail 'src/runtime/identity-nullish\.ts: expected no-restricted-syntax' \
+  "nullish fallback message missing" run
+
+setup identity-overlap-fold-string
+plant "$r/$rules" 's/, \$\{foldSeed\},/,/'
+expect fail 'tools/identity-fold-string\.ts: unexpected report no-restricted-syntax: Use String.empty' \
+  "fold string reported twice" run
+
+setup identity-overlap-fold-array
+plant "$r/$rules" 's/\$\{emptyArray\}:not\(\$\{foldSeed\}\)/\$\{emptyArray\}/'
+expect fail 'tools/identity-fold-array\.ts: unexpected report no-restricted-syntax: Use Arr.empty' \
+  "fold array reported twice" run
+
+setup identity-overlap-emptiness
+plant "$r/$rules" 's/, \$\{emptinessTest\},/,/'
+expect fail 'tools/identity-emptiness\.ts: unexpected report no-restricted-syntax: Use String.empty' \
+  "emptiness comparison reported twice" run
+
+setup identity-overlap-join
+plant "$r/$rules" 's/, \$\{joinSeparator\},/,/'
+expect fail 'tools/identity-join\.ts: unexpected report no-restricted-syntax: Use String.empty' \
+  "join separator reported twice" run
+
+setup identity-base-group
+plant "$r/$rules" 's/, literalSchemas, identities\]/, literalSchemas]/'
+expect fail 'tools/identity-template\.ts: expected no-restricted-syntax' \
+  "identity group missing from base tools scope" run
+expect fail 'src/runtime/identity-nullish\.ts: expected no-restricted-syntax' \
+  "identity group missing from non-core layer" run
+expect fail 'src/domain/identity-fallback\.ts: expected no-restricted-syntax' \
+  "identity group missing from core layer" run
+
+setup identity-vocabulary-group
+plant "$r/$rules" 's/^          \.\.\.baseGroups,$/          ...baseGroups.filter(group => group !== identities),/m'
+expect fail 'src/domain/identity-vocabulary\.ts: expected no-restricted-syntax' \
+  "vocabulary block drops identity group" run
+
+setup identity-test-group
+plant "$r/$rules" 's/const testGroups = \[failures, asynchrony, effectBans\]/const testGroups = [failures, asynchrony, effectBans, identities]/'
+expect fail 'clean control tools/fixtures-data/identity-exempt\.ts: no-restricted-syntax' \
+  "identity rules reach configured test glob" run
+
+setup identity-replacement-type
+plant "$c/fixtures/src/domain/identity-replacements.ts" 's/String\.isEmpty\(s\)/"wrong"/'
+expect fail 'identity-replacements\.ts.*error TS2322' \
+  "replacement fails dedicated compiler check" run
+
+setup identity-exact-multiplicity
+plant "$c/fixtures/src/domain/identity-fallback.ts" 's/Option\.getOrElse\(value, \(\) => ""\)/Option.getOrElse(value, () => "fallback")/'
+expect fail 'src/domain/identity-fallback\.ts: expected no-restricted-syntax "Use String.empty."' \
+  "one actual report cannot satisfy two exact expectations" run
 
 setup literals-record-values-allowed
 plant "$r/$rules" "s/\\[callee\\.property\\.name='values'\\]/[callee.property.name='none']/"

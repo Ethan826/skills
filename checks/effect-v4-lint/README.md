@@ -16,7 +16,7 @@ checks/effect-v4-lint/test-run.sh   # the check's own tests (planted defects)
 
 `run.sh` installs into a temporary directory, with bun's cache inside it, and
 removes the directory on exit. `fixtures/eslint.config.js` calls
-`buildConfig` with an example layer table and four example vocabularies. The
+`buildConfig` with an example layer table and five example vocabularies. The
 check fails when:
 
 - `package.json` pins a range; a pin differs from its `anchors.json` `tool`
@@ -25,11 +25,14 @@ check fails when:
 - `bun install --frozen-lockfile` fails;
 - the config's `effectModules` list differs from the namespaces that
   `effect/src/index.ts` exports;
-- a `.ts` file under `fixtures/src` or `fixtures/test` is missing from
+- a `.ts` file under `fixtures/src`, `fixtures/test` or `fixtures/tools` is missing from
   `expected.json`, or listed twice, or listed but absent;
 - a must-fail fixture lacks any expected report, matched by rule id and a
   substring of the message (the native-method fixtures list each method, so
   dropping one method from the config fails);
+- an exact identity fixture lacks a report at severity 2 with the whole
+  expected message, or has an extra report. Each actual report can satisfy
+  only one expectation;
 - an expected report is found only at a severity other than 2 (error); the
   failure names the file, the rule and the severity found;
 - an expected notice does not match exactly one message, or any other
@@ -39,8 +42,18 @@ check fails when:
 The producer verifies the exact runtime inventory and every SHA-256
 with the independent `bundle-preflight.py` before importing the bundle.
 It repeats verification on the copied bundle in the temporary consumer
-directory. All 54 must-fail fixtures (109 expected reports and four
-notices) and 16 clean controls also expect zero recursion-rule reports.
+directory. All 78 must-fail fixtures (145 expected reports and four
+notices) and 20 clean controls also expect zero recursion-rule reports.
+
+The identity fixtures distinguish every seed kind, call form and module
+name, empty literals and templates, the context-specific messages, and
+scope in core, non-core, tools and vocabulary modules. A custom
+`tools/fixtures-data/**/*.ts` test glob contains the same negative forms
+as example data. The clean empty tagged-error class uses the default
+type argument. A separate exact control with an explicit `<{}>` reports
+the pre-existing `@typescript-eslint/no-empty-object-type` error alone.
+`tsconfig.identities.json` compiles the replacements and clean identity
+controls with the pinned compiler and Effect version before linting.
 
 ## Recursion detector projects
 
@@ -185,7 +198,9 @@ in B, and change one CLI message ID in single-run mode. The private parse
 mutant must fail in both B and C. The prepared-copy mutant must fail the
 named pristine-project assertion for the BOM, invalid UTF-8 and symlink
 fixtures in three separate cases. The expected mutation summary is
-103 passing cases.
+141 passing cases. The identity mutants remove individual selectors,
+change their scope or overlap, break the dedicated replacement typecheck
+and test exact report multiplicity.
 
 The dispatch switches are for targeted test runs. All still perform
 bundle verification, version and module checks, and the original lint

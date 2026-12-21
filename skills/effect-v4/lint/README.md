@@ -17,6 +17,57 @@ recursive traversals with stack-safe combinators such as `Array.unfold`,
 `Array.reduce`, `Array.reduceRight` and `Iterable.unfold`. The fixed-bound
 admission procedure below applies to `rigor/no-unbounded-recursion`.
 
+## Bare identity values
+
+Three severity-2 `no-restricted-syntax` rules enforce named identities
+in every linted `.ts` file outside `testFiles`, including tools,
+non-core layers and closed vocabulary modules.
+
+- Empty strings in value positions, including an empty template literal
+  with no expressions and empty raw text. A string literal type such as
+  `type Token = ""` is allowed. Templates such as
+  `` `info,${key},${value}` `` stay allowed because their text and
+  interpolation express the string's structure directly.
+  Empty-string keys in interfaces and type literals stay clean because
+  they are type positions, and empty-string keys in object literals and
+  classes are written as `[String.empty]` because they are value positions.
+- Empty array expressions, including an initializer or a return value.
+- Bare `0`, `1`, `true`, `false`, `""`, an empty template, `[]` or
+  `{}` as fold seeds. The selectors recognize `xs.reduce(f, seed)`,
+  `xs.reduceRight(f, seed)`, and the data-first and data-last forms of
+  `Array.reduce`, `Array.reduceRight` and `Iterable.reduce`, including
+  configured module aliases.
+
+Each matched identity gets one message. The context determines the
+replacement.
+
+| Context | Message |
+|---|---|
+| General empty string, including fallback functions, removal, table values and results | Use String.empty. |
+| Conditional branch | Use Boolean.match with String.empty. |
+| Join with an empty separator | Use String.ReducerConcat.combineAll. |
+| Nullish fallback | Use an Option, or String.empty. |
+| Equality or inequality with an empty string | Use String.isEmpty or String.isNonEmpty. |
+| Empty array | Use Arr.empty() (the Array module or its configured alias). |
+| Fold seed | Use the reducer's combineAll (such as Number.ReducerSum or Number.ReducerMax), or a named seed fixed by the domain. |
+
+Counts, indexes and bounds such as `outs: 0`, `count === 0` and
+`Schema.isGreaterThan(0)` stay allowed. The named-number rule still
+applies to other numbers. An empty class body, empty struct fields
+and joins with a real separator stay allowed by these selectors.
+
+Review a counter started with `let total = 0` or `offset = 0`, since
+syntax cannot distinguish its identity from an index. Empty objects
+outside recognized fold seeds, numeric or Boolean identities outside
+recognized fold seeds, and identities hidden behind badly named
+constants also require review. The fold and join recognition is
+name-based. Computed member names, destructured functions and unlisted
+module aliases can escape the contextual message. String joins with
+`+` require review for now.
+
+Keep `testFiles` globs restricted to test code. Production tooling
+listed there escapes all three identity rules.
+
 In a `.ts` file, no comment can switch a check off. The config sets
 `linterOptions.noInlineConfig`, so an inline ESLint directive
 (`/* eslint-disable */`, `eslint-disable-line`, `eslint-disable-next-line`,
@@ -99,9 +150,9 @@ export default buildConfig({
 | `layers` | yes | Layer directories under `sourceRoot`, each mapped to the layers it may import. A layer missing from another's list may not be imported by it. decision-core-architecture's onion generator (`diagram/onion.ts`) returns the same shape from `layerTable(spec)`, so a project's drift test can compare the drawing with this option. |
 | `coreLayers` | yes | Layers that also ban native methods, null checks, native `Set` and `Map`, and platform imports. |
 | `vocabularies` | no | `{ constant, module, names }` for each closed vocabulary. The names may appear as string literals only in `module`. Add a vocabulary's names when you add the vocabulary. |
-| `aliases` | no | Names Effect modules are imported under, such as `{ Array: ["Arr"], Schema: ["S"] }`. They are exempt from the native-method ban and count as `Schema`, `Effect`, `Option` and `Result` in the other bans. |
+| `aliases` | no | Names Effect modules are imported under, such as `{ Array: ["Arr"], Schema: ["S"] }`. They are exempt from the native-method ban and count as their module names in the contextual syntax bans, including identity folds and joins. |
 | `sourceRoot` | no | Directory holding the layer directories; default `src`. Use a nonempty project-relative POSIX path without empty segments, `.`, `..`, glob syntax or backslashes. |
-| `testFiles` | no | Test globs; default `test/**/*.ts`. Tests keep the failure, asynchrony, Effect and vocabulary bans. The recursion rule still applies to `.ts` files under `sourceRoot`. Both comment rules apply to `.ts` tests too: an inline directive has no effect there, and `@ts-expect-error`, `@ts-ignore` and `@ts-nocheck` are errors. A glob that matches another extension (such as `test/**/*.js`) gets the test rules without either comment rule. |
+| `testFiles` | no | Test code only; default `test/**/*.ts`. Tests are exempt from the identity rules and keep the failure, asynchrony, Effect and vocabulary bans. The recursion rule still applies to `.ts` files under `sourceRoot`. Both comment rules apply to `.ts` tests too: an inline directive has no effect there, and `@ts-expect-error`, `@ts-ignore` and `@ts-nocheck` are errors. A glob that matches another extension (such as `test/**/*.js`) gets the test rules without either comment rule. |
 | `platformImports` | no | Import patterns banned in core layers; default `node:*`, `bun`, `bun:*`. |
 | `project` | no | tsconfig paths; default `./tsconfig.json`. |
 | `ignores` | no | Extra ignore globs. |

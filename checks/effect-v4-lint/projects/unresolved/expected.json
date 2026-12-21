@@ -84,6 +84,14 @@
     },
     {
       "file": "src/domain/known.ts",
+      "ruleId": "no-restricted-syntax",
+      "severity": 2,
+      "line": 2,
+      "column": 39,
+      "message": "Use Arr.empty() (the Array module or its configured alias)."
+    },
+    {
+      "file": "src/domain/known.ts",
       "ruleId": "@typescript-eslint/no-unsafe-call",
       "severity": 2,
       "line": 4,

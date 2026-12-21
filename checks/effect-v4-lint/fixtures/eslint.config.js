@@ -19,6 +19,8 @@ export default buildConfig({
     { constant: "Priority", module: "src/domain/priorities.ts", names: ["low", "normal", "urgent"] },
     { constant: "Kind", module: "src/format/kinds.ts", names: ["result", "failure"] },
     { constant: "Source", module: "src/format/sources.ts", names: ["file", "pipe"] },
+    { constant: "Widget", module: "src/domain/identity-vocabulary.ts", names: ["widget"] },
   ],
-  aliases: { Array: ["Arr"], Record: ["Rec"], Schema: ["S"] },
+  aliases: { Array: ["Arr"], Iterable: ["Iter"], Record: ["Rec"], Schema: ["S"] },
+  testFiles: ["test/**/*.ts", "tools/fixtures-data/**/*.ts"],
 })

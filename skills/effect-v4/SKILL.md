@@ -574,6 +574,12 @@ A join with a real separator, such as `Arr.join(parts, ";")`, is not a
 concatenation and stays as it is. A `0` or `1` that is a count, an index
 or a bound is a number, which "Durations and named numbers" covers.
 
+The reference lint enforces named identities outside configured test
+files. It covers empty string values (including empty templates), empty
+array expressions and bare identities in recognized fold seed positions.
+Other identity uses require review as described
+in [the lint README](lint/README.md#bare-identity-values).
+
 ## Write effectful functions with Effect.fn
 
 A storage read, then a decode, then an action, is one `Effect.gen` with
