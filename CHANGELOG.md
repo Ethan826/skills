@@ -17,6 +17,29 @@ Under "Behavior changes" are the changes that make an agent following the
 skill act differently. Under "Other changes" are changes to wording,
 records or checks only.
 
+## v4.1.0
+
+### gate-integrity
+
+Behavior changes:
+
+- Section 6 requires evidence that a test added or changed to guard a
+  behavior exercises the production implementation it claims to guard.
+  Agents must run a targeted mutant for tests added or changed after
+  the code, including every test affected by a shared helper, fixture
+  or setup change, and record the assertion failure. Tests that use an
+  alternate entry must state their scope and can guard only that path.
+  Gate-integrity owns this review convention because a general gate
+  cannot determine which production entry a test reaches.
+
+### test-first
+
+Behavior changes:
+
+- "Tests Written After the Code" points to gate-integrity's new
+  obligations, which also specify when a watched RED failure establishes
+  production-path evidence.
+
 ## v4.0.0
 
 ### effect-v4
