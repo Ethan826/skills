@@ -1,7 +1,11 @@
-# S09a task: lint bare identity values and string concatenation
+# S09a1 task: lint bare identity values (syntax rules)
 
 Approved task (owner, 2026-12-20: "Approved for all"). Tranche
-`rigor-identities`. Base: the commit that adds this file on the local
+`rigor-identities`. Split after the task review: this slice (S09a1)
+adds rules 1-3; the typed string-concatenation rule (former rule 4)
+moves to S09a2, staged in
+`docs/plans/2026-12-21-rigor-identities-concat-task.local.md`. Both
+ship in one v5.0.0. Base: the commit that adds this file on the local
 branch `rigor-identities`, from main 32c9edd (v4.1.0).
 
 Provenance (coordinator-verified; the local copy is git-ignored, and
@@ -73,29 +77,21 @@ production tooling gets the test relaxations.
    Real: `Arr.reduce(0, Math.max)`. Message: the reducer's `combineAll`
    (`Number.ReducerSum`, `Number.ReducerMax` and so on), or a named seed
    where the domain fixes one.
-4. String concatenation with `+` or `+=`, type-resolved: a new typed
-   rule in the existing `rigor` plugin (for example
-   `rigor/no-string-concatenation`) that reports a `+` or `+=` whose
-   left or right operand has a string-like type (`string`, a string
-   literal type, a template literal type, or a union containing one) as
-   reported by the TypeScript checker. It catches `"/" + mark`,
-   `record + "\n"` and two string variables. Message:
-   `String.ReducerConcat.combineAll([...])`. Operands typed `any` or
-   `unknown` are not reported and are listed as a blind spot.
+(Rule 4, string concatenation, is S09a2.)
 
 ## Must stay clean (clean fixtures)
 
 - An empty class body (`class X extends Data.TaggedError("X")<{}> {}`)
   and an empty struct's fields (`Schema.TaggedStruct(tag, {})`).
-- A `0`, `1` or `2` that is a count, index or bound: `outs: 0`,
+- A `0` or `1` that is a count, index or bound: `outs: 0`,
   `count === 0`, a default parameter `recordIndex = 0`,
-  `Schema.isGreaterThan(0)`.
+  `Schema.isGreaterThan(0)`. (A bare `2` stays a `no-magic-numbers`
+  error, `eslint.rules.js:426-434`; do not loosen it.)
 - A join with a real separator: `Arr.join(advances, ";")`.
 - A template literal with text and expressions
   (`` `info,${key},${value}` ``). The README says templates stay
   allowed and why.
 - A non-empty string token: `"*"`, `"/TH"`.
-- Number addition: `a + b` with numbers, including a numeric literal.
 - Every rule's must-fail case placed under the fixture's `testFiles`:
   no report.
 - Each replacement in the tables above, as a clean fixture that
@@ -105,32 +101,41 @@ production tooling gets the test relaxations.
 
 - T1 (coordinator, settled): rules 1-3 go into a new group in
   `baseGroups` and not in `testGroups`, so they reach tools and every
-  layer but not tests. Rule 4 is enabled in the `**/*.ts` block and
-  turned off in the `testFiles` block. Vocabulary module blocks keep
-  them, since they rebuild from `baseGroups`.
-- T2 (coordinator, settled): a new runtime module for rule 4 is added
-  to `skills/effect-v4/lint/bundle.json`, `bundle.verify.js`
-  `runtimeFiles`, `checks/effect-v4-lint/bundle-preflight.py` and
-  `checks/effect-v4-lint/consumer-lock.json`, and the runtime file
-  count in the READMEs is updated.
+  layer but not tests. Vocabulary module blocks keep them, since they
+  rebuild from `baseGroups`. Keep the existing mutant that depends on
+  `baseGroups`' current last entry working (append the new group so
+  that entry's anchor still matches, or update the mutant to the same
+  strength) (task review F11).
+- T2 (coordinator, settled): `eslint.rules.js` changes, so refresh its
+  digest in `bundle.json` and `consumer-lock.json`. No new runtime
+  module in this slice.
 - T3 (coordinator, settled): the recursion fixture projects lint with
   the full config. Where a new rule fires in one of them, update that
   project's expected other-rule reports and list every such project in
   the handoff with the new reports. Do not edit fixture sources to
   avoid a report.
+- T3b (coordinator, settled, task review F11): T3 also covers the
+  ordinary fixtures under `checks/effect-v4-lint/fixtures` that gain a
+  report from rules 1-3 (for example `class-push.ts`,
+  `native-evasions.ts`, `native-array-iterate.ts`): add each new report
+  to `expected.json` explicitly and list them in the handoff.
 - T4 (coordinator, settled): `README` for the lint
   (`skills/effect-v4/lint/README.md`) states the rules, each message,
   the blind spots (a counter started with `let total = 0` or `offset = 0`,
-  which syntax cannot tell from an index; operands typed `any` or
-  `unknown`; an identity behind a badly named constant), and that
+  which syntax cannot tell from an index; an identity behind a badly
+  named constant; string joins with `+`, which S09a2 covers), and that
   `testFiles` must list test code only, since production tooling listed
-  there escapes these rules. `skills/effect-v4/SKILL.md`, "Identity
+  there escapes these rules. Also list as review items what the lint
+  does not detect: an empty object `{}` outside a recognized fold seed,
+  and numeric or Boolean identities outside recognized fold seeds; the
+  SKILL.md enforcement sentence says the lint covers only the listed
+  forms (task review F3). `skills/effect-v4/SKILL.md`, "Identity
   values have names", says the lint now enforces it.
 - T5 (coordinator, settled): release level follows `CHANGELOG.md`'s
   policy: a project that re-vendors sees new errors and must fix them,
   so this is a major release, `## v5.0.0` above `## v4.1.0`. The
   section says what re-vendoring projects will see and that they fix it
-  in the same change. It cites no precise Fourth Out counts (the
+  in the same change. S09a2 adds to the same section. It cites no precise Fourth Out counts (the
   coordinator measures them after the gate).
 - No ESLint inline suppression, no lint-disable comment, and no existing
   test or expectation loosened.
@@ -139,16 +144,61 @@ production tooling gets the test relaxations.
 
 | Fact | Counterexample the test must catch |
 |---|---|
-| Each must-fail fixture reports its rule and message | dropping the selector or rule (one `test-run.sh` mutant per rule 1-4) fails the run on that fixture |
+| Each must-fail fixture reports its rule and message | dropping a selector fails the run on that fixture (one `test-run.sh` mutant per independent alternative below) |
 | Each clean control is clean | a clean fixture that reports anything fails |
 | Test files are exempt | a mutant that adds the identity group to `testGroups` fails on the test fixture |
-| Rule 4 is type-resolved | two string variables are reported; two numbers are not; a mutant that checks only literal operands fails on the two-variable fixture |
-| Replacements compile | `tsc --noEmit` on the fixture project passes with the clean fixtures (add it to `run.sh` if it does not already run) |
+| Replacements compile | a dedicated typecheck of the replacement fixtures passes, and a compiler-error mutant in one replacement fails it |
 | Bundle integrity | bundle preflight and the consumer lock pass with the new module |
 | No other change | every existing fixture, recursion project, count and mutant still passes, apart from T3's listed updates |
 
 Update the pinned counts in `checks/effect-v4-lint/README.md`,
 `run.sh`'s summary, `test-run.sh`'s summary regex and `CHANGELOG.md`.
+
+## Task review rulings (coordinator, 2026-12-21)
+
+- F1: the implementer may verify the bundle on a temporary copy of the
+  tracked bundle plus its candidate files; the supervisor worktree's
+  untracked `.claude` directory is outside the inventory.
+- F4: core layers already ban `??` (`eslint.rules.js:209-212`) and
+  native string methods (`:350-360`). Must-fail fixtures that need
+  `??` or a native string method sit in a non-core location (a tools
+  directory or the `runtime` layer). Clean replacements in core use
+  core-compatible forms: `Option.fromNullishOr` and `Option.getOrElse`
+  with `String.empty`, `String.replaceAll(s, ".", String.empty)`,
+  `String.isEmpty`.
+- F6: scope coverage. Add a tools directory to the fixture project
+  (for example `fixtures/tools/`, included by the fixture tsconfig and
+  linted as non-test), a must-fail case in a vocabulary module, a case
+  in each of a core layer and a non-core layer, and a case under a
+  configured test glob other than `test/**` (for example a fixture
+  `testFiles` entry such as `tools/fixtures-data/**`). Scope mutants:
+  removing the group from the base block fails the tools and non-core
+  cases; adding it to `testGroups` fails the test-glob case.
+- F7: independent alternatives each get a must-fail fixture and a
+  discriminating mutant: `Literal[value=""]`; the empty template; a
+  value position versus a type position (`type T = ""` stays clean);
+  each fold seed kind (`0`, `1`, `true`, `false`, `""`, `[]`, `{}`);
+  each argument position (method `reduce(f, seed)`, data-first
+  `Array.reduce(xs, seed, f)`, data-last `Array.reduce(seed, f)`);
+  `reduce` versus `reduceRight`; `Array` versus `Iterable`; the module
+  name versus a configured alias (`Arr`). Overlap: an empty string or
+  empty array that is itself a fold seed gets the fold-seed report and
+  no second identity report; an empty string in an emptiness test or a
+  join gets that context's message and no general one. Every node gets
+  exactly one report from rules 1-3.
+- F9: for the new fixtures, assertions are exact: each expected report
+  is matched by exactly one actual report, and a new must-fail fixture
+  has no report beyond its expected list. Existing fixtures keep their
+  current assertion style unless T3b adds to them. RED evidence: the
+  coordinator lints the new fixtures with the base bundle (v4.1.0) and
+  records that rules 1-3 report nothing there, and runs each mutant.
+- F10: replacements are type-checked by a dedicated tsconfig that
+  includes only the replacement and clean identity fixtures (not the
+  whole fixture corpus, whose negative fixtures and platform imports
+  must keep failing as they do now), run by `run.sh`, with a mutant
+  that plants a type error in one replacement and fails that typecheck.
+- F2, F3, F11: see the controls list, T1, T3b and T4 above.
+- F5, F8, F12 concern the string-concatenation rule and move to S09a2.
 
 ## Done when
 
@@ -164,4 +214,6 @@ rule.
 
 ## Task review
 
-(Filled after the task review.)
+Codex task review mxwlyivy-al9qqx (2026-12-21): 12 findings, 9 major,
+all real. The coordinator split the task (S09a1 here, S09a2 staged) and
+settled F1-F4, F6, F7, F9-F11 above; F5, F8 and F12 go to S09a2.
