@@ -30,7 +30,7 @@ check fails when:
 - a must-fail fixture lacks any expected report, matched by rule id and a
   substring of the message (the native-method fixtures list each method, so
   dropping one method from the config fails);
-- an exact identity fixture lacks a report at severity 2 with the whole
+- an exact fixture lacks a report at severity 2 with the whole
   expected message, or has an extra report. Each actual report can satisfy
   only one expectation;
 - an expected report is found only at a severity other than 2 (error); the
@@ -42,8 +42,8 @@ check fails when:
 The producer verifies the exact runtime inventory and every SHA-256
 with the independent `bundle-preflight.py` before importing the bundle.
 It repeats verification on the copied bundle in the temporary consumer
-directory. All 78 must-fail fixtures (145 expected reports and four
-notices) and 20 clean controls also expect zero recursion-rule reports.
+directory. All 97 must-fail fixtures (194 expected reports and four
+notices) and 25 clean controls also expect zero recursion-rule reports.
 
 The identity fixtures distinguish every seed kind, call form and module
 name, empty literals and templates, the context-specific messages, and
@@ -54,6 +54,12 @@ type argument. A separate exact control with an explicit `<{}>` reports
 the pre-existing `@typescript-eslint/no-empty-object-type` error alone.
 `tsconfig.identities.json` compiles the replacements and clean identity
 controls with the pinned compiler and Effect version before linting.
+It also compiles the string concatenation replacements. The exact
+concatenation fixtures isolate each string-like type, both operator
+forms and operand positions, and mixed types. They check overlapping
+typescript-eslint reports and the case with restrict-plus-operands off.
+Separate clean controls cover numeric addition, string comparison,
+number constraints and the two test globs.
 
 ## Recursion detector projects
 
@@ -198,9 +204,13 @@ in B, and change one CLI message ID in single-run mode. The private parse
 mutant must fail in both B and C. The prepared-copy mutant must fail the
 named pristine-project assertion for the BOM, invalid UTF-8 and symlink
 fixtures in three separate cases. The expected mutation summary is
-141 passing cases. The identity mutants remove individual selectors,
+171 passing cases. The identity mutants remove individual selectors,
 change their scope or overlap, break the dedicated replacement typecheck
-and test exact report multiplicity.
+and test exact report multiplicity. The concatenation mutants remove
+individual string-like flags, operator and operand paths, member and
+constraint traversal and the test exemption. Others change the rule's
+scope, make it report non-string additions or break its replacement
+typecheck.
 
 The dispatch switches are for targeted test runs. All still perform
 bundle verification, version and module checks, and the original lint

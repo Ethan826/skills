@@ -3,11 +3,15 @@
   "files": [
     {
       "path": "bundle.verify.js",
-      "sha256": "aea8440bff463f36b5e0532501707e5f33555ea1dea9387718a6edc26bb2c08a"
+      "sha256": "03cf060afc2083f588c8fded1c96bc24f8a3bd57d563082ee43ae4d3063d13b5"
+    },
+    {
+      "path": "concat.rule.js",
+      "sha256": "465531e7695966c98282899a7b5695b732602bda85a5df57552bc890f32d36f3"
     },
     {
       "path": "eslint.rules.js",
-      "sha256": "b6594097eb5461d8ff94cdb9e78d0f0bf7d53ffe80dd4a90bfffd53a9db82040"
+      "sha256": "7c7d071b8d29de2c660f641d6429e6016398bab61d16f4d96e8564dbb73cb8ae"
     },
     {
       "path": "recursion.adapter.js",

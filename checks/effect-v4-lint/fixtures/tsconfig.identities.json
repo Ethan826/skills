@@ -3,6 +3,7 @@
   "include": [
     "src/domain/identity-clean.ts",
     "src/domain/identity-replacements.ts",
+    "src/domain/concat-replacements.ts",
     "test/identity-exempt.ts",
     "tools/fixtures-data/identity-exempt.ts"
   ]

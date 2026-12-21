@@ -1,15 +1,19 @@
 [
   {
     "file": "bundle.json",
-    "sha256": "28eca0c0337e2671c828458630076897763e75e6c23ca4bb41256e8c2323394c"
+    "sha256": "aebb05a68e5890351df0abdea0e414cb7aac4f5f9e2b6421ac49a99162dbb6d7"
   },
   {
     "file": "bundle.verify.js",
-    "sha256": "aea8440bff463f36b5e0532501707e5f33555ea1dea9387718a6edc26bb2c08a"
+    "sha256": "03cf060afc2083f588c8fded1c96bc24f8a3bd57d563082ee43ae4d3063d13b5"
+  },
+  {
+    "file": "concat.rule.js",
+    "sha256": "465531e7695966c98282899a7b5695b732602bda85a5df57552bc890f32d36f3"
   },
   {
     "file": "eslint.rules.js",
-    "sha256": "b6594097eb5461d8ff94cdb9e78d0f0bf7d53ffe80dd4a90bfffd53a9db82040"
+    "sha256": "7c7d071b8d29de2c660f641d6429e6016398bab61d16f4d96e8564dbb73cb8ae"
   },
   {
     "file": "recursion.adapter.js",

@@ -62,11 +62,38 @@ outside recognized fold seeds, numeric or Boolean identities outside
 recognized fold seeds, and identities hidden behind badly named
 constants also require review. The fold and join recognition is
 name-based. Computed member names, destructured functions and unlisted
-module aliases can escape the contextual message. String joins with
-`+` require review for now.
+module aliases can escape the contextual message.
 
 Keep `testFiles` globs restricted to test code. Production tooling
-listed there escapes all three identity rules.
+listed there escapes all three identity rules and the string concatenation
+rule.
+
+## String concatenation
+
+`rigor/no-string-concatenation` reports an error on `+` and `+=` in every
+linted `.ts` file outside `testFiles` when either operand is string-like.
+The TypeScript checker recognizes strings, string literal types, template
+literal types, string mapping types and string enum members. The rule
+also checks members of unions and intersections and constraints of type
+parameters recursively.
+
+The message is "Join strings with String.ReducerConcat.combineAll([...]),
+or a template literal with text and string expressions."
+Use `String.ReducerConcat.combineAll([a, b])` or a template such as
+`` `item:${a},${b}` `` when both values are strings. Convert numbers
+explicitly, as in `` `count:${n.toString()}` `` or
+`String.ReducerConcat.combineAll([a, n.toString()])`.
+`@typescript-eslint/restrict-template-expressions` rejects a bare number
+in a template.
+
+`@typescript-eslint/restrict-plus-operands` already reports mixed
+string and number operands and operands typed as `any` or `unknown`.
+Both rules can report the same expression, and the concatenation rule
+continues to report it if a consumer disables restrict-plus-operands.
+When neither operand has a string-like type visible to the checker,
+the concatenation rule has no evidence of a string join. Two `any`
+operands, `any` with a number, two numbers, and unconstrained type
+parameters paired with other non-string-like types escape this rule.
 
 In a `.ts` file, no comment can switch a check off. The config sets
 `linterOptions.noInlineConfig`, so an inline ESLint directive
@@ -152,7 +179,7 @@ export default buildConfig({
 | `vocabularies` | no | `{ constant, module, names }` for each closed vocabulary. The names may appear as string literals only in `module`. Add a vocabulary's names when you add the vocabulary. |
 | `aliases` | no | Names Effect modules are imported under, such as `{ Array: ["Arr"], Schema: ["S"] }`. They are exempt from the native-method ban and count as their module names in the contextual syntax bans, including identity folds and joins. |
 | `sourceRoot` | no | Directory holding the layer directories; default `src`. Use a nonempty project-relative POSIX path without empty segments, `.`, `..`, glob syntax or backslashes. |
-| `testFiles` | no | Test code only; default `test/**/*.ts`. Tests are exempt from the identity rules and keep the failure, asynchrony, Effect and vocabulary bans. The recursion rule still applies to `.ts` files under `sourceRoot`. Both comment rules apply to `.ts` tests too: an inline directive has no effect there, and `@ts-expect-error`, `@ts-ignore` and `@ts-nocheck` are errors. A glob that matches another extension (such as `test/**/*.js`) gets the test rules without either comment rule. |
+| `testFiles` | no | Test code only; default `test/**/*.ts`. Tests are exempt from the identity and string concatenation rules. They keep the failure, asynchrony, Effect and vocabulary bans. The recursion rule still applies to `.ts` files under `sourceRoot`. Both comment rules apply to `.ts` tests too: an inline directive has no effect there, and `@ts-expect-error`, `@ts-ignore` and `@ts-nocheck` are errors. A glob that matches another extension (such as `test/**/*.js`) gets the test rules without either comment rule. |
 | `platformImports` | no | Import patterns banned in core layers; default `node:*`, `bun`, `bun:*`. |
 | `project` | no | tsconfig paths; default `./tsconfig.json`. |
 | `ignores` | no | Extra ignore globs. |

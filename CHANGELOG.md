@@ -29,11 +29,16 @@ Behavior changes:
   `String.empty`, `Arr.empty()`, the appropriate reducer or a named
   seed. Keep `testFiles` restricted to test code so production tools
   receive the identity rules.
+- The typed lint rule `rigor/no-string-concatenation` reports `+` and
+  `+=` outside test files when either operand is string-like. Replace
+  string joins with `String.ReducerConcat.combineAll` or a template
+  literal with text and string expressions. Convert numeric values
+  explicitly before joining them.
 
 Other changes:
 
-- The lint check expects 78 must-fail fixtures (145 reports and four
-  notices), 20 clean controls and 141 passing mutation cases, and
+- The lint check expects 97 must-fail fixtures (194 reports and four
+  notices), 25 clean controls and 171 passing mutation cases, and
   compiles the identity replacements with Effect 4.2.1.
 
 ## v4.1.0

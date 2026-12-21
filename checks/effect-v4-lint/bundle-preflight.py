@@ -13,6 +13,7 @@ import sys
 
 RUNTIME = (
     "bundle.verify.js",
+    "concat.rule.js",
     "eslint.rules.js",
     "recursion.adapter.js",
     "recursion.admission.js",

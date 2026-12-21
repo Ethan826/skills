@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url"
 
 export const runtimeFiles = [
   "bundle.verify.js",
+  "concat.rule.js",
   "eslint.rules.js",
   "recursion.adapter.js",
   "recursion.admission.js",

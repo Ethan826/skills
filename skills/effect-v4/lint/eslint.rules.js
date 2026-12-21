@@ -96,6 +96,7 @@ import { defineConfig } from "eslint/config"
 import tseslint from "typescript-eslint"
 import { realpathSync } from "node:fs"
 import { recursionRule } from "./recursion.rule.js"
+import { concatRule } from "./concat.rule.js"
 import { requireApprovals, requireSourceRoot } from "./recursion.validation.js"
 
 const message = (selector, text) => ({ selector, message: text })
@@ -468,8 +469,15 @@ export const buildConfig = ({
       languageOptions: { parserOptions: { project, tsconfigRootDir: projectRoot } },
       // An inline directive has no effect and is reported as a notice.
       linterOptions: { noInlineConfig: true },
-      plugins: { functional },
+      plugins: {
+        functional,
+        rigor: { rules: {
+          "no-unbounded-recursion": recursionRule,
+          "no-string-concatenation": concatRule,
+        } },
+      },
       rules: {
+        "rigor/no-string-concatenation": "error",
         "@typescript-eslint/ban-ts-comment": ["error", {
           "ts-expect-error": true,
           "ts-ignore": true,
@@ -489,7 +497,6 @@ export const buildConfig = ({
     },
     {
       files: [`${sourceRoot}/**/*.ts`],
-      plugins: { rigor: { rules: { "no-unbounded-recursion": recursionRule } } },
       rules: {
         "rigor/no-unbounded-recursion": ["error", { projectRoot, sourceRoot, boundedRecursions }],
         "@typescript-eslint/no-magic-numbers": ["error", {
@@ -533,6 +540,7 @@ export const buildConfig = ({
       // null-check and identity rules.
       files: testFiles,
       rules: {
+        "rigor/no-string-concatenation": "off",
         "no-restricted-syntax": noRestrictedSyntax(...testGroups, bareNamesExcept(null)),
         "no-restricted-imports": ["error", { paths: [throwingImports] }],
         "functional/no-loop-statements": "off",
