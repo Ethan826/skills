@@ -134,8 +134,9 @@ key not listed is refused.
   `checks/effect-v4-lint/effective-config.json` (the SHA-256 of each
   rule's canonical setting, plus linter options, for nine sample files
   covering core, vocabulary, non-core, facade, both test globs and
-  tools; identical with `CI` unset and `CI=true`). Do not edit either
-  file. `checks/effect-v4-lint/run.sh` gains a step that runs the
+  tools; identical with `CI` unset and `CI=true`). The script replaces
+  the project's real path with `<project>` before hashing, so the
+  output is the same in any checkout. Do not edit either file. `checks/effect-v4-lint/run.sh` gains a step that runs the
   script on the fixture project with the candidate bundle. The step
   passes only when the output equals the committed JSON byte for byte;
   otherwise it fails and lists every differing file and rule.

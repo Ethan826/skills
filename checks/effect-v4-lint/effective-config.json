@@ -185,7 +185,7 @@
       "require-await": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
       "require-yield": "038966de9f6b9a901b20b4c6ca8b2a46009feebe031babc842d43690c0bc222b",
       "rigor/no-string-concatenation": "038966de9f6b9a901b20b4c6ca8b2a46009feebe031babc842d43690c0bc222b",
-      "rigor/no-unbounded-recursion": "24fd8b4eaac5a0245920223d22d37ecd5ab403172766d27bbfe343867d381204",
+      "rigor/no-unbounded-recursion": "a653c7af22fdf61b339fd3e0714652ee12682a7d275491afe0530e1c94208241",
       "use-isnan": "cdc459c07deaed584ee6e0a112014f28aa34977ba584019f7b0405c0751fe7e7",
       "valid-typeof": "5db6f00ac9575dba00be6712a993b7ce74a2bbcc9ec22e797e289d200a9eb9bb"
     }
@@ -376,7 +376,7 @@
       "require-await": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
       "require-yield": "038966de9f6b9a901b20b4c6ca8b2a46009feebe031babc842d43690c0bc222b",
       "rigor/no-string-concatenation": "038966de9f6b9a901b20b4c6ca8b2a46009feebe031babc842d43690c0bc222b",
-      "rigor/no-unbounded-recursion": "24fd8b4eaac5a0245920223d22d37ecd5ab403172766d27bbfe343867d381204",
+      "rigor/no-unbounded-recursion": "a653c7af22fdf61b339fd3e0714652ee12682a7d275491afe0530e1c94208241",
       "use-isnan": "cdc459c07deaed584ee6e0a112014f28aa34977ba584019f7b0405c0751fe7e7",
       "valid-typeof": "5db6f00ac9575dba00be6712a993b7ce74a2bbcc9ec22e797e289d200a9eb9bb"
     }
@@ -566,7 +566,7 @@
       "require-await": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
       "require-yield": "038966de9f6b9a901b20b4c6ca8b2a46009feebe031babc842d43690c0bc222b",
       "rigor/no-string-concatenation": "038966de9f6b9a901b20b4c6ca8b2a46009feebe031babc842d43690c0bc222b",
-      "rigor/no-unbounded-recursion": "24fd8b4eaac5a0245920223d22d37ecd5ab403172766d27bbfe343867d381204",
+      "rigor/no-unbounded-recursion": "a653c7af22fdf61b339fd3e0714652ee12682a7d275491afe0530e1c94208241",
       "use-isnan": "cdc459c07deaed584ee6e0a112014f28aa34977ba584019f7b0405c0751fe7e7",
       "valid-typeof": "5db6f00ac9575dba00be6712a993b7ce74a2bbcc9ec22e797e289d200a9eb9bb"
     }
@@ -757,7 +757,7 @@
       "require-await": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
       "require-yield": "038966de9f6b9a901b20b4c6ca8b2a46009feebe031babc842d43690c0bc222b",
       "rigor/no-string-concatenation": "038966de9f6b9a901b20b4c6ca8b2a46009feebe031babc842d43690c0bc222b",
-      "rigor/no-unbounded-recursion": "24fd8b4eaac5a0245920223d22d37ecd5ab403172766d27bbfe343867d381204",
+      "rigor/no-unbounded-recursion": "a653c7af22fdf61b339fd3e0714652ee12682a7d275491afe0530e1c94208241",
       "use-isnan": "cdc459c07deaed584ee6e0a112014f28aa34977ba584019f7b0405c0751fe7e7",
       "valid-typeof": "5db6f00ac9575dba00be6712a993b7ce74a2bbcc9ec22e797e289d200a9eb9bb"
     }
@@ -948,7 +948,7 @@
       "require-await": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
       "require-yield": "038966de9f6b9a901b20b4c6ca8b2a46009feebe031babc842d43690c0bc222b",
       "rigor/no-string-concatenation": "038966de9f6b9a901b20b4c6ca8b2a46009feebe031babc842d43690c0bc222b",
-      "rigor/no-unbounded-recursion": "24fd8b4eaac5a0245920223d22d37ecd5ab403172766d27bbfe343867d381204",
+      "rigor/no-unbounded-recursion": "a653c7af22fdf61b339fd3e0714652ee12682a7d275491afe0530e1c94208241",
       "use-isnan": "cdc459c07deaed584ee6e0a112014f28aa34977ba584019f7b0405c0751fe7e7",
       "valid-typeof": "5db6f00ac9575dba00be6712a993b7ce74a2bbcc9ec22e797e289d200a9eb9bb"
     }
@@ -1138,7 +1138,7 @@
       "require-await": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
       "require-yield": "038966de9f6b9a901b20b4c6ca8b2a46009feebe031babc842d43690c0bc222b",
       "rigor/no-string-concatenation": "038966de9f6b9a901b20b4c6ca8b2a46009feebe031babc842d43690c0bc222b",
-      "rigor/no-unbounded-recursion": "24fd8b4eaac5a0245920223d22d37ecd5ab403172766d27bbfe343867d381204",
+      "rigor/no-unbounded-recursion": "a653c7af22fdf61b339fd3e0714652ee12682a7d275491afe0530e1c94208241",
       "use-isnan": "cdc459c07deaed584ee6e0a112014f28aa34977ba584019f7b0405c0751fe7e7",
       "valid-typeof": "5db6f00ac9575dba00be6712a993b7ce74a2bbcc9ec22e797e289d200a9eb9bb"
     }

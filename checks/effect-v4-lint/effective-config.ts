@@ -6,8 +6,11 @@
 // a second test glob and tools. checks/effect-v4-lint/effective-config.json
 // holds this output for the v5.0.0 bundle (b04148e); the check compares the
 // candidate's output with it, so buildConfig's effective config cannot change
-// unnoticed.
+// unnoticed. Every occurrence of the project's real path in a setting is
+// replaced by "<project>" before hashing, so the output does not depend on
+// where the check runs.
 import { createHash } from "node:crypto"
+import { realpathSync } from "node:fs"
 import { resolve } from "node:path"
 import { ESLint } from "eslint"
 
@@ -34,23 +37,37 @@ const sortKeys = (value: unknown): unknown =>
         )
       : value
 
-const digest = (setting: unknown): string =>
-  createHash("sha256").update(JSON.stringify(sortKeys(setting))).digest("hex")
+const projectPlaceholder = "<project>"
 
-const digests = (rules: Record<string, unknown>): Record<string, string> =>
-  Object.fromEntries(Object.entries(rules).map(([rule, setting]) => [rule, digest(setting)]))
+const withoutRoot = (root: string) => (value: unknown): unknown =>
+  typeof value === "string"
+    ? value.replaceAll(root, projectPlaceholder)
+    : Array.isArray(value)
+      ? value.map(withoutRoot(root))
+      : value !== null && typeof value === "object"
+        ? Object.fromEntries(
+            Object.entries(value).map(([key, inner]) => [key, withoutRoot(root)(inner)]),
+          )
+        : value
+
+const digest = (root: string) => (setting: unknown): string =>
+  createHash("sha256").update(JSON.stringify(sortKeys(withoutRoot(root)(setting)))).digest("hex")
+
+const digests = (root: string, rules: Record<string, unknown>): Record<string, string> =>
+  Object.fromEntries(Object.entries(rules).map(([rule, setting]) => [rule, digest(root)(setting)]))
 
 const project = process.argv[2]
 if (project === undefined) {
   console.error("usage: bun effective-config.ts <fixture project dir>")
   process.exit(2)
 }
-const eslint = new ESLint({ cwd: resolve(project) })
+const root = realpathSync(resolve(project))
+const eslint = new ESLint({ cwd: root })
 const configs = await Promise.all(
   sampleFiles.map(async (file) => {
     const config = await eslint.calculateConfigForFile(file)
     if (config === undefined) throw new Error(`no config for ${file}`)
-    return [file, { linterOptions: config.linterOptions, rules: digests(config.rules ?? {}) }] as const
+    return [file, { linterOptions: config.linterOptions, rules: digests(root, config.rules ?? {}) }] as const
   }),
 )
 console.log(JSON.stringify(sortKeys(Object.fromEntries(configs)), null, 2))
