@@ -1,0 +1,217 @@
+import { realpathSync } from "node:fs"
+import { isBuiltin } from "node:module"
+import { posix, win32 } from "node:path"
+import { defineConfig } from "eslint/config"
+import { requireApprovals, exactKeys, record } from "./recursion.validation.js"
+import {
+  loops, failures, asynchrony, parsing, noRestrictedSyntax, bareNamesExcept,
+  importRule, platformImports, typescriptBlock, sourceBlock, relaxedTestRules,
+} from "./typescript-common.rules.js"
+
+const refuse = (path, reason) => {
+  throw new TypeError(`buildTypeScriptConfig: ${path} ${reason}`)
+}
+
+const required = ["tsconfigRootDir", "layers", "coreLayers", "externalImports", "testImports"]
+const defaults = {
+  sourceRoot: "src",
+  testRoot: "test",
+  toolRoots: [],
+  identities: [],
+  vocabularies: [],
+  boundedRecursions: [],
+  project: ["./tsconfig.json"],
+}
+
+const isRecord = (value) => record(value) &&
+  [Object.prototype, null].includes(Object.getPrototypeOf(value))
+const requireRecord = (path, value) => {
+  if (!isRecord(value)) refuse(path, "must be a record")
+}
+
+const list = (path, value, check, { nonempty = false, distinct = false } = {}) => {
+  if (!Array.isArray(value) || (nonempty && value.length === 0)) {
+    refuse(path, nonempty ? "must be a nonempty list" : "must be a list")
+  }
+  const seen = new Set()
+  for (const [index, item] of value.entries()) {
+    check(`${path}[${index}]`, item)
+    if (distinct && seen.has(item)) refuse(`${path}[${index}]`, "is a duplicate")
+    seen.add(item)
+  }
+}
+
+const matching = (path, value, pattern, description) => {
+  if (typeof value !== "string" || !pattern.test(value)) refuse(path, description)
+}
+
+const root = (path, value) => {
+  if (typeof value !== "string" || !value.split("/").every(
+    (segment) => /^[A-Za-z0-9_][A-Za-z0-9_.-]*$/.test(segment),
+  )) refuse(path, "must be a project-relative POSIX path with valid segments")
+}
+
+const tsFile = (path, value) => {
+  root(path, value)
+  if (!value.endsWith(".ts")) refuse(path, "must end in .ts")
+}
+
+const identifier = (path, value) =>
+  matching(path, value, /^[A-Za-z_$][A-Za-z0-9_$]*$/, "must be an identifier")
+
+const packageName = /^(@[a-z0-9-~][a-z0-9-._~]*\/)?[a-z0-9-~][a-z0-9-._~]*$/
+const moduleName = (path, value) => {
+  if (typeof value !== "string" || value.includes("*")) refuse(path, "must be a module name")
+  if (value.startsWith("node:")) {
+    if (value.slice(5).startsWith("node:") || !isBuiltin(value)) refuse(path, "must name a Node builtin")
+    return
+  }
+  const parts = value.split("/")
+  const name = parts.splice(0, value.startsWith("@") ? 2 : 1).join("/")
+  if (!packageName.test(name) || parts.some((part) =>
+    part === "" || part === "." || part === ".." || /[\\\s\u0000-\u001f]/u.test(part))) {
+    refuse(path, "must be a module name")
+  }
+}
+
+const shape = (path, value, keys) => {
+  if (!isRecord(value) || !exactKeys(value, keys)) refuse(path, `must have exactly ${keys.join(", ")}`)
+}
+
+const validate = (input) => {
+  requireRecord("options", input)
+  for (const key of Reflect.ownKeys(input)) {
+    if (!required.includes(key) && !Object.hasOwn(defaults, key)) refuse(String(key), "is unknown")
+  }
+  for (const key of required) {
+    if (!Object.hasOwn(input, key)) refuse(key, "is required")
+  }
+  const options = { ...defaults, ...input }
+  const {
+    tsconfigRootDir, sourceRoot, testRoot, toolRoots, layers, coreLayers,
+    externalImports, testImports, identities, vocabularies, boundedRecursions, project,
+  } = options
+  if (typeof tsconfigRootDir !== "string") refuse("tsconfigRootDir", "must be a string")
+  let projectRoot
+  try {
+    projectRoot = realpathSync(tsconfigRootDir)
+  } catch {
+    refuse("tsconfigRootDir", "cannot be resolved")
+  }
+  root("sourceRoot", sourceRoot)
+  root("testRoot", testRoot)
+  list("toolRoots", toolRoots, root, { distinct: true })
+  const roots = [["sourceRoot", sourceRoot], ["testRoot", testRoot],
+    ...toolRoots.map((value, index) => [`toolRoots[${index}]`, value])]
+  for (const [index, [path, value]] of roots.entries()) {
+    for (const [otherPath, other] of roots.slice(0, index)) {
+      if (value === other || value.startsWith(other + "/") || other.startsWith(value + "/")) {
+        refuse(path, `overlaps ${otherPath}`)
+      }
+    }
+  }
+
+  requireRecord("layers", layers)
+  const layerNames = Reflect.ownKeys(layers)
+  if (layerNames.length === 0) refuse("layers", "must name at least one layer")
+  for (const name of layerNames) {
+    matching(`layers.${String(name)}`, name, /^[a-z][a-z0-9-]*$/, "is an invalid layer key")
+  }
+  const declared = (path, name) => {
+    if (!layerNames.includes(name)) refuse(path, "must name a declared layer")
+  }
+  for (const name of layerNames) list(`layers.${name}`, layers[name], declared)
+  list("coreLayers", coreLayers, declared, { nonempty: true, distinct: true })
+  requireRecord("externalImports", externalImports)
+  for (const name of Reflect.ownKeys(externalImports)) {
+    if (!layerNames.includes(name)) refuse(`externalImports.${String(name)}`, "is not a declared layer")
+  }
+  for (const name of layerNames) {
+    const path = `externalImports.${name}`
+    if (!Object.hasOwn(externalImports, name)) refuse(path, "is required")
+    list(path, externalImports[name], (itemPath, value) => {
+      moduleName(itemPath, value)
+      if (coreLayers.includes(name) && (value === "effect" || value.startsWith("effect/"))) {
+        refuse(itemPath, "cannot name effect in a core layer")
+      }
+    }, { distinct: true })
+  }
+  list("testImports", testImports, moduleName, { distinct: true })
+
+  const kinds = new Set()
+  list("identities", identities, (path, entry) => {
+    shape(path, entry, ["kind", "file", "exportName"])
+    if (!["empty-string", "empty-readonly-array"].includes(entry.kind)) refuse(path + ".kind", "is invalid")
+    if (kinds.has(entry.kind)) refuse(path + ".kind", "is a duplicate")
+    kinds.add(entry.kind)
+    tsFile(path + ".file", entry.file)
+    identifier(path + ".exportName", entry.exportName)
+  })
+  const constants = new Set()
+  list("vocabularies", vocabularies, (path, entry) => {
+    shape(path, entry, ["constant", "module", "names"])
+    identifier(path + ".constant", entry.constant)
+    if (constants.has(entry.constant)) refuse(path + ".constant", "is a duplicate")
+    constants.add(entry.constant)
+    tsFile(path + ".module", entry.module)
+    list(path + ".names", entry.names, (itemPath, value) => {
+      if (typeof value !== "string") refuse(itemPath, "must be a string")
+    }, { nonempty: true, distinct: true })
+  })
+  try {
+    requireApprovals(boundedRecursions)
+  } catch (error) {
+    refuse("boundedRecursions", error.message)
+  }
+  list("project", project, (path, value) => {
+    if (typeof value !== "string" || !value.endsWith(".json") ||
+        posix.isAbsolute(value) || win32.isAbsolute(value) || /^[A-Za-z]:/.test(value)) {
+      refuse(path, "must be a relative path ending in .json")
+    }
+  }, { nonempty: true })
+  return { ...options, projectRoot, layerNames }
+}
+
+export const buildTypeScriptConfig = (input) => {
+  const {
+    projectRoot, project, sourceRoot, testRoot, layers, layerNames, coreLayers,
+    boundedRecursions, vocabularies,
+  } = validate(input)
+  const testGroups = [failures("typescript"), asynchrony, parsing("typescript")]
+  const baseGroups = [loops("typescript"), ...testGroups]
+  const bareNames = bareNamesExcept(vocabularies)
+  const imports = importRule(layers, coreLayers, platformImports)
+  const modules = [...new Set(vocabularies.map((v) => v.module))]
+  return defineConfig([
+    { ignores: ["node_modules/**", "dist/**"] },
+    typescriptBlock(projectRoot, project),
+    sourceBlock(projectRoot, sourceRoot, boundedRecursions),
+    ...layerNames.map((layer) => ({
+      files: [`${sourceRoot}/${layer}/**/*.ts`],
+      rules: { "no-restricted-imports": imports(layer) },
+    })),
+    {
+      files: ["**/*.ts"],
+      ignores: [`${testRoot}/**/*.ts`, ...modules],
+      rules: { "no-restricted-syntax": noRestrictedSyntax(...baseGroups, bareNames(null)) },
+    },
+    {
+      files: [`${testRoot}/**/*.ts`],
+      rules: relaxedTestRules,
+    },
+    {
+      files: [`${testRoot}/**/*.ts`],
+      ignores: modules,
+      rules: { "no-restricted-syntax": noRestrictedSyntax(...testGroups, bareNames(null)) },
+    },
+    ...modules.map((module) => ({
+      files: [module],
+      rules: {
+        "no-restricted-syntax": noRestrictedSyntax(
+          ...(module.startsWith(testRoot + "/") ? testGroups : baseGroups),
+          bareNames(module),
+        ),
+      },
+    })),
+  ])
+}

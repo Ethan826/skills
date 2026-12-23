@@ -188,6 +188,53 @@ export default buildConfig({
 `buildConfig` throws on a layer table that names an unknown layer and on a
 vocabulary with no names.
 
+## TypeScript core builder (S09b1a)
+
+`buildTypeScriptConfig` is exported from `eslint.rules.js`. Copy and
+verify the runtime bundle as above. The five pinned lint packages suffice
+for this builder, which needs no `effect` package.
+
+```js
+import { fileURLToPath } from "node:url"
+import { buildTypeScriptConfig } from "./lint-bundle/eslint.rules.js"
+
+export default buildTypeScriptConfig({
+  tsconfigRootDir: fileURLToPath(new URL(".", import.meta.url)),
+  layers: { domain: [], runtime: ["domain"] },
+  coreLayers: ["domain"],
+  externalImports: { domain: [], runtime: ["node:fs"] },
+  testImports: [],
+})
+```
+
+All five options in the example are required. The builder validates the
+layer names, edges and core layer list. It also validates the external
+and test import lists.
+`sourceRoot` (default `src`), `testRoot` (default `test`) and optional
+`toolRoots` must be disjoint project-relative POSIX paths. Optional
+`identities`, `vocabularies` and `boundedRecursions` default to empty
+lists. `project` defaults to `["./tsconfig.json"]`. Invalid or unknown
+options fail at config build time with a `TypeError` that includes the option path.
+
+The typed ESLint presets, assertion and comment rules, function style,
+arrow callback preference and throw ban apply to source, tests and tools.
+The generic syntax rules ban loops, try/catch, throw, Promise, async,
+await and JSON access, with TypeScript-specific messages where applicable.
+Closed vocabulary names are restricted outside their defining module.
+Tests relax loops, let and mutation. They retain the other syntax rules,
+including JSON access, and the vocabulary and comment rules. Under
+`sourceRoot`, the recursion and named-number rules apply. Layer directories
+also restrict layer imports and core imports of `node:*`, `bun` and `bun:*`.
+
+This slice is part of an unreleased profile. It leaves Effect-specific
+rules for the S09b1b overlay, which also adds exact-receiver native
+operations, canonical identity definitions, the generic concatenation
+rule and escape-hatch coverage. The import lists and identity options
+currently undergo shape validation. S09b2 adds import graph enforcement,
+including the external and test import lists and test layer edges.
+S09b3 and S09b4 add the remaining checks and release work before the
+profile is available for adoption.
+
 ## Local callable cycles
 
 `rigor/no-unbounded-recursion` is a severity-2 rule on every regular

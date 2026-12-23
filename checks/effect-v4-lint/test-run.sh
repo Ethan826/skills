@@ -29,6 +29,7 @@ rm -rf "$scratch/deps/cache"
 
 rules=skills/effect-v4/lint/eslint.rules.js
 bundle=skills/effect-v4/lint
+common="$bundle/typescript-common.rules.js"
 
 # setup NAME: fresh fake repo at $scratch/NAME/repo and check copy at
 # $scratch/NAME/check; sets $r and $c.
@@ -81,7 +82,7 @@ expect() {
   fi
 }
 
-ok_re='^effect-v4-lint check: OK \(97 must-fail fixtures \(194 expected reports, 4 expected notices\), 25 clean controls; identity fixture types; mode A: 96 recursion projects, 187 nodes, 136 edges, 62 cycles, 65 recursion diagnostics; mode B: 96 recursion projects, 187 nodes, 136 edges, 62 cycles, 65 recursion diagnostics; mode C: 96 recursion projects, 187 nodes, 136 edges, 62 cycles, 65 recursion diagnostics; 4 environment/config probes; 172 CLI rule runs; 36 recursion command and consumer-layout cases; 113 admission twins; 2 finite-domain activation checks\)$'
+ok_re='^effect-v4-lint check: OK \(97 must-fail fixtures \(194 expected reports, 4 expected notices\), 25 clean controls; identity fixture types; 9 effective configs; mode A: 96 recursion projects, 187 nodes, 136 edges, 62 cycles, 65 recursion diagnostics; mode B: 96 recursion projects, 187 nodes, 136 edges, 62 cycles, 65 recursion diagnostics; mode C: 96 recursion projects, 187 nodes, 136 edges, 62 cycles, 65 recursion diagnostics; 4 environment/config probes; 172 CLI rule runs; 36 recursion command and consumer-layout cases; 113 admission twins; 2 finite-domain activation checks\)$'
 run() { "$c/run.sh" --repo "$r" --deps "$scratch/deps"; }
 run_case() { "$c/run.sh" --repo "$r" --deps "$scratch/deps" --recursion-case "$1"; }
 run_case_mode() { "$c/run.sh" --repo "$r" --deps "$scratch/deps" --recursion-case "$1" --recursion-mode "$2"; }
@@ -97,14 +98,24 @@ expect 0 "$ok_re" "clean (fresh install)" "$c/run.sh" --repo "$r"
 setup clean-deps
 expect 0 "$ok_re" "clean (reused deps)" run
 
+setup legacy-message-changed
+plant "$r/$common" 's/Use Effect.fail with a tagged error, not throw\./Use Effect.fail with a domain error, not throw./'
+expect fail 'FAIL: legacy effective config differs' \
+  "legacy message changed in shared rules" run
+if ! grep -Eq 'effective config differs: .*: no-restricted-syntax' "$scratch/out" ||
+   ! grep -Eq 'src/domain/throw\.ts: expected no-restricted-syntax "Use Effect.fail with a tagged error, not throw"' "$scratch/out"; then
+  echo "FAIL  legacy message change did not also fail the legacy fixture"
+  failed=$((failed + 1))
+fi
+
 # Mutants of the reference config: each removes one rule or one entry.
 setup no-let-removed
-plant "$r/$rules" 's/^\s*"functional\/no-let": "error",\n//m'
+plant "$r/$common" 's/^\s*"functional\/no-let": "error",\n//m'
 expect fail 'src/domain/let\.ts: expected functional/no-let' \
   "rule removed: functional/no-let" run
 
 setup magic-numbers-removed
-plant "$r/$rules" 's/^\s*"\@typescript-eslint\/no-magic-numbers": \["error", \{\n(?:.*\n)*?\s*\}\],\n//m'
+plant "$r/$common" 's/^\s*"\@typescript-eslint\/no-magic-numbers": \["error", \{\n(?:.*\n)*?\s*\}\],\n//m'
 expect fail 'src/domain/magic-numbers\.ts: expected @typescript-eslint/no-magic-numbers' \
   "rule removed: no-magic-numbers" run
 
@@ -127,7 +138,7 @@ plant "$r/$rules" 's/(const collections = \[\n)/$1  message("CallExpression[call
 expect fail 'pure-push\.ts' "push banned by name, whatever the receiver" run
 
 setup classes-ignored
-plant "$r/$rules" 's/\{ ignoreClasses: "fieldsOnly" \}/{ ignoreClasses: true }/'
+plant "$r/$common" 's/\{ ignoreClasses: "fieldsOnly" \}/{ ignoreClasses: true }/'
 expect fail 'class-push\.ts: expected functional/immutable-data' \
   "array mutation inside a class ignored" run
 
@@ -435,7 +446,7 @@ expect fail 'clean control tools/fixtures-data/concat-exempt\.ts: rigor/no-strin
   "concatenation rule reaches fixture data" run
 
 setup concat-source-scope
-plant "$r/$rules" 's/^        "rigor\/no-string-concatenation": "error",\n//m; s/(        "rigor\/no-unbounded-recursion": \["error",)/        "rigor\/no-string-concatenation": "error",\n$1/'
+plant "$r/$rules" 's/"rigor\/no-string-concatenation": "error",//; s/sourceBlock\(projectRoot, sourceRoot, boundedRecursions\),/sourceBlock(projectRoot, sourceRoot, boundedRecursions),\n    { files: [`\${sourceRoot\}\/\*\*\/\*.ts`], rules: { "rigor\/no-string-concatenation": "error" } },/'
 expect fail 'tools/concat-left\.ts: expected rigor/no-string-concatenation' \
   "concatenation rule missing from tools" run
 
@@ -460,7 +471,7 @@ expect fail 'literals-alias\.ts: expected no-restricted-syntax' \
   "aliases not applied to the Schema selectors" run
 
 setup vocabulary-exemption-too-wide
-plant "$r/$rules" 's/\.filter\(\(v\) => v\.module !== module\)/.filter((v) => module === null)/'
+plant "$r/$common" 's/\.filter\(\(v\) => v\.module !== module\)/.filter((v) => module === null)/'
 expect fail 'sources\.ts: expected no-restricted-syntax "Bare closed-vocabulary string: use Channel"' \
   "a vocabulary module may spell every vocabulary" run
 
@@ -470,7 +481,7 @@ expect fail 'eq-null\.ts: expected no-restricted-syntax "Comparing with null"' \
   "null-check ban removed from core" run
 
 setup layer-edge-opened
-plant "$r/$rules" 's/\.filter\(\(other\) => other !== layer && !layers\[layer\]\.includes\(other\)\)/.filter((other) => other !== layer \&\& other !== "format" \&\& !layers[layer].includes(other))/'
+plant "$r/$common" 's/\.filter\(\(other\) => other !== layer && !layers\[layer\]\.includes\(other\)\)/.filter((other) => other !== layer \&\& other !== "format" \&\& !layers[layer].includes(other))/'
 expect fail 'import-format\.ts: expected no-restricted-imports "features may import only domain"' \
   "layer edge opened" run
 
@@ -491,37 +502,37 @@ expect fail 'effectModules lists Arr, which effect does not export' \
 
 # Mutants of the inline-directive and @ts- comment rules.
 setup no-inline-config-removed
-plant "$r/$rules" 's/^\s*linterOptions: \{ noInlineConfig: true \},\n//m'
+plant "$r/$common" 's/^\s*linterOptions: \{ noInlineConfig: true \},\n//m'
 expect fail 'src/domain/directive-disable-file\.ts: expected functional/no-let' \
   "noInlineConfig removed: a directive silences the house rule" run
 
 setup house-rule-warns
-plant "$r/$rules" 's/"functional\/no-let": "error"/"functional\/no-let": "warn"/'
+plant "$r/$common" 's/"functional\/no-let": "error"/"functional\/no-let": "warn"/'
 expect fail 'src/domain/directive-disable-file\.ts: functional/no-let "let" reported at severity 1, expected 2' \
   "house rule in a directive fixture at severity 1" run
 
 setup ban-ts-comment-default
-plant "$r/$rules" 's/^\s*"\@typescript-eslint\/ban-ts-comment": \["error", \{\n(?:.*\n)*?\s*\}\],\n//m'
+plant "$r/$common" 's/^\s*"\@typescript-eslint\/ban-ts-comment": \["error", \{\n(?:.*\n)*?\s*\}\],\n//m'
 expect fail 'test/ts-expect-error-described\.ts: expected @typescript-eslint/ban-ts-comment' \
   "ban-ts-comment back to the strictTypeChecked default" run
 
 setup ban-ts-comment-warns
-plant "$r/$rules" 's/"\@typescript-eslint\/ban-ts-comment": \["error"/"\@typescript-eslint\/ban-ts-comment": ["warn"/'
+plant "$r/$common" 's/"\@typescript-eslint\/ban-ts-comment": \["error"/"\@typescript-eslint\/ban-ts-comment": ["warn"/'
 expect fail 'src/domain/ts-expect-error-bare\.ts: @typescript-eslint/ban-ts-comment "Do not use "@ts-expect-error"" reported at severity 1, expected 2' \
   "ban-ts-comment at severity 1" run
 
 setup ts-expect-error-relaxed
-plant "$r/$rules" 's/"ts-expect-error": true/"ts-expect-error": "allow-with-description"/'
+plant "$r/$common" 's/"ts-expect-error": true/"ts-expect-error": "allow-with-description"/'
 expect fail 'test/ts-expect-error-described\.ts: expected @typescript-eslint/ban-ts-comment' \
   "ts-expect-error relaxed to allow-with-description" run
 
 setup ts-ignore-relaxed
-plant "$r/$rules" 's/"ts-ignore": true/"ts-ignore": "allow-with-description"/'
+plant "$r/$common" 's/"ts-ignore": true/"ts-ignore": "allow-with-description"/'
 expect fail 'src/domain/ts-ignore\.ts: expected @typescript-eslint/ban-ts-comment' \
   "ts-ignore relaxed to allow-with-description" run
 
 setup ts-nocheck-relaxed
-plant "$r/$rules" 's/"ts-nocheck": true/"ts-nocheck": false/'
+plant "$r/$common" 's/"ts-nocheck": true/"ts-nocheck": false/'
 expect fail 'test/ts-nocheck\.ts: expected @typescript-eslint/ban-ts-comment' \
   "ts-nocheck allowed" run
 
@@ -533,7 +544,7 @@ expect fail 'test/directive-rule-off\.ts: expected @typescript-eslint/consistent
 # Tests get the strictTypeChecked default back (its own setting of the rule),
 # which still refuses @ts-nocheck but lets a described @ts-expect-error pass.
 setup ts-comments-allowed-in-tests
-plant "$r/$rules" 's/("functional\/immutable-data": "off",)/$1\n        "\@typescript-eslint\/ban-ts-comment": ["error", { minimumDescriptionLength: 10 }],/'
+plant "$r/$rules" 's/(\.\.\.relaxedTestRules,)/$1\n        "\@typescript-eslint\/ban-ts-comment": ["error", { minimumDescriptionLength: 10 }],/'
 expect fail 'test/ts-expect-error-described\.ts: expected @typescript-eslint/ban-ts-comment' \
   "ban-ts-comment back to the preset default in testFiles scope" run
 
@@ -645,11 +656,11 @@ expect fail 'no reference config at' "reference config missing" run
 # These mutants are valid bundle artifacts in their isolated fake repos.
 # Each selects the project that distinguishes the planted semantic change.
 setup recursion-registration
-plant "$r/$rules" 's/^\s*"rigor\/no-unbounded-recursion": \["error", \{ projectRoot, sourceRoot, boundedRecursions \}\],\n//m'
+plant "$r/$common" 's/^\s*"rigor\/no-unbounded-recursion": \["error", \{ projectRoot, sourceRoot, boundedRecursions \}\],\n//m'
 expect fail 'tail: exact graph|recursion-rule-severity' "recursion registration removed" run_case tail
 
 setup recursion-severity
-plant "$r/$rules" 's/"rigor\/no-unbounded-recursion": \["error"/"rigor\/no-unbounded-recursion": ["warn"/'
+plant "$r/$common" 's/"rigor\/no-unbounded-recursion": \["error"/"rigor\/no-unbounded-recursion": ["warn"/'
 expect fail 'tail: exact graph|recursion-rule-severity' "recursion severity weakened" run_case tail
 
 setup recursion-library-member

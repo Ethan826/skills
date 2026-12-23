@@ -44,6 +44,9 @@ with the independent `bundle-preflight.py` before importing the bundle.
 It repeats verification on the copied bundle in the temporary consumer
 directory. All 97 must-fail fixtures (194 expected reports and four
 notices) and 25 clean controls also expect zero recursion-rule reports.
+The full run also compares nine effective configs with the committed
+v5.0.0 oracle. The canonical rule digests and linter options must match
+byte for byte. The comparison names every file and rule that differs.
 
 The identity fixtures distinguish every seed kind, call form and module
 name, empty literals and templates, the context-specific messages, and
@@ -204,7 +207,9 @@ in B, and change one CLI message ID in single-run mode. The private parse
 mutant must fail in both B and C. The prepared-copy mutant must fail the
 named pristine-project assertion for the BOM, invalid UTF-8 and symlink
 fixtures in three separate cases. The expected mutation summary is
-171 passing cases. The identity mutants remove individual selectors,
+172 passing cases, including a shared-rule message change that fails
+both the effective-config comparison and the legacy fixture. The
+identity mutants remove individual selectors,
 change their scope or overlap, break the dedicated replacement typecheck
 and test exact report multiplicity. The concatenation mutants remove
 individual string-like flags, operator and operand paths, member and

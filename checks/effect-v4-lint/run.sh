@@ -68,6 +68,7 @@ trap cleanup EXIT
 cp "$here"/{package.json,bun.lock,expected.json,lint.ts,modules.ts,versions.ts,recursion-cases.ts,graph-pressure.ts,pressure-run.ts,recursion-checkjs.json,recursion-commands.ts,bundle-preflight.py,recursion-reversions.ts,reversions.json} "$work/" || fail "copying the check"
 cp "$here"/{recursion-case-inputs.ts,recursion-mode-probe.ts,limit-census.json} "$work/" || fail "copying the case census"
 cp "$here"/{recursion-admissions.ts,recursion-depth.ts,consumer-lock.json} "$work/" || fail "copying admission checks"
+cp "$here"/{effective-config.ts,effective-config.json,compare-effective-config.py} "$work/" || fail "copying effective config oracle"
 cp -R "$here/fixtures" "$work/" || fail "copying the fixtures"
 cp -R "$here/projects" "$work/" || fail "copying recursion projects"
 python3 "$here/bundle-preflight.py" "$(dirname "$rules")" || fail "bundle preflight"
@@ -93,7 +94,18 @@ bun modules.ts bundle/eslint.rules.js node_modules || fail "effectModules disagr
 
 # 3. Lint the fixtures and compare with expected.json.
 bun node_modules/typescript/bin/tsc -p fixtures/tsconfig.identities.json || fail "identity fixture types"
-summary=$(bun lint.ts "$work/fixtures" expected.json) || fail "lint fixtures"
+lint_status=0
+summary=$(bun lint.ts "$work/fixtures" expected.json) || lint_status=$?
+parity_status=0
+if [ -z "$recursion_case" ] && [ -z "$admission_case" ] &&
+   [ "$pressure_only" -eq 0 ] && [ "$reversions_only" -eq 0 ] &&
+   [ "$commands_only" -eq 0 ] && [ "$admissions_only" -eq 0 ] &&
+   [ "$depth_mutant" -eq 0 ]; then
+  bun effective-config.ts "$work/fixtures" >effective-config-actual.json &&
+    python3 compare-effective-config.py effective-config.json effective-config-actual.json || parity_status=$?
+fi
+[ "$parity_status" -eq 0 ] || fail "legacy effective config differs"
+[ "$lint_status" -eq 0 ] || fail "lint fixtures"
 
 # 4. Independently inventoried local callable graphs.
 if [ -n "$recursion_case" ]; then
@@ -135,4 +147,4 @@ depth_summary=$(bun recursion-depth.ts) || fail "recursion activation bound"
 bun pressure-run.ts || fail "graph traversal pressure"
 bun node_modules/typescript/bin/tsc -p recursion-checkjs.json || fail "strict recursion checker types"
 
-echo "effect-v4-lint check: OK ($summary; identity fixture types; $recursion_summary; $command_summary; $admission_summary; $depth_summary)"
+echo "effect-v4-lint check: OK ($summary; identity fixture types; 9 effective configs; $recursion_summary; $command_summary; $admission_summary; $depth_summary)"

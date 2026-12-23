@@ -90,18 +90,19 @@
 //   matches string Literal nodes (including in type position) but not
 //   identifier keys (`{ email: 1 }`), template literals or strings assembled
 //   at run time, and covers only the names listed.
-import js from "@eslint/js"
-import functional from "eslint-plugin-functional"
-import { defineConfig } from "eslint/config"
-import tseslint from "typescript-eslint"
 import { realpathSync } from "node:fs"
-import { recursionRule } from "./recursion.rule.js"
 import { concatRule } from "./concat.rule.js"
 import { requireApprovals, requireSourceRoot } from "./recursion.validation.js"
 
-const message = (selector, text) => ({ selector, message: text })
-const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")
-const nameRegExp = (names) => `/^(${names.map(escapeRegExp).join("|")})$/`
+import { defineConfig } from "eslint/config"
+import {
+  message, nameRegExp, loops as loopRules, failures as failureRules, asynchrony,
+  parsing as parsingRules, noRestrictedSyntax, bareNamesExcept as vocabularyRules,
+  importRule as layerImportRule, platformImports as defaultPlatformImports,
+  typescriptBlock, sourceBlock, relaxedTestRules,
+} from "./typescript-common.rules.js"
+
+export { buildTypeScriptConfig } from "./typescript-profile.js"
 
 // Every namespace the effect 4.2.1 package exports. Members of these (and of
 // their aliases) are Effect functions, not native methods.
@@ -152,13 +153,7 @@ const throwingSchema = [
   "encodeUnknownPromise", "asserts",
 ]
 
-const loops = [
-  message("ForStatement", "Use Array.map / filter / Effect.forEach, not for."),
-  message("ForInStatement", "Use Record.keys / Record.toEntries, not for...in."),
-  message("ForOfStatement", "Use Array.map / Effect.forEach, not for...of."),
-  message("WhileStatement", "Use Array.unfold / Array.reduce or another combinator, not while."),
-  message("DoWhileStatement", "Use Array.unfold / Array.reduce or another combinator, not do...while."),
-]
+const loops = loopRules("effect")
 
 const collections = [
   message(
@@ -172,8 +167,7 @@ const collections = [
 ]
 
 const failures = [
-  message("TryStatement", "Use Effect.try / Effect.catchTag, not try/catch."),
-  message("ThrowStatement", "Use Effect.fail with a tagged error, not throw."),
+  ...failureRules("effect"),
   message(
     "BinaryExpression[operator='instanceof']",
     "Use Match.tag or Schema.is, not instanceof.",
@@ -188,19 +182,7 @@ const failures = [
   ),
 ]
 
-const asynchrony = [
-  message("NewExpression[callee.name='Promise']", "No Promise in core code."),
-  message("MemberExpression[object.name='Promise']", "No Promise in core code."),
-  message("TSTypeReference[typeName.name='Promise']", "No Promise in core code."),
-  message("AwaitExpression", "No await in core code."),
-  message("FunctionDeclaration[async=true]", "No async function in core code."),
-  message("FunctionExpression[async=true]", "No async function in core code."),
-  message("ArrowFunctionExpression[async=true]", "No async function in core code."),
-]
-
-const parsing = [
-  message("MemberExpression[object.name='JSON']", "JSON.parse and JSON.stringify throw; use Schema.fromJsonString."),
-]
+const parsing = parsingRules("effect")
 
 const nullish = [
   message(
@@ -231,8 +213,6 @@ const nativeCollections = [
     "Native Set and Map are mutable; use HashSet / HashMap, or Array.dedupe.",
   ),
 ]
-
-const noRestrictedSyntax = (...groups) => ["error", ...groups.flat()]
 
 const requireArray = (name, value) => {
   if (!Array.isArray(value) || !value.every((item) => typeof item === "string" && item !== "")) {
@@ -279,7 +259,7 @@ export const buildConfig = ({
   aliases = {},
   sourceRoot = "src",
   testFiles = ["test/**/*.ts"],
-  platformImports = ["node:*", "bun", "bun:*"],
+  platformImports = defaultPlatformImports,
   project = ["./tsconfig.json"],
   ignores = [],
   boundedRecursions = [],
@@ -400,16 +380,7 @@ export const buildConfig = ({
     ),
   ]
 
-  // One selector per vocabulary, so the message names the constant to use.
-  const bareNamesExcept = (module) =>
-    vocabularies
-      .filter((v) => v.module !== module)
-      .map((v) =>
-        message(
-          `Literal[value=${nameRegExp(v.names)}]`,
-          `Bare closed-vocabulary string: use ${v.constant} from ${v.module}.`,
-        ),
-      )
+  const bareNamesExcept = vocabularyRules(vocabularies)
 
   const coreGlobs = coreLayers.map((layer) => `${sourceRoot}/${layer}/**/*.ts`)
   const isCore = (file) => coreLayers.some((layer) => file.startsWith(`${sourceRoot}/${layer}/`))
@@ -437,79 +408,17 @@ export const buildConfig = ({
     message: "Throwing or v3 Schema functions are banned; see the Schema.decode rule.",
   }
 
-  const importRule = (layer) => [
-    "error",
-    {
-      paths: [throwingImports],
-      patterns: [
-        {
-          group: layerNames
-            .filter((other) => other !== layer && !layers[layer].includes(other))
-            .flatMap((other) => [`**/${other}`, `**/${other}/**`]),
-          message: `${layer} may import only ${layers[layer].join(", ") || "nothing"} from the other layers.`,
-        },
-        ...(coreLayers.includes(layer) && platformImports.length > 0
-          ? [{ group: platformImports, message: `Core layers import no platform module (${platformImports.join(", ")}).` }]
-          : []),
-      ],
-    },
-  ]
+  const importRule = layerImportRule(layers, coreLayers, platformImports, [throwingImports])
 
   const modules = [...new Set(vocabularies.map((v) => v.module))]
 
   return defineConfig([
     { ignores: ["node_modules/**", "dist/**", ...ignores] },
-    {
-      files: ["**/*.ts"],
-      extends: [
-        js.configs.recommended,
-        ...tseslint.configs.strictTypeChecked,
-        ...tseslint.configs.stylisticTypeChecked,
-      ],
-      languageOptions: { parserOptions: { project, tsconfigRootDir: projectRoot } },
-      // An inline directive has no effect and is reported as a notice.
-      linterOptions: { noInlineConfig: true },
-      plugins: {
-        functional,
-        rigor: { rules: {
-          "no-unbounded-recursion": recursionRule,
-          "no-string-concatenation": concatRule,
-        } },
-      },
-      rules: {
+    typescriptBlock(projectRoot, project, noRestrictedSyntax(...baseGroups, bareNamesExcept(null)),
+      { "no-string-concatenation": concatRule }, {
         "rigor/no-string-concatenation": "error",
-        "@typescript-eslint/ban-ts-comment": ["error", {
-          "ts-expect-error": true,
-          "ts-ignore": true,
-          "ts-nocheck": true,
-        }],
-        "@typescript-eslint/consistent-type-assertions": ["error", { assertionStyle: "never" }],
-        "@typescript-eslint/no-non-null-assertion": "error",
-        "@typescript-eslint/array-type": ["error", { default: "generic", readonly: "generic" }],
-        "func-style": ["error", "expression"],
-        "prefer-arrow-callback": "error",
-        "no-restricted-syntax": noRestrictedSyntax(...baseGroups, bareNamesExcept(null)),
-        "functional/no-loop-statements": "error",
-        "functional/no-throw-statements": "error",
-        "functional/no-let": "error",
-        "functional/immutable-data": ["error", { ignoreClasses: "fieldsOnly" }],
-      },
-    },
-    {
-      files: [`${sourceRoot}/**/*.ts`],
-      rules: {
-        "rigor/no-unbounded-recursion": ["error", { projectRoot, sourceRoot, boundedRecursions }],
-        "@typescript-eslint/no-magic-numbers": ["error", {
-          ignore: [0, 1],
-          detectObjects: true,
-          enforceConst: true,
-          ignoreEnums: false,
-          ignoreNumericLiteralTypes: false,
-          ignoreReadonlyClassProperties: false,
-          ignoreTypeIndexes: false,
-        }],
-      },
-    },
+      }),
+    sourceBlock(projectRoot, sourceRoot, boundedRecursions),
     ...layerNames.map((layer) => ({
       files: [`${sourceRoot}/${layer}/**/*.ts`],
       rules: { "no-restricted-imports": importRule(layer) },
@@ -543,9 +452,7 @@ export const buildConfig = ({
         "rigor/no-string-concatenation": "off",
         "no-restricted-syntax": noRestrictedSyntax(...testGroups, bareNamesExcept(null)),
         "no-restricted-imports": ["error", { paths: [throwingImports] }],
-        "functional/no-loop-statements": "off",
-        "functional/no-let": "off",
-        "functional/immutable-data": "off",
+        ...relaxedTestRules,
       },
     },
   ])

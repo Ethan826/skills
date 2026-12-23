@@ -3,7 +3,7 @@
   "files": [
     {
       "path": "bundle.verify.js",
-      "sha256": "03cf060afc2083f588c8fded1c96bc24f8a3bd57d563082ee43ae4d3063d13b5"
+      "sha256": "cb573af844ac52eca30328c810a6e74ea62709dbebb1ec99ec416e76b0169baa"
     },
     {
       "path": "concat.rule.js",
@@ -11,7 +11,7 @@
     },
     {
       "path": "eslint.rules.js",
-      "sha256": "7c7d071b8d29de2c660f641d6429e6016398bab61d16f4d96e8564dbb73cb8ae"
+      "sha256": "a1be792f29f996084d8112ef1c130e42ff94b3bec88b16f1d521540149aae01d"
     },
     {
       "path": "recursion.adapter.js",
@@ -100,6 +100,14 @@
     {
       "path": "recursion.walk.js",
       "sha256": "bb6468ef219c6d8c455e7e7067ae4b13e30da5b343ee21b722d263775ffa7957"
+    },
+    {
+      "path": "typescript-common.rules.js",
+      "sha256": "d71de00c74c63b4a9ac370549702cff67bab833004f2e19428c1661b1e7a14c3"
+    },
+    {
+      "path": "typescript-profile.js",
+      "sha256": "ae6c1de5d610f3ce787c12ee6fb1fca996164fe2c6ceca1603ba2dc68b8faf38"
     }
   ]
 }
