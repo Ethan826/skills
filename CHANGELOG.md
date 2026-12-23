@@ -17,6 +17,36 @@ Under "Behavior changes" are the changes that make an agent following the
 skill act differently. Under "Other changes" are changes to wording,
 records or checks only.
 
+## v5.1.0
+
+### readable-functional-code
+
+Behavior changes:
+
+- Rule 4 covers a conditional on `undefined` or `null` in TypeScript. Use
+  the corresponding Effect function, such as `Result.all` or
+  `Result.fromOption`. Absence in a project's own data is an `Option`, never
+  `undefined`. A nullish guard at a boundary is allowed. Code that cannot
+  depend on Effect holds a small version with the same name and behavior,
+  tested against Effect's.
+- Rule 2 asks for a reduction before a name. Use the standard function
+  when its signature and behavior match. Replace a forwarding lambda only
+  when the function is unary and independent of `this`. Share repeated
+  logic and stop when the reduction makes type inference worse.
+- TypeScript runs a value through `pipe`. A call made directly on the result
+  of another call is a finding except where Effect's signature requires
+  two calls. Use `pipe` or the data-first form with dual functions.
+- A comment is written for a named reader. It explains terms where they are
+  first needed, says exactly what a rule accepts and refuses, shows a value
+  before a term, and links to sources for facts from outside the code.
+- TSDoc on an export gives the reason for a rule. Omit citations of
+  internal rulings or findings and references to tasks. This reverses the
+  earlier rule that asked the writer to name the design rule.
+
+Other changes:
+
+- The `effect-v4` check compiles four more examples from typescript.md.
+
 ## v5.0.0
 
 ### effect-v4

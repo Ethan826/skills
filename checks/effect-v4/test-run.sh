@@ -59,7 +59,7 @@ expect() {
   fi
 }
 
-ok_re='^effect-v4 check: OK \(13 \+ 4 blocks, 21 must-fail errors, 18 runtime claims hold\)$'
+ok_re='^effect-v4 check: OK \(13 \+ 8 blocks, 21 must-fail errors, 18 runtime claims hold\)$'
 skill=skills/effect-v4/SKILL.md
 tsmd=skills/readable-functional-code/typescript.md
 
@@ -80,6 +80,14 @@ Effect.catchAll
 expect fail 'blocks/effect-v4-02\.ts\([0-9]+,[0-9]+\): error TS2339' \
   "v3 name in block 02" "$c/run.sh" --repo "$r" --deps "$scratch/deps"
 
+setup ts-md-new-block-error
+line=$(ts_fence "$r/$tsmd" 6)
+sed -i.bak "${line}a\\
+const typeError: number = \"invalid\"
+" "$r/$tsmd"
+expect fail 'blocks/typescript-06\.ts\([0-9]+,[0-9]+\): error TS2322' \
+  "type error in typescript.md block 06" "$c/run.sh" --repo "$r" --deps "$scratch/deps"
+
 setup block-removed
 open=$(ts_fence "$r/$skill" 12)
 close=$(awk -v s="$open" 'NR > s && /^```$/ { print NR; exit }' "$r/$skill")
@@ -88,10 +96,10 @@ expect fail 'expected 13 effect-v4 blocks, found 12' \
   "last effect-v4 block removed" "$c/run.sh" --repo "$r" --deps "$scratch/deps"
 
 setup ts-md-block-removed
-open=$(ts_fence "$r/$tsmd" 4)
+open=$(ts_fence "$r/$tsmd" 8)
 close=$(awk -v s="$open" 'NR > s && /^```$/ { print NR; exit }' "$r/$tsmd")
 sed -i.bak "${open},${close}d" "$r/$tsmd"
-expect fail 'expected 4 typescript blocks, found 3' \
+expect fail 'expected 8 typescript blocks, found 7' \
   "typescript.md block removed" "$c/run.sh" --repo "$r" --deps "$scratch/deps"
 
 setup typescript-fence

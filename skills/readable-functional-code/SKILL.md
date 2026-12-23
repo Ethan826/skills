@@ -89,9 +89,12 @@ a `where`, in an instance, in a case arm, and inside a `do` block too.
 
 ## 2. Name what you pass, in `where` (review)
 
-A lambda or inline transformation handed to `map`, `<$>`, `traverse`,
-`maybe` or `either` gets a descriptive name in `where`, however short
-the lambda.
+Reduce first, and name what is left. Before you invent a name, ask what
+the function already is. Look in the standard library (in Effect for
+code that uses it), and use the function's name and behavior. Give any
+remaining lambda or inline transformation handed to `map`, `<$>`,
+`traverse`, `maybe` or `either` a descriptive name in `where`, however
+short the lambda.
 
 ```purescript
 -- not this
@@ -104,6 +107,29 @@ tables = tableFor <$> validRates quotes
 ```
 
 The name says what the function makes, and the body reads as one line.
+
+Replace `(x) => f(x)` with `f` only when `f` is unary and needs no `this`
+binding. In TypeScript this excludes functions with an optional, rest
+or overloaded second parameter, including Effect's dual functions.
+See "Reduce before you name" in typescript.md.
+
+When a match leaves the missing or failed case as it is, use `map` if
+the present value goes to a function that returns a plain value and the
+match wraps that value again. Use `bind` or `flatMap` if the function
+returns the same outer type, such as `Maybe` or `Result`, even with a
+different payload type. If the present value already has that outer
+type and the function returns its argument unchanged, use `join` or
+`flatten`. A match that supplies a fallback stays `maybe`, `either` or
+`match`, as in rule 4. Effect's `Result.filterOrFail` names a test that
+keeps the success value unchanged when it passes and fails with an error
+otherwise.
+
+Write each idea once. Two types that need the same function share an
+implementation. A helper that repeats the work of another calls that
+helper for the shared step. Stop when the shorter form makes the
+types worse, such as when TypeScript infers `unknown` or needs its types
+spelled out.
+
 No lint checks this, and agents often miss it, so put it in every brief.
 
 ## 3. A branch calls a named function
@@ -165,6 +191,10 @@ value or a constructor on plain values, such as `Left reason`. An arm
 that does work of its own keeps the `case`. So do matches on two values
 at once, matches with three arms, a guard or a `where`, and nested
 patterns such as `Just (Tuple key value)`.
+
+In TypeScript the rule also covers a conditional on `undefined` or
+`null`. See "Name the decision when a value may be missing" in
+typescript.md for the exception at a boundary.
 
 **A computed fallback stays a `case`.** PureScript evaluates every
 argument before the call, so `fromMaybe (missingKey key) found` computes
@@ -379,6 +409,28 @@ holds in both.
   flourish costs clarity, and it can hide a false claim, such as a
   comment saying a range check rejects NaN when it does not.
 - Comments say why. The code already says what it does.
+- Write for one reader you can describe. They know the language, and
+  perhaps not the platform, the protocol or the theory behind the code.
+  Explain such a term where it is first needed.
+- Say exactly what a rule or a pattern accepts and refuses, with the
+  cases that surprise, the reason and the source. "The forbidden
+  characters" makes the reader decode the expression. A list of them
+  does not.
+- Begin with something the reader already writes, and give the term after
+  it. Follow an abstract phrase with a small literal value, as in "one
+  inside another (for example, `Some(Some(2))`)".
+- Explain one idea at a time. A comment that turns to a second idea says
+  so.
+- Choose the exact term and define it where the reader first needs it.
+  For example, a monad lets you sequence operations that return values
+  in a context. Explain what that context represents in this program,
+  such as a computation that may fail.
+- Say what the piece is and what it does in this program, in a few lines,
+  and do not teach the subject. Link the clearest account that will last,
+  such as a DOI. Open a link before you cite it, and give a source for
+  every fact from outside the code.
+- Documentation of anything exported omits references to internal
+  rulings, findings and tasks, since its reader cannot look them up.
 - **Keep necessary technical notation, and use words where words
   serve.** A formula the code implements, a standard's own symbols and a
   domain's established terms stay. Elsewhere write "the weights add up
@@ -395,8 +447,8 @@ humanized-prose-review covers longer prose.
 
 1. Is there a `let … in` expression anywhere? (A `let` statement in
    `do` or `ado` is fine.)
-2. Is any lambda or inline transformation passed without a name in
-   `where`?
+2. Is any lambda or inline transformation that remains after reduction
+   passed without a name in `where`?
 3. Does any branch hold logic beyond the allowed shapes? Is each
    formula a user would recognize exported and tested?
 4. Is any two-arm `Maybe` or `Either` match only handing values on?
@@ -416,3 +468,8 @@ humanized-prose-review covers longer prose.
     array per item?
 11. Does any `range` have a computed bound?
 12. Do the docstrings and comments say why, in plain words?
+13. Is any lambda, match or helper a standard function under another
+    name, or the same logic as a helper that exists?
+14. Could the reader you have in mind follow each comment without
+    looking anything up? Does each rule's comment say exactly what it
+    accepts and refuses?
