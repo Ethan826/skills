@@ -33,6 +33,7 @@ export const runtimeFiles = [
   "recursion.walk.js",
   "typescript-common.rules.js",
   "typescript-profile.js",
+  "typescript-values.rule.js",
 ]
 
 export const digest = bytes =>

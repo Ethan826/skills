@@ -24,6 +24,8 @@ setup() {
   cp "$repo/$bundle"/*.js "$repo/$bundle/bundle.json" "$r/$bundle/"
   cp "$legacy"/{bundle-preflight.py,consumer-lock.json,versions.ts} "$r/checks/effect-v4-lint/"
   cp "$legacy/consumer-lock.json" "$c/"
+  cp "$here"/{run.sh,package.json,bun.lock,expected.json,lint.ts,options.ts,no-effect.ts} "$c/"
+  cp -R "$here/fixtures" "$c/"
 }
 refresh() {
   python3 "$legacy/plant-bundle-digest.py" "$scratch" "$1" "${2:-refresh-lock}"
@@ -53,8 +55,8 @@ expect() {
     failed=$((failed + 1))
   fi
 }
-run() { "$here/run.sh" --repo "$r" --deps "$scratch/deps"; }
-ok='^typescript-core-lint check: OK \(48 must-fail fixtures \(74 expected reports, 2 expected notices\), 14 clean controls; 53 option refusals, 2 accepted configurations; no Effect; consumer lock\)$'
+run() { "$c/run.sh" --repo "$r" --deps "$scratch/deps"; }
+ok='^typescript-core-lint check: OK \(84 must-fail fixtures \(319 expected reports, 2 expected notices\), 21 clean controls; 60 option refusals, 2 accepted configurations; no Effect; consumer lock\)$'
 
 setup clean
 expect 0 "$ok" "clean (fresh install)" "$here/run.sh" --repo "$r"
@@ -78,7 +80,7 @@ if ! grep -Fq 'FAIL: bundle module resolution' "$scratch/out"; then
   failed=$((failed + 1))
 fi
 
-for module in typescript-common.rules.js typescript-profile.js; do
+for module in typescript-common.rules.js typescript-profile.js typescript-values.rule.js; do
   setup "digest-${module}"
   printf '\n// Unreviewed bytes\n' >>"$r/$bundle/$module"
   expect fail "bundle-digest-mismatch: $module" "$module digest mismatch" run
@@ -88,6 +90,74 @@ setup lock
 printf '\n// Consistent producer rewrite\n' >>"$r/$bundle/typescript-profile.js"
 refresh "$r/$bundle/typescript-profile.js" keep-lock
 expect fail 'consumer-lock-mismatch' "independent consumer lock" run
+
+values="$bundle/typescript-values.rule.js"
+value_mutant() {
+  setup "$1"
+  plant "$r/$values" "$2"
+  expect fail "$3" "$1" run
+}
+value_mutant index 's/if \(node.computed && literal\(node.property, 0\)\)/if (false)/' \
+  'default/src/domain/values\.ts: expected rigor/named-values.*line 11'
+value_mutant at 's/if \(property\(callee, "at"\) && literal\(node.arguments\[0\], 0\)\)/if (false)/' \
+  'default/src/domain/values\.ts: expected rigor/named-values.*line 12'
+value_mutant patterns 's/ArrayPattern\(node\)/UnusedPattern(node)/' \
+  'default/src/domain/patterns\.ts: expected rigor/named-values.*line 2'
+value_mutant zero-equality 's/"===", "!==", "==", "!=", //g' \
+  'default/src/domain/value-types\.ts: expected rigor/named-values.*line 9'
+value_mutant zero-ordering 's/"!=", ">", "<="/"!="/' \
+  'default/src/domain/value-types\.ts: expected rigor/named-values.*line 13'
+value_mutant one-ordering 's/\["<", ">="\]\.includes\(operator\)/false/' \
+  'default/src/domain/value-types\.ts: expected rigor/named-values.*line 15'
+value_mutant reversed 's/^        if \(comparison\(reversed.*\n//m' \
+  'default/src/domain/value-types\.ts: expected rigor/named-values.*line 17'
+value_mutant if-condition 's/^      IfStatement:.*\n//m' \
+  'default/src/domain/value-types\.ts: expected rigor/named-values.*line 20'
+value_mutant ternary-condition 's/^      ConditionalExpression:.*\n//m' \
+  'default/src/domain/value-types\.ts: expected rigor/named-values.*line 23'
+value_mutant negated-condition 's/^      "UnaryExpression.*\n//m' \
+  'default/src/domain/value-types\.ts: expected rigor/named-values.*line 24'
+value_mutant logical-left-condition 's/^          lengthTest\(node.left\)\n//m' \
+  'default/src/domain/value-types\.ts: expected rigor/named-values.*line 25\)'
+value_mutant logical-right-condition 's/if \(booleanPosition\(node\)\) lengthTest\(node.right\)/if (false) lengthTest(node.right)/' \
+  'default/src/domain/value-types\.ts: expected rigor/named-values.*line 26\)'
+value_mutant reduce 's/property\(callee, "reduce"\) \|\| //' \
+  'default/src/domain/values\.ts: expected rigor/named-values.*line 4'
+value_mutant reduce-right 's/ \|\| property\(callee, "reduceRight"\)//' \
+  'default/src/domain/values\.ts: expected rigor/named-values.*line 5'
+value_mutant tuple 's/if \(checker.isTupleType\(type\)\) return "tuple"/if (false) return "tuple"/' \
+  'default/src/domain/value-types\.ts: expected rigor/named-values.*line 2'
+value_mutant union 's/if \(type.isUnion\(\)\)/if (false)/' \
+  'default/src/domain/value-types\.ts: expected rigor/named-values.*line 4'
+value_mutant constraint 's/return constraint && constraint !== type \? collectionKind\(checker, constraint\) : undefined/return undefined/' \
+  'default/src/domain/value-types\.ts: expected rigor/named-values.*line 5'
+value_mutant array-type 's/checker.isArrayLikeType\(type\)/checker.isArrayType(type)/' \
+  'default/src/domain/value-types\.ts: expected rigor/named-values.*line 7'
+value_mutant empty-string 's/Literal: checkString,/Literal: () => {},/' \
+  'default/src/domain/values\.ts: expected rigor/named-values.*line 1'
+value_mutant empty-template 's/TemplateLiteral: checkString,/TemplateLiteral: () => {},/' \
+  'default/src/domain/values\.ts: expected rigor/named-values.*line 2'
+value_mutant tagged-template 's/^    !\(parent.type === "TaggedTemplateExpression" && parent.quasi === node\) &&\n//m' \
+  'default/src/domain/value-controls\.ts: unexpected rigor/named-values:.*line 33\)'
+value_mutant empty-array 's/if \(!test && emptyArray\(node\) && !seeds.has\(node\)\)/if (false)/' \
+  'default/src/domain/values\.ts: expected rigor/named-values.*line 3'
+
+setup plus
+plant "$r/$bundle/concat.rule.js" 's/^      "BinaryExpression.*\n//m'
+expect fail 'default/src/domain/values\.ts: expected rigor/no-string-concatenation.*line 6' "string addition" run
+setup plus-assignment
+plant "$r/$bundle/concat.rule.js" 's/^      "AssignmentExpression.*\n//m'
+expect fail 'default/src/domain/values\.ts: expected rigor/no-string-concatenation.*line 8' "string addition assignment" run
+setup call-on-call
+plant "$r/$bundle/typescript-profile.js" 's/^    message\("CallExpression > CallExpression.callee".*\n//m'
+expect fail 'default/src/domain/values\.ts: expected no-restricted-syntax.*line 18' "call on call" run
+setup vocabulary-values
+plant "$r/$bundle/typescript-profile.js" 's/^        \.\.\.valueRules,\n//m'
+expect fail 'default/src/domain/channels\.ts: expected rigor/named-values.*line 2' "vocabulary value rules dropped" run
+
+setup replacement-type
+perl -0pi -e 's/export const text: string = empty/export const text: string = 0/' "$c/fixtures/definition-replacements/src/domain/uses.ts"
+expect fail 'uses\.ts.*error TS2322' "replacement fixture type error" run
 
 echo "$passed passed, $failed failed"
 [ "$failed" -eq 0 ]

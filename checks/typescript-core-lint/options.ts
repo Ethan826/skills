@@ -8,7 +8,7 @@ const base = {
   externalImports: { domain: [], runtime: [] },
   testImports: [],
 }
-const identity = { kind: "empty-string", file: "src/domain/identity.ts", exportName: "empty" }
+const definition = { kind: "empty-string", file: "src/domain/text.ts", exportName: "empty" }
 const vocabulary = { constant: "Channel", module: "src/domain/channels.ts", names: ["email"] }
 const cases: Array<[string, string, Record<string, unknown>]> = [
   ["unknown", "is unknown", { unknown: true }],
@@ -43,11 +43,18 @@ const cases: Array<[string, string, Record<string, unknown>]> = [
   ["externalImports.domain[1]", "is a duplicate", { externalImports: { domain: ["pkg", "pkg"], runtime: [] } }],
   ["externalImports.domain[0]", "cannot name effect in a core layer", { externalImports: { domain: ["effect"], runtime: [] } }],
   ["externalImports.domain[0]", "cannot name effect in a core layer", { externalImports: { domain: ["effect/Schema"], runtime: [] } }],
-  ["identities[0]", "must have exactly kind, file, exportName", { identities: [{ kind: "empty-string", file: "src/id.ts" }] }],
-  ["identities[0].kind", "is invalid", { identities: [{ ...identity, kind: "zero" }] }],
-  ["identities[0].file", "must end in .ts", { identities: [{ ...identity, file: "src/id.js" }] }],
-  ["identities[0].exportName", "must be an identifier", { identities: [{ ...identity, exportName: "empty-string" }] }],
-  ["identities[1].kind", "is a duplicate", { identities: [identity, { ...identity, file: "src/other.ts" }] }],
+  ["identities", "is unknown", { identities: [] }],
+  ["definitions", "must be a list", { definitions: {} }],
+  ["definitions[0]", "must have exactly kind, file, exportName", { definitions: [{ kind: "empty-string", file: "src/id.ts" }] }],
+  ["definitions[0]", "must have exactly kind, file, exportName", { definitions: [{ ...definition, extra: true }] }],
+  ["definitions[0]", "must have exactly kind, file, exportName", { definitions: [null] }],
+  ["definitions[0].kind", "is invalid", { definitions: [{ ...definition, kind: "zero" }] }],
+  ["definitions[0].file", "must end in .ts", { definitions: [{ ...definition, file: "src/id.js" }] }],
+  ["definitions[0].file", "must be a project-relative POSIX path with valid segments", { definitions: [{ ...definition, file: "../list.ts" }] }],
+  ["definitions[0].exportName", "must be an identifier", { definitions: [{ ...definition, exportName: "empty-string" }] }],
+  ["definitions[1].kind", "is a duplicate", { definitions: [definition, { ...definition, file: "src/other.ts" }] }],
+  ["definitions[1].kind", "is a duplicate", { definitions: [{ ...definition, kind: "head" }, { ...definition, kind: "head", exportName: "first" }] }],
+  ["definitions[1].kind", "is a duplicate", { definitions: [{ ...definition, kind: "is-empty" }, { ...definition, kind: "is-empty", exportName: "vacant" }] }],
   ["vocabularies[0].constant", "must be an identifier", { vocabularies: [{ ...vocabulary, constant: "bad-name" }] }],
   ["vocabularies[0].module", "must be a project-relative POSIX path with valid segments", { vocabularies: [{ ...vocabulary, module: "src/../domain.ts" }] }],
   ["vocabularies[0].names", "must be a nonempty list", { vocabularies: [{ ...vocabulary, names: [] }] }],
@@ -87,7 +94,12 @@ assert.doesNotThrow(() => buildTypeScriptConfig({
   toolRoots: ["scripts/lint", "scripts/build"],
   externalImports: { domain: ["@scope/pkg/subpath", "pkg"], runtime: ["node:fs", "effect/Schema"] },
   testImports: ["node:fs/promises", "@scope/pkg", "node:test"],
-  identities: [identity, { ...identity, kind: "empty-readonly-array", exportName: "emptyArray" }],
+  definitions: [
+    definition,
+    { ...definition, kind: "empty-readonly-array", exportName: "emptyArray" },
+    { ...definition, kind: "head", exportName: "head" },
+    { ...definition, kind: "is-empty", exportName: "isEmpty" },
+  ],
   vocabularies: [vocabulary],
   project: ["./tsconfig.json"],
 }))

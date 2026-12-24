@@ -53,5 +53,6 @@ if [ "$verbose" -eq 1 ]; then du -sh "$work" >&2; fi
 bun --no-install versions.ts "$repo/anchors.json" package.json node_modules || fail "versions disagree"
 bun --no-install no-effect.ts || fail "bundle module resolution"
 option_summary=$(bun --no-install options.ts) || fail "option validation"
+bun node_modules/typescript/bin/tsc --noEmit -p fixtures/definition-replacements/tsconfig.json || fail "definition fixture types"
 fixture_summary=$(bun --no-install lint.ts) || fail "lint fixtures"
 echo "typescript-core-lint check: OK ($fixture_summary; $option_summary; no Effect; consumer lock)"

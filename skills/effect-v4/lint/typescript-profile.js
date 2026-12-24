@@ -3,9 +3,11 @@ import { isBuiltin } from "node:module"
 import { posix, win32 } from "node:path"
 import { defineConfig } from "eslint/config"
 import { requireApprovals, exactKeys, record } from "./recursion.validation.js"
+import { concatRuleFor } from "./concat.rule.js"
+import { valueRule } from "./typescript-values.rule.js"
 import {
   loops, failures, asynchrony, parsing, noRestrictedSyntax, bareNamesExcept,
-  importRule, platformImports, typescriptBlock, sourceBlock, relaxedTestRules,
+  importRule, platformImports, typescriptBlock, sourceBlock, relaxedTestRules, message,
 } from "./typescript-common.rules.js"
 
 const refuse = (path, reason) => {
@@ -17,7 +19,7 @@ const defaults = {
   sourceRoot: "src",
   testRoot: "test",
   toolRoots: [],
-  identities: [],
+  definitions: [],
   vocabularies: [],
   boundedRecursions: [],
   project: ["./tsconfig.json"],
@@ -89,7 +91,7 @@ const validate = (input) => {
   const options = { ...defaults, ...input }
   const {
     tsconfigRootDir, sourceRoot, testRoot, toolRoots, layers, coreLayers,
-    externalImports, testImports, identities, vocabularies, boundedRecursions, project,
+    externalImports, testImports, definitions, vocabularies, boundedRecursions, project,
   } = options
   if (typeof tsconfigRootDir !== "string") refuse("tsconfigRootDir", "must be a string")
   let projectRoot
@@ -139,9 +141,9 @@ const validate = (input) => {
   list("testImports", testImports, moduleName, { distinct: true })
 
   const kinds = new Set()
-  list("identities", identities, (path, entry) => {
+  list("definitions", definitions, (path, entry) => {
     shape(path, entry, ["kind", "file", "exportName"])
-    if (!["empty-string", "empty-readonly-array"].includes(entry.kind)) refuse(path + ".kind", "is invalid")
+    if (!["empty-string", "empty-readonly-array", "head", "is-empty"].includes(entry.kind)) refuse(path + ".kind", "is invalid")
     if (kinds.has(entry.kind)) refuse(path + ".kind", "is a duplicate")
     kinds.add(entry.kind)
     tsFile(path + ".file", entry.file)
@@ -175,16 +177,29 @@ const validate = (input) => {
 export const buildTypeScriptConfig = (input) => {
   const {
     projectRoot, project, sourceRoot, testRoot, layers, layerNames, coreLayers,
-    boundedRecursions, vocabularies,
+    boundedRecursions, vocabularies, definitions,
   } = validate(input)
   const testGroups = [failures("typescript"), asynchrony, parsing("typescript")]
-  const baseGroups = [loops("typescript"), ...testGroups]
+  const baseGroups = [loops("typescript"), ...testGroups, [
+    message("CallExpression > CallExpression.callee", "Use pipe to compose calls."),
+  ]]
+  const emptyString = definitions.find((entry) => entry.kind === "empty-string")
+  const concat = concatRuleFor(emptyString
+    ? `Join strings with a template literal, or join using ${emptyString.exportName} from ${emptyString.file}.`
+    : "Join strings with a template literal, or join using an empty string declared in definitions.")
+  const valueRules = {
+    "rigor/named-values": ["error", { projectRoot, testRoot, definitions }],
+    "rigor/no-string-concatenation": "error",
+  }
   const bareNames = bareNamesExcept(vocabularies)
   const imports = importRule(layers, coreLayers, platformImports)
   const modules = [...new Set(vocabularies.map((v) => v.module))]
   return defineConfig([
     { ignores: ["node_modules/**", "dist/**"] },
-    typescriptBlock(projectRoot, project),
+    typescriptBlock(projectRoot, project, undefined, {
+      "named-values": valueRule,
+      "no-string-concatenation": concat,
+    }),
     sourceBlock(projectRoot, sourceRoot, boundedRecursions),
     ...layerNames.map((layer) => ({
       files: [`${sourceRoot}/${layer}/**/*.ts`],
@@ -193,7 +208,7 @@ export const buildTypeScriptConfig = (input) => {
     {
       files: ["**/*.ts"],
       ignores: [`${testRoot}/**/*.ts`, ...modules],
-      rules: { "no-restricted-syntax": noRestrictedSyntax(...baseGroups, bareNames(null)) },
+      rules: { ...valueRules, "no-restricted-syntax": noRestrictedSyntax(...baseGroups, bareNames(null)) },
     },
     {
       files: [`${testRoot}/**/*.ts`],
@@ -202,11 +217,12 @@ export const buildTypeScriptConfig = (input) => {
     {
       files: [`${testRoot}/**/*.ts`],
       ignores: modules,
-      rules: { "no-restricted-syntax": noRestrictedSyntax(...testGroups, bareNames(null)) },
+      rules: { ...valueRules, "no-restricted-syntax": noRestrictedSyntax(...testGroups, bareNames(null)) },
     },
     ...modules.map((module) => ({
       files: [module],
       rules: {
+        ...valueRules,
         "no-restricted-syntax": noRestrictedSyntax(
           ...(module.startsWith(testRoot + "/") ? testGroups : baseGroups),
           bareNames(module),

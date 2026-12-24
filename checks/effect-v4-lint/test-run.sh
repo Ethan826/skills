@@ -30,6 +30,7 @@ rm -rf "$scratch/deps/cache"
 rules=skills/effect-v4/lint/eslint.rules.js
 bundle=skills/effect-v4/lint
 common="$bundle/typescript-common.rules.js"
+concat="$bundle/concat.rule.js"
 
 # setup NAME: fresh fake repo at $scratch/NAME/repo and check copy at
 # $scratch/NAME/check; sets $r and $c.
@@ -335,83 +336,84 @@ expect fail 'src/domain/identity-fallback\.ts: expected no-restricted-syntax "Us
 
 # Each typed concatenation path has a fixture that distinguishes it.
 setup concat-left
-plant "$r/$bundle/concat.rule.js" 's/stringOperand\(node.left\) \|\| //'
+# The shared concatRuleFor factory retains the detector and its selectors.
+plant "$r/$concat" 's/stringOperand\(node.left\) \|\| //'
 expect fail 'tools/concat-left\.ts: expected rigor/no-string-concatenation' \
   "left operand omitted" run
 expect fail 'tools/concat-assign-left\.ts: expected rigor/no-string-concatenation' \
   "left compound operand omitted" run
 
 setup concat-right
-plant "$r/$bundle/concat.rule.js" 's/ \|\| stringOperand\(node.right\)//'
+plant "$r/$concat" 's/ \|\| stringOperand\(node.right\)//'
 expect fail 'tools/concat-right\.ts: expected rigor/no-string-concatenation' \
   "right operand omitted" run
 expect fail 'tools/concat-assign-right\.ts: expected rigor/no-string-concatenation' \
   "right compound operand omitted" run
 
 setup concat-assignment
-plant "$r/$bundle/concat.rule.js" 's/^      "AssignmentExpression.*\n//m'
+plant "$r/$concat" 's/^      "AssignmentExpression.*\n//m'
 expect fail 'tools/concat-assign-left\.ts: expected rigor/no-string-concatenation' \
   "compound addition visitor omitted" run
 expect fail 'tools/concat-assign-right\.ts: expected rigor/no-string-concatenation' \
   "compound right operand visitor omitted" run
 
 setup concat-string
-plant "$r/$bundle/concat.rule.js" 's/ts\.TypeFlags\.StringLike/(ts.TypeFlags.StringLike & ~ts.TypeFlags.String)/'
+plant "$r/$concat" 's/ts\.TypeFlags\.StringLike/(ts.TypeFlags.StringLike & ~ts.TypeFlags.String)/'
 expect fail 'src/runtime/concat-strings\.ts: expected rigor/no-string-concatenation' \
   "String flag omitted" run
 
 setup concat-literal
-plant "$r/$bundle/concat.rule.js" 's/ts\.TypeFlags\.StringLike/(ts.TypeFlags.StringLike & ~ts.TypeFlags.StringLiteral)/'
+plant "$r/$concat" 's/ts\.TypeFlags\.StringLike/(ts.TypeFlags.StringLike & ~ts.TypeFlags.StringLiteral)/'
 expect fail 'tools/concat-literal\.ts: expected rigor/no-string-concatenation' \
   "StringLiteral flag omitted" run
 
 setup concat-template
-plant "$r/$bundle/concat.rule.js" 's/ts\.TypeFlags\.StringLike/(ts.TypeFlags.StringLike & ~ts.TypeFlags.TemplateLiteral)/'
+plant "$r/$concat" 's/ts\.TypeFlags\.StringLike/(ts.TypeFlags.StringLike & ~ts.TypeFlags.TemplateLiteral)/'
 expect fail 'tools/concat-template\.ts: expected rigor/no-string-concatenation' \
   "TemplateLiteral flag omitted" run
 
 setup concat-mapping
-plant "$r/$bundle/concat.rule.js" 's/ts\.TypeFlags\.StringLike/(ts.TypeFlags.StringLike & ~ts.TypeFlags.StringMapping)/'
+plant "$r/$concat" 's/ts\.TypeFlags\.StringLike/(ts.TypeFlags.StringLike & ~ts.TypeFlags.StringMapping)/'
 expect fail 'tools/concat-mapping\.ts: expected rigor/no-string-concatenation' \
   "StringMapping flag omitted" run
 
 setup concat-enum
-plant "$r/$bundle/concat.rule.js" 's/if \(type.flags & ts.TypeFlags.StringLike\)/if ((type.flags & ts.TypeFlags.StringLike) && !(type.flags & ts.TypeFlags.EnumLiteral))/'
+plant "$r/$concat" 's/if \(type.flags & ts.TypeFlags.StringLike\)/if ((type.flags & ts.TypeFlags.StringLike) && !(type.flags & ts.TypeFlags.EnumLiteral))/'
 expect fail 'tools/concat-enum\.ts: expected rigor/no-string-concatenation' \
   "string enum literal omitted" run
 
 setup concat-union
-plant "$r/$bundle/concat.rule.js" 's/type.isUnion\(\) \|\| //'
+plant "$r/$concat" 's/type.isUnion\(\) \|\| //'
 expect fail 'tools/concat-union\.ts: expected rigor/no-string-concatenation' \
   "union walk omitted" run
 
 setup concat-intersection
-plant "$r/$bundle/concat.rule.js" 's/ \|\| type.isIntersection\(\)//'
+plant "$r/$concat" 's/ \|\| type.isIntersection\(\)//'
 expect fail 'tools/concat-intersection\.ts: expected rigor/no-string-concatenation' \
   "intersection walk omitted" run
 
 setup concat-member-recursion
-plant "$r/$bundle/concat.rule.js" 's/isStringLike\(checker, member, seen\)/(member.flags & ts.TypeFlags.StringLike) !== 0/'
+plant "$r/$concat" 's/isStringLike\(checker, member, seen\)/(member.flags & ts.TypeFlags.StringLike) !== 0/'
 expect fail 'tools/concat-union-intersection\.ts: expected rigor/no-string-concatenation' \
   "nested member walk omitted" run
 
 setup concat-constraint
-plant "$r/$bundle/concat.rule.js" 's/type.flags & ts.TypeFlags.TypeParameter/false/'
+plant "$r/$concat" 's/type.flags & ts.TypeFlags.TypeParameter/false/'
 expect fail 'tools/concat-constraint\.ts: expected rigor/no-string-concatenation' \
   "constraint walk omitted" run
 
 setup concat-constraint-recursion
-plant "$r/$bundle/concat.rule.js" 's/isStringLike\(checker, constraint, seen\)/(constraint.flags & ts.TypeFlags.StringLike) !== 0/'
+plant "$r/$concat" 's/isStringLike\(checker, constraint, seen\)/(constraint.flags & ts.TypeFlags.StringLike) !== 0/'
 expect fail 'tools/concat-constraint-union\.ts: expected rigor/no-string-concatenation' \
   "union constraint walk omitted" run
 
 setup concat-all-constraints
-plant "$r/$bundle/concat.rule.js" 's/return constraint !== undefined && isStringLike\(checker, constraint, seen\)/return true/'
+plant "$r/$concat" 's/return constraint !== undefined && isStringLike\(checker, constraint, seen\)/return true/'
 expect fail 'clean control tools/concat-constraint-number\.ts: rigor/no-string-concatenation' \
   "number constraint treated as string" run
 
 setup concat-both-operands
-plant "$r/$bundle/concat.rule.js" 's/stringOperand\(node.left\) \|\| stringOperand\(node.right\)/stringOperand(node.left) && stringOperand(node.right)/'
+plant "$r/$concat" 's/stringOperand\(node.left\) \|\| stringOperand\(node.right\)/stringOperand(node.left) && stringOperand(node.right)/'
 expect fail 'tools/concat-any\.ts: expected rigor/no-string-concatenation' \
   "mixed any operand lost" run
 expect fail 'tools/concat-unknown\.ts: expected rigor/no-string-concatenation' \
@@ -422,19 +424,19 @@ expect fail 'tools/concat-mixed-off\.ts: expected rigor/no-string-concatenation'
   "mixed operand lost with restrict-plus-operands off" run
 
 setup concat-any-flag
-plant "$r/$bundle/concat.rule.js" 's/ts.TypeFlags.StringLike\)/(ts.TypeFlags.StringLike | ts.TypeFlags.Any))/'
+plant "$r/$concat" 's/ts.TypeFlags.StringLike\)/(ts.TypeFlags.StringLike | ts.TypeFlags.Any))/'
 expect fail 'tools/concat-any-any\.ts: unexpected report rigor/no-string-concatenation' \
   "any plus any misclassified" run
 expect fail 'tools/concat-any-number\.ts: unexpected report rigor/no-string-concatenation' \
   "any plus number misclassified" run
 
 setup concat-all-additions
-plant "$r/$bundle/concat.rule.js" 's/if \(stringOperand\(node.left\) \|\| stringOperand\(node.right\)\)/if (true)/'
+plant "$r/$concat" 's/if \(stringOperand\(node.left\) \|\| stringOperand\(node.right\)\)/if (true)/'
 expect fail 'clean control tools/concat-clean\.ts: rigor/no-string-concatenation' \
   "numeric addition misclassified" run
 
 setup concat-binary-operators
-plant "$r/$bundle/concat.rule.js" 's/BinaryExpression\[operator=.*?\]/BinaryExpression/'
+plant "$r/$concat" 's/BinaryExpression\[operator=.*?\]/BinaryExpression/'
 expect fail 'clean control tools/concat-clean\.ts: rigor/no-string-concatenation' \
   "string comparison misclassified" run
 

@@ -3,11 +3,11 @@
   "files": [
     {
       "path": "bundle.verify.js",
-      "sha256": "cb573af844ac52eca30328c810a6e74ea62709dbebb1ec99ec416e76b0169baa"
+      "sha256": "79ac9dac967edba5c6780cf6b5cb4322904dc2433b80bbc3f2bac34bdfdd0c25"
     },
     {
       "path": "concat.rule.js",
-      "sha256": "465531e7695966c98282899a7b5695b732602bda85a5df57552bc890f32d36f3"
+      "sha256": "e209efbd78ca66659062b93829f2358b4c794c9dd785e61c1724aead7903e3e7"
     },
     {
       "path": "eslint.rules.js",
@@ -107,7 +107,11 @@
     },
     {
       "path": "typescript-profile.js",
-      "sha256": "ae6c1de5d610f3ce787c12ee6fb1fca996164fe2c6ceca1603ba2dc68b8faf38"
+      "sha256": "2c9e4d3ddcdc1b4280595e2dc545ea9fa715b2c65088ee029b86089490b4a681"
+    },
+    {
+      "path": "typescript-values.rule.js",
+      "sha256": "9f8b9dedc6ecb175f60f8da8721eda2e5af7f6d8c6130b10b31b9ef8b762792e"
     }
   ]
 }

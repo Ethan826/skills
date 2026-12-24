@@ -18,6 +18,11 @@
       [
         "functional/no-loop-statements",
         "Unexpected loop, use map or reduce instead."
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-string in definitions and use it.",
+        3
       ]
     ],
     "default/src/domain/for-of.ts": [
@@ -196,6 +201,11 @@
       [
         "functional/no-loop-statements",
         "Unexpected loop, use map or reduce instead."
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-string in definitions and use it.",
+        3
       ]
     ],
     "moved/code/main/domain/for-of.ts": [
@@ -372,6 +382,11 @@
       [
         "functional/immutable-data",
         "Modifying an array is not allowed."
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-readonly-array in definitions and use it.",
+        3
       ]
     ],
     "moved/code/main/domain/relaxation-negative.ts": [
@@ -390,24 +405,1312 @@
       [
         "functional/immutable-data",
         "Modifying an array is not allowed."
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-readonly-array in definitions and use it.",
+        3
+      ]
+    ],
+    "default/src/domain/values.ts": [
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-string in definitions and use it.",
+        1
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-string in definitions and use it.",
+        2
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-readonly-array in definitions and use it.",
+        3
+      ],
+      [
+        "rigor/named-values",
+        "Use a named fold seed.",
+        4
+      ],
+      [
+        "rigor/named-values",
+        "Use a named fold seed.",
+        5
+      ],
+      [
+        "rigor/no-string-concatenation",
+        "Join strings with a template literal, or join using an empty string declared in definitions.",
+        6
+      ],
+      [
+        "rigor/no-string-concatenation",
+        "Join strings with a template literal, or join using an empty string declared in definitions.",
+        8
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it.",
+        11
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it.",
+        12
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it. For regex matches, use a named parser.",
+        14
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        17
+      ],
+      [
+        "no-restricted-syntax",
+        "Use pipe to compose calls.",
+        18
+      ]
+    ],
+    "default/src/domain/value-types.ts": [
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it.",
+        1
+      ],
+      [
+        "rigor/named-values",
+        "Destructure the tuple.",
+        2
+      ],
+      [
+        "rigor/named-values",
+        "Destructure the tuple.",
+        3
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it.",
+        4
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it.",
+        5
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it.",
+        7
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it.",
+        8
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        9
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        10
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        11
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        12
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        13
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        14
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        15
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        16
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        17
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        18
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        20
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        23
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        24
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        25
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        26
+      ],
+      [
+        "rigor/named-values",
+        "Use a named fold seed.",
+        27
+      ],
+      [
+        "rigor/named-values",
+        "Use a named fold seed.",
+        28
+      ],
+      [
+        "rigor/named-values",
+        "Use a named fold seed.",
+        29
+      ],
+      [
+        "rigor/named-values",
+        "Use a named fold seed.",
+        30
+      ],
+      [
+        "rigor/named-values",
+        "Use a named fold seed.",
+        31
+      ],
+      [
+        "rigor/named-values",
+        "Use a named fold seed.",
+        32
+      ],
+      [
+        "rigor/no-string-concatenation",
+        "Join strings with a template literal, or join using an empty string declared in definitions.",
+        33
+      ],
+      [
+        "@typescript-eslint/restrict-plus-operands",
+        "Operands of '+' operations must be a number or string. Got `string` + `number`.",
+        33
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-string in definitions and use it.",
+        34
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-string in definitions and use it.",
+        35
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-string in definitions and use it.",
+        37
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it.",
+        39
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        40
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        42
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        45
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        46
+      ]
+    ],
+    "default/src/domain/patterns.ts": [
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it. For regex matches, use a named parser.",
+        2
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it. For regex matches, use a named parser.",
+        6
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it. For regex matches, use a named parser.",
+        10
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it. For regex matches, use a named parser.",
+        13
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it. For regex matches, use a named parser.",
+        15
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it. For regex matches, use a named parser.",
+        19
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it. For regex matches, use a named parser.",
+        23
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-readonly-array in definitions and use it.",
+        23
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it. For regex matches, use a named parser.",
+        27
+      ]
+    ],
+    "default/src/runtime/values.ts": [
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-string in definitions and use it.",
+        1
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-string in definitions and use it.",
+        2
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-readonly-array in definitions and use it.",
+        3
+      ],
+      [
+        "rigor/named-values",
+        "Use a named fold seed.",
+        4
+      ],
+      [
+        "rigor/named-values",
+        "Use a named fold seed.",
+        5
+      ],
+      [
+        "rigor/no-string-concatenation",
+        "Join strings with a template literal, or join using an empty string declared in definitions.",
+        6
+      ],
+      [
+        "rigor/no-string-concatenation",
+        "Join strings with a template literal, or join using an empty string declared in definitions.",
+        8
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it.",
+        11
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it.",
+        12
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it. For regex matches, use a named parser.",
+        14
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        17
+      ],
+      [
+        "no-restricted-syntax",
+        "Use pipe to compose calls.",
+        18
+      ]
+    ],
+    "default/tools/values.ts": [
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-string in definitions and use it.",
+        1
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-string in definitions and use it.",
+        2
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-readonly-array in definitions and use it.",
+        3
+      ],
+      [
+        "rigor/named-values",
+        "Use a named fold seed.",
+        4
+      ],
+      [
+        "rigor/named-values",
+        "Use a named fold seed.",
+        5
+      ],
+      [
+        "rigor/no-string-concatenation",
+        "Join strings with a template literal, or join using an empty string declared in definitions.",
+        6
+      ],
+      [
+        "rigor/no-string-concatenation",
+        "Join strings with a template literal, or join using an empty string declared in definitions.",
+        8
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it.",
+        11
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it.",
+        12
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it. For regex matches, use a named parser.",
+        14
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        17
+      ],
+      [
+        "no-restricted-syntax",
+        "Use pipe to compose calls.",
+        18
+      ]
+    ],
+    "default/test/values.ts": [
+      [
+        "rigor/named-values",
+        "Destructure the array: const [head] = items.",
+        1
+      ],
+      [
+        "rigor/named-values",
+        "Destructure the array: const [head] = items.",
+        2
+      ],
+      [
+        "rigor/named-values",
+        "Destructure the tuple.",
+        3
+      ],
+      [
+        "rigor/no-string-concatenation",
+        "Join strings with a template literal, or join using an empty string declared in definitions.",
+        4
+      ],
+      [
+        "rigor/no-string-concatenation",
+        "Join strings with a template literal, or join using an empty string declared in definitions.",
+        6
+      ],
+      [
+        "rigor/named-values",
+        "Destructure the tuple.",
+        9
+      ]
+    ],
+    "default/src/domain/channels.ts": [
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-string in definitions and use it.",
+        2
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-string in definitions and use it.",
+        3
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-readonly-array in definitions and use it.",
+        4
+      ],
+      [
+        "rigor/named-values",
+        "Use a named fold seed.",
+        5
+      ],
+      [
+        "rigor/named-values",
+        "Use a named fold seed.",
+        6
+      ],
+      [
+        "rigor/no-string-concatenation",
+        "Join strings with a template literal, or join using an empty string declared in definitions.",
+        7
+      ],
+      [
+        "rigor/no-string-concatenation",
+        "Join strings with a template literal, or join using an empty string declared in definitions.",
+        9
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it.",
+        12
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it.",
+        13
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it. For regex matches, use a named parser.",
+        15
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        18
+      ],
+      [
+        "no-restricted-syntax",
+        "Use pipe to compose calls.",
+        19
+      ]
+    ],
+    "moved/code/main/domain/values.ts": [
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-string in definitions and use it.",
+        1
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-string in definitions and use it.",
+        2
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-readonly-array in definitions and use it.",
+        3
+      ],
+      [
+        "rigor/named-values",
+        "Use a named fold seed.",
+        4
+      ],
+      [
+        "rigor/named-values",
+        "Use a named fold seed.",
+        5
+      ],
+      [
+        "rigor/no-string-concatenation",
+        "Join strings with a template literal, or join using an empty string declared in definitions.",
+        6
+      ],
+      [
+        "rigor/no-string-concatenation",
+        "Join strings with a template literal, or join using an empty string declared in definitions.",
+        8
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it.",
+        11
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it.",
+        12
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it. For regex matches, use a named parser.",
+        14
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        17
+      ],
+      [
+        "no-restricted-syntax",
+        "Use pipe to compose calls.",
+        18
+      ]
+    ],
+    "moved/code/main/domain/value-types.ts": [
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it.",
+        1
+      ],
+      [
+        "rigor/named-values",
+        "Destructure the tuple.",
+        2
+      ],
+      [
+        "rigor/named-values",
+        "Destructure the tuple.",
+        3
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it.",
+        4
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it.",
+        5
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it.",
+        7
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it.",
+        8
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        9
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        10
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        11
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        12
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        13
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        14
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        15
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        16
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        17
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        18
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        20
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        23
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        24
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        25
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        26
+      ],
+      [
+        "rigor/named-values",
+        "Use a named fold seed.",
+        27
+      ],
+      [
+        "rigor/named-values",
+        "Use a named fold seed.",
+        28
+      ],
+      [
+        "rigor/named-values",
+        "Use a named fold seed.",
+        29
+      ],
+      [
+        "rigor/named-values",
+        "Use a named fold seed.",
+        30
+      ],
+      [
+        "rigor/named-values",
+        "Use a named fold seed.",
+        31
+      ],
+      [
+        "rigor/named-values",
+        "Use a named fold seed.",
+        32
+      ],
+      [
+        "rigor/no-string-concatenation",
+        "Join strings with a template literal, or join using an empty string declared in definitions.",
+        33
+      ],
+      [
+        "@typescript-eslint/restrict-plus-operands",
+        "Operands of '+' operations must be a number or string. Got `string` + `number`.",
+        33
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-string in definitions and use it.",
+        34
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-string in definitions and use it.",
+        35
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-string in definitions and use it.",
+        37
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it.",
+        39
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        40
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        42
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        45
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        46
+      ]
+    ],
+    "moved/code/main/domain/patterns.ts": [
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it. For regex matches, use a named parser.",
+        2
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it. For regex matches, use a named parser.",
+        6
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it. For regex matches, use a named parser.",
+        10
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it. For regex matches, use a named parser.",
+        13
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it. For regex matches, use a named parser.",
+        15
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it. For regex matches, use a named parser.",
+        19
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it. For regex matches, use a named parser.",
+        23
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-readonly-array in definitions and use it.",
+        23
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it. For regex matches, use a named parser.",
+        27
+      ]
+    ],
+    "moved/code/main/runtime/values.ts": [
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-string in definitions and use it.",
+        1
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-string in definitions and use it.",
+        2
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-readonly-array in definitions and use it.",
+        3
+      ],
+      [
+        "rigor/named-values",
+        "Use a named fold seed.",
+        4
+      ],
+      [
+        "rigor/named-values",
+        "Use a named fold seed.",
+        5
+      ],
+      [
+        "rigor/no-string-concatenation",
+        "Join strings with a template literal, or join using an empty string declared in definitions.",
+        6
+      ],
+      [
+        "rigor/no-string-concatenation",
+        "Join strings with a template literal, or join using an empty string declared in definitions.",
+        8
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it.",
+        11
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it.",
+        12
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it. For regex matches, use a named parser.",
+        14
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        17
+      ],
+      [
+        "no-restricted-syntax",
+        "Use pipe to compose calls.",
+        18
+      ]
+    ],
+    "moved/scripts/tools/values.ts": [
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-string in definitions and use it.",
+        1
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-string in definitions and use it.",
+        2
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-readonly-array in definitions and use it.",
+        3
+      ],
+      [
+        "rigor/named-values",
+        "Use a named fold seed.",
+        4
+      ],
+      [
+        "rigor/named-values",
+        "Use a named fold seed.",
+        5
+      ],
+      [
+        "rigor/no-string-concatenation",
+        "Join strings with a template literal, or join using an empty string declared in definitions.",
+        6
+      ],
+      [
+        "rigor/no-string-concatenation",
+        "Join strings with a template literal, or join using an empty string declared in definitions.",
+        8
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it.",
+        11
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it.",
+        12
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it. For regex matches, use a named parser.",
+        14
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        17
+      ],
+      [
+        "no-restricted-syntax",
+        "Use pipe to compose calls.",
+        18
+      ]
+    ],
+    "moved/spec/examples/values.ts": [
+      [
+        "rigor/named-values",
+        "Destructure the array: const [head] = items.",
+        1
+      ],
+      [
+        "rigor/named-values",
+        "Destructure the array: const [head] = items.",
+        2
+      ],
+      [
+        "rigor/named-values",
+        "Destructure the tuple.",
+        3
+      ],
+      [
+        "rigor/no-string-concatenation",
+        "Join strings with a template literal, or join using an empty string declared in definitions.",
+        4
+      ],
+      [
+        "rigor/no-string-concatenation",
+        "Join strings with a template literal, or join using an empty string declared in definitions.",
+        6
+      ],
+      [
+        "rigor/named-values",
+        "Destructure the tuple.",
+        9
+      ]
+    ],
+    "moved/code/main/domain/channels.ts": [
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-string in definitions and use it.",
+        2
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-string in definitions and use it.",
+        3
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-readonly-array in definitions and use it.",
+        4
+      ],
+      [
+        "rigor/named-values",
+        "Use a named fold seed.",
+        5
+      ],
+      [
+        "rigor/named-values",
+        "Use a named fold seed.",
+        6
+      ],
+      [
+        "rigor/no-string-concatenation",
+        "Join strings with a template literal, or join using an empty string declared in definitions.",
+        7
+      ],
+      [
+        "rigor/no-string-concatenation",
+        "Join strings with a template literal, or join using an empty string declared in definitions.",
+        9
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it.",
+        12
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it.",
+        13
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it. For regex matches, use a named parser.",
+        15
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind is-empty in definitions and use it.",
+        18
+      ],
+      [
+        "no-restricted-syntax",
+        "Use pipe to compose calls.",
+        19
+      ]
+    ],
+    "definition-second/src/domain/definition.ts": [
+      [
+        "rigor/named-values",
+        "Use empty from src/domain/definition.ts.",
+        2
+      ],
+      [
+        "rigor/no-string-concatenation",
+        "Join strings with a template literal, or join using empty from src/domain/definition.ts.",
+        3
+      ]
+    ],
+    "definition-missing/src/domain/definition.ts": [
+      [
+        "rigor/named-values",
+        "Invalid empty-string definition: export const empty must have the required initializer.",
+        1
+      ],
+      [
+        "rigor/named-values",
+        "Use empty from src/domain/definition.ts.",
+        1
+      ]
+    ],
+    "definition-alias/src/domain/definition.ts": [
+      [
+        "rigor/named-values",
+        "Invalid empty-string definition: export const empty must have the required initializer.",
+        1
+      ],
+      [
+        "rigor/named-values",
+        "Use empty from src/domain/definition.ts.",
+        1
+      ]
+    ],
+    "definition-reexport/src/domain/definition.ts": [
+      [
+        "rigor/named-values",
+        "Invalid empty-string definition: export const empty must have the required initializer.",
+        1
+      ]
+    ],
+    "definition-no-initializer/src/domain/definition.ts": [
+      [
+        "rigor/named-values",
+        "Invalid empty-string definition: export const empty must have the required initializer.",
+        1
+      ]
+    ],
+    "definition-two-parameters/src/domain/definition.ts": [
+      [
+        "rigor/named-values",
+        "Invalid head definition: export const head must have the required initializer.",
+        1
+      ],
+      [
+        "rigor/named-values",
+        "Use head from src/domain/definition.ts.",
+        1
+      ]
+    ],
+    "definition-wrong-literal/src/domain/definition.ts": [
+      [
+        "rigor/named-values",
+        "Invalid empty-string definition: export const empty must have the required initializer.",
+        1
+      ]
+    ],
+    "definition-shadowed/src/domain/definition.ts": [
+      [
+        "rigor/named-values",
+        "Invalid head definition: export const head must have the required initializer.",
+        1
+      ],
+      [
+        "rigor/named-values",
+        "Use head from src/domain/definition.ts.",
+        2
+      ]
+    ],
+    "definition-other-receiver/src/domain/definition.ts": [
+      [
+        "rigor/named-values",
+        "Invalid head definition: export const head must have the required initializer.",
+        2
+      ],
+      [
+        "rigor/named-values",
+        "Use head from src/domain/definition.ts.",
+        2
+      ]
+    ],
+    "definition-twice/src/domain/definition.ts": [
+      [
+        "rigor/named-values",
+        "Invalid head definition: export const head must have the required initializer.",
+        1
+      ],
+      [
+        "rigor/named-values",
+        "Use head from src/domain/definition.ts.",
+        1
+      ],
+      [
+        "rigor/named-values",
+        "Use head from src/domain/definition.ts.",
+        1
+      ]
+    ],
+    "definition-no-operation/src/domain/definition.ts": [
+      [
+        "rigor/named-values",
+        "Invalid is-empty definition: export const isEmpty must have the required initializer.",
+        1
+      ]
+    ],
+    "definition-undeclared/src/domain/definition.ts": [
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-string in definitions and use it.",
+        1
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind head in definitions and use it.",
+        2
+      ]
+    ],
+    "definition-own-kind/src/domain/definition.ts": [
+      [
+        "rigor/named-values",
+        "Use isEmpty from src/domain/definition.ts.",
+        2
+      ]
+    ],
+    "definition-bad-array/src/domain/definition.ts": [
+      [
+        "rigor/named-values",
+        "Invalid empty-readonly-array definition: export const emptyArray must have the required initializer.",
+        1
+      ],
+      [
+        "rigor/named-values",
+        "Use emptyArray from src/domain/definition.ts.",
+        1
+      ]
+    ],
+    "definition-bad-emptiness/src/domain/definition.ts": [
+      [
+        "rigor/named-values",
+        "Invalid is-empty definition: export const isEmpty must have the required initializer.",
+        1
+      ]
+    ],
+    "definition-emptiness-twice/src/domain/definition.ts": [
+      [
+        "rigor/named-values",
+        "Invalid is-empty definition: export const isEmpty must have the required initializer.",
+        1
+      ],
+      [
+        "rigor/named-values",
+        "Use isEmpty from src/domain/definition.ts.",
+        1
+      ],
+      [
+        "rigor/named-values",
+        "Use isEmpty from src/domain/definition.ts.",
+        1
+      ]
+    ],
+    "definition-reexport/src/domain/other.ts": [
+      [
+        "rigor/named-values",
+        "Use empty from src/domain/definition.ts.",
+        1
+      ]
+    ],
+    "definition-export-list/src/domain/definition.ts": [
+      [
+        "rigor/named-values",
+        "Invalid empty-string definition: export const empty must have the required initializer.",
+        1
+      ],
+      [
+        "rigor/named-values",
+        "Use empty from src/domain/definition.ts.",
+        1
+      ]
+    ],
+    "definition-let/src/domain/definition.ts": [
+      [
+        "rigor/named-values",
+        "Invalid empty-string definition: export const empty must have the required initializer.",
+        1
+      ],
+      [
+        "rigor/named-values",
+        "Use empty from src/domain/definition.ts.",
+        1
+      ],
+      [
+        "functional/no-let",
+        "Unexpected let, use const instead."
+      ]
+    ],
+    "definition-head-no-operation/src/domain/definition.ts": [
+      [
+        "rigor/named-values",
+        "Invalid head definition: export const head must have the required initializer.",
+        1
+      ]
+    ],
+    "default/src/domain/unjudged.ts": [
+      [
+        "@typescript-eslint/no-explicit-any",
+        "Unexpected any. Specify a different type.",
+        1
+      ],
+      [
+        "@typescript-eslint/no-unsafe-member-access",
+        "Unsafe member access [0] on an `any` value.",
+        1
+      ]
+    ],
+    "moved/code/main/domain/unjudged.ts": [
+      [
+        "@typescript-eslint/no-explicit-any",
+        "Unexpected any. Specify a different type.",
+        1
+      ],
+      [
+        "@typescript-eslint/no-unsafe-member-access",
+        "Unsafe member access [0] on an `any` value.",
+        1
       ]
     ]
   },
   "clean": [
     "default/src/runtime/value.ts",
     "default/src/runtime/import-node.ts",
-    "default/src/domain/channels.ts",
     "default/src/domain/deferred.ts",
     "default/test/relaxed.ts",
     "default/tools/scope-clean.ts",
     "moved/code/main/runtime/value.ts",
     "moved/code/main/runtime/import-node.ts",
-    "moved/code/main/domain/channels.ts",
     "moved/code/main/domain/deferred.ts",
     "moved/spec/examples/relaxed.ts",
     "moved/scripts/tools/scope-clean.ts",
     "default/test/scope-clean.ts",
-    "moved/spec/examples/scope-clean.ts"
+    "moved/spec/examples/scope-clean.ts",
+    "default/src/domain/value-controls.ts",
+    "default/test/value-controls.ts",
+    "moved/code/main/domain/value-controls.ts",
+    "moved/spec/examples/value-controls.ts",
+    "definition-at/src/domain/definition.ts",
+    "definition-pattern/src/domain/definition.ts",
+    "definition-replacements/src/domain/definition.ts",
+    "definition-replacements/src/domain/uses.ts",
+    "definition-parameter-pattern/src/domain/definition.ts"
   ],
   "notices": {
     "default/test/directive.ts": [

@@ -14,12 +14,12 @@ const isStringLike = (checker, type, seen = new Set()) => {
   return false
 }
 
-export const concatRule = {
+export const concatRuleFor = (message) => ({
   meta: {
     type: "problem",
     schema: [],
     messages: {
-      concat: "Join strings with String.ReducerConcat.combineAll([...]), or a template literal with text and string expressions.",
+      concat: message,
     },
   },
   create(context) {
@@ -37,4 +37,8 @@ export const concatRule = {
       "AssignmentExpression[operator='+=']": check,
     }
   },
-}
+})
+
+export const concatRule = concatRuleFor(
+  "Join strings with String.ReducerConcat.combineAll([...]), or a template literal with text and string expressions.",
+)

@@ -212,7 +212,7 @@ layer names, edges and core layer list. It also validates the external
 and test import lists.
 `sourceRoot` (default `src`), `testRoot` (default `test`) and optional
 `toolRoots` must be disjoint project-relative POSIX paths. Optional
-`identities`, `vocabularies` and `boundedRecursions` default to empty
+`definitions`, `vocabularies` and `boundedRecursions` default to empty
 lists. `project` defaults to `["./tsconfig.json"]`. Invalid or unknown
 options fail at config build time with a `TypeError` that includes the option path.
 
@@ -221,16 +221,58 @@ arrow callback preference and throw ban apply to source, tests and tools.
 The generic syntax rules ban loops, try/catch, throw, Promise, async,
 await and JSON access, with TypeScript-specific messages where applicable.
 Closed vocabulary names are restricted outside their defining module.
-Tests relax loops, let and mutation. They retain the other syntax rules,
-including JSON access, and the vocabulary and comment rules. Under
+Source and tools use named values for empty strings, empty arrays and
+bare fold seeds (0, 1, Booleans, empty strings, empty arrays and empty objects).
+Use a template literal or join with the named empty string for string
+concatenation. Use `head` for an array's first item and destructure tuples.
+Use a named parser for regex matches and a named emptiness test for arrays.
+Array length remains available for quantities such as an arithmetic mean
+or a check for exactly one item. Compose a call on a call with `pipe`.
+
+The optional `definitions` list names the exports allowed to implement
+these operations.
+
+```js
+definitions: [
+  { kind: "empty-string", file: "src/domain/text.ts", exportName: "empty" },
+  { kind: "empty-readonly-array", file: "src/domain/list.ts", exportName: "emptyArray" },
+  { kind: "head", file: "src/domain/list.ts", exportName: "head" },
+  { kind: "is-empty", file: "src/domain/list.ts", exportName: "isReadonlyArrayEmpty" },
+]
+```
+
+Each kind may appear once. Each entry specifies a project-relative `.ts`
+file and a top-level `export const` with an initializer. The string
+initializer is `""`. The empty array initializer is a zero-parameter
+arrow returning `[]` directly. The head initializer is a one-parameter
+arrow that takes its parameter's first item exactly once by
+indexing, `.at(0)` or a first-item destructuring pattern. The emptiness
+initializer is a one-parameter arrow with exactly one emptiness test on
+its parameter's length. Only the operation of the declared kind in
+that initializer is freed. Lint reports unmet declarations in files
+it visits. S09b2's inventory will check that all declared files exist
+and are linted. The project writes behavioral tests for its helpers
+against Effect's `Array.head` and `Array.isReadonlyArrayEmpty`.
+
+Array rules use the TypeScript checker, including tuple types,
+array-like interfaces, union members and type parameter constraints.
+Typed arrays such as `Uint8Array` and `Boolean(items.length)` are blind
+spots. The rules skip `any` and `never` array receivers.
+
+Tests relax loops, let, mutation, empty values, bare fold seeds, array
+destructuring, array emptiness tests and call-on-call composition.
+They still forbid string concatenation and accessing the first array
+or tuple item by index or `.at(0)`. Destructure the array or tuple in
+tests. Tests retain the vocabulary, comment and JSON access rules. Under
 `sourceRoot`, the recursion and named-number rules apply. Layer directories
 also restrict layer imports and core imports of `node:*`, `bun` and `bun:*`.
 
 This slice is part of an unreleased profile. It leaves Effect-specific
-rules for the S09b1b overlay, which also adds exact-receiver native
-operations, canonical identity definitions, the generic concatenation
-rule and escape-hatch coverage. The import lists and identity options
-currently undergo shape validation. S09b2 adds import graph enforcement,
+rules for the S09b1b overlay, which will disable the call-on-call
+selector in Effect files to permit idiomatic Effect currying, and
+leaves exact-receiver mutation rules, foreign modules, pass-through
+lambdas and escape hatches to the next slice. The import lists currently
+undergo shape validation. S09b2 adds import graph enforcement,
 including the external and test import lists and test layer edges.
 S09b3 and S09b4 add the remaining checks and release work before the
 profile is available for adoption.

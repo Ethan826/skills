@@ -1,8 +1,8 @@
-import { readFileSync, realpathSync } from "node:fs"
+import { readFileSync, realpathSync, readdirSync } from "node:fs"
 import { relative } from "node:path"
 import { ESLint } from "eslint"
 
-type Report = [string, string]
+type Report = [string, string, number?]
 type Notice = [number, string]
 const expected: {
   mustFail: Record<string, Report[]>
@@ -19,7 +19,15 @@ for (const file of listed) {
 for (const file of Object.keys(expected.notices)) {
   if (!Object.hasOwn(expected.mustFail, file)) problems.push(`notice outside must-fail fixture: ${file}`)
 }
-for (const project of ["default", "moved"]) {
+for (const [file, reports] of Object.entries(expected.mustFail)) {
+  for (const [rule, message, line] of reports) {
+    if ((rule === "rigor/named-values" || rule === "rigor/no-string-concatenation" ||
+        message === "Use pipe to compose calls.") && line === undefined) {
+      problems.push(`${file}: missing expected line for ${rule}`)
+    }
+  }
+}
+for (const project of readdirSync(root, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name)) {
   const eslint = new ESLint({ cwd: realpathSync(`fixtures/${project}`) })
   for (const result of await eslint.lintFiles(["**/*.ts"])) {
     const file = relative(root, realpathSync(result.filePath))
@@ -27,10 +35,11 @@ for (const project of ["default", "moved"]) {
     seen.add(file)
     if (!listed.includes(file)) problems.push(`fixture not in expected.json: ${file}`)
     const remaining = result.messages.slice()
-    for (const [rule, message] of expected.mustFail[file] ?? []) {
+    for (const [rule, message, line] of expected.mustFail[file] ?? []) {
       const index = remaining.findIndex((m) =>
-        m.ruleId === rule && m.message === message && m.severity === 2 && !m.fatal)
-      if (index < 0) problems.push(`${file}: expected ${rule} "${message}" at severity 2`)
+        m.ruleId === rule && m.message === message && m.severity === 2 && !m.fatal &&
+        (line === undefined || m.line === line))
+      if (index < 0) problems.push(`${file}: expected ${rule} "${message}" at severity 2${line === undefined ? "" : ` (line ${line})`}`)
       else remaining.splice(index, 1)
     }
     for (const [line, message] of expected.notices[file] ?? []) {
