@@ -212,7 +212,7 @@ layer names, edges and core layer list. It also validates the external
 and test import lists.
 `sourceRoot` (default `src`), `testRoot` (default `test`) and optional
 `toolRoots` must be disjoint project-relative POSIX paths. Optional
-`definitions`, `vocabularies` and `boundedRecursions` default to empty
+`definitions`, `vocabularies`, `foreignModules` and `boundedRecursions` default to empty
 lists. `project` defaults to `["./tsconfig.json"]`. Invalid or unknown
 options fail at config build time with a `TypeError` that includes the option path.
 
@@ -220,6 +220,8 @@ The typed ESLint presets, assertion and comment rules, function style,
 arrow callback preference and throw ban apply to source, tests and tools.
 The generic syntax rules ban loops, try/catch, throw, Promise, async,
 await and JSON access, with TypeScript-specific messages where applicable.
+Every scope forbids eval, loose equality except comparisons with null,
+and focused, skipped and todo test calls.
 Closed vocabulary names are restricted outside their defining module.
 Source and tools use named values for empty strings, empty arrays and
 bare fold seeds (0, 1, Booleans, empty strings, empty arrays and empty objects).
@@ -228,6 +230,70 @@ concatenation. Use `head` for an array's first item and destructure tuples.
 Use a named parser for regex matches and a named emptiness test for arrays.
 Array length remains available for quantities such as an arithmetic mean
 or a check for exactly one item. Compose a call on a call with `pipe`.
+Source and tools also forbid promise chains and additional mutating
+methods. Pass a unary function directly as a callback when a forwarding
+arrow has the same behavior.
+
+The optional `foreignModules` list permits interoperation with native
+APIs that throw or return promises.
+
+```js
+foreignModules: ["src/runtime/json-parse-wrapper.ts", "src/runtime/fetch-wrapper.ts"]
+```
+
+Each path must identify an existing `.ts` file under a declared, non-core
+layer of `sourceRoot`. Paths must be distinct project-relative POSIX
+paths. A vocabulary module, glob, directory or path through a symbolic
+link is invalid. These files permit try/catch, async/await, Promise,
+JSON and promise chains. All other rules apply, including the throw,
+assertion, suppression, loop, mutation and layer import rules.
+Review each export for a `Result` return value or a promise of one and
+verify that no exception escapes. The lint cannot check the project's
+choice of `Result` type or exception handling. Other source modules
+cannot await a promise. Programs need the entry point support in S09b1b3.
+
+The additional mutation rule checks these library receiver types and their
+base types.
+
+- Typed arrays forbid `copyWithin`, `fill`, `reverse`, `set` and `sort`.
+- Date forbids `setDate`, `setFullYear`, `setHours`, `setMilliseconds`,
+  `setMinutes`, `setMonth`, `setSeconds`, `setTime` and the UTC forms of
+  the first seven setters.
+- WeakMap forbids `delete` and `set`. WeakSet forbids `add` and `delete`.
+- URLSearchParams forbids `append`, `delete`, `set` and `sort`.
+- Reflect forbids `defineProperty`, `deleteProperty`, `set` and `setPrototypeOf`.
+
+The checker must resolve the receiver or a base type to a declaration in
+a default library file. Project types with the same names are legal.
+Dynamic member names, extracted methods and structural substitutes can
+escape the check.
+
+The promise chain rule uses the checker's awaited type for calls to
+`then`, `catch` and `finally`. It covers PromiseLike and subclasses.
+An unrelated `then` method with no callback is legal. The existing
+Promise and JSON selectors still miss `globalThis.JSON`, renamed or
+destructured JSON or Promise, a PromiseLike type and a function that
+returns a promise without naming it. The chain rule checks member calls
+and can miss indirect calls.
+
+The forwarding rule checks arrows passed directly as call arguments.
+An arrow must have one plain, unannotated parameter, no return annotation
+or type parameter and no async modifier. Its expression body or single
+return must call an identifier with that parameter as the sole argument.
+The identifier must refer to an import, parameter, function declaration
+or an earlier const binding. Its type must have exactly one call signature
+with exactly one required non-rest parameter, no type parameter and no
+this parameter. Member callees, overloads, later const bindings and
+functions with optional second parameters are legal. A direct call to an
+async callee can qualify.
+
+The test modifier rule checks calls rooted in named, renamed, default
+or namespace imports from `testImports`. It rejects a final member
+`only`, `skip` or `todo`. It also rejects those keys in object literal
+arguments if another argument has a type with a call signature and the
+key's value is anything other than literal false. Aliases created after
+import, dynamic member names and options passed indirectly can escape the
+check.
 
 The optional `definitions` list names the exports allowed to implement
 these operations.
@@ -260,18 +326,19 @@ Typed arrays such as `Uint8Array` and `Boolean(items.length)` are blind
 spots. The rules skip `any` and `never` array receivers.
 
 Tests relax loops, let, mutation, empty values, bare fold seeds, array
-destructuring, array emptiness tests and call-on-call composition.
+destructuring, array emptiness tests, call-on-call composition, promise
+chains and forwarding arrows.
 They still forbid string concatenation and accessing the first array
 or tuple item by index or `.at(0)`. Destructure the array or tuple in
-tests. Tests retain the vocabulary, comment and JSON access rules. Under
+tests. Indexed writes do not count as head reads. Tests retain the
+vocabulary, assertion, comment, Promise and JSON access rules. Under
 `sourceRoot`, the recursion and named-number rules apply. Layer directories
 also restrict layer imports and core imports of `node:*`, `bun` and `bun:*`.
 
-This slice is part of an unreleased profile. It leaves Effect-specific
-rules for the S09b1b overlay, which will disable the call-on-call
-selector in Effect files to permit idiomatic Effect currying, and
-leaves exact-receiver mutation rules, foreign modules, pass-through
-lambdas and escape hatches to the next slice. The import lists currently
+This slice is part of an unreleased profile. S09b1b3 adds Effect roots
+and entryPoints. The Effect overlay will disable the call-on-call
+selector in Effect files to permit idiomatic Effect currying.
+The import lists currently
 undergo shape validation. S09b2 adds import graph enforcement,
 including the external and test import lists and test layer edges.
 S09b3 and S09b4 add the remaining checks and release work before the

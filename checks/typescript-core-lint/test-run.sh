@@ -56,7 +56,7 @@ expect() {
   fi
 }
 run() { "$c/run.sh" --repo "$r" --deps "$scratch/deps"; }
-ok='^typescript-core-lint check: OK \(84 must-fail fixtures \(319 expected reports, 2 expected notices\), 21 clean controls; 60 option refusals, 2 accepted configurations; no Effect; consumer lock\)$'
+ok='^typescript-core-lint check: OK \(114 must-fail fixtures \(585 expected reports, 2 expected notices\), 33 clean controls; 73 option refusals, 3 accepted configurations; no Effect; consumer lock\)$'
 
 setup clean
 expect 0 "$ok" "clean (fresh install)" "$here/run.sh" --repo "$r"
@@ -80,7 +80,7 @@ if ! grep -Fq 'FAIL: bundle module resolution' "$scratch/out"; then
   failed=$((failed + 1))
 fi
 
-for module in typescript-common.rules.js typescript-profile.js typescript-values.rule.js; do
+for module in typescript-common.rules.js typescript-interop.rules.js typescript-profile.js typescript-values.rule.js; do
   setup "digest-${module}"
   printf '\n// Unreviewed bytes\n' >>"$r/$bundle/$module"
   expect fail "bundle-digest-mismatch: $module" "$module digest mismatch" run
@@ -97,7 +97,7 @@ value_mutant() {
   plant "$r/$values" "$2"
   expect fail "$3" "$1" run
 }
-value_mutant index 's/if \(node.computed && literal\(node.property, 0\)\)/if (false)/' \
+value_mutant index 's/if \(node.computed && literal\(node.property, 0\) && !writeTarget\(node\)\)/if (false)/' \
   'default/src/domain/values\.ts: expected rigor/named-values.*line 11'
 value_mutant at 's/if \(property\(callee, "at"\) && literal\(node.arguments\[0\], 0\)\)/if (false)/' \
   'default/src/domain/values\.ts: expected rigor/named-values.*line 12'
@@ -152,8 +152,106 @@ setup call-on-call
 plant "$r/$bundle/typescript-profile.js" 's/^    message\("CallExpression > CallExpression.callee".*\n//m'
 expect fail 'default/src/domain/values\.ts: expected no-restricted-syntax.*line 18' "call on call" run
 setup vocabulary-values
-plant "$r/$bundle/typescript-profile.js" 's/^        \.\.\.valueRules,\n//m'
+plant "$r/$bundle/typescript-profile.js" 's/(files: \[module\],\n      rules: \{\n)        \.\.\.valueRules,\n/$1/'
 expect fail 'default/src/domain/channels\.ts: expected rigor/named-values.*line 2' "vocabulary value rules dropped" run
+
+value_mutant index-write 's/ && !writeTarget\(node\)//' \
+  'default/test/writes\.ts: unexpected rigor/named-values:.*line 2\)'
+
+setup vocabulary-interop
+plant "$r/$bundle/typescript-profile.js" 's/^        \.\.\.\(module.startsWith\(testRoot.*sourceRules\),\n//m'
+expect fail 'default/src/domain/channels\.ts: expected rigor/mutating-methods.*line 22' "vocabulary interop rules dropped" run
+
+setup no-eval
+plant "$r/$bundle/typescript-profile.js" 's/"no-eval": "error"/"no-eval": "off"/'
+expect fail 'default/src/domain/new-scope\.ts: expected no-eval.*line 4' "eval rule dropped" run
+setup equality
+plant "$r/$bundle/typescript-profile.js" 's/eqeqeq: \["error", "always", \{ null: "ignore" \}\]/eqeqeq: "off"/'
+expect fail 'default/src/domain/equality\.ts: expected eqeqeq.*line 1' "equality rule dropped" run
+
+interop="$bundle/typescript-interop.rules.js"
+interop_mutant() {
+  setup "$1"
+  plant "$r/$interop" "$2"
+  expect fail "$3" "$1" run
+}
+interop_mutant typed-array 's/^const typedArrayMethods = .*/const typedArrayMethods = []/m' \
+  'default/src/runtime/mutators\.ts: expected rigor/mutating-methods.*line 1\)'
+interop_mutant date 's/^const dateParts = .*/const dateParts = []/m' \
+  'default/src/runtime/mutators\.ts: expected rigor/mutating-methods.*line 6\)'
+interop_mutant weak-map 's/^  \["WeakMap".*\n//m' \
+  'default/src/runtime/mutators\.ts: expected rigor/mutating-methods.*line 21\)'
+interop_mutant weak-set 's/^  \["WeakSet".*\n//m' \
+  'default/src/runtime/mutators\.ts: expected rigor/mutating-methods.*line 23\)'
+interop_mutant url-search-params 's/^  \["URLSearchParams".*\n//m' \
+  'dom/src/domain/params\.ts: expected rigor/mutating-methods.*line 1\)'
+interop_mutant reflect 's/^  \["Reflect".*\n//m' \
+  'default/src/runtime/mutators\.ts: expected rigor/mutating-methods.*line 25\)'
+interop_mutant base-type 's/return \(type.getBaseTypes\(\) \?\? \[\]\).some\(.*\)/return false/' \
+  'default/src/runtime/mutators\.ts: expected rigor/mutating-methods.*line 30\)'
+interop_mutant project-type 's/symbol.declarations\?\.some\(\(declaration\) => program.isSourceFileDefaultLibrary\(declaration.getSourceFile\(\)\)\)/true/' \
+  'default/src/runtime/project-date\.ts: unexpected rigor/mutating-methods:.*line 4\)'
+
+interop_mutant then 's/\["then", "catch", "finally"\]/["catch", "finally"]/' \
+  'default/src/runtime/promise-chains\.ts: expected rigor/promise-chains.*line 3\)'
+interop_mutant catch 's/\["then", "catch", "finally"\]/["then", "finally"]/' \
+  'default/src/runtime/promise-chains\.ts: expected rigor/promise-chains.*line 4\)'
+interop_mutant finally 's/\["then", "catch", "finally"\]/["then", "catch"]/' \
+  'default/src/runtime/promise-chains\.ts: expected rigor/promise-chains.*line 5\)'
+interop_mutant promise-receiver 's/if \(awaited && awaited !== type\)/if (true)/' \
+  'default/src/runtime/promise-chains\.ts: unexpected rigor/promise-chains:.*line 8\)'
+
+interop_mutant lambda-direct 's/^    if \(node.parent.type !== "CallExpression".*\n//m' \
+  'default/src/domain/lambdas\.ts: unexpected rigor/forwarding-lambda:.*line 15\)'
+interop_mutant lambda-argument 's/ \|\| !node.parent.arguments.includes\(node\)//' \
+  'default/src/domain/lambdas\.ts: unexpected rigor/forwarding-lambda:.*line 48\)'
+interop_mutant lambda-async 's/node.async \|\| //' \
+  'default/src/runtime/foreign-negative\.ts: unexpected rigor/forwarding-lambda:.*line 26\)'
+interop_mutant lambda-return-annotation 's/node.returnType \|\| //' \
+  'default/src/domain/lambdas\.ts: unexpected rigor/forwarding-lambda:.*line 17\)'
+interop_mutant lambda-parameter-annotation 's/ \|\| parameter.typeAnnotation//' \
+  'default/src/domain/lambdas\.ts: unexpected rigor/forwarding-lambda:.*line 16\)'
+interop_mutant lambda-type-parameter 's/node.typeParameters \|\| //' \
+  'default/src/domain/lambdas\.ts: unexpected rigor/forwarding-lambda:.*line 37\)'
+interop_mutant lambda-parameter-count 's/node.params.length !== 1/node.params.length === 0/' \
+  'default/src/domain/lambdas\.ts: unexpected rigor/forwarding-lambda:.*line 18\)'
+interop_mutant lambda-plain-parameter 's/const parameter = node.params\[0\]/const parameter = node.params[0].left ?? node.params[0]/' \
+  'default/src/domain/lambdas\.ts: unexpected rigor/forwarding-lambda:.*line 33\)'
+interop_mutant lambda-single-return 's/body.body.length === 1 && body.body\[0\].type === "ReturnStatement"/body.body.at(-1)?.type === "ReturnStatement"/; s/return body.body\[0\].argument/return body.body.at(-1).argument/' \
+  'default/src/domain/lambdas\.ts: unexpected rigor/forwarding-lambda:.*line 34\)'
+interop_mutant lambda-call-body 's/if \(body.type !== "BlockStatement"\) return body/if (body.type !== "BlockStatement") return body.type === "UnaryExpression" ? body.argument : body/' \
+  'default/src/domain/lambdas\.ts: unexpected rigor/forwarding-lambda:.*line 47\)'
+interop_mutant lambda-argument-count 's/body.arguments.length !== 1/body.arguments.length === 0/' \
+  'default/src/domain/lambdas\.ts: unexpected rigor/forwarding-lambda:.*line 19\)'
+interop_mutant lambda-argument-identity 's/ \|\| symbol\(argument\) !== symbol\(parameter\)//' \
+  'default/src/domain/lambdas\.ts: unexpected rigor/forwarding-lambda:.*line 38\)'
+interop_mutant lambda-callee-identity 's/ \|\| symbol\(callee\) === symbol\(parameter\)//' \
+  'default/src/domain/lambdas\.ts: unexpected rigor/forwarding-lambda:.*line 40\)'
+interop_mutant lambda-member 's/if \(callee.type !== "Identifier" \|\| symbol\(callee\) === symbol\(parameter\)\)/if (symbol(callee) === symbol(parameter))/; s/if \(!symbol\(callee\)\?\.declarations/if (callee.type === "Identifier" \&\& !symbol(callee)?.declarations/' \
+  'default/src/domain/lambdas\.ts: unexpected rigor/forwarding-lambda:.*line 21\)'
+interop_mutant lambda-binding 's/^    if \(!symbol\(callee\)\?\.declarations.*\n//m' \
+  'default/src/domain/lambdas\.ts: unexpected rigor/forwarding-lambda:.*line 44\)'
+interop_mutant lambda-binding-order 's/binding.end < lambda.getStart\(\)/true/' \
+  'default/src/domain/lambdas\.ts: unexpected rigor/forwarding-lambda:.*line 29\)'
+interop_mutant lambda-overload 's/signatures.length !== 1/signatures.length === 0/' \
+  'default/src/domain/lambdas\.ts: unexpected rigor/forwarding-lambda:.*line 24\)'
+interop_mutant lambda-signature-arity 's/signature.parameters.length !== 1/signature.parameters.length === 0/' \
+  'default/src/domain/lambdas\.ts: unexpected rigor/forwarding-lambda:.*line 23\)'
+interop_mutant lambda-required 's/if \(input.flags & ts.SymbolFlags.Optional \|\| input.valueDeclaration\?\.questionToken \|\|\n        input.valueDeclaration\?\.initializer \|\| ts.signatureHasRestParameter\(signature\)\)/if (ts.signatureHasRestParameter(signature))/' \
+  'default/src/domain/lambdas\.ts: unexpected rigor/forwarding-lambda:.*line 36\)'
+interop_mutant lambda-rest 's/ \|\| ts.signatureHasRestParameter\(signature\)//' \
+  'default/src/domain/lambdas\.ts: unexpected rigor/forwarding-lambda:.*line 25\)'
+interop_mutant lambda-generic 's/signature.typeParameters\?\.length \|\| //' \
+  'default/src/domain/lambdas\.ts: unexpected rigor/forwarding-lambda:.*line 26\)'
+interop_mutant lambda-this 's/signature.thisParameter \|\| //' \
+  'default/src/domain/lambdas\.ts: unexpected rigor/forwarding-lambda:.*line 28\)'
+
+interop_mutant test-member 's/if \(modifiers.includes\(memberName\(node.callee\)\)\)/if (false)/' \
+  'default/test/test-calls\.ts: expected rigor/test-modifiers.*line 4\)'
+interop_mutant test-option 's/if \(modifiers.includes\(key\) && !literal\(property.value, false\)\)/if (false)/' \
+  'default/test/test-calls\.ts: expected rigor/test-modifiers.*line 5\)'
+interop_mutant test-option-callback 's/^      if \(!node.arguments.some\(\(other\).*\n//m' \
+  'default/test/test-calls\.ts: unexpected rigor/test-modifiers:.*line 33\)'
 
 setup replacement-type
 perl -0pi -e 's/export const text: string = empty/export const text: string = 0/' "$c/fixtures/definition-replacements/src/domain/uses.ts"

@@ -68,6 +68,20 @@ const parameterBinding = (parameter) =>
   parameter.type === "AssignmentPattern" ? parameter.left
     : parameter.type === "RestElement" ? parameter.argument : parameter
 
+const writeTarget = (node) => {
+  const parent = node.parent
+  if (parent.type === "AssignmentExpression") return parent.left === node
+  if (parent.type === "UpdateExpression") return parent.argument === node
+  if (parent.type === "UnaryExpression") return parent.operator === "delete" && parent.argument === node
+  if (parent.type === "ArrayPattern" || parent.type === "ObjectPattern" ||
+      (parent.type === "AssignmentPattern" && parent.left === node) ||
+      (parent.type === "RestElement" && parent.argument === node) ||
+      (parent.type === "Property" && parent.value === node && parent.parent.type === "ObjectPattern")) {
+    return writeTarget(parent)
+  }
+  return false
+}
+
 export const valueRule = {
   meta: {
     type: "problem",
@@ -129,7 +143,7 @@ export const valueRule = {
       if (!kind) return
       operation(node, "head", receiver, kind === "tuple"
         ? "Destructure the tuple."
-        : test ? "Destructure the array: const [head] = items." : recommendation("head"))
+        : test ? "Destructure the array: const [first] = ..." : recommendation("head"))
     }
     const lengthTest = (expression) => {
       const node = expression.type === "ChainExpression" ? expression.expression : expression
@@ -157,7 +171,7 @@ export const valueRule = {
         }
       },
       MemberExpression(node) {
-        if (node.computed && literal(node.property, 0)) headAccess(node, node.object)
+        if (node.computed && literal(node.property, 0) && !writeTarget(node)) headAccess(node, node.object)
       },
       ArrayPattern(node) {
         const parent = node.parent

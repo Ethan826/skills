@@ -1,4 +1,7 @@
 import assert from "node:assert/strict"
+import { mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync } from "node:fs"
+import { tmpdir } from "node:os"
+import { join } from "node:path"
 import { buildTypeScriptConfig } from "./bundle/eslint.rules.js"
 
 const base = {
@@ -10,6 +13,8 @@ const base = {
 }
 const definition = { kind: "empty-string", file: "src/domain/text.ts", exportName: "empty" }
 const vocabulary = { constant: "Channel", module: "src/domain/channels.ts", names: ["email"] }
+const fixtureRoot = realpathSync("fixtures/default")
+const foreign = { tsconfigRootDir: fixtureRoot, foreignModules: ["src/runtime/foreign.ts"] }
 const cases: Array<[string, string, Record<string, unknown>]> = [
   ["unknown", "is unknown", { unknown: true }],
   ["effectRoots", "is unknown", { effectRoots: [] }],
@@ -65,6 +70,16 @@ const cases: Array<[string, string, Record<string, unknown>]> = [
   ["project", "must be a nonempty list", { project: [] }],
   ["project[0]", "must be a relative path ending in .json", { project: ["/tsconfig.json"] }],
   ["project[0]", "must be a relative path ending in .json", { project: ["tsconfig.ts"] }],
+  ["foreignModules", "must be a list", { foreignModules: "src/runtime/foreign.ts" }],
+  ["foreignModules[1]", "is a duplicate", { ...foreign, foreignModules: ["src/runtime/foreign.ts", "src/runtime/foreign.ts"] }],
+  ["foreignModules[0]", "must end in .ts", { ...foreign, foreignModules: ["src/runtime/foreign.js"] }],
+  ["foreignModules[0]", "must end in .ts", { ...foreign, foreignModules: ["src/runtime"] }],
+  ["foreignModules[0]", "must be a project-relative POSIX path with valid segments", { ...foreign, foreignModules: ["src/runtime/*.ts"] }],
+  ["foreignModules[0]", "must be under sourceRoot", { ...foreign, foreignModules: ["test/values.ts"] }],
+  ["foreignModules[0]", "must name a declared layer", { ...foreign, foreignModules: ["src/missing/foreign.ts"] }],
+  ["foreignModules[0]", "cannot be in a core layer", { ...foreign, foreignModules: ["src/domain/values.ts"] }],
+  ["foreignModules[0]", "cannot be a vocabulary module", { ...foreign, vocabularies: [{ ...vocabulary, module: "src/runtime/foreign.ts" }] }],
+  ["foreignModules[0]", "must be an existing file", { ...foreign, foreignModules: ["src/runtime/missing.ts"] }],
 ]
 const expectRefused = (path: string, reason: string, options: unknown) => {
   const message = `buildTypeScriptConfig: ${path} ${reason}`
@@ -86,7 +101,28 @@ for (const [key, reason] of required) {
   expectRefused(key, reason, missing)
 }
 expectRefused("options", "must be a record", null)
+const scratch = mkdtempSync(join(tmpdir(), "foreign-modules-"))
+try {
+  mkdirSync(join(scratch, "src/runtime/folder.ts"), { recursive: true })
+  symlinkSync(join(fixtureRoot, "src/runtime/foreign.ts"), join(scratch, "src/runtime/link.ts"))
+  symlinkSync(join(fixtureRoot, "src/runtime"), join(scratch, "src/linked"))
+  expectRefused("foreignModules[0]", "must be an existing file", {
+    ...base, tsconfigRootDir: scratch, foreignModules: ["src/runtime/folder.ts"],
+  })
+  expectRefused("foreignModules[0]", "cannot pass through a symbolic link", {
+    ...base, tsconfigRootDir: scratch, foreignModules: ["src/runtime/link.ts"],
+  })
+  expectRefused("foreignModules[0]", "cannot pass through a symbolic link", {
+    ...base, tsconfigRootDir: scratch, layers: { ...base.layers, linked: [] },
+    externalImports: { ...base.externalImports, linked: [] }, foreignModules: ["src/linked/foreign.ts"],
+  })
+} finally {
+  rmSync(scratch, { recursive: true, force: true })
+}
 assert.doesNotThrow(() => buildTypeScriptConfig(base))
+assert.doesNotThrow(() => buildTypeScriptConfig({
+  ...base, ...foreign, foreignModules: ["src/runtime/foreign.ts", "src/runtime/foreign-negative.ts"],
+}))
 assert.doesNotThrow(() => buildTypeScriptConfig({
   ...base,
   sourceRoot: "code/main",
@@ -103,4 +139,4 @@ assert.doesNotThrow(() => buildTypeScriptConfig({
   vocabularies: [vocabulary],
   project: ["./tsconfig.json"],
 }))
-console.log(`${cases.length + required.length + 1} option refusals, 2 accepted configurations`)
+console.log(`${cases.length + required.length + 4} option refusals, 3 accepted configurations`)

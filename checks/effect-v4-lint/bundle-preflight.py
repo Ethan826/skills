@@ -38,6 +38,7 @@ RUNTIME = (
     "recursion.validation.js",
     "recursion.walk.js",
     "typescript-common.rules.js",
+    "typescript-interop.rules.js",
     "typescript-profile.js",
     "typescript-values.rule.js",
 )

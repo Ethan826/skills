@@ -1,10 +1,11 @@
-import { realpathSync } from "node:fs"
+import { realpathSync, statSync } from "node:fs"
 import { isBuiltin } from "node:module"
-import { posix, win32 } from "node:path"
+import { join, posix, win32 } from "node:path"
 import { defineConfig } from "eslint/config"
 import { requireApprovals, exactKeys, record } from "./recursion.validation.js"
 import { concatRuleFor } from "./concat.rule.js"
 import { valueRule } from "./typescript-values.rule.js"
+import { mutationRule, promiseChainRule, forwardingRule, testModifierRule } from "./typescript-interop.rules.js"
 import {
   loops, failures, asynchrony, parsing, noRestrictedSyntax, bareNamesExcept,
   importRule, platformImports, typescriptBlock, sourceBlock, relaxedTestRules, message,
@@ -21,6 +22,7 @@ const defaults = {
   toolRoots: [],
   definitions: [],
   vocabularies: [],
+  foreignModules: [],
   boundedRecursions: [],
   project: ["./tsconfig.json"],
 }
@@ -91,7 +93,7 @@ const validate = (input) => {
   const options = { ...defaults, ...input }
   const {
     tsconfigRootDir, sourceRoot, testRoot, toolRoots, layers, coreLayers,
-    externalImports, testImports, definitions, vocabularies, boundedRecursions, project,
+    externalImports, testImports, definitions, vocabularies, boundedRecursions, project, foreignModules,
   } = options
   if (typeof tsconfigRootDir !== "string") refuse("tsconfigRootDir", "must be a string")
   let projectRoot
@@ -160,6 +162,26 @@ const validate = (input) => {
       if (typeof value !== "string") refuse(itemPath, "must be a string")
     }, { nonempty: true, distinct: true })
   })
+  list("foreignModules", foreignModules, (path, file) => {
+    tsFile(path, file)
+    if (!file.startsWith(sourceRoot + "/")) refuse(path, "must be under sourceRoot")
+    const [layer, ...rest] = file.slice(sourceRoot.length + 1).split("/")
+    declared(path, layer)
+    if (rest.length === 0) refuse(path, "must be inside a layer")
+    if (coreLayers.includes(layer)) refuse(path, "cannot be in a core layer")
+    if (vocabularies.some((entry) => entry.module === file)) refuse(path, "cannot be a vocabulary module")
+    const absolute = join(projectRoot, file)
+    let resolved
+    let isFile
+    try {
+      resolved = realpathSync(absolute)
+      isFile = statSync(absolute).isFile()
+    } catch {
+      refuse(path, "must be an existing file")
+    }
+    if (!isFile) refuse(path, "must be an existing file")
+    if (resolved !== absolute) refuse(path, "cannot pass through a symbolic link")
+  }, { distinct: true })
   try {
     requireApprovals(boundedRecursions)
   } catch (error) {
@@ -177,12 +199,14 @@ const validate = (input) => {
 export const buildTypeScriptConfig = (input) => {
   const {
     projectRoot, project, sourceRoot, testRoot, layers, layerNames, coreLayers,
-    boundedRecursions, vocabularies, definitions,
+    boundedRecursions, vocabularies, definitions, foreignModules, testImports,
   } = validate(input)
   const testGroups = [failures("typescript"), asynchrony, parsing("typescript")]
-  const baseGroups = [loops("typescript"), ...testGroups, [
+  const composition = [
     message("CallExpression > CallExpression.callee", "Use pipe to compose calls."),
-  ]]
+  ]
+  const baseGroups = [loops("typescript"), ...testGroups, composition]
+  const foreignGroups = [loops("typescript"), failures("typescript").filter((rule) => rule.selector !== "TryStatement"), composition]
   const emptyString = definitions.find((entry) => entry.kind === "empty-string")
   const concat = concatRuleFor(emptyString
     ? `Join strings with a template literal, or join using ${emptyString.exportName} from ${emptyString.file}.`
@@ -190,6 +214,17 @@ export const buildTypeScriptConfig = (input) => {
   const valueRules = {
     "rigor/named-values": ["error", { projectRoot, testRoot, definitions }],
     "rigor/no-string-concatenation": "error",
+  }
+  const sharedRules = {
+    "no-eval": "error",
+    eqeqeq: ["error", "always", { null: "ignore" }],
+    "rigor/test-modifiers": ["error", { testImports }],
+  }
+  const sourceRules = {
+    ...sharedRules,
+    "rigor/mutating-methods": "error",
+    "rigor/promise-chains": "error",
+    "rigor/forwarding-lambda": "error",
   }
   const bareNames = bareNamesExcept(vocabularies)
   const imports = importRule(layers, coreLayers, platformImports)
@@ -199,6 +234,10 @@ export const buildTypeScriptConfig = (input) => {
     typescriptBlock(projectRoot, project, undefined, {
       "named-values": valueRule,
       "no-string-concatenation": concat,
+      "mutating-methods": mutationRule,
+      "promise-chains": promiseChainRule,
+      "forwarding-lambda": forwardingRule,
+      "test-modifiers": testModifierRule,
     }),
     sourceBlock(projectRoot, sourceRoot, boundedRecursions),
     ...layerNames.map((layer) => ({
@@ -207,9 +246,18 @@ export const buildTypeScriptConfig = (input) => {
     })),
     {
       files: ["**/*.ts"],
-      ignores: [`${testRoot}/**/*.ts`, ...modules],
-      rules: { ...valueRules, "no-restricted-syntax": noRestrictedSyntax(...baseGroups, bareNames(null)) },
+      ignores: [`${testRoot}/**/*.ts`, ...modules, ...foreignModules],
+      rules: { ...valueRules, ...sourceRules, "no-restricted-syntax": noRestrictedSyntax(...baseGroups, bareNames(null)) },
     },
+    ...foreignModules.map((file) => ({
+      files: [file],
+      rules: {
+        ...valueRules,
+        ...sourceRules,
+        "rigor/promise-chains": "off",
+        "no-restricted-syntax": noRestrictedSyntax(...foreignGroups, bareNames(null)),
+      },
+    })),
     {
       files: [`${testRoot}/**/*.ts`],
       rules: relaxedTestRules,
@@ -217,12 +265,13 @@ export const buildTypeScriptConfig = (input) => {
     {
       files: [`${testRoot}/**/*.ts`],
       ignores: modules,
-      rules: { ...valueRules, "no-restricted-syntax": noRestrictedSyntax(...testGroups, bareNames(null)) },
+      rules: { ...valueRules, ...sharedRules, "no-restricted-syntax": noRestrictedSyntax(...testGroups, bareNames(null)) },
     },
     ...modules.map((module) => ({
       files: [module],
       rules: {
         ...valueRules,
+        ...(module.startsWith(testRoot + "/") ? sharedRules : sourceRules),
         "no-restricted-syntax": noRestrictedSyntax(
           ...(module.startsWith(testRoot + "/") ? testGroups : baseGroups),
           bareNames(module),

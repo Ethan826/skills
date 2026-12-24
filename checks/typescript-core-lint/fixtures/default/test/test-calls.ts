@@ -1,0 +1,33 @@
+import defaultTest, { assert, test, test as renamed } from "fixture-test"
+import * as suite from "fixture-test"
+import { test as other } from "other-test"
+test.only("case")
+test("case", { only: true }, () => true)
+test.skip("case")
+test("case", { skip: "later" }, () => true)
+test.todo("case")
+test("case", { todo: true }, () => true)
+renamed.only("case")
+renamed("case", { only: true }, () => true)
+renamed.skip("case")
+renamed("case", { skip: "later" }, () => true)
+renamed.todo("case")
+renamed("case", { todo: true }, () => true)
+defaultTest.only("case")
+defaultTest("case", { only: true }, () => true)
+defaultTest.skip("case")
+defaultTest("case", { skip: "later" }, () => true)
+defaultTest.todo("case")
+defaultTest("case", { todo: true }, () => true)
+suite.test.group.only("case")
+suite.test.group("case", { only: true }, () => true)
+suite.test.group.skip("case")
+suite.test.group("case", { skip: "later" }, () => true)
+suite.test.group.todo("case")
+suite.test.group("case", { todo: true }, () => true)
+test("case", { skip: false }, () => true)
+export const shadow = (test: (name: string, options: { readonly skip: boolean }, body: () => boolean) => void): void => { test("case", { skip: true }, () => true) }
+other("case", { skip: true }, () => true)
+const body = (): boolean => true
+test("case", { skip: true }, body)
+assert.deepEqual({ todo: 1 }, { todo: 1 })

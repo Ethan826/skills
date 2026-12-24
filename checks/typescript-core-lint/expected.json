@@ -155,6 +155,21 @@
       [
         "no-restricted-syntax",
         "Use a non-throwing JSON codec."
+      ],
+      [
+        "no-eval",
+        "`eval` can be harmful.",
+        16
+      ],
+      [
+        "eqeqeq",
+        "Expected '===' and instead saw '=='.",
+        17
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        19
       ]
     ],
     "default/test/vocabulary.ts": [
@@ -338,6 +353,21 @@
       [
         "no-restricted-syntax",
         "Use a non-throwing JSON codec."
+      ],
+      [
+        "no-eval",
+        "`eval` can be harmful.",
+        16
+      ],
+      [
+        "eqeqeq",
+        "Expected '===' and instead saw '=='.",
+        17
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        19
       ]
     ],
     "moved/spec/examples/vocabulary.ts": [
@@ -664,6 +694,16 @@
         "rigor/named-values",
         "Declare a helper of kind is-empty in definitions and use it.",
         46
+      ],
+      [
+        "eqeqeq",
+        "Expected '===' and instead saw '=='.",
+        11
+      ],
+      [
+        "eqeqeq",
+        "Expected '!==' and instead saw '!='.",
+        12
       ]
     ],
     "default/src/domain/patterns.ts": [
@@ -840,12 +880,12 @@
     "default/test/values.ts": [
       [
         "rigor/named-values",
-        "Destructure the array: const [head] = items.",
+        "Destructure the array: const [first] = ...",
         1
       ],
       [
         "rigor/named-values",
-        "Destructure the array: const [head] = items.",
+        "Destructure the array: const [first] = ...",
         2
       ],
       [
@@ -929,6 +969,36 @@
         "no-restricted-syntax",
         "Use pipe to compose calls.",
         19
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        22
+      ],
+      [
+        "no-eval",
+        "`eval` can be harmful.",
+        23
+      ],
+      [
+        "eqeqeq",
+        "Expected '===' and instead saw '=='.",
+        24
+      ],
+      [
+        "rigor/promise-chains",
+        "Put the call in a foreign module.",
+        25
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        26
+      ],
+      [
+        "rigor/forwarding-lambda",
+        "Pass check itself.",
+        27
       ]
     ],
     "moved/code/main/domain/values.ts": [
@@ -1183,6 +1253,16 @@
         "rigor/named-values",
         "Declare a helper of kind is-empty in definitions and use it.",
         46
+      ],
+      [
+        "eqeqeq",
+        "Expected '===' and instead saw '=='.",
+        11
+      ],
+      [
+        "eqeqeq",
+        "Expected '!==' and instead saw '!='.",
+        12
       ]
     ],
     "moved/code/main/domain/patterns.ts": [
@@ -1359,12 +1439,12 @@
     "moved/spec/examples/values.ts": [
       [
         "rigor/named-values",
-        "Destructure the array: const [head] = items.",
+        "Destructure the array: const [first] = ...",
         1
       ],
       [
         "rigor/named-values",
-        "Destructure the array: const [head] = items.",
+        "Destructure the array: const [first] = ...",
         2
       ],
       [
@@ -1448,6 +1528,36 @@
         "no-restricted-syntax",
         "Use pipe to compose calls.",
         19
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        22
+      ],
+      [
+        "no-eval",
+        "`eval` can be harmful.",
+        23
+      ],
+      [
+        "eqeqeq",
+        "Expected '===' and instead saw '=='.",
+        24
+      ],
+      [
+        "rigor/promise-chains",
+        "Put the call in a foreign module.",
+        25
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        26
+      ],
+      [
+        "rigor/forwarding-lambda",
+        "Pass check itself.",
+        27
       ]
     ],
     "definition-second/src/domain/definition.ts": [
@@ -1687,6 +1797,1286 @@
         "Unsafe member access [0] on an `any` value.",
         1
       ]
+    ],
+    "default/src/runtime/neighbor.ts": [
+      [
+        "no-restricted-syntax",
+        "No Promise in core code.",
+        1
+      ],
+      [
+        "no-restricted-syntax",
+        "No Promise in core code.",
+        2
+      ],
+      [
+        "no-restricted-syntax",
+        "No async function in core code.",
+        3
+      ],
+      [
+        "no-restricted-syntax",
+        "No Promise in core code.",
+        3
+      ],
+      [
+        "no-restricted-syntax",
+        "No await in core code.",
+        3
+      ],
+      [
+        "no-restricted-syntax",
+        "Use an explicit failure value instead of try/catch.",
+        5
+      ],
+      [
+        "no-restricted-syntax",
+        "Use a non-throwing JSON codec.",
+        6
+      ],
+      [
+        "rigor/promise-chains",
+        "Put the call in a foreign module.",
+        11
+      ]
+    ],
+    "default/src/runtime/foreign-negative.ts": [
+      [
+        "no-restricted-imports",
+        "'../adapter/value.ts' import is restricted from being used by a pattern. runtime may import only domain from the other layers.",
+        1
+      ],
+      [
+        "no-restricted-syntax",
+        "Return a failure value; do not throw.",
+        3
+      ],
+      [
+        "functional/no-throw-statements",
+        "Unexpected throw, throwing exceptions is not functional.",
+        3
+      ],
+      [
+        "@typescript-eslint/consistent-type-assertions",
+        "Do not use any type assertions.",
+        4
+      ],
+      [
+        "@typescript-eslint/ban-ts-comment",
+        "Use \"@ts-expect-error\" instead of \"@ts-ignore\", as \"@ts-ignore\" will do nothing if the following line is error-free.",
+        5
+      ],
+      [
+        "functional/no-let",
+        "Unexpected let, use const instead.",
+        8
+      ],
+      [
+        "no-restricted-syntax",
+        "Use Array.prototype.map or another named combinator.",
+        9
+      ],
+      [
+        "functional/no-loop-statements",
+        "Unexpected loop, use map or reduce instead.",
+        9
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-string in definitions and use it.",
+        14
+      ],
+      [
+        "no-restricted-syntax",
+        "Bare closed-vocabulary string: use Channel from src/domain/channels.ts.",
+        15
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        18
+      ],
+      [
+        "no-eval",
+        "`eval` can be harmful.",
+        19
+      ],
+      [
+        "eqeqeq",
+        "Expected '===' and instead saw '=='.",
+        20
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        22
+      ],
+      [
+        "rigor/forwarding-lambda",
+        "Pass check itself.",
+        23
+      ],
+      [
+        "rigor/forwarding-lambda",
+        "Pass asynchronous itself.",
+        25
+      ]
+    ],
+    "default/src/domain/new-scope.ts": [
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        3
+      ],
+      [
+        "no-eval",
+        "`eval` can be harmful.",
+        4
+      ],
+      [
+        "eqeqeq",
+        "Expected '===' and instead saw '=='.",
+        5
+      ],
+      [
+        "rigor/promise-chains",
+        "Put the call in a foreign module.",
+        6
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        7
+      ],
+      [
+        "rigor/forwarding-lambda",
+        "Pass check itself.",
+        8
+      ]
+    ],
+    "default/src/runtime/new-scope.ts": [
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        3
+      ],
+      [
+        "no-eval",
+        "`eval` can be harmful.",
+        4
+      ],
+      [
+        "eqeqeq",
+        "Expected '===' and instead saw '=='.",
+        5
+      ],
+      [
+        "rigor/promise-chains",
+        "Put the call in a foreign module.",
+        6
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        7
+      ],
+      [
+        "rigor/forwarding-lambda",
+        "Pass check itself.",
+        8
+      ]
+    ],
+    "default/tools/new-scope.ts": [
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        3
+      ],
+      [
+        "no-eval",
+        "`eval` can be harmful.",
+        4
+      ],
+      [
+        "eqeqeq",
+        "Expected '===' and instead saw '=='.",
+        5
+      ],
+      [
+        "rigor/promise-chains",
+        "Put the call in a foreign module.",
+        6
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        7
+      ],
+      [
+        "rigor/forwarding-lambda",
+        "Pass check itself.",
+        8
+      ]
+    ],
+    "default/test/new-scope.ts": [
+      [
+        "no-eval",
+        "`eval` can be harmful.",
+        4
+      ],
+      [
+        "eqeqeq",
+        "Expected '===' and instead saw '=='.",
+        5
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        7
+      ]
+    ],
+    "default/test/test-calls.ts": [
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        4
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        5
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        6
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        7
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        8
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        9
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        10
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        11
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        12
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        13
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        14
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        15
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        16
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        17
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        18
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        19
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        20
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        21
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        22
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        23
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        24
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        25
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        26
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        27
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        32
+      ]
+    ],
+    "default/src/runtime/mutators.ts": [
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        1
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        2
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        3
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        4
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        5
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        6
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        7
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        8
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        9
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        10
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        11
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        12
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        13
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        14
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        15
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        16
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        17
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        18
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        19
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        20
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        21
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        22
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        23
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        24
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        25
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        26
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        27
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        28
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        30
+      ]
+    ],
+    "default/src/runtime/promise-chains.ts": [
+      [
+        "rigor/promise-chains",
+        "Put the call in a foreign module.",
+        3
+      ],
+      [
+        "rigor/promise-chains",
+        "Put the call in a foreign module.",
+        4
+      ],
+      [
+        "rigor/promise-chains",
+        "Put the call in a foreign module.",
+        5
+      ],
+      [
+        "rigor/promise-chains",
+        "Put the call in a foreign module.",
+        6
+      ],
+      [
+        "rigor/promise-chains",
+        "Put the call in a foreign module.",
+        7
+      ]
+    ],
+    "default/test/writes.ts": [
+      [
+        "@typescript-eslint/no-array-delete",
+        "Using the `delete` operator with an array expression is unsafe.",
+        5
+      ],
+      [
+        "rigor/named-values",
+        "Destructure the array: const [first] = ...",
+        7
+      ]
+    ],
+    "default/src/domain/equality.ts": [
+      [
+        "eqeqeq",
+        "Expected '!==' and instead saw '!='.",
+        1
+      ]
+    ],
+    "default/src/domain/lambdas.ts": [
+      [
+        "rigor/forwarding-lambda",
+        "Pass check itself.",
+        11
+      ],
+      [
+        "rigor/forwarding-lambda",
+        "Pass check itself.",
+        12
+      ],
+      [
+        "rigor/forwarding-lambda",
+        "Pass f itself.",
+        13
+      ],
+      [
+        "rigor/forwarding-lambda",
+        "Pass imported itself.",
+        14
+      ],
+      [
+        "@typescript-eslint/no-unused-vars",
+        "'index' is defined but never used.",
+        18
+      ],
+      [
+        "rigor/forwarding-lambda",
+        "Pass declared itself.",
+        32
+      ],
+      [
+        "@typescript-eslint/no-unused-vars",
+        "'T' is defined but never used.",
+        37
+      ],
+      [
+        "@typescript-eslint/no-unnecessary-type-parameters",
+        "Type parameter T is never used in the function signature.",
+        37
+      ],
+      [
+        "@typescript-eslint/no-unused-vars",
+        "'n' is defined but never used.",
+        38
+      ],
+      [
+        "functional/no-let",
+        "Unexpected let, use const instead.",
+        42
+      ]
+    ],
+    "moved/code/main/runtime/neighbor.ts": [
+      [
+        "no-restricted-syntax",
+        "No Promise in core code.",
+        1
+      ],
+      [
+        "no-restricted-syntax",
+        "No Promise in core code.",
+        2
+      ],
+      [
+        "no-restricted-syntax",
+        "No async function in core code.",
+        3
+      ],
+      [
+        "no-restricted-syntax",
+        "No Promise in core code.",
+        3
+      ],
+      [
+        "no-restricted-syntax",
+        "No await in core code.",
+        3
+      ],
+      [
+        "no-restricted-syntax",
+        "Use an explicit failure value instead of try/catch.",
+        5
+      ],
+      [
+        "no-restricted-syntax",
+        "Use a non-throwing JSON codec.",
+        6
+      ],
+      [
+        "rigor/promise-chains",
+        "Put the call in a foreign module.",
+        11
+      ]
+    ],
+    "moved/code/main/runtime/foreign-negative.ts": [
+      [
+        "no-restricted-imports",
+        "'../adapter/value.ts' import is restricted from being used by a pattern. runtime may import only domain from the other layers.",
+        1
+      ],
+      [
+        "no-restricted-syntax",
+        "Return a failure value; do not throw.",
+        3
+      ],
+      [
+        "functional/no-throw-statements",
+        "Unexpected throw, throwing exceptions is not functional.",
+        3
+      ],
+      [
+        "@typescript-eslint/consistent-type-assertions",
+        "Do not use any type assertions.",
+        4
+      ],
+      [
+        "@typescript-eslint/ban-ts-comment",
+        "Use \"@ts-expect-error\" instead of \"@ts-ignore\", as \"@ts-ignore\" will do nothing if the following line is error-free.",
+        5
+      ],
+      [
+        "functional/no-let",
+        "Unexpected let, use const instead.",
+        8
+      ],
+      [
+        "no-restricted-syntax",
+        "Use Array.prototype.map or another named combinator.",
+        9
+      ],
+      [
+        "functional/no-loop-statements",
+        "Unexpected loop, use map or reduce instead.",
+        9
+      ],
+      [
+        "rigor/named-values",
+        "Declare a helper of kind empty-string in definitions and use it.",
+        14
+      ],
+      [
+        "no-restricted-syntax",
+        "Bare closed-vocabulary string: use Channel from code/main/domain/channels.ts.",
+        15
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        18
+      ],
+      [
+        "no-eval",
+        "`eval` can be harmful.",
+        19
+      ],
+      [
+        "eqeqeq",
+        "Expected '===' and instead saw '=='.",
+        20
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        22
+      ],
+      [
+        "rigor/forwarding-lambda",
+        "Pass check itself.",
+        23
+      ],
+      [
+        "rigor/forwarding-lambda",
+        "Pass asynchronous itself.",
+        25
+      ]
+    ],
+    "moved/code/main/domain/new-scope.ts": [
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        3
+      ],
+      [
+        "no-eval",
+        "`eval` can be harmful.",
+        4
+      ],
+      [
+        "eqeqeq",
+        "Expected '===' and instead saw '=='.",
+        5
+      ],
+      [
+        "rigor/promise-chains",
+        "Put the call in a foreign module.",
+        6
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        7
+      ],
+      [
+        "rigor/forwarding-lambda",
+        "Pass check itself.",
+        8
+      ]
+    ],
+    "moved/code/main/runtime/new-scope.ts": [
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        3
+      ],
+      [
+        "no-eval",
+        "`eval` can be harmful.",
+        4
+      ],
+      [
+        "eqeqeq",
+        "Expected '===' and instead saw '=='.",
+        5
+      ],
+      [
+        "rigor/promise-chains",
+        "Put the call in a foreign module.",
+        6
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        7
+      ],
+      [
+        "rigor/forwarding-lambda",
+        "Pass check itself.",
+        8
+      ]
+    ],
+    "moved/scripts/tools/new-scope.ts": [
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        3
+      ],
+      [
+        "no-eval",
+        "`eval` can be harmful.",
+        4
+      ],
+      [
+        "eqeqeq",
+        "Expected '===' and instead saw '=='.",
+        5
+      ],
+      [
+        "rigor/promise-chains",
+        "Put the call in a foreign module.",
+        6
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        7
+      ],
+      [
+        "rigor/forwarding-lambda",
+        "Pass check itself.",
+        8
+      ]
+    ],
+    "moved/spec/examples/new-scope.ts": [
+      [
+        "no-eval",
+        "`eval` can be harmful.",
+        4
+      ],
+      [
+        "eqeqeq",
+        "Expected '===' and instead saw '=='.",
+        5
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        7
+      ]
+    ],
+    "moved/spec/examples/test-calls.ts": [
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        4
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        5
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        6
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        7
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        8
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        9
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        10
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        11
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        12
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        13
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        14
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        15
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        16
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        17
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        18
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        19
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        20
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        21
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        22
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        23
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        24
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        25
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        26
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        27
+      ],
+      [
+        "rigor/test-modifiers",
+        "Run every test.",
+        32
+      ]
+    ],
+    "moved/code/main/runtime/mutators.ts": [
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        1
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        2
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        3
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        4
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        5
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        6
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        7
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        8
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        9
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        10
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        11
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        12
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        13
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        14
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        15
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        16
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        17
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        18
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        19
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        20
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        21
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        22
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        23
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        24
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        25
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        26
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        27
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        28
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        30
+      ]
+    ],
+    "moved/code/main/runtime/promise-chains.ts": [
+      [
+        "rigor/promise-chains",
+        "Put the call in a foreign module.",
+        3
+      ],
+      [
+        "rigor/promise-chains",
+        "Put the call in a foreign module.",
+        4
+      ],
+      [
+        "rigor/promise-chains",
+        "Put the call in a foreign module.",
+        5
+      ],
+      [
+        "rigor/promise-chains",
+        "Put the call in a foreign module.",
+        6
+      ],
+      [
+        "rigor/promise-chains",
+        "Put the call in a foreign module.",
+        7
+      ]
+    ],
+    "moved/spec/examples/writes.ts": [
+      [
+        "@typescript-eslint/no-array-delete",
+        "Using the `delete` operator with an array expression is unsafe.",
+        5
+      ],
+      [
+        "rigor/named-values",
+        "Destructure the array: const [first] = ...",
+        7
+      ]
+    ],
+    "moved/code/main/domain/equality.ts": [
+      [
+        "eqeqeq",
+        "Expected '!==' and instead saw '!='.",
+        1
+      ]
+    ],
+    "moved/code/main/domain/lambdas.ts": [
+      [
+        "rigor/forwarding-lambda",
+        "Pass check itself.",
+        11
+      ],
+      [
+        "rigor/forwarding-lambda",
+        "Pass check itself.",
+        12
+      ],
+      [
+        "rigor/forwarding-lambda",
+        "Pass f itself.",
+        13
+      ],
+      [
+        "rigor/forwarding-lambda",
+        "Pass imported itself.",
+        14
+      ],
+      [
+        "@typescript-eslint/no-unused-vars",
+        "'index' is defined but never used.",
+        18
+      ],
+      [
+        "rigor/forwarding-lambda",
+        "Pass declared itself.",
+        32
+      ],
+      [
+        "@typescript-eslint/no-unused-vars",
+        "'T' is defined but never used.",
+        37
+      ],
+      [
+        "@typescript-eslint/no-unnecessary-type-parameters",
+        "Type parameter T is never used in the function signature.",
+        37
+      ],
+      [
+        "@typescript-eslint/no-unused-vars",
+        "'n' is defined but never used.",
+        38
+      ],
+      [
+        "functional/no-let",
+        "Unexpected let, use const instead.",
+        42
+      ]
+    ],
+    "dom/src/domain/params.ts": [
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        1
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        2
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        3
+      ],
+      [
+        "rigor/mutating-methods",
+        "Return a new value.",
+        4
+      ]
+    ],
+    "default/src/domain/write.ts": [
+      [
+        "functional/immutable-data",
+        "Modifying an existing object/array is not allowed.",
+        2
+      ]
+    ],
+    "default/test/equality.ts": [
+      [
+        "eqeqeq",
+        "Expected '!==' and instead saw '!='.",
+        1
+      ]
+    ],
+    "moved/code/main/domain/write.ts": [
+      [
+        "functional/immutable-data",
+        "Modifying an existing object/array is not allowed.",
+        2
+      ]
+    ],
+    "moved/spec/examples/equality.ts": [
+      [
+        "eqeqeq",
+        "Expected '!==' and instead saw '!='.",
+        1
+      ]
+    ],
+    "definition-head-write/src/domain/definition.ts": [
+      [
+        "rigor/named-values",
+        "Invalid head definition: export const head must have the required initializer.",
+        1
+      ],
+      [
+        "functional/immutable-data",
+        "Modifying an existing object/array is not allowed.",
+        2
+      ]
     ]
   },
   "clean": [
@@ -1710,7 +3100,19 @@
     "definition-pattern/src/domain/definition.ts",
     "definition-replacements/src/domain/definition.ts",
     "definition-replacements/src/domain/uses.ts",
-    "definition-parameter-pattern/src/domain/definition.ts"
+    "definition-parameter-pattern/src/domain/definition.ts",
+    "default/src/adapter/value.ts",
+    "default/src/runtime/test-imports.d.ts",
+    "default/src/runtime/foreign.ts",
+    "default/src/runtime/project-date.ts",
+    "default/test/promise-chains.ts",
+    "default/src/domain/unary.ts",
+    "moved/code/main/adapter/value.ts",
+    "moved/code/main/runtime/test-imports.d.ts",
+    "moved/code/main/runtime/foreign.ts",
+    "moved/code/main/runtime/project-date.ts",
+    "moved/spec/examples/promise-chains.ts",
+    "moved/code/main/domain/unary.ts"
   ],
   "notices": {
     "default/test/directive.ts": [
