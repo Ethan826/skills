@@ -463,7 +463,7 @@ expect fail 'concat-replacements\.ts.*error TS2322' \
   "concatenation replacement fails dedicated compiler check" run
 
 setup literals-record-values-allowed
-plant "$r/$rules" "s/\\[callee\\.property\\.name='values'\\]/[callee.property.name='none']/"
+plant "$r/$common" "s/\\[callee\\.property\\.name='values'\\]/[callee.property.name='none']/"
 expect fail 'literals-record-values\.ts: expected no-restricted-syntax "Schema\.Literals over Record\.values"' \
   "Schema.Literals over Record.values allowed" run
 

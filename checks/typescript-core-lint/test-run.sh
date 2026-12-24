@@ -14,6 +14,13 @@ if ! (cd "$scratch/deps" && BUN_INSTALL_CACHE_DIR="$scratch/deps/cache" bun inst
   exit 1
 fi
 rm -rf "$scratch/deps/cache"
+mkdir "$scratch/mixed-deps"
+cp "$here/mixed"/{package.json,bun.lock} "$scratch/mixed-deps/"
+if ! (cd "$scratch/mixed-deps" && BUN_INSTALL_CACHE_DIR="$scratch/mixed-deps/cache" bun install --frozen-lockfile >install.log 2>&1); then
+  cat "$scratch/mixed-deps/install.log"
+  exit 1
+fi
+rm -rf "$scratch/mixed-deps/cache"
 passed=0
 failed=0
 setup() {
@@ -26,6 +33,7 @@ setup() {
   cp "$legacy/consumer-lock.json" "$c/"
   cp "$here"/{run.sh,package.json,bun.lock,expected.json,lint.ts,options.ts,no-effect.ts} "$c/"
   cp -R "$here/fixtures" "$c/"
+  cp -R "$here/mixed" "$c/"
 }
 refresh() {
   python3 "$legacy/plant-bundle-digest.py" "$scratch" "$1" "${2:-refresh-lock}"
@@ -55,8 +63,8 @@ expect() {
     failed=$((failed + 1))
   fi
 }
-run() { "$c/run.sh" --repo "$r" --deps "$scratch/deps"; }
-ok='^typescript-core-lint check: OK \(114 must-fail fixtures \(585 expected reports, 2 expected notices\), 33 clean controls; 73 option refusals, 3 accepted configurations; no Effect; consumer lock\)$'
+run() { "$c/run.sh" --repo "$r" --deps "$scratch/deps" --mixed-deps "$scratch/mixed-deps"; }
+ok='^typescript-core-lint check: OK \(112 must-fail fixtures \(583 expected reports, 2 expected notices\), 35 clean controls; 102 option refusals, 4 accepted configurations; no Effect; mixed: 27 must-fail fixtures \(170 expected reports, 0 expected notices\), 13 clean controls; consumer lock\)$'
 
 setup clean
 expect 0 "$ok" "clean (fresh install)" "$here/run.sh" --repo "$r"
@@ -80,7 +88,7 @@ if ! grep -Fq 'FAIL: bundle module resolution' "$scratch/out"; then
   failed=$((failed + 1))
 fi
 
-for module in typescript-common.rules.js typescript-interop.rules.js typescript-profile.js typescript-values.rule.js; do
+for module in typescript-common.rules.js typescript-interop.rules.js typescript-profile.js typescript-runtime.rules.js typescript-values.rule.js; do
   setup "digest-${module}"
   printf '\n// Unreviewed bytes\n' >>"$r/$bundle/$module"
   expect fail "bundle-digest-mismatch: $module" "$module digest mismatch" run
@@ -187,10 +195,21 @@ interop_mutant url-search-params 's/^  \["URLSearchParams".*\n//m' \
   'dom/src/domain/params\.ts: expected rigor/mutating-methods.*line 1\)'
 interop_mutant reflect 's/^  \["Reflect".*\n//m' \
   'default/src/runtime/mutators\.ts: expected rigor/mutating-methods.*line 25\)'
-interop_mutant base-type 's/return \(type.getBaseTypes\(\) \?\? \[\]\).some\(.*\)/return false/' \
+interop_mutant base-type 's/return \(target.getBaseTypes\(\) \?\? \[\]\).some\(.*\)/return false/' \
   'default/src/runtime/mutators\.ts: expected rigor/mutating-methods.*line 30\)'
 interop_mutant project-type 's/symbol.declarations\?\.some\(\(declaration\) => program.isSourceFileDefaultLibrary\(declaration.getSourceFile\(\)\)\)/true/' \
   'default/src/runtime/project-date\.ts: unexpected rigor/mutating-methods:.*line 4\)'
+
+interop_mutant reference-target 's/const target = type.target \?\? type/const target = type/' \
+  'src/facade/mutators\.ts: expected rigor/mutating-methods.*line 9\)'
+
+setup effect-currying
+plant "$r/$bundle/typescript-profile.js" 's/(\.\.\.testGroups, effectFailures,)/$1 ...composition,/'
+expect fail 'src/facade/effect/ordinary\.ts: unexpected no-restricted-syntax: Use pipe' "composition ban left on in Effect roots" run
+
+setup runner-callees-only
+plant "$r/$bundle/typescript-runtime.rules.js" 's/if \(!isEffectRunner\(node, call\)\) return/if (!call || !isEffectRunner(node, call)) return/'
+expect fail 'src/program/effect/references\.ts: expected rigor/program-runs.*line 11\)' "Effect runner references dropped" run
 
 interop_mutant then 's/\["then", "catch", "finally"\]/["catch", "finally"]/' \
   'default/src/runtime/promise-chains\.ts: expected rigor/promise-chains.*line 3\)'

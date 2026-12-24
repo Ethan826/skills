@@ -14,12 +14,13 @@ const isStringLike = (checker, type, seen = new Set()) => {
   return false
 }
 
-export const concatRuleFor = (message) => ({
+export const concatRuleFor = (message, effectMessage) => ({
   meta: {
     type: "problem",
-    schema: [],
+    schema: effectMessage ? [{ enum: ["effect"] }] : [],
     messages: {
       concat: message,
+      ...(effectMessage ? { effect: effectMessage } : {}),
     },
   },
   create(context) {
@@ -29,7 +30,7 @@ export const concatRuleFor = (message) => ({
       isStringLike(checker, checker.getTypeAtLocation(services.esTreeNodeToTSNodeMap.get(node)))
     const check = node => {
       if (stringOperand(node.left) || stringOperand(node.right)) {
-        context.report({ node, messageId: "concat" })
+        context.report({ node, messageId: context.options[0] === "effect" ? "effect" : "concat" })
       }
     }
     return {
@@ -39,6 +40,6 @@ export const concatRuleFor = (message) => ({
   },
 })
 
-export const concatRule = concatRuleFor(
-  "Join strings with String.ReducerConcat.combineAll([...]), or a template literal with text and string expressions.",
-)
+export const effectConcatMessage =
+  "Join strings with String.ReducerConcat.combineAll([...]), or a template literal with text and string expressions."
+export const concatRule = concatRuleFor(effectConcatMessage)

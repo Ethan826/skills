@@ -1,15 +1,16 @@
 # TypeScript core lint check
 
-The check uses the five pinned lint dependencies without Effect.
-It checks the default roots and a second project with different source,
-test and tool directories. Both projects contain the same cases.
+The generic check uses five pinned lint dependencies without Effect.
+It checks the default roots and a second layout with different source,
+test and tool directories. Both layouts contain the same cases.
+The mixed project installs its own pinned dependencies, including Effect.
 
 `run.sh` verifies the runtime inventory and consumer lock before
 installation and imports the bundle in a consumer without Effect.
 It checks the builder's options and matches each fixture's severity-2
-reports and directive notices by whole message. Reports for the value and
-interop rules, eval, equality and directive notices also match by line. Any extra or missing
-diagnostic fails, including recursion diagnostics and parse errors.
+reports and directive notices by whole message. The value and interop
+rules, eval, equality and directive notices also match by line.
+Any extra or missing diagnostic fails.
 
 The two layouts cover the generic value and interop rules in core, other
 source layers, vocabulary modules, tools, tests and foreign modules.
@@ -20,13 +21,26 @@ library for URLSearchParams. Other projects check each definition shape
 and its scope. Before linting, the check compiles the valid definitions
 and their uses with `tsc --noEmit`.
 
-The expected summary is 114 must-fail fixtures (585 reports and two
-notices), 33 clean controls, 73 rejected option inputs and three accepted
-configurations. `--deps DIR` reuses pinned dependencies from
-`DIR/node_modules`. `--repo DIR` selects the producer bundle, anchors
-and independent lock.
+The mixed project checks Effect roots in a layer and in tools, the Effect
+import boundary, the recommendations inside and outside roots, and every
+listed form of program run. One fixture beside the ESLint config checks
+the Effect import and run rules outside declared roots. The entry fixtures
+cover direct calls, both single-step pipe starts, a second start, and
+runner references in arguments and initializers. The entry diagnostics
+cover missing exports, aliases, re-exports, types and declarations without
+initializers. A second config checks the Promise main and the
+managed-runtime helper together as two entries.
+The mixed project checks dependency pins and runs `tsc --noEmit` before
+lint. Its reports all match by line.
 
-`test-run.sh` expects 78 passing cases. It changes a generic message,
+The generic summary expects 112 must-fail fixtures with 583 reports and
+two notices, 35 clean controls, 102 rejected option inputs and four
+accepted configurations. The mixed summary expects 27 must-fail fixtures
+with 170 reports and 13 clean controls. `--deps DIR` and
+`--mixed-deps DIR` reuse the respective `DIR/node_modules` installs.
+`--repo DIR` selects the producer bundle, anchors and independent lock.
+
+`test-run.sh` expects 82 passing cases. It changes a generic message,
 removes a validation check, adds an Effect import with refreshed hashes,
 corrupts each new runtime module and rewrites a module and manifest
 without refreshing the independent lock. It also disables value detection
@@ -37,7 +51,12 @@ test modifiers, the test options callback condition and the conditions for
 forwarding lambdas. The index mutant now matches the write guard, and the
 vocabulary-values mutant still targets
 the vocabulary block after the addition of the foreign module block.
-The two clean cases use fresh and reused dependencies.
+It also plants a call-on-call ban inside Effect roots, removes the
+type reference target lookup, limits runner detection to callees and
+verifies that the digest check covers the runtime rule file. The two
+clean cases use fresh and reused dependencies in both projects.
 
-This check covers the scope of the partial builder. Effect roots, entry
-points, import graph enforcement and release work belong to later slices.
+The base-type mutant now removes the lookup on the reference target.
+The Effect suite's `literals-record-values-allowed` mutant now plants
+its change in the shared selectors. Both retain their original
+expected failures.

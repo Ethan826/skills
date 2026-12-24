@@ -212,14 +212,16 @@ layer names, edges and core layer list. It also validates the external
 and test import lists.
 `sourceRoot` (default `src`), `testRoot` (default `test`) and optional
 `toolRoots` must be disjoint project-relative POSIX paths. Optional
-`definitions`, `vocabularies`, `foreignModules` and `boundedRecursions` default to empty
-lists. `project` defaults to `["./tsconfig.json"]`. Invalid or unknown
+`definitions`, `vocabularies`, `foreignModules`, `boundedRecursions`,
+`effectRoots` and `entryPoints` default to empty lists.
+`project` defaults to `["./tsconfig.json"]`. Invalid or unknown
 options fail at config build time with a `TypeError` that includes the option path.
 
 The typed ESLint presets, assertion and comment rules, function style,
 arrow callback preference and throw ban apply to source, tests and tools.
-The generic syntax rules ban loops, try/catch, throw, Promise, async,
-await and JSON access, with TypeScript-specific messages where applicable.
+The generic rules ban loops, try/catch, throw and JSON access, with
+TypeScript-specific messages where applicable. The program run rule
+checks Promise, async and await in TypeScript files outside the test root.
 Every scope forbids eval, loose equality except comparisons with null,
 and focused, skipped and todo test calls.
 Closed vocabulary names are restricted outside their defining module.
@@ -249,8 +251,7 @@ JSON and promise chains. All other rules apply, including the throw,
 assertion, suppression, loop, mutation and layer import rules.
 Review each export for a `Result` return value or a promise of one and
 verify that no exception escapes. The lint cannot check the project's
-choice of `Result` type or exception handling. Other source modules
-cannot await a promise. Programs need the entry point support in S09b1b3.
+choice of `Result` type or exception handling.
 
 The additional mutation rule checks these library receiver types and their
 base types.
@@ -270,11 +271,9 @@ escape the check.
 
 The promise chain rule uses the checker's awaited type for calls to
 `then`, `catch` and `finally`. It covers PromiseLike and subclasses.
-An unrelated `then` method with no callback is legal. The existing
-Promise and JSON selectors still miss `globalThis.JSON`, renamed or
-destructured JSON or Promise, a PromiseLike type and a function that
-returns a promise without naming it. The chain rule checks member calls
-and can miss indirect calls.
+An unrelated `then` method with no callback is legal. The chain rule checks
+member calls and can miss indirect calls. The JSON selector misses
+`globalThis.JSON` and renamed or destructured JSON.
 
 The forwarding rule checks arrows passed directly as call arguments.
 An arrow must have one plain, unannotated parameter, no return annotation
@@ -325,21 +324,93 @@ array-like interfaces, union members and type parameter constraints.
 Typed arrays such as `Uint8Array` and `Boolean(items.length)` are blind
 spots. The rules skip `any` and `never` array receivers.
 
-Tests relax loops, let, mutation, empty values, bare fold seeds, array
+Tests may import Effect and run programs. Tests relax loops, let, mutation, empty values, bare fold seeds, array
 destructuring, array emptiness tests, call-on-call composition, promise
 chains and forwarding arrows.
 They still forbid string concatenation and accessing the first array
 or tuple item by index or `.at(0)`. Destructure the array or tuple in
 tests. Indexed writes do not count as head reads. Tests retain the
-vocabulary, assertion, comment, Promise and JSON access rules. Under
+vocabulary, assertion, comment and JSON access rules. Under
 `sourceRoot`, the recursion and named-number rules apply. Layer directories
 also restrict layer imports and core imports of `node:*`, `bun` and `bun:*`.
 
-This slice is part of an unreleased profile. S09b1b3 adds Effect roots
-and entryPoints. The Effect overlay will disable the call-on-call
-selector in Effect files to permit idiomatic Effect currying.
-The import lists currently
-undergo shape validation. S09b2 adds import graph enforcement,
+### Effect roots
+
+```js
+effectRoots: ["src/facade/effect"]
+```
+
+Each root must be an existing directory in a non-core layer or a tool
+root. It may equal the layer directory or the tool root. Roots must be
+distinct, disjoint project-relative POSIX paths with no symbolic links.
+A root cannot contain foreign modules, vocabulary modules or definitions.
+A layer with an Effect root must include `effect` or an `effect/*` subpath
+in its `externalImports`.
+
+Effect files allow call-on-call composition for idioms such as
+`Schema.TaggedError<X>()(...)`. Review hand-applied data-last calls such as
+`Result.mapError(f)(result)`. The other generic rules still apply.
+Messages recommend `Array.head`, `Array.isReadonlyArrayEmpty`,
+`String.empty`, `Array.empty()` and the reducer's `combineAll`. For string
+concatenation, use `String.ReducerConcat.combineAll` or a template literal.
+
+The overlay forbids `instanceof`, reading `_tag` or testing for it with
+`in`, throwing Schema functions, `Option.getOrThrow` and
+`Result.getOrThrow` forms, `Effect.promise` and inline Schema literals.
+`Schema.Literals(Record.values(...))` also reports. Member selectors check
+names as written. Renamed modules and computed member accesses can escape
+them. The import rule for throwing members of `effect/Schema` checks
+the original import name.
+
+TypeScript files outside the Effect roots and the test root cannot import
+`effect`, `effect/*` or `@effect/*`. The rule checks import and re-export declarations,
+`import type`, literal dynamic imports, TypeScript import types and
+`import x = require(...)`. Computed specifiers and standalone
+`require(...)` calls fall outside this rule.
+
+### Entry points
+
+```js
+entryPoints: [{ file: "src/program/main.ts", exportName: "main" }]
+```
+
+Declare at most one entry per file. Each path must identify an existing
+`.ts` file in a non-core layer or a tool root. Test, foreign and vocabulary
+modules and paths through symbolic links are invalid. Lint expects a
+top-level `export const main` with an initializer in the declared file.
+The initializer can run the program. A server can declare its
+`ManagedRuntime` helper without any start statement.
+
+An entry can also have one top-level expression statement that starts
+it. Call `main()`, pass `main` as the first argument to a recognized
+Effect runner, or use `main.pipe(runner)` or `pipe(main, runner)`.
+The standalone `pipe` must come from `effect`. Each pipe form takes
+exactly one step. Any start can have an `await` or `void` prefix.
+Further arguments to a direct runner call cannot run anything. An empty
+entry list describes a library. Outside tests, the run rule then rejects
+every run it detects.
+
+The run rule recognizes `runCallback`, `runFork`, `runPromise`,
+`runPromiseExit`, `runSync` and `runSyncExit` on `Effect` and
+`ManagedRuntime`, the six `With` forms on `Effect`, and `runMain` from
+`@effect/*`. It checks declaration provenance, so renamed imports
+still count. Value references count whether they call the function,
+pass it as an argument or store it. Import and re-export specifiers
+and type positions are exempt. The rule also checks
+`await`, `for await`, async functions,
+`new Promise`, `Promise.x`, `Promise` types and calls to `process.exit`
+or assignments to `process.exitCode` on the global or a `node:process`
+import. Foreign modules keep their asynchrony exemption. An entry's
+mutation rule permits the `process.exitCode` accessor, and the run rule
+keeps the write inside the initializer.
+
+Indirect runners can escape when the checker loses the original
+declaration. The Promise forms do not cover `globalThis.Promise`,
+renamed or destructured Promise, `PromiseLike` types or calls that
+return promises without any listed form. The process check can miss
+aliases made after import and computed property names.
+
+This slice is part of an unreleased profile. S09b2 adds import graph enforcement,
 including the external and test import lists and test layer edges.
 S09b3 and S09b4 add the remaining checks and release work before the
 profile is available for adoption.

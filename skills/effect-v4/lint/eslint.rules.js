@@ -99,7 +99,8 @@ import {
   message, nameRegExp, loops as loopRules, failures as failureRules, asynchrony,
   parsing as parsingRules, noRestrictedSyntax, bareNamesExcept as vocabularyRules,
   importRule as layerImportRule, platformImports as defaultPlatformImports,
-  typescriptBlock, sourceBlock, relaxedTestRules,
+  typescriptBlock, sourceBlock, relaxedTestRules, effectFailures, schemaMembers,
+  getOrThrowMembers, literalSchemas as literalSchemaRules, throwingSchemaImports,
 } from "./typescript-common.rules.js"
 
 export { buildTypeScriptConfig } from "./typescript-profile.js"
@@ -147,12 +148,6 @@ const nativeStringMethods = [
   "substring", "charAt", "repeat", "localeCompare", "normalize",
 ]
 
-const throwingSchema = [
-  "decode", "decodeSync", "decodeUnknownSync", "encodeSync", "encodeUnknownSync",
-  "decodePromise", "decodeUnknownPromise", "encodePromise",
-  "encodeUnknownPromise", "asserts",
-]
-
 const loops = loopRules("effect")
 
 const collections = [
@@ -166,21 +161,7 @@ const collections = [
   ),
 ]
 
-const failures = [
-  ...failureRules("effect"),
-  message(
-    "BinaryExpression[operator='instanceof']",
-    "Use Match.tag or Schema.is, not instanceof.",
-  ),
-  message(
-    "MemberExpression[property.name='_tag']",
-    "Do not read _tag; use Match.tag or a guard such as Schema.is.",
-  ),
-  message(
-    "BinaryExpression[operator='in'][left.value='_tag']",
-    "Do not test for _tag; use Match.tag or a guard such as Schema.is.",
-  ),
-]
+const failures = [...failureRules("effect"), ...effectFailures]
 
 const parsing = parsingRules("effect")
 
@@ -289,35 +270,14 @@ export const buildConfig = ({
   const allowObjects = [...effectModules, ...Object.values(aliases).flat()]
 
   const effectBans = [
-    message(
-      `MemberExpression[object.name=${named("Schema")}][property.name=${nameRegExp(throwingSchema)}]`,
-      "Schema.decode and the Sync, Promise and asserts forms throw or reject or are v3 names; use decodeUnknownEffect / decodeUnknownResult / decodeUnknownOption.",
-    ),
+    schemaMembers(named),
     message(
       `MemberExpression[object.name=${named("Effect")}][property.name=/^(runSync|runPromise|runFork|runSyncExit|runPromiseExit|promise)$/]`,
       "Core code builds Effects; running them belongs to Program or the entrypoint. Use Effect.tryPromise, not Effect.promise.",
     ),
-    message(
-      `MemberExpression[object.name=${nameRegExp(["Option", "Result", ...aliasesOf("Option"), ...aliasesOf("Result")])}][property.name=/^getOrThrow/]`,
-      "getOrThrow throws; use match or getOrElse.",
-    ),
+    getOrThrowMembers(["Option", "Result", ...aliasesOf("Option"), ...aliasesOf("Result")]),
   ]
-
-  const schemaCallee = `CallExpression[callee.object.name=${named("Schema")}]`
-  const literalSchemas = [
-    message(
-      `${schemaCallee}[callee.property.name='Literals'] > ArrayExpression.arguments > :matches(Literal, TemplateLiteral).elements`,
-      "Schema.Literals takes a named `as const` tuple, not inline literals; define a closed vocabulary once with Schema.Enum.",
-    ),
-    message(
-      `${schemaCallee}[callee.property.name='Literals'] > CallExpression.arguments[callee.object.name=${named("Record")}][callee.property.name='values']`,
-      "Schema.Literals over Record.values makes a plain record the definition; define the vocabulary with Schema.Enum.",
-    ),
-    message(
-      `${schemaCallee}[callee.property.name='Literal'] > :matches(Literal, TemplateLiteral).arguments`,
-      "Schema.Literal takes a vocabulary's member, such as Channel.enums.Email, not an inline literal.",
-    ),
-  ]
+  const literalSchemas = literalSchemaRules(named)
 
   // Match argument positions before matching the identity itself. The module
   // and method forms of a fold have different argument orders.
@@ -402,13 +362,7 @@ export const buildConfig = ({
     { object: "Object", allowProperties: ["freeze"], message: "Native Object functions; use the Record and Struct modules." },
   ]
 
-  const throwingImports = {
-    name: "effect/Schema",
-    importNames: throwingSchema,
-    message: "Throwing or v3 Schema functions are banned; see the Schema.decode rule.",
-  }
-
-  const importRule = layerImportRule(layers, coreLayers, platformImports, [throwingImports])
+  const importRule = layerImportRule(layers, coreLayers, platformImports, [throwingSchemaImports], { keepEmptyEdges: true })
 
   const modules = [...new Set(vocabularies.map((v) => v.module))]
 
@@ -451,7 +405,7 @@ export const buildConfig = ({
       rules: {
         "rigor/no-string-concatenation": "off",
         "no-restricted-syntax": noRestrictedSyntax(...testGroups, bareNamesExcept(null)),
-        "no-restricted-imports": ["error", { paths: [throwingImports] }],
+        "no-restricted-imports": ["error", { paths: [throwingSchemaImports] }],
         ...relaxedTestRules,
       },
     },

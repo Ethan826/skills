@@ -40,6 +40,7 @@ RUNTIME = (
     "typescript-common.rules.js",
     "typescript-interop.rules.js",
     "typescript-profile.js",
+    "typescript-runtime.rules.js",
     "typescript-values.rule.js",
 )
 

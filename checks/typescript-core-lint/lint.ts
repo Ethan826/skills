@@ -1,6 +1,22 @@
 import { readFileSync, realpathSync, readdirSync } from "node:fs"
-import { relative } from "node:path"
+import { join, relative } from "node:path"
+import { pathToFileURL } from "node:url"
 import { ESLint } from "eslint"
+
+// A second configuration needs its own process. With CI=true typescript-eslint
+// gives a file's second parse in one process a program without type information
+// from the project, and TypeScript 6.0.3 crashes on it.
+if (process.argv.includes("--two-entries")) {
+  const root = realpathSync(".")
+  const { twoEntryConfig, twoEntryFiles } = await import(pathToFileURL(join(root, "eslint.config.js")).href)
+  const eslint = new ESLint({ cwd: root, overrideConfigFile: true, overrideConfig: twoEntryConfig })
+  const results = await eslint.lintFiles(twoEntryFiles)
+  const found = results.flatMap((result) => result.messages.map((message) =>
+    `${relative(root, result.filePath)}: unexpected ${message.ruleId} with two entries: ${message.message} (line ${message.line})`))
+  if (results.length !== 2) found.push(`two entries: linted ${results.length} files, expected 2`)
+  for (const problem of found) console.error(problem)
+  process.exit(found.length > 0 ? 1 : 0)
+}
 
 type Report = [string, string, number?]
 type Notice = [number, string]
@@ -9,7 +25,8 @@ const expected: {
   clean: string[]
   notices: Record<string, Notice[]>
 } = JSON.parse(readFileSync("expected.json", "utf8"))
-const root = realpathSync("fixtures")
+const mixed = process.argv.includes("--mixed")
+const root = realpathSync(mixed ? "." : "fixtures")
 const problems: string[] = []
 const listed = [...Object.keys(expected.mustFail), ...expected.clean]
 const seen = new Set<string>()
@@ -21,15 +38,17 @@ for (const file of Object.keys(expected.notices)) {
 }
 for (const [file, reports] of Object.entries(expected.mustFail)) {
   for (const [rule, message, line] of reports) {
-    if ((["rigor/named-values", "rigor/no-string-concatenation", "rigor/mutating-methods",
+    if ((mixed || ["rigor/named-values", "rigor/no-string-concatenation", "rigor/mutating-methods",
         "rigor/promise-chains", "rigor/forwarding-lambda", "rigor/test-modifiers", "eqeqeq", "no-eval"].includes(rule) ||
         message === "Use pipe to compose calls.") && line === undefined) {
       problems.push(`${file}: missing expected line for ${rule}`)
     }
   }
 }
-for (const project of readdirSync(root, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name)) {
-  const eslint = new ESLint({ cwd: realpathSync(`fixtures/${project}`) })
+const projects = mixed ? [root] : readdirSync(root, { withFileTypes: true })
+  .filter((entry) => entry.isDirectory()).map((entry) => join(root, entry.name))
+for (const cwd of projects) {
+  const eslint = new ESLint({ cwd })
   for (const result of await eslint.lintFiles(["**/*.ts"])) {
     const file = relative(root, realpathSync(result.filePath))
     if (seen.has(file)) problems.push(`fixture linted twice: ${file}`)

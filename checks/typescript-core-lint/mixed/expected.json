@@ -1,0 +1,248 @@
+{
+  "mustFail": {
+    "platform.d.ts": [
+      [
+        "rigor/effect-imports",
+        "Import Effect only inside a declared Effect root.",
+        4
+      ]
+    ],
+    "outside-roots.ts": [
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",1],
+      ["rigor/program-runs","No async function in core code.",3],
+      ["rigor/program-runs","No Promise in core code.",3],
+      ["rigor/program-runs","No await in core code.",5]
+    ],
+    "src/facade/currying.ts": [
+      ["no-restricted-syntax","Use pipe to compose calls.",2]
+    ],
+    "src/facade/effect/generic.ts": [
+      ["functional/no-let","Unexpected let, use const instead.",2],
+      ["rigor/named-values","Use String.empty.",2],
+      ["@typescript-eslint/consistent-type-assertions","Do not use any type assertions.",3]
+    ],
+    "src/facade/effect/imports.ts": [
+      ["@typescript-eslint/no-require-imports","A `require()` style import is forbidden.",7],
+      ["@typescript-eslint/no-require-imports","A `require()` style import is forbidden.",8],
+      ["@typescript-eslint/no-require-imports","A `require()` style import is forbidden.",9]
+    ],
+    "src/facade/effect/messages.ts": [
+      ["rigor/named-values","Use Array.head (returns Option) instead of array[0].",1],
+      ["rigor/named-values","Use Array.isReadonlyArrayEmpty.",2],
+      ["rigor/named-values","Use String.empty.",3],
+      ["rigor/named-values","Use Array.empty().",4],
+      ["rigor/named-values","Use the reducer's combineAll (such as Number.ReducerSum or Number.ReducerMax), or a named seed fixed by the domain.",5],
+      ["rigor/no-string-concatenation","Join strings with String.ReducerConcat.combineAll([...]), or a template literal with text and string expressions.",6]
+    ],
+    "src/facade/effect/selectors.ts": [
+      ["no-restricted-imports","'decodeUnknownSync' import from 'effect/Schema' is restricted. Throwing or v3 Schema functions are banned; see the Schema.decode rule.",2],
+      ["no-restricted-syntax","Use Match.tag or Schema.is, not instanceof.",6],
+      ["no-restricted-syntax","Do not read _tag; use Match.tag or a guard such as Schema.is.",7],
+      ["no-restricted-syntax","Do not test for _tag; use Match.tag or a guard such as Schema.is.",8],
+      ["no-restricted-syntax","Schema.decode and the Sync, Promise and asserts forms throw or reject or are v3 names; use decodeUnknownEffect / decodeUnknownResult / decodeUnknownOption.",9],
+      ["no-restricted-syntax","getOrThrow throws; use match or getOrElse.",11],
+      ["no-restricted-syntax","getOrThrow throws; use match or getOrElse.",12],
+      ["no-restricted-syntax","Use Effect.tryPromise, not Effect.promise.",13],
+      ["no-restricted-syntax","Schema.Literals takes a named `as const` tuple, not inline literals; define a closed vocabulary once with Schema.Enum.",14],
+      ["no-restricted-syntax","Schema.Literals over Record.values makes a plain record the definition; define the vocabulary with Schema.Enum.",15],
+      ["no-restricted-syntax","Schema.Literal takes a vocabulary's member, such as Channel.enums.Email, not an inline literal.",16]
+    ],
+    "src/facade/imports.ts": [
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",1],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",2],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",3],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",4],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",5],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",6],
+      ["@typescript-eslint/no-require-imports","A `require()` style import is forbidden.",7],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",7],
+      ["@typescript-eslint/no-require-imports","A `require()` style import is forbidden.",8],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",8],
+      ["@typescript-eslint/no-require-imports","A `require()` style import is forbidden.",9],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",9],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",13],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",14],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",15],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",16],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",17],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",18],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",19],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",20],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",21],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",22],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",23],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",24]
+    ],
+    "src/facade/messages.ts": [
+      ["rigor/named-values","Declare a helper of kind head in definitions and use it.",1],
+      ["rigor/named-values","Declare a helper of kind is-empty in definitions and use it.",2],
+      ["rigor/named-values","Use empty from src/domain/text.ts.",3],
+      ["rigor/named-values","Declare a helper of kind empty-readonly-array in definitions and use it.",4],
+      ["rigor/named-values","Use a named fold seed.",5],
+      ["rigor/no-string-concatenation","Join strings with a template literal, or join using empty from src/domain/text.ts.",6]
+    ],
+    "src/facade/mutators.ts": [
+      ["rigor/mutating-methods","Return a new value.",9],
+      ["rigor/mutating-methods","Return a new value.",10]
+    ],
+    "src/facade/selectors.ts": [
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",1],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",2],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",3]
+    ],
+    "src/program/alias.ts": [
+      ["rigor/program-runs","Invalid entry point: declare a top-level export const main with an initializer.",1]
+    ],
+    "src/program/effect/neighbor.ts": [
+      ["rigor/program-runs","Run the program only from a declared entry point.",4]
+    ],
+    "src/program/effect/placement.ts": [
+      ["rigor/program-runs","Run the program only from a declared entry point.",5],
+      ["rigor/program-runs","Run the program only from a declared entry point.",7],
+      ["rigor/program-runs","Run the program only from a declared entry point.",9],
+      ["rigor/program-runs","Run the program only from a declared entry point.",9],
+      ["@typescript-eslint/no-confusing-void-expression","Placing a void expression inside another expression is forbidden. Move it to its own statement instead.",9],
+      ["rigor/program-runs","Run the program only from a declared entry point.",11],
+      ["rigor/program-runs","Run the program only from a declared entry point.",12],
+      ["rigor/program-runs","Run the program only from a declared entry point.",13],
+      ["rigor/program-runs","Run the program only from a declared entry point.",14],
+      ["rigor/program-runs","Run the program only from a declared entry point.",17]
+    ],
+    "src/program/effect/references.ts": [
+      ["rigor/program-runs","Run the program only from a declared entry point.",11],
+      ["rigor/program-runs","Run the program only from a declared entry point.",12],
+      ["rigor/program-runs","Run the program only from a declared entry point.",13],
+      ["rigor/program-runs","Run the program only from a declared entry point.",14],
+      ["rigor/program-runs","Run the program only from a declared entry point.",15]
+    ],
+    "src/program/effect/runs.ts": [
+      ["rigor/program-runs","Run the program only from a declared entry point.",8],
+      ["rigor/program-runs","Run the program only from a declared entry point.",9],
+      ["rigor/program-runs","Run the program only from a declared entry point.",10],
+      ["rigor/program-runs","Run the program only from a declared entry point.",11],
+      ["rigor/program-runs","Run the program only from a declared entry point.",12],
+      ["rigor/program-runs","Run the program only from a declared entry point.",13],
+      ["rigor/program-runs","Run the program only from a declared entry point.",14],
+      ["rigor/program-runs","Run the program only from a declared entry point.",15],
+      ["rigor/program-runs","Run the program only from a declared entry point.",16],
+      ["rigor/program-runs","Run the program only from a declared entry point.",17],
+      ["rigor/program-runs","Run the program only from a declared entry point.",18],
+      ["rigor/program-runs","Run the program only from a declared entry point.",19],
+      ["rigor/program-runs","Run the program only from a declared entry point.",20],
+      ["rigor/program-runs","Run the program only from a declared entry point.",21],
+      ["rigor/program-runs","Run the program only from a declared entry point.",22],
+      ["rigor/program-runs","Run the program only from a declared entry point.",23],
+      ["rigor/program-runs","Run the program only from a declared entry point.",24],
+      ["rigor/program-runs","Run the program only from a declared entry point.",25],
+      ["rigor/program-runs","Run the program only from a declared entry point.",26],
+      ["rigor/program-runs","Run the program only from a declared entry point.",27]
+    ],
+    "src/program/effect/second-await.ts": [
+      ["rigor/program-runs","Run the program only from a declared entry point.",5],
+      ["rigor/program-runs","No await in core code.",5]
+    ],
+    "src/program/effect/second-void.ts": [
+      ["rigor/program-runs","Run the program only from a declared entry point.",7],
+      ["rigor/program-runs","Run the program only from a declared entry point.",8]
+    ],
+    "src/program/exit-write.ts": [
+      ["functional/immutable-data","Modifying an existing object/array is not allowed.",6],
+      ["functional/immutable-data","Modifying an existing object/array is not allowed.",7],
+      ["rigor/program-runs","Run the program only from a declared entry point.",12]
+    ],
+    "src/program/missing.ts": [
+      ["rigor/program-runs","Invalid entry point: declare a top-level export const main with an initializer.",1]
+    ],
+    "src/program/re-export.ts": [
+      ["rigor/program-runs","Invalid entry point: declare a top-level export const main with an initializer.",1]
+    ],
+    "src/program/runs.ts": [
+      ["rigor/program-runs","No Promise in core code.",3],
+      ["rigor/program-runs","No Promise in core code.",4],
+      ["rigor/program-runs","No Promise in core code.",5],
+      ["rigor/program-runs","No await in core code.",6],
+      ["rigor/program-runs","No async function in core code.",7],
+      ["rigor/program-runs","No Promise in core code.",8],
+      ["rigor/program-runs","No async function in core code.",8],
+      ["rigor/program-runs","No await in core code.",9],
+      ["no-restricted-syntax","Use Array.prototype.map or another named combinator.",9],
+      ["functional/no-loop-statements","Unexpected loop, use map or reduce instead.",9],
+      ["rigor/program-runs","Run the program only from a declared entry point.",10],
+      ["functional/immutable-data","Modifying an existing object/array is not allowed.",10],
+      ["rigor/program-runs","Run the program only from a declared entry point.",13],
+      ["rigor/program-runs","Run the program only from a declared entry point.",14],
+      ["rigor/program-runs","Run the program only from a declared entry point.",15],
+      ["functional/immutable-data","Modifying an existing object/array is not allowed.",15],
+      ["rigor/program-runs","Run the program only from a declared entry point.",16],
+      ["functional/immutable-data","Modifying an existing object/array is not allowed.",16],
+      ["functional/immutable-data","Modifying an existing object/array is not allowed.",18],
+      ["functional/immutable-data","Modifying an existing object/array is not allowed.",19]
+    ],
+    "src/program/type-only.ts": [
+      ["rigor/program-runs","Invalid entry point: declare a top-level export const main with an initializer.",1]
+    ],
+    "src/program/uninitialized.ts": [
+      ["rigor/program-runs","Invalid entry point: declare a top-level export const main with an initializer.",1]
+    ],
+    "test/imports.ts": [
+      ["@typescript-eslint/no-require-imports","A `require()` style import is forbidden.",7],
+      ["@typescript-eslint/no-require-imports","A `require()` style import is forbidden.",8],
+      ["@typescript-eslint/no-require-imports","A `require()` style import is forbidden.",9]
+    ],
+    "tools/effect/selectors.ts": [
+      ["no-restricted-imports","'decodeUnknownSync' import from 'effect/Schema' is restricted. Throwing or v3 Schema functions are banned; see the Schema.decode rule.",2],
+      ["no-restricted-syntax","Use Match.tag or Schema.is, not instanceof.",6],
+      ["no-restricted-syntax","Do not read _tag; use Match.tag or a guard such as Schema.is.",7],
+      ["no-restricted-syntax","Do not test for _tag; use Match.tag or a guard such as Schema.is.",8],
+      ["no-restricted-syntax","Schema.decode and the Sync, Promise and asserts forms throw or reject or are v3 names; use decodeUnknownEffect / decodeUnknownResult / decodeUnknownOption.",9],
+      ["no-restricted-syntax","getOrThrow throws; use match or getOrElse.",11],
+      ["no-restricted-syntax","getOrThrow throws; use match or getOrElse.",12],
+      ["no-restricted-syntax","Use Effect.tryPromise, not Effect.promise.",13],
+      ["no-restricted-syntax","Schema.Literals takes a named `as const` tuple, not inline literals; define a closed vocabulary once with Schema.Enum.",14],
+      ["no-restricted-syntax","Schema.Literals over Record.values makes a plain record the definition; define the vocabulary with Schema.Enum.",15],
+      ["no-restricted-syntax","Schema.Literal takes a vocabulary's member, such as Channel.enums.Email, not an inline literal.",16]
+    ],
+    "tools/imports.ts": [
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",1],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",2],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",3],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",4],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",5],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",6],
+      ["@typescript-eslint/no-require-imports","A `require()` style import is forbidden.",7],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",7],
+      ["@typescript-eslint/no-require-imports","A `require()` style import is forbidden.",8],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",8],
+      ["@typescript-eslint/no-require-imports","A `require()` style import is forbidden.",9],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",9],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",13],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",14],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",15],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",16],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",17],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",18],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",19],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",20],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",21],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",22],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",23],
+      ["rigor/effect-imports","Import Effect only inside a declared Effect root.",24]
+    ]
+  },
+  "clean": [
+    "runtime.d.ts",
+    "src/domain/text.ts",
+    "src/facade/effect/currying.ts",
+    "src/facade/effect/ordinary.ts",
+    "src/facade/foreign.ts",
+    "src/program/effect/control.ts",
+    "src/program/effect/managed.ts",
+    "src/program/effect/pipe-function.ts",
+    "src/program/effect/pipe-member.ts",
+    "src/program/effect/platform.ts",
+    "src/program/promise.ts",
+    "test/effect-runs.ts",
+    "test/native-runs.ts"
+  ],
+  "notices": {}
+}

@@ -3,15 +3,15 @@
   "files": [
     {
       "path": "bundle.verify.js",
-      "sha256": "41d110ac9b8b07a0d90edad8b886099fce2abefbe42c0f7c0d345d74d2214ff8"
+      "sha256": "7a8ed419aa693060bb8fe5d3b7225bc2cf35991ba7e579c005640f60f571ac68"
     },
     {
       "path": "concat.rule.js",
-      "sha256": "e209efbd78ca66659062b93829f2358b4c794c9dd785e61c1724aead7903e3e7"
+      "sha256": "462c0830d9dcf2d0a0298c2dcd5e60d1d566cb326fc54b9b471631833fe21d33"
     },
     {
       "path": "eslint.rules.js",
-      "sha256": "a1be792f29f996084d8112ef1c130e42ff94b3bec88b16f1d521540149aae01d"
+      "sha256": "e976eff3ff38ef2a0be4a25265fd287286acbaeeda354f5a89e1257eadc0495d"
     },
     {
       "path": "recursion.adapter.js",
@@ -103,19 +103,23 @@
     },
     {
       "path": "typescript-common.rules.js",
-      "sha256": "d71de00c74c63b4a9ac370549702cff67bab833004f2e19428c1661b1e7a14c3"
+      "sha256": "c2e42d93e1f094ad0a5a8e23d5af8eb252fe206c07efd000f2a922a0e4a07ff9"
     },
     {
       "path": "typescript-interop.rules.js",
-      "sha256": "6e2a2b2c1cf717b8361bdcd4bc9b20dce88018a92d0b6116e26cc8b776070ddb"
+      "sha256": "687f89604cd1ab098e13ed3653c9874da0f8a7c3b159e5d1cb617170cb3fe247"
     },
     {
       "path": "typescript-profile.js",
-      "sha256": "8c7e5100477a5040bc54b678ce442e4faf279116d340f3e952a341721ec27166"
+      "sha256": "c4ea990e8829a111023ec050356d6211b2dbc1dda621639ad9f7404d8d4bbdbf"
+    },
+    {
+      "path": "typescript-runtime.rules.js",
+      "sha256": "3ccf043056773aa0efd136658bb7f99c28ef11867b04f89e06c0d8e6ad7c564a"
     },
     {
       "path": "typescript-values.rule.js",
-      "sha256": "b43a6b01cbb1b192c27acea31ccd88aff71215adfcebc148f7187f54c9539a60"
+      "sha256": "f5b65ed19756e71faaabae7b1ffa2b58a200086fe2eb6bfa00a1e157f5843415"
     }
   ]
 }

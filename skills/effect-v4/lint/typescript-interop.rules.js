@@ -1,13 +1,13 @@
 import ts from "typescript"
 
 const literal = (node, value) => node?.type === "Literal" && node.value === value
-const memberName = (node) => {
+export const memberName = (node) => {
   if (node.type !== "MemberExpression") return
   if (!node.computed) return node.property.name
   if (node.property.type === "Literal") return node.property.value
 }
 
-const typedRule = (listeners, schema = []) => ({
+export const typedRule = (listeners, schema = []) => ({
   meta: { type: "problem", schema },
   create(context) {
     const services = context.sourceCode.parserServices
@@ -46,7 +46,8 @@ const libraryMutation = (program, checker, type, method, seen = new Set()) => {
     const constraint = checker.getBaseConstraintOfType(type)
     return !!constraint && libraryMutation(program, checker, constraint, method, seen)
   }
-  return (type.getBaseTypes() ?? []).some((base) => libraryMutation(program, checker, base, method, seen))
+  const target = type.target ?? type
+  return (target.getBaseTypes() ?? []).some((base) => libraryMutation(program, checker, base, method, seen))
 }
 
 export const mutationRule = typedRule((context, { program, checker, typeOf }) => ({
@@ -67,7 +68,7 @@ export const promiseChainRule = typedRule((context, { checker, typeOf }) => ({
   },
 }))
 
-const importedModule = (declaration) => {
+export const importedModule = (declaration) => {
   for (let node = declaration; node; node = node.parent) {
     if (ts.isImportDeclaration(node)) return node.moduleSpecifier.text
     if (ts.isSourceFile(node)) return

@@ -34,6 +34,52 @@ export const parsing = (dialect) => [
   message("MemberExpression[object.name='JSON']", dialect === "effect" ? "JSON.parse and JSON.stringify throw; use Schema.fromJsonString." : "Use a non-throwing JSON codec."),
 ]
 
+const throwingSchema = [
+  "decode", "decodeSync", "decodeUnknownSync", "encodeSync", "encodeUnknownSync",
+  "decodePromise", "decodeUnknownPromise", "encodePromise",
+  "encodeUnknownPromise", "asserts",
+]
+
+export const throwingSchemaImports = {
+  name: "effect/Schema",
+  importNames: throwingSchema,
+  message: "Throwing or v3 Schema functions are banned; see the Schema.decode rule.",
+}
+
+export const effectFailures = [
+  message("BinaryExpression[operator='instanceof']", "Use Match.tag or Schema.is, not instanceof."),
+  message("MemberExpression[property.name='_tag']", "Do not read _tag; use Match.tag or a guard such as Schema.is."),
+  message("BinaryExpression[operator='in'][left.value='_tag']", "Do not test for _tag; use Match.tag or a guard such as Schema.is."),
+]
+
+export const schemaMembers = (named) => message(
+  `MemberExpression[object.name=${named("Schema")}][property.name=${nameRegExp(throwingSchema)}]`,
+  "Schema.decode and the Sync, Promise and asserts forms throw or reject or are v3 names; use decodeUnknownEffect / decodeUnknownResult / decodeUnknownOption.",
+)
+
+export const getOrThrowMembers = (names) => message(
+  `MemberExpression[object.name=${nameRegExp(names)}][property.name=/^getOrThrow/]`,
+  "getOrThrow throws; use match or getOrElse.",
+)
+
+export const literalSchemas = (named) => {
+  const schemaCallee = `CallExpression[callee.object.name=${named("Schema")}]`
+  return [
+    message(
+      `${schemaCallee}[callee.property.name='Literals'] > ArrayExpression.arguments > :matches(Literal, TemplateLiteral).elements`,
+      "Schema.Literals takes a named \`as const\` tuple, not inline literals; define a closed vocabulary once with Schema.Enum.",
+    ),
+    message(
+      `${schemaCallee}[callee.property.name='Literals'] > CallExpression.arguments[callee.object.name=${named("Record")}][callee.property.name='values']`,
+      "Schema.Literals over Record.values makes a plain record the definition; define the vocabulary with Schema.Enum.",
+    ),
+    message(
+      `${schemaCallee}[callee.property.name='Literal'] > :matches(Literal, TemplateLiteral).arguments`,
+      "Schema.Literal takes a vocabulary's member, such as Channel.enums.Email, not an inline literal.",
+    ),
+  ]
+}
+
 export const noRestrictedSyntax = (...groups) => ["error", ...groups.flat()]
 
 // One selector per vocabulary, so the message names the constant to use.
@@ -47,7 +93,7 @@ export const bareNamesExcept = (vocabularies) => (module) =>
       ),
     )
 
-export const importRule = (layers, coreLayers, platformImports, paths) => (layer) => {
+export const importRule = (layers, coreLayers, platformImports, paths, { keepEmptyEdges = false } = {}) => (layer) => {
   const edge = {
     group: Object.keys(layers)
       .filter((other) => other !== layer && !layers[layer].includes(other))
@@ -61,7 +107,7 @@ export const importRule = (layers, coreLayers, platformImports, paths) => (layer
       patterns: [
         // The legacy dialect retains its edge setting even when the group
         // is empty. The TypeScript dialect accepts all-open layer tables.
-        ...(paths !== undefined || edge.group.length > 0 ? [edge] : []),
+        ...(keepEmptyEdges || edge.group.length > 0 ? [edge] : []),
         ...(coreLayers.includes(layer) && platformImports.length > 0
           ? [{ group: platformImports, message: `Core layers import no platform module (${platformImports.join(", ")}).` }]
           : []),

@@ -79,7 +79,7 @@
     ],
     "default/src/domain/promise.ts": [
       [
-        "no-restricted-syntax",
+        "rigor/program-runs",
         "No Promise in core code."
       ]
     ],
@@ -121,12 +121,6 @@
       [
         "functional/no-throw-statements",
         "Unexpected throw, throwing exceptions is not functional."
-      ]
-    ],
-    "default/test/await.ts": [
-      [
-        "no-restricted-syntax",
-        "No await in core code."
       ]
     ],
     "default/test/ts-ignore.ts": [
@@ -277,7 +271,7 @@
     ],
     "moved/code/main/domain/promise.ts": [
       [
-        "no-restricted-syntax",
+        "rigor/program-runs",
         "No Promise in core code."
       ]
     ],
@@ -319,12 +313,6 @@
       [
         "functional/no-throw-statements",
         "Unexpected throw, throwing exceptions is not functional."
-      ]
-    ],
-    "moved/spec/examples/await.ts": [
-      [
-        "no-restricted-syntax",
-        "No await in core code."
       ]
     ],
     "moved/spec/examples/ts-ignore.ts": [
@@ -1800,27 +1788,27 @@
     ],
     "default/src/runtime/neighbor.ts": [
       [
-        "no-restricted-syntax",
+        "rigor/program-runs",
         "No Promise in core code.",
         1
       ],
       [
-        "no-restricted-syntax",
+        "rigor/program-runs",
         "No Promise in core code.",
         2
       ],
       [
-        "no-restricted-syntax",
+        "rigor/program-runs",
         "No async function in core code.",
         3
       ],
       [
-        "no-restricted-syntax",
+        "rigor/program-runs",
         "No Promise in core code.",
         3
       ],
       [
-        "no-restricted-syntax",
+        "rigor/program-runs",
         "No await in core code.",
         3
       ],
@@ -2409,27 +2397,27 @@
     ],
     "moved/code/main/runtime/neighbor.ts": [
       [
-        "no-restricted-syntax",
+        "rigor/program-runs",
         "No Promise in core code.",
         1
       ],
       [
-        "no-restricted-syntax",
+        "rigor/program-runs",
         "No Promise in core code.",
         2
       ],
       [
-        "no-restricted-syntax",
+        "rigor/program-runs",
         "No async function in core code.",
         3
       ],
       [
-        "no-restricted-syntax",
+        "rigor/program-runs",
         "No Promise in core code.",
         3
       ],
       [
-        "no-restricted-syntax",
+        "rigor/program-runs",
         "No await in core code.",
         3
       ],
@@ -3080,6 +3068,8 @@
     ]
   },
   "clean": [
+    "default/test/await.ts",
+    "moved/spec/examples/await.ts",
     "default/src/runtime/value.ts",
     "default/src/runtime/import-node.ts",
     "default/src/domain/deferred.ts",

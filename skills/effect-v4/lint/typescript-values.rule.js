@@ -51,17 +51,17 @@ const valueString = (node) => {
     parent.type !== "ImportAttribute"
 }
 
-const exportInitializer = (program, name) => {
+export const exportBinding = (program, name) => {
   for (const statement of program.body) {
     const declaration = statement.type === "ExportNamedDeclaration" && statement.declaration
     if (declaration?.type !== "VariableDeclaration" || declaration.kind !== "const" || declaration.declare) continue
     for (const binding of declaration.declarations) {
-      if (binding.id.type === "Identifier" && binding.id.name === name) return binding.init
+      if (binding.id.type === "Identifier" && binding.id.name === name) return binding
     }
   }
 }
 
-const inside = (node, ancestor) =>
+export const inside = (node, ancestor) =>
   node.range[0] >= ancestor.range[0] && node.range[1] <= ancestor.range[1]
 
 const parameterBinding = (parameter) =>
@@ -88,7 +88,7 @@ export const valueRule = {
     schema: [{ type: "object" }],
   },
   create(context) {
-    const { projectRoot, testRoot, definitions } = context.options[0]
+    const { projectRoot, testRoot, definitions, effect = false } = context.options[0]
     const file = relative(projectRoot, context.physicalFilename).split(sep).join("/")
     const test = file.startsWith(testRoot + "/")
     const services = context.sourceCode.parserServices
@@ -128,7 +128,14 @@ export const valueRule = {
     const reports = []
     const operations = []
     const seeds = new Set()
+    const effectRecommendations = {
+      head: "Use Array.head (returns Option) instead of array[0].",
+      "is-empty": "Use Array.isReadonlyArrayEmpty.",
+      "empty-string": "Use String.empty.",
+      "empty-readonly-array": "Use Array.empty().",
+    }
     const recommendation = (kind) => {
+      if (effect) return effectRecommendations[kind]
       const entry = definitions.find((definition) => definition.kind === kind)
       return entry ? `Use ${entry.exportName} from ${entry.file}.` : `Declare a helper of kind ${kind} in definitions and use it.`
     }
@@ -167,7 +174,9 @@ export const valueRule = {
             kindOf(callee.object) && bareSeed(node.arguments[1])) {
           const seed = node.arguments[1]
           seeds.add(seed)
-          report(seed, "seed", "Use a named fold seed.")
+          report(seed, "seed", effect
+            ? "Use the reducer's combineAll (such as Number.ReducerSum or Number.ReducerMax), or a named seed fixed by the domain."
+            : "Use a named fold seed.")
         }
       },
       MemberExpression(node) {
@@ -202,7 +211,7 @@ export const valueRule = {
       "Program:exit"(program) {
         const exempt = new Set()
         for (const entry of definitions.filter((definition) => definition.file === file)) {
-          const init = exportInitializer(program, entry.exportName)
+          const init = exportBinding(program, entry.exportName)?.init
           let valid = false
           if (entry.kind === "empty-string") {
             valid = literal(init, "")

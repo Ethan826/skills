@@ -15,9 +15,46 @@ const definition = { kind: "empty-string", file: "src/domain/text.ts", exportNam
 const vocabulary = { constant: "Channel", module: "src/domain/channels.ts", names: ["email"] }
 const fixtureRoot = realpathSync("fixtures/default")
 const foreign = { tsconfigRootDir: fixtureRoot, foreignModules: ["src/runtime/foreign.ts"] }
+const effect = { tsconfigRootDir: fixtureRoot, externalImports: { domain: [], runtime: ["effect/Schema"] } }
+const entry = { file: "src/runtime/value.ts", exportName: "main" }
 const cases: Array<[string, string, Record<string, unknown>]> = [
   ["unknown", "is unknown", { unknown: true }],
-  ["effectRoots", "is unknown", { effectRoots: [] }],
+  ["effectRoots", "must be a list", { effectRoots: "src/runtime" }],
+  ["effectRoots[0]", "must be a project-relative POSIX path with valid segments", { effectRoots: ["src/../runtime"] }],
+  ["effectRoots[1]", "is a duplicate", { ...effect, effectRoots: ["src/runtime", "src/runtime"] }],
+  ["effectRoots[1]", "overlaps effectRoots[0]", { ...effect, effectRoots: ["src/runtime", "src/runtime/inner"] }],
+  ["effectRoots[0]", "must be in a declared layer or tool root", { effectRoots: ["src/adapter"] }],
+  ["effectRoots[0]", "cannot be in a core layer", { effectRoots: ["src/domain"] }],
+  ["effectRoots[0]", "requires effect or an effect subpath in externalImports.runtime", { effectRoots: ["src/runtime"] }],
+  ["effectRoots[0]", "requires effect or an effect subpath in externalImports.runtime", {
+    externalImports: { domain: [], runtime: ["@effect/platform-node"] }, effectRoots: ["src/runtime"],
+  }],
+  ["effectRoots[0]", "cannot contain a foreign module", { ...effect, ...foreign, effectRoots: ["src/runtime"] }],
+  ["effectRoots[0]", "cannot contain a vocabulary module", {
+    ...effect, effectRoots: ["src/runtime"], vocabularies: [{ ...vocabulary, module: entry.file }],
+  }],
+  ["effectRoots[0]", "cannot contain a definition", {
+    ...effect, effectRoots: ["src/runtime"], definitions: [{ ...definition, file: entry.file }],
+  }],
+  ["effectRoots[0]", "must be an existing directory", { ...effect, effectRoots: ["src/runtime/missing"] }],
+  ["effectRoots[0]", "must be an existing directory", { ...effect, effectRoots: [entry.file] }],
+  ["entryPoints", "must be a list", { entryPoints: entry }],
+  ["entryPoints[0]", "must have exactly file, exportName", { entryPoints: [{ ...entry, extra: true }] }],
+  ["entryPoints[0]", "must have exactly file, exportName", { entryPoints: [{ file: entry.file }] }],
+  ["entryPoints[0].file", "must be a project-relative POSIX path with valid segments", { entryPoints: [{ ...entry, file: "../main.ts" }] }],
+  ["entryPoints[0].file", "must end in .ts", { entryPoints: [{ ...entry, file: "src/runtime/main.js" }] }],
+  ["entryPoints[0].exportName", "must be an identifier", { entryPoints: [{ ...entry, exportName: "do-main" }] }],
+  ["entryPoints[1].file", "is a duplicate", { ...effect, entryPoints: [entry, { ...entry, exportName: "other" }] }],
+  ["entryPoints[0].file", "cannot be a test", { entryPoints: [{ ...entry, file: "test/values.ts" }] }],
+  ["entryPoints[0].file", "must be in a declared layer or tool root", { entryPoints: [{ ...entry, file: "src/adapter/value.ts" }] }],
+  ["entryPoints[0].file", "cannot be in a core layer", { entryPoints: [{ ...entry, file: "src/domain/values.ts" }] }],
+  ["entryPoints[0].file", "cannot be a foreign module", {
+    ...foreign, entryPoints: [{ ...entry, file: foreign.foreignModules[0] }],
+  }],
+  ["entryPoints[0].file", "cannot be a vocabulary module", {
+    ...effect, entryPoints: [entry], vocabularies: [{ ...vocabulary, module: entry.file }],
+  }],
+  ["entryPoints[0].file", "must be an existing file", { ...effect, entryPoints: [{ ...entry, file: "src/runtime/missing.ts" }] }],
   ["tsconfigRootDir", "must be a string", { tsconfigRootDir: 1 }],
   ["tsconfigRootDir", "cannot be resolved", { tsconfigRootDir: "no-such-directory" }],
   ["sourceRoot", "must be a project-relative POSIX path with valid segments", { sourceRoot: "../src" }],
@@ -106,6 +143,7 @@ try {
   mkdirSync(join(scratch, "src/runtime/folder.ts"), { recursive: true })
   symlinkSync(join(fixtureRoot, "src/runtime/foreign.ts"), join(scratch, "src/runtime/link.ts"))
   symlinkSync(join(fixtureRoot, "src/runtime"), join(scratch, "src/linked"))
+  symlinkSync(join(fixtureRoot, "src/runtime"), join(scratch, "src/runtime/link"))
   expectRefused("foreignModules[0]", "must be an existing file", {
     ...base, tsconfigRootDir: scratch, foreignModules: ["src/runtime/folder.ts"],
   })
@@ -116,10 +154,26 @@ try {
     ...base, tsconfigRootDir: scratch, layers: { ...base.layers, linked: [] },
     externalImports: { ...base.externalImports, linked: [] }, foreignModules: ["src/linked/foreign.ts"],
   })
+  expectRefused("effectRoots[0]", "cannot pass through a symbolic link", {
+    ...base, ...effect, tsconfigRootDir: scratch, effectRoots: ["src/runtime/link"],
+  })
+  expectRefused("entryPoints[0].file", "cannot pass through a symbolic link", {
+    ...base, tsconfigRootDir: scratch, entryPoints: [{ ...entry, file: "src/runtime/link.ts" }],
+  })
+  expectRefused("entryPoints[0].file", "cannot pass through a symbolic link", {
+    ...base, tsconfigRootDir: scratch, entryPoints: [{ ...entry, file: "src/runtime/link/value.ts" }],
+  })
+  expectRefused("entryPoints[0].file", "must be an existing file", {
+    ...base, tsconfigRootDir: scratch, entryPoints: [{ ...entry, file: "src/runtime/folder.ts" }],
+  })
 } finally {
   rmSync(scratch, { recursive: true, force: true })
 }
 assert.doesNotThrow(() => buildTypeScriptConfig(base))
+assert.doesNotThrow(() => buildTypeScriptConfig({
+  ...base, ...effect, toolRoots: ["tools"], effectRoots: ["src/runtime", "tools"],
+  entryPoints: [entry, { ...entry, file: "tools/values.ts" }],
+}))
 assert.doesNotThrow(() => buildTypeScriptConfig({
   ...base, ...foreign, foreignModules: ["src/runtime/foreign.ts", "src/runtime/foreign-negative.ts"],
 }))
@@ -139,4 +193,4 @@ assert.doesNotThrow(() => buildTypeScriptConfig({
   vocabularies: [vocabulary],
   project: ["./tsconfig.json"],
 }))
-console.log(`${cases.length + required.length + 4} option refusals, 3 accepted configurations`)
+console.log(`${cases.length + required.length + 8} option refusals, 4 accepted configurations`)
