@@ -179,15 +179,17 @@ Check every brief against this list before sending it:
     Each line says what it decided, why, and what it costs if it is
     wrong. A decision left off that list was made in secret, and you
     cannot review what you cannot see.
-11. **Prose lint.** If the brief asks for prose (a README, a plan, a
-    review note, a commit message), require the agent to run the tell
-    linter, `scripts/tell_lint.py` in the humanized-prose-review skill's
-    folder, on every prose file it writes and to put the summary line for
-    each file in its report. You rerun the lint on those files before you
-    accept the work; this rerun is a deliberate exception to the rule that
-    a recorded run is not repeated. A report that says "humanized" without
-    lint output counts as no pass. When humanized-prose-review is not
-    installed, say so in the brief and drop the lint requirement.
+11. **Prose review.** Before sending a brief with prose for the agent to
+    copy, run humanized-prose-review on that prose and put the linter's
+    summary line beside it in the brief. If the brief asks the agent to
+    write prose, name humanized-prose-review as the sole review skill.
+    Ask for the audit record and a linter summary line for each final
+    text in the report.
+    Rerun the linter on delegated prose before accepting the work. For a
+    commit message, require only `tell_lint.py --plain` on the message
+    itself. If humanized-prose-review is unavailable, say so in the brief
+    and label the affected text unreviewed. For prose the agent will write,
+    tell it to use that label in its report.
 12. **No seeded tells.** Write the brief in plain wording and ask for no
     shape that invites a tell. Asking the agent to label every item with
     a status contrast, for example, invites "X, not Y" sentences. Say
@@ -299,9 +301,11 @@ Treat a report as a claim until you have checked it. Before you integrate:
   round) to list every ruling still open as well as its findings. A
   scoped review once passed a tree in which an earlier ruling had left a
   test failing, because that test was outside the changes it read.
-- Rerun the prose lint on every prose file the agent wrote and compare
-  your output with the summary lines in its report. This rerun is a
-  deliberate exception to the recorded-run rule above.
+- When humanized-prose-review is available, check the audit record for
+  delegated prose and rerun the linter on the final text. Compare your
+  output with the summary lines in the agent's report. For a commit
+  message, rerun only `tell_lint.py --plain` on the message itself. This
+  rerun is a deliberate exception to the recorded-run rule above.
 
 Then integrate the changes and delete the agents' scratch copies.
 

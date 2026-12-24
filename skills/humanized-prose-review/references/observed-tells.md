@@ -62,7 +62,7 @@ rather than tagged onto each part?
 ### O2. Container verb for code locations
 
 **Observed:** 2026-11-15, foreman README.md and
-skills/agent-baseline/SKILL.md.
+skills/agent-baseline/SKILL.md. 2026-12-23, Hodos README draft.
 
 **Example:**
 
@@ -71,10 +71,16 @@ skills/agent-baseline/SKILL.md.
 
 > The start marker holds the version.
 
-**Why:** A directory or a marker is made the subject of a figurative
-container verb. The sentence describes storage rather than saying what
-goes where or what the thing records. In foreman "hold" is also the
-domain noun for a block on launches; that noun is not the tell.
+> a name is one step of a path, and cannot hold a path of its own
+
+> since only a directory can hold something
+
+> Neither holds the text you passed in
+
+**Why:** The storage metaphor takes the place of a specific relationship.
+Hodos checks one path segment at a time, `append` takes a directory as
+its base, and the error objects omit the input except for `.` and `..`.
+In foreman, the noun "hold" means a block on launches.
 
 **Rewrite:**
 
@@ -84,6 +90,13 @@ domain noun for a block on launches; that noun is not the tell.
 
 > The start marker records the version.
 
+> Each name is one path segment. Hodos refuses a name that contains `/`.
+
+> `append` requires a directory as its base.
+
+> The error object and the cause omit the input except when it is `.` or
+> `..`.
+
 **Mechanizable:** partly. A code span that names a path, followed by
 "hold" or "holds", is exact; the rule skips "holds the lock" and the
 noun. A pronoun or a plain noun as the subject ("They hold no code",
@@ -91,9 +104,9 @@ noun. A pronoun or a plain noun as the subject ("They hold no code",
 
 **Status:** converted to `container-hold`
 
-**Checklist:** Does any sentence say a file, directory, marker or field
-"holds" something where "contains", "records" or "is where X goes"
-would be plainer, including after a pronoun?
+**Checklist:** Does a sentence use "hold" where "contains", "records"
+or a specific action would be clearer? Check subjects that are plain
+nouns or pronouns as well as code spans.
 
 ### O3. Colon-list summary sentence
 
@@ -1468,6 +1481,209 @@ sentences, so reviewers check for it by reading.
 **Checklist:** Does each technical-sounding term have the field's
 actual meaning and, where it suggests a measure, a definite value? When
 the text says one option is better, does it say why?
+
+### O50. Unusual wording for an established term
+
+**Observed:** 2026-12-23, Hodos README draft.
+
+**Example:**
+
+> a name that a stranger chose
+
+> Names from strangers
+
+**Why:** The owner said "'a stranger chose' is weird". "Stranger" makes
+the reader think about who chose the name. The security distinction is
+whether the input is trusted.
+
+**Rewrite:**
+
+> an untrusted filename
+
+> Untrusted filenames
+
+**Mechanizable:** no. A reader must recognize the concept and know the
+usual term for it.
+
+**Status:** judgment-only
+
+**Checklist:** Does the wording make the reader infer a concept the field
+already has a term for?
+
+### O51. Compressed clause with a missing reference
+
+**Observed:** 2026-12-23, Hodos README draft.
+
+**Example:**
+
+> so appending never goes up
+
+**Why:** The clause leaves the reader to infer what moves and what "up"
+is relative to. The claim is about the result of `append` and its starting
+directory.
+
+**Rewrite:**
+
+> The path built by `append` stays below the starting directory.
+
+**Mechanizable:** no. A reader must follow the operation and work out
+which relationship the clause leaves implicit.
+
+**Status:** judgment-only
+
+**Checklist:** Does the clause name the result and what it relates to?
+
+### O52. Code before its purpose
+
+**Observed:** 2026-12-23, Hodos README draft.
+
+**Example:**
+
+> With Hodos, a name has to pass a check before it can be part of a path:
+>
+> ```ts
+> import { append, posix } from "./src/facade/index.ts"
+>
+> const uploads = posix.parse("abs", "dir", "/srv/uploads/")
+> const report = posix.file(posix.uploadSegment("report.pdf"))
+> console.log(posix.render(append(uploads, report)))
+>
+> console.log(posix.safeUploadSegment("../../etc/passwd"))
+> ```
+
+**Why:** The introduction states a rule and leaves the reader to infer
+why the example checks an upload name. The owner asked to "say what
+we're trying to do before showing it".
+
+**Rewrite:**
+
+> Suppose you receive an untrusted filename for an upload. Check it
+> with `uploadSegment` before building a path under `/srv/uploads/`.
+
+**Mechanizable:** no. A reader must decide whether the introduction gives
+enough context to understand what the code is trying to do.
+
+**Status:** judgment-only
+
+**Checklist:** Before the code block, does the reader know what the example
+is trying to do and why?
+
+### O53. Error example with an unexplained mistake
+
+**Observed:** 2026-12-23, Hodos README draft.
+
+**Example:**
+
+> `console.log(posix.safeUploadSegment("../../etc/passwd"))`
+
+**Why:** The error result appears without an explanation next to the
+input. The owner asked to "mention what we're doing wrong if we're
+showing an error".
+
+**Rewrite:**
+
+> ```ts
+> // Pass a path where Hodos expects one filename. The first slash is at index 2.
+> console.log(posix.safeUploadSegment("../../etc/passwd"))
+> ```
+
+**Mechanizable:** no. A reader must understand which part of the input
+causes the error and whether the example points it out.
+
+**Status:** judgment-only
+
+**Checklist:** Does the example identify the mistake at the call that
+produces the error?
+
+### O54. Several ideas in one example
+
+**Observed:** 2026-12-23, Hodos README draft.
+
+**Example:**
+
+> ```ts
+> const names = ["Q3 report.pdf", "これは何？.txt", ".htaccess", "a%252fb"]
+>
+> for (const name of names) {
+>   const checked = posix.safeUploadSegment(name)
+>   console.log(checked.success ? "accepted" : `refused: ${checked.error.code}`)
+> }
+> ```
+>
+> ```text
+> accepted
+> accepted
+> refused: LeadingCharacter
+> refused: EscapedCharacter
+> ```
+
+**Why:** The owner objected to "loop-based examples". The Hodos session
+read the problem as showing several ideas at once. Each name illustrates
+a different case, and readers have to count lines in the output to match
+each result to its input.
+
+**Rewrite:**
+
+> ```ts
+> posix.safeUploadSegment("Q3 report.pdf") // Accepted
+> ```
+>
+> ```ts
+> posix.safeUploadSegment("これは何？.txt") // Accepted
+> ```
+>
+> ```ts
+> posix.safeUploadSegment(".htaccess") // LeadingCharacter
+> ```
+>
+> ```ts
+> posix.safeUploadSegment("a%252fb") // EscapedCharacter
+> ```
+
+**Mechanizable:** no. A reader must tell how many ideas the example
+teaches and whether grouping them makes the result harder to follow.
+
+**Status:** judgment-only
+
+**Checklist:** Look inside each code example. Does a single loop or list
+group inputs that illustrate different cases, with the results printed
+apart from the inputs?
+
+### O55. Inside-out sentence
+
+**Observed:** 2026-12-23, Hodos README draft, later version.
+
+**Example:**
+
+> The mistake is joining a filename that nobody checked.
+
+> The forbidden character is the first `/`, at index 2.
+
+> version 0.0.0 there is an empty placeholder that reserves the name
+
+> The library has no dependencies, and Node 24 or later runs the TypeScript files without a build.
+
+**Why:** The owner called these sentences inside-out. Their grammar is
+correct, but the main clause misses what the reader most needs. The first
+needs to say that the filename is untrusted and that an attacker wrote it.
+The second needs to say that Hodos refused the filename and why. The third
+needs to say that the package on npm is empty. The fourth needs to say that
+there is nothing to install or build. All four passed three rounds of the
+review loop. The fourth came from a patch to two flagged pronouns. Before
+fixing a flagged word, ask what the sentence is for.
+
+**Rewrite:**
+
+> Hodos refused the second filename because it contains a `/`. The error
+> gives the index of the first one, 2.
+
+**Mechanizable:** no. A reader must decide which fact matters most at
+that point in the text and check where the sentence puts it.
+
+**Status:** judgment-only
+
+**Checklist:** What does the reader most need from this sentence? Is it the
+main clause, or is it in a that-clause, an aside or a tail?
 
 ## Worked example: one paragraph, many tells
 

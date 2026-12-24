@@ -1,15 +1,16 @@
 ---
 name: humanized-prose-review
-description: Audits and rewrites prose so it reads as direct, natural writing by a person. Records every AI-writing tell, rewrites from that audit record, re-audits until nothing actionable remains, and finishes with an adversarial editorial review drawing on Garner, Fowler, Orwell, and Williams that keeps every fact and qualification. Use it whenever an agent writes or revises prose another person will read, such as plans, READMEs, explanatory docs, review notes, commit messages, and PR descriptions, and whenever someone asks to tighten, clean up, or de-AI a draft, even if they never say "humanize". Not for code, data, commands, or text whose exact wording must stay.
+description: Audits and rewrites prose so it reads as direct, natural writing by a person. Records every AI-writing tell, rewrites from that audit record, re-audits until nothing actionable remains, and finishes with an adversarial editorial review drawing on Garner, Fowler, Orwell, and Williams that keeps every fact and qualification. Use it whenever an agent writes or revises prose another person will read, such as plans, READMEs, explanatory docs, review notes, and PR descriptions, and whenever someone asks to tighten, clean up, or de-AI a draft, even if they never say "humanize". For a commit message, run only tell_lint.py --plain on the message itself. The skill excludes code, data, commands, and text whose exact wording must stay.
 license: MIT
 ---
 
 # Humanized prose review
 
 This skill covers plans, READMEs, explanatory documents, review notes,
-commit messages, PR descriptions, and similar writing. Leave code,
+PR descriptions, and similar writing. Leave code,
 data, commands, and paths alone, and leave technical text alone when
-the user wants its wording kept.
+the user wants its wording kept. For a commit message, run only
+`tell_lint.py --plain` on the message itself.
 
 The detailed catalog of AI-writing patterns comes from Humanizer. If a
 `humanizer` skill is installed, including a namespaced variant such as
@@ -92,9 +93,10 @@ lean on vocabulary the text has not introduced.
     loop](references/clean-loop.md) describes. The size follows the
     word count, the readers, the risk and the user's appetite, and it
     sets how many auditors read each round. Tell the user the size and
-    its token estimate before dispatching any auditor. At size S, such as
-    a commit message or a short reply, the lint and your own audit are the
-    whole review, with no loop. From size M up, run the loop: new auditors each
+    its token estimate before dispatching any auditor. At size S, a short
+    reply gets the linter and your own audit, with no loop. For a commit
+    message, run only `tell_lint.py --plain` on the message itself. From size
+    M up, run the loop with new auditors each
     round, a fixed definition of clean, and a script that decides when to
     stop. Only the user can exempt a finding that blocks the loop. Then
     read the result through at speaking pace; some rhythm problems show
@@ -222,7 +224,7 @@ tells enter through the sentences you add.
   ask for prose: what the sentence must claim, what it must not
   overclaim, and the evidence. An author can write a sentence from
 a brief faster than repair a drafted paragraph.
-- Screen review comments, outline bullets, and commit messages too.
+- Screen review comments and outline bullets too.
   Outline bullets become the author's prose.
 - When the author flags a new tell, add an entry to the [observed
   tells](references/observed-tells.md) with the status `open`. The next

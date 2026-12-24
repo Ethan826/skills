@@ -149,6 +149,13 @@ before trusting a report of it. Then state:
 - Done when: the checks the agent can run, the owner's check after, and
   what the handoff must hold.
 
+Before putting prose into a task for the implementer to copy, run
+humanized-prose-review on the prose and put the linter's summary line
+beside it. The task tells the implementer to copy the text, so nobody
+reviews it as prose later. For a commit message, run only
+`tell_lint.py --plain` on the message itself. If humanized-prose-review is
+unavailable, say so in the task and label the affected text unreviewed.
+
 Keep a task small enough to converge in two corrections. Split a slice
 whose parts can be tested apart (a pure function first, the command
 that uses it next). Commit the task; a push needs its own OK.

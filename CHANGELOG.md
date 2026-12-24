@@ -17,6 +17,36 @@ Under "Behavior changes" are the changes that make an agent following the
 skill act differently. Under "Other changes" are changes to wording,
 records or checks only.
 
+## v6.0.0
+
+### agent-baseline
+
+Behavior changes:
+
+- The shared block moves to v5 and requires humanized-prose-review before
+  prose is shared, committed or pasted into a task. A commit message
+  requires only `tell_lint.py --plain` on the message itself. Label prose
+  unreviewed if the skill is unavailable.
+- This is a major release because every project that uses the block must
+  reinstall it. Set `SKILL` to the installed agent-baseline skill directory.
+  Then run `"$SKILL/scripts/baseline.sh" install AGENTS.md` in the project.
+
+### dispatching-agents and tl-coordinator
+
+Behavior changes:
+
+- Review prose supplied for an implementer to copy before putting it in
+  a brief or task. Ask agents writing prose to use humanized-prose-review
+  and return the audit record and linter summary. Rerun the linter on
+  delegated prose before accepting it.
+
+### humanized-prose-review
+
+Behavior changes:
+
+- The observed-tells register adds six checks for reviewers and expands
+  the check for figurative uses of "hold."
+
 ## v5.1.0
 
 ### readable-functional-code

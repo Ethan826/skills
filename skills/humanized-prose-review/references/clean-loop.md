@@ -31,7 +31,7 @@ nine. So larger texts get targeted auditors as well as general ones.
 
 | Size | Typical text | Review | Default cap |
 |---|---|---|---|
-| S | commit message, thread reply, under about 300 words | lint plus the writer's own audit; no agents | no loop |
+| S | commit message or short reply, under about 300 words | For a commit message, run only `tell_lint.py --plain` on the message itself. For a short reply, run the linter and audit the reply yourself. | no loop |
 | M | PR description, short doc, under about 1,500 words | lint plus one new general auditor who also runs the targeted checklist | 2 |
 | L | README, published doc, under about 5,000 words | lint plus one general auditor and one targeted auditor each round | 3 |
 | XL | reference catalog, or a long doc that agents reuse | as L, with the general audit split into sections of about 4,000 words, one auditor each | 3 |
@@ -70,8 +70,7 @@ A cap above the size's default needs the user's explicit OK. Pass it with
 `--max-rounds N --owner-approved`; the state records the raised cap and the
 approval.
 
-At size S, run the lint and audit the text yourself, as the skill's workflow
-describes. There is no loop and no auditor.
+At size S, follow the review in the table. There is no loop and no auditor.
 
 ### Splitting an XL text into sections
 
