@@ -1,0 +1,73 @@
+name: ci-shards
+
+on:
+  push:
+    branches: ["ci/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-shards-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  full:
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [typescript-core-lint, effect-v4-lint]
+        mode: [unset, ci]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.5.0
+          no-cache: true
+      - name: Full check
+        run: |
+          if [ "${{ matrix.mode }}" = ci ]; then export CI=true; else unset CI; fi
+          bash checks/${{ matrix.suite }}/run.sh --verbose
+  part:
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [typescript-core-lint, effect-v4-lint]
+        mode: [unset, ci]
+        part: [0, 1, 2, 3]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.5.0
+          no-cache: true
+      - name: Part of the suite
+        run: |
+          python3 .github/ci-shards/shard.py make checks/${{ matrix.suite }} 4 ${{ matrix.part }}
+          if [ "${{ matrix.mode }}" = ci ]; then export CI=true; else unset CI; fi
+          set -o pipefail
+          bash checks/${{ matrix.suite }}/shard.sh 2>&1 | tee "$RUNNER_TEMP/${{ matrix.suite }}-${{ matrix.mode }}-${{ matrix.part }}.txt"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: ${{ matrix.suite }}-${{ matrix.mode }}-${{ matrix.part }}
+          path: ${{ runner.temp }}/${{ matrix.suite }}-${{ matrix.mode }}-${{ matrix.part }}.txt
+          if-no-files-found: error
+          retention-days: 14
+  verify:
+    needs: [full, part]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: ${{ runner.temp }}/logs
+      - name: Every case ran once and passed
+        run: python3 .github/ci-shards/shard.py verify "$RUNNER_TEMP/logs" 4 4
+      - name: Every job passed
+        run: '[ "${{ needs.full.result }} ${{ needs.part.result }}" = "success success" ]'
