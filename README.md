@@ -230,7 +230,7 @@ the tool versions a skill's claims were checked against, the commit or
 folder hash of a third-party skill installed unmodified, or `none` with a
 reason. Every skill must have an entry.
 
-Eight GitHub Actions workflows run the gate and the checks:
+GitHub Actions runs the gates and checks below.
 
 - `gates.yml` runs `scripts/anchors_gate.py`, the tests of the scripts
   under `scripts/`, the checker tests of `humanized-prose-review` and
@@ -268,6 +268,13 @@ Eight GitHub Actions workflows run the gate and the checks:
   `skills/effect-v4/lint/` at pinned versions and requires each fixture
   to report its expected rule. A planted-defect suite shows that
   removing a rule fails the check.
+- `check-typescript-core-lint.yml` runs `checks/typescript-core-lint`.
+  It checks the lint profile in a consumer without Effect and in a
+  project with Effect. Its planted-defect suite checks that the runner
+  detects changes to the rules and bundle.
+- `lint-suite.yml` runs the full check and all four parts of the
+  planted-defect suite for each caller, once with `CI` unset and once
+  with `CI=true`. The final job verifies the logs from both modes.
 - `check-readable-functional-code-tsdoc.yml` runs
   `checks/readable-functional-code-tsdoc`, which tests the TSDoc gate
   in `readable-functional-code`: must-fail and must-pass cases with exact

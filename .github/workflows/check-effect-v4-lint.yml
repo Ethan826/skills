@@ -7,26 +7,27 @@ on:
       - "checks/effect-v4-lint/**"
       - "anchors.json"
       - ".github/workflows/check-effect-v4-lint.yml"
+      - ".github/workflows/lint-suite.yml"
+      - "scripts/suite_parts.py"
   pull_request:
     paths:
       - "skills/effect-v4/lint/**"
       - "checks/effect-v4-lint/**"
       - "anchors.json"
       - ".github/workflows/check-effect-v4-lint.yml"
+      - ".github/workflows/lint-suite.yml"
+      - "scripts/suite_parts.py"
 
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ startsWith(github.ref, 'refs/heads/ci/') && format('{0}-branch-{1}', github.workflow, github.ref) || format('{0}-run-{1}', github.workflow, github.run_id) }}
+  cancel-in-progress: ${{ startsWith(github.ref, 'refs/heads/ci/') }}
+
 jobs:
-  check:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-        with:
-          bun-version: 1.5.0
-          no-cache: true
-      - name: Effect v4 lint check
-        run: checks/effect-v4-lint/run.sh --verbose
-      - name: Effect v4 lint check tests
-        run: checks/effect-v4-lint/test-run.sh
+  lint:
+    uses: ./.github/workflows/lint-suite.yml
+    with:
+      directory: checks/effect-v4-lint
+      parts: 4

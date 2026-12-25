@@ -1,0 +1,136 @@
+name: lint-suite
+
+on:
+  workflow_call:
+    inputs:
+      directory:
+        required: true
+        type: string
+      parts:
+        required: true
+        type: number
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    outputs:
+      parts: ${{ steps.matrix.outputs.parts }}
+    steps:
+      - id: matrix
+        env:
+          PART_COUNT: ${{ inputs.parts }}
+        shell: bash
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          import os
+          import re
+
+          count = os.environ["PART_COUNT"]
+          if not re.fullmatch(r"[1-9]|1[0-6]", count):
+              raise SystemExit("parts must be an integer from 1 to 16")
+          print(f"parts={json.dumps(list(range(int(count))))}")
+          PY
+
+  full:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: ["unset", "true"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.5.0
+          no-cache: true
+      - name: Run full check
+        env:
+          SUITE_DIRECTORY: ${{ inputs.directory }}
+          MODE: ${{ matrix.mode }}
+        shell: bash
+        run: |
+          if [[ "$MODE" == unset ]]; then unset CI; else export CI=true; fi
+          if [[ -v CI ]]; then printf 'CI=%s\n' "$CI"; else echo 'CI is unset'; fi
+          "$SUITE_DIRECTORY/run.sh" --verbose
+
+  part:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: ["unset", "true"]
+        part: ${{ fromJSON(needs.plan.outputs.parts) }}
+    env:
+      LOG_NAME: part-${{ matrix.mode }}-${{ matrix.part }}.log
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.5.0
+          no-cache: true
+      - name: Run suite part
+        env:
+          SUITE_DIRECTORY: ${{ inputs.directory }}
+          MODE: ${{ matrix.mode }}
+          PART: ${{ matrix.part }}/${{ inputs.parts }}
+        shell: bash
+        run: |
+          set -o pipefail
+          if [[ "$MODE" == unset ]]; then unset CI; else export CI=true; fi
+          if [[ -v CI ]]; then printf 'CI=%s\n' "$CI"; else echo 'CI is unset'; fi
+          "$SUITE_DIRECTORY/test-run.sh" --part "$PART" 2>&1 | tee "$RUNNER_TEMP/$LOG_NAME"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: ${{ env.LOG_NAME }}
+          path: ${{ runner.temp }}/${{ env.LOG_NAME }}
+          if-no-files-found: error
+
+  verify:
+    if: always()
+    needs: [plan, full, part]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: always()
+        with:
+          pattern: part-*.log
+          path: logs
+          merge-multiple: true
+      - name: Verify both modes and job results
+        if: always()
+        env:
+          PART_COUNT: ${{ inputs.parts }}
+          PLAN_RESULT: ${{ needs.plan.result }}
+          FULL_RESULT: ${{ needs.full.result }}
+          PART_RESULT: ${{ needs.part.result }}
+        shell: bash
+        run: |
+          shopt -s nullglob
+          status=0
+          for mode in unset true; do
+            if [[ "$mode" == unset ]]; then label='CI is unset'; else label='CI=true'; fi
+            if count=$(python3 scripts/suite_parts.py "$PART_COUNT" logs/part-"$mode"-*.log 2>&1); then
+              report="$label: $count cases passed"
+            else
+              report="$label: $count"
+              status=1
+            fi
+            printf '%s\n' "$report" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+          if [[ "$PLAN_RESULT" != success || "$FULL_RESULT" != success || "$PART_RESULT" != success ]]; then
+            printf 'Job results: plan=%s full=%s part=%s\n' \
+              "$PLAN_RESULT" "$FULL_RESULT" "$PART_RESULT" | tee -a "$GITHUB_STEP_SUMMARY"
+            status=1
+          fi
+          exit "$status"
