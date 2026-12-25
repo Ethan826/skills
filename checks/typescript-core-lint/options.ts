@@ -85,6 +85,8 @@ const cases: Array<[string, string, Record<string, unknown>]> = [
   ["externalImports.domain[1]", "is a duplicate", { externalImports: { domain: ["pkg", "pkg"], runtime: [] } }],
   ["externalImports.domain[0]", "cannot name effect in a core layer", { externalImports: { domain: ["effect"], runtime: [] } }],
   ["externalImports.domain[0]", "cannot name effect in a core layer", { externalImports: { domain: ["effect/Schema"], runtime: [] } }],
+  ...["node:path", "path", "bun", "bun:test"].map((name): [string, string, Record<string, unknown>] =>
+    ["externalImports.domain[0]", "cannot name a builtin in a core layer", { externalImports: { domain: [name], runtime: [] } }]),
   ["identities", "is unknown", { identities: [] }],
   ["definitions", "must be a list", { definitions: {} }],
   ["definitions[0]", "must have exactly kind, file, exportName", { definitions: [{ kind: "empty-string", file: "src/id.ts" }] }],
@@ -182,7 +184,7 @@ assert.doesNotThrow(() => buildTypeScriptConfig({
   sourceRoot: "code/main",
   testRoot: "spec/examples",
   toolRoots: ["scripts/lint", "scripts/build"],
-  externalImports: { domain: ["@scope/pkg/subpath", "pkg"], runtime: ["node:fs", "effect/Schema"] },
+  externalImports: { domain: ["@scope/pkg/subpath", "pkg"], runtime: ["node:fs", "effect/Schema", "node:path", "path", "bun", "bun:test"] },
   testImports: ["node:fs/promises", "@scope/pkg", "node:test"],
   definitions: [
     definition,

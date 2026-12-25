@@ -5,7 +5,11 @@ const options = {
   tsconfigRootDir: fileURLToPath(new URL(".", import.meta.url)),
   layers: { domain: [], facade: ["domain"], program: ["domain", "facade"] },
   coreLayers: ["domain"],
-  externalImports: { domain: [], facade: ["effect"], program: ["effect/Effect", "node:process"] },
+  externalImports: {
+    domain: [],
+    facade: ["effect", "effect/Effect", "effect/Schema", "@effect/platform-node"],
+    program: ["effect", "effect/Effect", "@effect/platform-node", "node:process"],
+  },
   testImports: [],
   toolRoots: ["tools"],
   effectRoots: ["src/facade/effect", "src/program/effect", "tools/effect"],

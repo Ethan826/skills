@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "types": [],
+    "strict": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "paths": {
+      "@run/*": ["./src/runtime/*"],
+      "@local/*": ["./src/domain/*"],
+      "@pkg": ["../../node_modules/typescript/lib/typescript.d.ts"]
+    }
+  },
+  "include": ["**/*.ts"],
+  "files": ["../../outside-importer.ts"]
+}

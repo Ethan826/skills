@@ -1,0 +1,12 @@
+{
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#value": "./src/runtime/value.ts",
+    "#conditional": {
+      "import": "./src/runtime/value.ts",
+      "require": "./src/domain/value.ts"
+    },
+    "#pkg": "typescript"
+  }
+}

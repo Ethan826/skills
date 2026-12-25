@@ -1,15 +1,14 @@
 import ts from "typescript"
 import { importedModule, memberName, typedRule } from "./typescript-interop.rules.js"
 import { exportBinding, inside } from "./typescript-values.rule.js"
-
-export const effectModule = (value) =>
-  typeof value === "string" && (value === "effect" || value.startsWith("effect/") || value.startsWith("@effect/"))
+import { effectModule } from "./typescript-import-policy.js"
+import { importName } from "./typescript-imports.rule.js"
 
 export const effectImportRule = {
   meta: { type: "problem", schema: [] },
   create(context) {
     const check = (node) => {
-      if (node?.type === "Literal" && effectModule(node.value)) {
+      if (effectModule(importName(node))) {
         context.report({ node, message: "Import Effect only inside a declared Effect root." })
       }
     }
@@ -54,6 +53,8 @@ const globalProcess = (declaration) => {
   return false
 }
 
+const processModule = (name) => name === "node:process" || name === "process"
+
 const promiseMessage = "No Promise in core code."
 const awaitMessage = "No await in core code."
 const runMessage = "Run the program only from a declared entry point."
@@ -72,13 +73,20 @@ export const programRunRule = typedRule((context, { checker, tsNode, typeOf, sym
     if (node.async) asyncRun(node, "No async function in core code.")
   }
   const processMember = (node, name) => {
-    if (memberName(node) !== name || node.object.type !== "Identifier") return false
+    if (memberName(node) !== name) return false
+    if (memberName(node.object) === "process" && node.object.object.type === "Identifier" &&
+        node.object.object.name === "globalThis" && !symbol(node.object.object)?.declarations?.length) return true
+    if (node.object.type !== "Identifier") return false
     const declarations = symbol(node.object)?.declarations ?? []
-    return declarations.some((declaration) => importedModule(declaration) === "node:process" ||
+    return declarations.some((declaration) => processModule(importedModule(declaration)) ||
       (ts.isImportEqualsDeclaration(declaration) && ts.isExternalModuleReference(declaration.moduleReference) &&
-        declaration.moduleReference.expression?.text === "node:process")) ||
+        processModule(declaration.moduleReference.expression?.text))) ||
       (node.object.name === "process" && (declarations.length === 0 || declarations.some(globalProcess)))
   }
+  const importedExit = (node) => node.type === "Identifier" && symbol(node)?.declarations?.some(
+    (declaration) => ts.isImportSpecifier(declaration) &&
+      (declaration.propertyName ?? declaration.name).text === "exit" && processModule(importedModule(declaration)),
+  )
   const referenceSymbol = (node) => {
     const member = memberName(node)
     const typed = tsNode(node)
@@ -148,7 +156,7 @@ export const programRunRule = typedRule((context, { checker, tsNode, typeOf, sym
     },
     MemberExpression: recordEffectReference,
     CallExpression(node) {
-      if (isMain(node.callee) || processMember(node.callee, "exit")) {
+      if (isMain(node.callee) || processMember(node.callee, "exit") || importedExit(node.callee)) {
         add(node)
       }
     },

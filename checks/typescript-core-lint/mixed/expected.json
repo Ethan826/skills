@@ -1,5 +1,20 @@
 {
   "mustFail": {
+    "runtime.d.ts": [
+      ["no-var", "Unexpected var, use let or const instead.", 7]
+    ],
+    "src/program/process-exit.ts": [
+      ["rigor/program-runs", "Run the program only from a declared entry point.", 3]
+    ],
+    "src/program/process-global.ts": [
+      ["rigor/program-runs", "Run the program only from a declared entry point.", 1]
+    ],
+    "src/program/process-import.ts": [
+      ["rigor/program-runs", "Run the program only from a declared entry point.", 3]
+    ],
+    "tools/package-alias.ts": [
+      ["rigor/imports", "Import from tools reaches package \"effect\" as \"@aliased-effect\". Use the package's own name.", 1]
+    ],
     "platform.d.ts": [
       [
         "rigor/effect-imports",
@@ -230,7 +245,8 @@
     ]
   },
   "clean": [
-    "runtime.d.ts",
+    "src/program/own-exit.ts",
+    "src/program/process-controls.ts",
     "src/domain/text.ts",
     "src/facade/effect/currying.ts",
     "src/facade/effect/ordinary.ts",

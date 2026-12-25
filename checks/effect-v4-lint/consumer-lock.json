@@ -1,11 +1,11 @@
 [
   {
     "file": "bundle.json",
-    "sha256": "82ba7b308556fb67d825ba4643b1f6710666fc4dd5f4bd08ed2851b7eb817618"
+    "sha256": "e4b0e7042649d1d0388512e2e9848c295aec619f1b8a9d004e7ae1d07e319091"
   },
   {
     "file": "bundle.verify.js",
-    "sha256": "7a8ed419aa693060bb8fe5d3b7225bc2cf35991ba7e579c005640f60f571ac68"
+    "sha256": "8b5b1c1ecb2c9b90071cfe3c815cd128744f73905392c69146934a78f6ba948f"
   },
   {
     "file": "concat.rule.js",
@@ -108,16 +108,24 @@
     "sha256": "c2e42d93e1f094ad0a5a8e23d5af8eb252fe206c07efd000f2a922a0e4a07ff9"
   },
   {
+    "file": "typescript-import-policy.js",
+    "sha256": "50e38fcccabd6e4d46230da0da51289e79e6ec2db803ab41eeba456dad1214fd"
+  },
+  {
+    "file": "typescript-imports.rule.js",
+    "sha256": "5c994f8932b82870d07187f6d4bc50d442094c8da357fbcea335675652f65700"
+  },
+  {
     "file": "typescript-interop.rules.js",
     "sha256": "687f89604cd1ab098e13ed3653c9874da0f8a7c3b159e5d1cb617170cb3fe247"
   },
   {
     "file": "typescript-profile.js",
-    "sha256": "c4ea990e8829a111023ec050356d6211b2dbc1dda621639ad9f7404d8d4bbdbf"
+    "sha256": "4af698c52704e76a9c1953e313f9d67841dc9950dc66a007214c5e770a59d408"
   },
   {
     "file": "typescript-runtime.rules.js",
-    "sha256": "3ccf043056773aa0efd136658bb7f99c28ef11867b04f89e06c0d8e6ad7c564a"
+    "sha256": "e7101233f53449d2cf594d8090d54921d0d45963fb9f08a4db685f8de877dce1"
   },
   {
     "file": "typescript-values.rule.js",

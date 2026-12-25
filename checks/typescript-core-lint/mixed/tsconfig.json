@@ -8,7 +8,8 @@
     "moduleResolution": "NodeNext",
     "noEmit": true,
     "allowImportingTsExtensions": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "paths": { "@aliased-effect": ["./node_modules/effect/dist/index.d.ts"] }
   },
   "include": ["**/*.ts"]
 }
