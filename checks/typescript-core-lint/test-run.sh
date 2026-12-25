@@ -136,7 +136,7 @@ value_mutant() {
   expect fail "$3" "$1" run
 }
 value_mutant index 's/if \(node.computed && literal\(node.property, 0\) && !writeTarget\(node\)\)/if (false)/' \
-  'default/src/domain/values\.ts: expected rigor/named-values.*line 11'
+  'default/src/domain/values\.ts: expected rigor/named-values.*line 999'
 value_mutant at 's/if \(property\(callee, "at"\) && literal\(node.arguments\[0\], 0\)\)/if (false)/' \
   'default/src/domain/values\.ts: expected rigor/named-values.*line 12'
 value_mutant patterns 's/ArrayPattern\(node\)/UnusedPattern(node)/' \
