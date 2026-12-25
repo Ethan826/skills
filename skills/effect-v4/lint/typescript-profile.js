@@ -6,10 +6,12 @@ import { requireApprovals, exactKeys, record } from "./recursion.validation.js"
 import { effectConcatMessage, concatRuleFor } from "./concat.rule.js"
 import { valueRule } from "./typescript-values.rule.js"
 import { mutationRule, promiseChainRule, forwardingRule, testModifierRule } from "./typescript-interop.rules.js"
-import { effectImportRule, effectModule, programRunRule } from "./typescript-runtime.rules.js"
+import { effectImportRule, programRunRule } from "./typescript-runtime.rules.js"
+import { builtinName, effectModule } from "./typescript-import-policy.js"
+import { importsRule } from "./typescript-imports.rule.js"
 import {
   loops, failures, parsing, noRestrictedSyntax, bareNamesExcept, nameRegExp,
-  importRule, platformImports, typescriptBlock, sourceBlock, relaxedTestRules, message,
+  typescriptBlock, sourceBlock, relaxedTestRules, message,
   effectFailures, schemaMembers, getOrThrowMembers, literalSchemas, throwingSchemaImports,
 } from "./typescript-common.rules.js"
 
@@ -74,6 +76,7 @@ const moduleName = (path, value) => {
     if (value.slice(5).startsWith("node:") || !isBuiltin(value)) refuse(path, "must name a Node builtin")
     return
   }
+  if (/^bun:[a-z][a-z0-9-]*$/u.test(value)) return
   const parts = value.split("/")
   const name = parts.splice(0, value.startsWith("@") ? 2 : 1).join("/")
   if (!packageName.test(name) || parts.some((part) =>
@@ -160,6 +163,9 @@ const validate = (input) => {
       moduleName(itemPath, value)
       if (coreLayers.includes(name) && (value === "effect" || value.startsWith("effect/"))) {
         refuse(itemPath, "cannot name effect in a core layer")
+      }
+      if (coreLayers.includes(name) && builtinName(value)) {
+        refuse(itemPath, "cannot name a builtin in a core layer")
       }
     }, { distinct: true })
   }
@@ -253,10 +259,13 @@ const validate = (input) => {
 }
 
 export const buildTypeScriptConfig = (input) => {
+  const options = validate(input)
   const {
-    projectRoot, project, sourceRoot, testRoot, layers, layerNames, coreLayers,
+    projectRoot, project, sourceRoot, testRoot, externalImports,
     boundedRecursions, vocabularies, definitions, foreignModules, testImports, effectRoots, entryPoints,
-  } = validate(input)
+  } = options
+  const testExternalNames = new Set([...testImports, ...Object.values(externalImports).flat()]
+    .map((name) => builtinName(name) ?? name))
   const testGroups = [failures("typescript"), parsing("typescript")]
   const composition = [
     message("CallExpression > CallExpression.callee", "Use pipe to compose calls."),
@@ -292,8 +301,6 @@ export const buildTypeScriptConfig = (input) => {
     "rigor/forwarding-lambda": "error",
   }
   const bareNames = bareNamesExcept(vocabularies)
-  const imports = importRule(layers, coreLayers, platformImports)
-  const effectImports = importRule(layers, coreLayers, platformImports, [throwingSchemaImports])
   const modules = [...new Set(vocabularies.map((v) => v.module))]
   const filesUnder = (directory) => `${directory}/**/*.ts`
   const testFiles = filesUnder(testRoot)
@@ -308,13 +315,11 @@ export const buildTypeScriptConfig = (input) => {
       "forwarding-lambda": forwardingRule,
       "test-modifiers": testModifierRule,
       "effect-imports": effectImportRule,
+      imports: importsRule({ ...options, testExternalNames }),
       "program-runs": programRunRule,
     }),
+    { files: ["**/*.ts"], rules: { "rigor/imports": "error" } },
     sourceBlock(projectRoot, sourceRoot, boundedRecursions),
-    ...layerNames.map((layer) => ({
-      files: [`${sourceRoot}/${layer}/**/*.ts`],
-      rules: { "no-restricted-imports": imports(layer) },
-    })),
     {
       files: ["**/*.ts"],
       ignores: [`${testRoot}/**/*.ts`, ...modules, ...foreignModules],
@@ -363,18 +368,15 @@ export const buildTypeScriptConfig = (input) => {
       files: [file],
       rules: { "rigor/program-runs": ["error", { foreign: true }] },
     })),
-    ...effectRoots.map((directory) => {
-      const layer = layerNames.find((name) => directory === `${sourceRoot}/${name}` || within(directory, `${sourceRoot}/${name}`))
-      return {
-        files: [filesUnder(directory)],
-        rules: {
-          "no-restricted-imports": layer ? effectImports(layer) : ["error", { paths: [throwingSchemaImports] }],
-          "rigor/named-values": ["error", { projectRoot, testRoot, definitions, effect: true }],
-          "rigor/no-string-concatenation": ["error", "effect"],
-          "no-restricted-syntax": noRestrictedSyntax(...effectGroups, bareNames(null)),
-        },
-      }
-    }),
+    ...effectRoots.map((directory) => ({
+      files: [filesUnder(directory)],
+      rules: {
+        "no-restricted-imports": ["error", { paths: [throwingSchemaImports] }],
+        "rigor/named-values": ["error", { projectRoot, testRoot, definitions, effect: true }],
+        "rigor/no-string-concatenation": ["error", "effect"],
+        "no-restricted-syntax": noRestrictedSyntax(...effectGroups, bareNames(null)),
+      },
+    })),
     ...entryPoints.map(({ file, exportName }) => ({
       files: [file],
       rules: {

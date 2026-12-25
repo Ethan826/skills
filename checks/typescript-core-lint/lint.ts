@@ -38,7 +38,7 @@ for (const file of Object.keys(expected.notices)) {
 }
 for (const [file, reports] of Object.entries(expected.mustFail)) {
   for (const [rule, message, line] of reports) {
-    if ((mixed || ["rigor/named-values", "rigor/no-string-concatenation", "rigor/mutating-methods",
+    if ((mixed || ["rigor/imports", "rigor/named-values", "rigor/no-string-concatenation", "rigor/mutating-methods",
         "rigor/promise-chains", "rigor/forwarding-lambda", "rigor/test-modifiers", "eqeqeq", "no-eval"].includes(rule) ||
         message === "Use pipe to compose calls.") && line === undefined) {
       problems.push(`${file}: missing expected line for ${rule}`)

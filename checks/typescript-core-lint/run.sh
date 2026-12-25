@@ -25,23 +25,12 @@ python3 "$legacy/bundle-preflight.py" "$bundle" || fail "bundle preflight"
 mkdir "$work/bundle"
 cp "$bundle"/*.js "$bundle/bundle.json" "$work/bundle/"
 python3 "$legacy/bundle-preflight.py" "$work/bundle" || fail "consumer bundle preflight"
-python3 - "$work/bundle" "$legacy/consumer-lock.json" <<'PY' || fail "consumer-lock-mismatch"
-import hashlib
-import json
-import pathlib
-import sys
-
-bundle = pathlib.Path(sys.argv[1])
-actual = [
-    {"file": file.name, "sha256": hashlib.sha256(file.read_bytes()).hexdigest()}
-    for file in sorted(bundle.iterdir())
-]
-if actual != json.loads(pathlib.Path(sys.argv[2]).read_text()):
-    sys.exit("consumer-lock-mismatch")
-PY
+python3 "$here/consumer-lock.py" "$work/bundle" "$legacy/consumer-lock.json" || fail "consumer-lock-mismatch"
 cp "$here"/{package.json,bun.lock,expected.json,lint.ts,options.ts,no-effect.ts} "$work/"
 cp "$legacy/versions.ts" "$work/"
 cp -R "$here/fixtures" "$work/"
+printf 'export const value = 1\n' > "$work/outside.js"
+ln -s ../../outside.js "$work/fixtures/architecture/linked.js"
 cd "$work"
 if [ -n "$deps" ]; then
   [ -d "$deps/node_modules" ] || fail "--deps has no node_modules"

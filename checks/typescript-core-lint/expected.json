@@ -1,5 +1,292 @@
 {
   "mustFail": {
+    "architecture/package-alias.ts": [
+      [
+        "rigor/imports",
+        "Import from elsewhere in the project reaches package \"typescript\" as \"#pkg\". Use the package's own name.",
+        1
+      ],
+      [
+        "rigor/imports",
+        "Import from elsewhere in the project reaches package \"typescript\" as \"@pkg\". Use the package's own name.",
+        2
+      ]
+    ],
+    "architecture/src/adapter/effect-root.ts": [
+      [
+        "rigor/imports",
+        "Import from layer adapter reaches layer runtime inside Effect root src/runtime/effect. Source may enter an Effect root only from an Effect root.",
+        1
+      ]
+    ],
+    "architecture/src/domain/computed.ts": [
+      [
+        "rigor/imports",
+        "Import from layer domain has a computed specifier. Use a literal module name.",
+        1
+      ]
+    ],
+    "architecture/src/domain/conditional.ts": [
+      [
+        "rigor/imports",
+        "Import from layer domain reaches layer runtime. Allowed layers: domain.",
+        1
+      ],
+      [
+        "@typescript-eslint/no-require-imports",
+        "A `require()` style import is forbidden.",
+        2
+      ]
+    ],
+    "architecture/src/domain/dynamic.ts": [
+      [
+        "rigor/imports",
+        "Import from layer domain reaches layer runtime. Allowed layers: domain.",
+        1
+      ]
+    ],
+    "architecture/src/domain/import-map.ts": [
+      [
+        "rigor/imports",
+        "Import from layer domain reaches layer runtime. Allowed layers: domain.",
+        1
+      ]
+    ],
+    "architecture/src/domain/import-type.ts": [
+      [
+        "rigor/imports",
+        "Import from layer domain reaches layer runtime. Allowed layers: domain.",
+        1
+      ]
+    ],
+    "architecture/src/domain/javascript.ts": [
+      [
+        "rigor/imports",
+        "Import from layer domain reaches layer runtime. Allowed layers: domain.",
+        1
+      ]
+    ],
+    "architecture/src/domain/package-alias.ts": [
+      [
+        "rigor/imports",
+        "Import from layer domain reaches package \"typescript\" as \"#pkg\". Use the package's own name.",
+        1
+      ],
+      [
+        "rigor/imports",
+        "Import from layer domain reaches package \"typescript\" as \"@pkg\". Use the package's own name.",
+        2
+      ]
+    ],
+    "architecture/src/domain/pairs.ts": [
+      [
+        "rigor/imports",
+        "Import from layer domain reaches layer runtime. Allowed layers: domain.",
+        2
+      ],
+      [
+        "rigor/imports",
+        "Import from layer domain reaches layer adapter. Allowed layers: domain.",
+        3
+      ]
+    ],
+    "architecture/src/domain/paths.ts": [
+      [
+        "rigor/imports",
+        "Import from layer domain reaches layer runtime. Allowed layers: domain.",
+        1
+      ]
+    ],
+    "architecture/src/domain/re-export.ts": [
+      [
+        "rigor/imports",
+        "Import from layer domain reaches layer runtime. Allowed layers: domain.",
+        1
+      ],
+      [
+        "rigor/imports",
+        "Import from layer domain reaches layer runtime. Allowed layers: domain.",
+        3
+      ]
+    ],
+    "architecture/src/domain/require.ts": [
+      [
+        "rigor/imports",
+        "Import from layer domain reaches layer runtime. Allowed layers: domain.",
+        1
+      ],
+      [
+        "@typescript-eslint/no-require-imports",
+        "A `require()` style import is forbidden.",
+        1
+      ],
+      [
+        "@typescript-eslint/no-require-imports",
+        "A `require()` style import is forbidden.",
+        2
+      ]
+    ],
+    "architecture/src/domain/side-effect.ts": [
+      [
+        "rigor/imports",
+        "Import from layer domain reaches layer runtime. Allowed layers: domain.",
+        1
+      ]
+    ],
+    "architecture/src/domain/type.ts": [
+      [
+        "rigor/imports",
+        "Import from layer domain reaches layer runtime. Allowed layers: domain.",
+        1
+      ]
+    ],
+    "architecture/src/runtime/ambient.ts": [
+      [
+        "rigor/imports",
+        "Import from layer runtime reaches external module \"other-ambient\". Allowed external names: node:path, typescript, allowed-ambient, effect.",
+        2
+      ],
+      [
+        "rigor/imports",
+        "Import from layer runtime cannot resolve \"unknown-ambient\". Use a resolvable module name.",
+        3
+      ]
+    ],
+    "architecture/src/runtime/external.ts": [
+      [
+        "rigor/imports",
+        "Import from layer runtime reaches external module \"node:fs\". Allowed external names: node:path, typescript, allowed-ambient, effect.",
+        3
+      ],
+      [
+        "rigor/imports",
+        "Import from layer runtime reaches external module \"typescript/lib/typescript.js\". Allowed external names: node:path, typescript, allowed-ambient, effect.",
+        5
+      ],
+      [
+        "rigor/effect-imports",
+        "Import Effect only inside a declared Effect root.",
+        6
+      ]
+    ],
+    "architecture/src/runtime/facade.ts": [
+      [
+        "rigor/imports",
+        "Import from layer runtime reaches layer runtime inside Effect root src/runtime/effect. Source may enter an Effect root only from an Effect root.",
+        1
+      ]
+    ],
+    "architecture/src/runtime/pairs.ts": [
+      [
+        "rigor/imports",
+        "Import from layer runtime reaches layer adapter. Allowed layers: runtime, domain.",
+        3
+      ]
+    ],
+    "architecture/src/runtime/project-edge.ts": [
+      [
+        "rigor/imports",
+        "Import from layer runtime reaches outside the project. Local imports must stay inside the project.",
+        1
+      ]
+    ],
+    "architecture/src/runtime/tests.ts": [
+      [
+        "rigor/imports",
+        "Import from layer runtime reaches tests. Allowed layers: runtime, domain.",
+        1
+      ]
+    ],
+    "architecture/src/runtime/unlayered-target.ts": [
+      [
+        "rigor/imports",
+        "Import from layer runtime reaches source outside declared layers. Allowed layers: runtime, domain.",
+        1
+      ],
+      [
+        "rigor/imports",
+        "Import from layer runtime reaches tools. Allowed layers: runtime, domain.",
+        2
+      ]
+    ],
+    "architecture/src/unlayered-empty.ts": [
+      [
+        "rigor/imports",
+        "Source file is outside every declared layer. Place it in a declared layer.",
+        1
+      ]
+    ],
+    "architecture/src/unlayered.ts": [
+      [
+        "rigor/imports",
+        "Source file is outside every declared layer. Place it in a declared layer.",
+        1
+      ]
+    ],
+    "architecture/test/external.ts": [
+      [
+        "rigor/imports",
+        "Import from tests reaches external module \"other-ambient\". Allowed external names: Effect and the names in testImports or externalImports.",
+        4
+      ]
+    ],
+    "architecture/test/local.ts": [
+      [
+        "rigor/imports",
+        "Import from tests reaches elsewhere in the project. Tests may import only source, tests and tools.",
+        4
+      ]
+    ],
+    "architecture/test/package-alias.ts": [
+      [
+        "rigor/imports",
+        "Import from tests reaches package \"typescript\" as \"#pkg\". Use the package's own name.",
+        1
+      ],
+      [
+        "rigor/imports",
+        "Import from tests reaches package \"typescript\" as \"@pkg\". Use the package's own name.",
+        2
+      ]
+    ],
+    "architecture/tools/computed.ts": [
+      [
+        "rigor/imports",
+        "Import from tools has a computed specifier. Use a literal module name.",
+        1
+      ]
+    ],
+    "architecture/tools/local.ts": [
+      [
+        "rigor/imports",
+        "Import from tools reaches tests. Tools may import only source and tools.",
+        1
+      ],
+      [
+        "rigor/imports",
+        "Import from tools reaches elsewhere in the project. Tools may import only source and tools.",
+        4
+      ]
+    ],
+    "architecture/tools/package-alias.ts": [
+      [
+        "rigor/imports",
+        "Import from tools reaches package \"typescript\" as \"#pkg\". Use the package's own name.",
+        1
+      ],
+      [
+        "rigor/imports",
+        "Import from tools reaches package \"typescript\" as \"@pkg\". Use the package's own name.",
+        2
+      ]
+    ],
+    "architecture/unresolved.ts": [
+      [
+        "rigor/imports",
+        "Import from elsewhere in the project cannot resolve \"missing-package\". Use a resolvable module name.",
+        1
+      ]
+    ],
     "default/src/domain/for.ts": [
       [
         "no-restricted-syntax",
@@ -97,14 +384,16 @@
     ],
     "default/src/domain/import-up.ts": [
       [
-        "no-restricted-imports",
-        "'../runtime/value.ts' import is restricted from being used by a pattern. domain may import only nothing from the other layers."
+        "rigor/imports",
+        "Import from layer domain reaches layer runtime. Allowed layers: domain.",
+        1
       ]
     ],
     "default/src/domain/import-node.ts": [
       [
-        "no-restricted-imports",
-        "'node:fs' import is restricted from being used by a pattern. Core layers import no platform module (node:*, bun, bun:*)."
+        "rigor/imports",
+        "Import from layer domain reaches external module \"node:fs\". Allowed external names: none.",
+        1
       ]
     ],
     "default/src/domain/vocabulary.ts": [
@@ -289,14 +578,16 @@
     ],
     "moved/code/main/domain/import-up.ts": [
       [
-        "no-restricted-imports",
-        "'../runtime/value.ts' import is restricted from being used by a pattern. domain may import only nothing from the other layers."
+        "rigor/imports",
+        "Import from layer domain reaches layer runtime. Allowed layers: domain.",
+        1
       ]
     ],
     "moved/code/main/domain/import-node.ts": [
       [
-        "no-restricted-imports",
-        "'node:fs' import is restricted from being used by a pattern. Core layers import no platform module (node:*, bun, bun:*)."
+        "rigor/imports",
+        "Import from layer domain reaches external module \"node:fs\". Allowed external names: none.",
+        1
       ]
     ],
     "moved/code/main/domain/vocabulary.ts": [
@@ -899,6 +1190,11 @@
     ],
     "default/src/domain/channels.ts": [
       [
+        "rigor/imports",
+        "Import from layer domain reaches external module \"fixture-test\". Allowed external names: none.",
+        20
+      ],
+      [
         "rigor/named-values",
         "Declare a helper of kind empty-string in definitions and use it.",
         2
@@ -1458,6 +1754,11 @@
     ],
     "moved/code/main/domain/channels.ts": [
       [
+        "rigor/imports",
+        "Import from layer domain reaches external module \"fixture-test\". Allowed external names: none.",
+        20
+      ],
+      [
         "rigor/named-values",
         "Declare a helper of kind empty-string in definitions and use it.",
         2
@@ -1830,8 +2131,8 @@
     ],
     "default/src/runtime/foreign-negative.ts": [
       [
-        "no-restricted-imports",
-        "'../adapter/value.ts' import is restricted from being used by a pattern. runtime may import only domain from the other layers.",
+        "rigor/imports",
+        "Import from layer runtime reaches layer adapter. Allowed layers: runtime, domain.",
         1
       ],
       [
@@ -1911,6 +2212,11 @@
       ]
     ],
     "default/src/domain/new-scope.ts": [
+      [
+        "rigor/imports",
+        "Import from layer domain reaches external module \"fixture-test\". Allowed external names: none.",
+        1
+      ],
       [
         "rigor/mutating-methods",
         "Return a new value.",
@@ -2024,6 +2330,11 @@
       ]
     ],
     "default/test/test-calls.ts": [
+      [
+        "rigor/imports",
+        "Import from tests reaches external module \"other-test\". Allowed external names: Effect and the names in testImports or externalImports.",
+        3
+      ],
       [
         "rigor/test-modifiers",
         "Run every test.",
@@ -2439,8 +2750,8 @@
     ],
     "moved/code/main/runtime/foreign-negative.ts": [
       [
-        "no-restricted-imports",
-        "'../adapter/value.ts' import is restricted from being used by a pattern. runtime may import only domain from the other layers.",
+        "rigor/imports",
+        "Import from layer runtime reaches layer adapter. Allowed layers: runtime, domain.",
         1
       ],
       [
@@ -2520,6 +2831,11 @@
       ]
     ],
     "moved/code/main/domain/new-scope.ts": [
+      [
+        "rigor/imports",
+        "Import from layer domain reaches external module \"fixture-test\". Allowed external names: none.",
+        1
+      ],
       [
         "rigor/mutating-methods",
         "Return a new value.",
@@ -2633,6 +2949,11 @@
       ]
     ],
     "moved/spec/examples/test-calls.ts": [
+      [
+        "rigor/imports",
+        "Import from tests reaches external module \"other-test\". Allowed external names: Effect and the names in testImports or externalImports.",
+        3
+      ],
       [
         "rigor/test-modifiers",
         "Run every test.",
@@ -3068,6 +3389,21 @@
     ]
   },
   "clean": [
+    "architecture/ambient.d.ts",
+    "architecture/elsewhere.ts",
+    "architecture/src/adapter/pairs.ts",
+    "architecture/src/adapter/value.ts",
+    "architecture/src/domain/near.ts",
+    "architecture/src/domain/runtime/near.ts",
+    "architecture/src/domain/value.ts",
+    "architecture/src/runtime/effect/local.ts",
+    "architecture/src/runtime/effect/value.ts",
+    "architecture/src/runtime/through-facade.ts",
+    "architecture/src/runtime/value.ts",
+    "architecture/test/computed.ts",
+    "architecture/test/value.ts",
+    "architecture/tools/external.ts",
+    "architecture/tools/value.ts",
     "default/test/await.ts",
     "moved/spec/examples/await.ts",
     "default/src/runtime/value.ts",

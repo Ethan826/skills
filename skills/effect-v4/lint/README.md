@@ -208,8 +208,8 @@ export default buildTypeScriptConfig({
 ```
 
 All five options in the example are required. The builder validates the
-layer names, edges and core layer list. It also validates the external
-and test import lists.
+layer names, edges and core layer list, along with the external and test
+import lists.
 `sourceRoot` (default `src`), `testRoot` (default `test`) and optional
 `toolRoots` must be disjoint project-relative POSIX paths. Optional
 `definitions`, `vocabularies`, `foreignModules`, `boundedRecursions`,
@@ -331,8 +331,42 @@ They still forbid string concatenation and accessing the first array
 or tuple item by index or `.at(0)`. Destructure the array or tuple in
 tests. Indexed writes do not count as head reads. Tests retain the
 vocabulary, assertion, comment and JSON access rules. Under
-`sourceRoot`, the recursion and named-number rules apply. Layer directories
-also restrict layer imports and core imports of `node:*`, `bun` and `bun:*`.
+`sourceRoot`, the recursion and named-number rules apply.
+
+### Import boundaries
+
+`rigor/imports` checks import and re-export declarations, side-effect and
+type imports, dynamic `import(...)`, TypeScript import types and
+`import x = require(...)`. TypeScript resolves each literal specifier using
+the project's compiler options and the import or require mode of that use.
+The rule checks local files by real path, including files reached through
+aliases or symbolic links. A local target beyond the project root reports.
+An unresolved specifier reports too.
+
+Node and Bun builtins, ambient modules, and files marked external by
+TypeScript or found under `node_modules` count as external. Import a package
+by its own name, including when TypeScript finds its declaration in
+`@types`. A package alias reports in every scope. External lists use exact
+names, so `effect` and `effect/Schema` need separate entries where the list
+applies. Both spellings of a Node builtin count as its `node:` name. Bun
+builtins keep `bun` or their `bun:` name. Core lists cannot name builtins or
+`effect` and its subpaths.
+
+| Importer | Local targets | External names |
+| --- | --- | --- |
+| Layer | The same layer and layers named in its `layers` entry | Its `externalImports` |
+| Source outside declared layers | The file itself reports once | None |
+| Tool | Source and tools | Any |
+| Test | Source, tests and tools | `testImports`, Effect and any layer's declared external names |
+| Elsewhere in the project | Anywhere in the project | Any |
+
+Ordinary source cannot import a file inside an Effect root, even in its own
+layer. Each re-export counts as a separate edge. Computed dynamic imports
+report in source and tools. In tests and elsewhere, their targets escape
+the check. The TypeScript ESLint rules also report standalone `require(...)`
+and triple-slash path references. A locally declared `require` escapes the
+require rule. The import rules only check modules ESLint visits and do not
+inspect what an imported package does.
 
 ### Effect roots
 
@@ -399,8 +433,9 @@ pass it as an argument or store it. Import and re-export specifiers
 and type positions are exempt. The rule also checks
 `await`, `for await`, async functions,
 `new Promise`, `Promise.x`, `Promise` types and calls to `process.exit`
-or assignments to `process.exitCode` on the global or a `node:process`
-import. Foreign modules keep their asynchrony exemption. An entry's
+or assignments to `process.exitCode` on the global, `globalThis.process`
+or an import from `node:process` or `process`. Calls to the named `exit`
+import also count. Foreign modules keep their asynchrony exemption. An entry's
 mutation rule permits the `process.exitCode` accessor, and the run rule
 keeps the write inside the initializer.
 
@@ -408,12 +443,10 @@ Indirect runners can escape when the checker loses the original
 declaration. The Promise forms do not cover `globalThis.Promise`,
 renamed or destructured Promise, `PromiseLike` types or calls that
 return promises without any listed form. The process check can miss
-aliases made after import and computed property names.
+aliases made after import, destructuring and nonliteral property names.
 
-This slice is part of an unreleased profile. S09b2 adds import graph enforcement,
-including the external and test import lists and test layer edges.
-S09b3 and S09b4 add the remaining checks and release work before the
-profile is available for adoption.
+This slice is part of an unreleased profile. S09b2b covers file inventory.
+S09b3 and S09b4 cover the remaining checks and release work.
 
 ## Local callable cycles
 

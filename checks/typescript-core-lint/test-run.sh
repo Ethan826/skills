@@ -31,7 +31,7 @@ setup() {
   cp "$repo/$bundle"/*.js "$repo/$bundle/bundle.json" "$r/$bundle/"
   cp "$legacy"/{bundle-preflight.py,consumer-lock.json,versions.ts} "$r/checks/effect-v4-lint/"
   cp "$legacy/consumer-lock.json" "$c/"
-  cp "$here"/{run.sh,package.json,bun.lock,expected.json,lint.ts,options.ts,no-effect.ts} "$c/"
+  cp "$here"/{run.sh,consumer-lock.py,package.json,bun.lock,expected.json,lint.ts,options.ts,no-effect.ts} "$c/"
   cp -R "$here/fixtures" "$c/"
   cp -R "$here/mixed" "$c/"
 }
@@ -64,7 +64,7 @@ expect() {
   fi
 }
 run() { "$c/run.sh" --repo "$r" --deps "$scratch/deps" --mixed-deps "$scratch/mixed-deps"; }
-ok='^typescript-core-lint check: OK \(112 must-fail fixtures \(583 expected reports, 2 expected notices\), 35 clean controls; 102 option refusals, 4 accepted configurations; no Effect; mixed: 27 must-fail fixtures \(170 expected reports, 0 expected notices\), 13 clean controls; consumer lock\)$'
+ok='^typescript-core-lint check: OK \(143 must-fail fixtures \(634 expected reports, 2 expected notices\), 50 clean controls; 106 option refusals, 4 accepted configurations; no Effect; mixed: 32 must-fail fixtures \(175 expected reports, 0 expected notices\), 14 clean controls; consumer lock\)$'
 
 setup clean
 expect 0 "$ok" "clean (fresh install)" "$here/run.sh" --repo "$r"
@@ -88,7 +88,8 @@ if ! grep -Fq 'FAIL: bundle module resolution' "$scratch/out"; then
   failed=$((failed + 1))
 fi
 
-for module in typescript-common.rules.js typescript-interop.rules.js typescript-profile.js typescript-runtime.rules.js typescript-values.rule.js; do
+for module in typescript-common.rules.js typescript-import-policy.js typescript-imports.rule.js \
+  typescript-interop.rules.js typescript-profile.js typescript-runtime.rules.js typescript-values.rule.js; do
   setup "digest-${module}"
   printf '\n// Unreviewed bytes\n' >>"$r/$bundle/$module"
   expect fail "bundle-digest-mismatch: $module" "$module digest mismatch" run
@@ -271,6 +272,76 @@ interop_mutant test-option 's/if \(modifiers.includes\(key\) && !literal\(proper
   'default/test/test-calls\.ts: expected rigor/test-modifiers.*line 5\)'
 interop_mutant test-option-callback 's/^      if \(!node.arguments.some\(\(other\).*\n//m' \
   'default/test/test-calls\.ts: unexpected rigor/test-modifiers:.*line 33\)'
+
+import_mutant() {
+  setup "$1"
+  plant "$r/$bundle/$2" "$3"
+  expect fail "$4" "$1" run
+}
+policy=typescript-import-policy.js
+imports=typescript-imports.rule.js
+profile=typescript-profile.js
+runtime=typescript-runtime.rules.js
+import_mutant extra-layer-edge "$policy" 's/!allowed.includes\(to.layer\)/(!allowed.includes(to.layer) \&\& to.layer !== "runtime")/' \
+  'architecture/src/domain/pairs\.ts: expected rigor/imports.*line 2\)'
+import_mutant lost-layer-edge "$policy" 's/!allowed.includes\(to.layer\)/!allowed.includes(to.layer) || (from.layer === "adapter" \&\& to.layer === "runtime")/' \
+  'architecture/src/adapter/pairs\.ts: unexpected rigor/imports:.*line 2\)'
+import_mutant path-spelling "$imports" 's~const result = ts.resolveModuleName.*~const result = name.startsWith(".") ? { resolvedFileName: ts.sys.resolvePath(file.fileName.slice(0, file.fileName.lastIndexOf("/") + 1) + name) } : undefined~; s/realpathSync\(result.resolvedFileName\)/result.resolvedFileName/' \
+  'architecture/src/domain/paths\.ts: expected rigor/imports.*reaches layer runtime.*line 1\)'
+import_mutant no-resolution-mode "$imports" 's/cache, undefined, mode\)/cache)/' \
+  'architecture/src/domain/conditional\.ts: expected rigor/imports.*line 1\)'
+import_mutant no-import-declaration "$imports" 's/^    ImportDeclaration:.*\n//m' \
+  'architecture/src/domain/paths\.ts: expected rigor/imports.*line 1\)'
+import_mutant no-side-effect-import "$imports" 's/ImportDeclaration: \(node\) => check\(node.source\)/ImportDeclaration: (node) => { if (node.specifiers.length) check(node.source) }/' \
+  'architecture/src/domain/side-effect\.ts: expected rigor/imports.*line 1\)'
+import_mutant no-dynamic-import "$imports" 's/^    ImportExpression:.*\n//m' \
+  'architecture/src/domain/dynamic\.ts: expected rigor/imports.*line 1\)'
+import_mutant no-export-all "$imports" 's/^    ExportAllDeclaration:.*\n//m' \
+  'architecture/src/domain/re-export\.ts: expected rigor/imports.*line 1\)'
+import_mutant no-export-named "$imports" 's/^    ExportNamedDeclaration:.*\n//m' \
+  'architecture/src/domain/re-export\.ts: expected rigor/imports.*line 3\)'
+import_mutant no-external-module-reference "$imports" 's/^    TSExternalModuleReference:.*\n//m' \
+  'architecture/src/domain/require\.ts: expected rigor/imports.*line 1\)'
+import_mutant skip-type-declaration "$imports" 's/ImportDeclaration: \(node\) => check\(node.source\)/ImportDeclaration: (node) => { if (node.importKind !== "type") check(node.source) }/' \
+  'architecture/src/domain/type\.ts: expected rigor/imports.*line 1\)'
+import_mutant no-import-type "$imports" 's/^    TSImportType\(node\) \{.*?^    \},\n//ms' \
+  'architecture/src/domain/import-type\.ts: expected rigor/imports.*line 1\)'
+import_mutant layer-by-folder "$policy" 's/options.layerNames.find\(\(name\) => within\(file, .*?\)\)/options.layerNames.slice().reverse().find((name) => file.split("\/").includes(name))/' \
+  'architecture/src/domain/near\.ts: unexpected rigor/imports:.*line 1\)'
+import_mutant unrestricted-layer-external "$policy" 's/if \(!allowed.some.*\) \{/if (false) {/' \
+  'architecture/src/runtime/external\.ts: expected rigor/imports.*node:fs.*line 3\)'
+import_mutant node-prefix "$policy" 's/if \(isBuiltin\(name\)\) return .*/if (isBuiltin(name)) return name/' \
+  'architecture/src/runtime/external\.ts: unexpected rigor/imports:.*"path".*line 1\)'
+import_mutant external-package-only "$policy" 's/\(builtinName\(entry\) \?\? entry\) === name/packagePart(builtinName(entry) ?? entry) === packagePart(name)/' \
+  'architecture/src/runtime/external\.ts: expected rigor/imports.*typescript/lib/typescript\.js.*line 5\)'
+import_mutant trust-external-mark "$imports" 's/result.isExternalLibraryImport \|\| packageName/result.isExternalLibraryImport/' \
+  'architecture/src/domain/package-alias\.ts: expected rigor/imports.*as "#pkg".*line 1\)'
+import_mutant no-ambient "$imports" 's/ambientModule\(program.getTypeChecker\(\), usage, name\)/false/' \
+  'architecture/src/runtime/ambient\.ts: expected rigor/imports.*external module "other-ambient".*line 2\)'
+import_mutant tests-as-source "$policy" 's/const to = target.place/const to = target.place.kind === "test" ? { ...target.place, kind: "layer", layer: from.layer } : target.place/' \
+  'architecture/src/runtime/tests\.ts: expected rigor/imports.*line 1\)'
+import_mutant open-effect-root "$policy" 's/if \(!from.effectRoot \&\& to.effectRoot\)/if (false)/' \
+  'architecture/src/runtime/facade\.ts: expected rigor/imports.*line 1\)'
+import_mutant computed-import "$policy" 's/if \(from.kind === "layer" \|\| from.kind === "tool"\)/if (false)/' \
+  'architecture/tools/computed\.ts: expected rigor/imports.*line 1\)'
+import_mutant unresolved-import "$policy" 's/^  if \(kind === "unresolved"\) return .*/  if (kind === "unresolved") return/m' \
+  'architecture/unresolved\.ts: expected rigor/imports.*line 1\)'
+import_mutant unlayered-file "$imports" 's/context.report\(\{ node, message: "Source file is outside every declared layer.*?\}\)//' \
+  'architecture/src/unlayered-empty\.ts: expected rigor/imports.*line 1\)'
+import_mutant no-test-external-list "$profile" 's/\[\.\.\.testImports, \.\.\.Object.values/\[...Object.values/' \
+  'architecture/test/external\.ts: unexpected rigor/imports:.*"only-test".*line 1\)'
+import_mutant no-real-path "$imports" 's/realpathSync\(result.resolvedFileName\)/result.resolvedFileName/' \
+  'architecture/src/runtime/project-edge\.ts: expected rigor/imports.*line 1\)'
+import_mutant core-builtin "$profile" 's/if \(coreLayers.includes\(name\) \&\& builtinName\(value\)\)/if (false)/' \
+  'expected refusal for externalImports\.domain\[0\]: cannot name a builtin'
+import_mutant bare-process-module "$runtime" 's/ \|\| name === "process"//' \
+  'src/program/process-import\.ts: expected rigor/program-runs.*line 3\)'
+import_mutant global-this-process "$runtime" 's/if \(memberName\(node.object\) === "process"/if (false \&\& memberName(node.object) === "process"/' \
+  'src/program/process-global\.ts: expected rigor/program-runs.*line 1\)'
+import_mutant named-process-exit "$runtime" 's/ \|\| importedExit\(node.callee\)//' \
+  'src/program/process-exit\.ts: expected rigor/program-runs.*line 3\)'
+import_mutant process-by-name "$runtime" 's/ \|\| importedExit\(node.callee\)/ || node.callee.name === "exit"/' \
+  'src/program/process-controls\.ts: unexpected rigor/program-runs:.*line 3\)'
 
 setup replacement-type
 perl -0pi -e 's/export const text: string = empty/export const text: string = 0/' "$c/fixtures/definition-replacements/src/domain/uses.ts"
