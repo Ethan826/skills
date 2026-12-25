@@ -86,7 +86,7 @@ jobs:
           set -o pipefail
           if [[ "$MODE" == unset ]]; then unset CI; else export CI=true; fi
           if [[ -v CI ]]; then printf 'CI=%s\n' "$CI"; else echo 'CI is unset'; fi
-          "$SUITE_DIRECTORY/test-run.sh" --part "$PART" 2>&1 | tee "$RUNNER_TEMP/$LOG_NAME"
+          "$SUITE_DIRECTORY/test-run.sh" --part "$PART" 2>&1 | tee "$RUNNER_TEMP/${LOG_NAME/-1.log/-other.log}"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
