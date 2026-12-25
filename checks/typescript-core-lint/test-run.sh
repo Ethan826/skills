@@ -113,7 +113,7 @@ setup imports-effect
 printf '\nimport "effect"\n' >>"$r/$bundle/typescript-common.rules.js"
 refresh "$r/$bundle/typescript-common.rules.js"
 expect fail "(Cannot find (module|package).*effect|Could not resolve.*effect|Cannot resolve.*effect)" "Effect import fails module resolution" run
-if (( cases % parts == part )) && ! grep -Fq 'FAIL: bundle module resolution' "$scratch/out"; then
+if (( cases % parts == part )) && ! grep -Fq 'FAIL: no such text' "$scratch/out"; then
   fail_case "Effect mutant did not reach module loading"
 fi
 
