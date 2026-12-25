@@ -12,5 +12,6 @@
       "@pkg": ["../../node_modules/typescript/lib/typescript.d.ts"]
     }
   },
-  "include": ["**/*.ts"]
+  "include": ["**/*.ts"],
+  "files": ["../../outside-importer.ts"]
 }

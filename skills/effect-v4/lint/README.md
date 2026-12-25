@@ -339,9 +339,11 @@ vocabulary, assertion, comment and JSON access rules. Under
 type imports, dynamic `import(...)`, TypeScript import types and
 `import x = require(...)`. TypeScript resolves each literal specifier using
 the project's compiler options and the import or require mode of that use.
-The rule checks local files by real path, including files reached through
-aliases or symbolic links. A local target beyond the project root reports.
-An unresolved specifier reports too.
+The rule checks the real paths of importers and local targets, including
+files reached through aliases or symbolic links. A local target beyond the
+project root reports. If an importer resolves outside the project root, the
+rule reports the file once and skips its imports. An unresolved specifier
+reports too.
 
 Node and Bun builtins, ambient modules, and files marked external by
 TypeScript or found under `node_modules` count as external. Import a package

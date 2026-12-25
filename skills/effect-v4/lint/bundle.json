@@ -111,7 +111,7 @@
     },
     {
       "path": "typescript-imports.rule.js",
-      "sha256": "dccdddcb770f03207a34f7558e1c6fbd094871cf2b716388c6271216376e9c9e"
+      "sha256": "5c994f8932b82870d07187f6d4bc50d442094c8da357fbcea335675652f65700"
     },
     {
       "path": "typescript-interop.rules.js",

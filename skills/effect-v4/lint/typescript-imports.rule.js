@@ -49,7 +49,12 @@ export const importName = (node) => {
 }
 
 export const importsRule = (options) => typedRule((context, { program, tsNode }) => {
-  const from = importPlace(options, projectPath(options.projectRoot, context.physicalFilename))
+  const from = importPlace(options, projectPath(options.projectRoot, realpathSync(context.physicalFilename)))
+  if (from.kind === "outside") return {
+    Program(node) {
+      context.report({ node, message: "File resolves outside the project. Place it inside the project." })
+    },
+  }
   if (from.kind === "unlayered") return {
     Program(node) {
       context.report({ node, message: "Source file is outside every declared layer. Place it in a declared layer." })

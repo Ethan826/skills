@@ -31,6 +31,9 @@ cp "$legacy/versions.ts" "$work/"
 cp -R "$here/fixtures" "$work/"
 printf 'export const value = 1\n' > "$work/outside.js"
 ln -s ../../outside.js "$work/fixtures/architecture/linked.js"
+printf 'import "missing-package"\n' > "$work/outside-importer.ts"
+ln -s ../../../../outside-importer.ts "$work/fixtures/architecture/src/domain/outside-importer.ts"
+ln -s architecture "$work/fixtures/linked-architecture"
 cd "$work"
 if [ -n "$deps" ]; then
   [ -d "$deps/node_modules" ] || fail "--deps has no node_modules"
@@ -47,6 +50,7 @@ option_summary=$(bun --no-install options.ts) || fail "option validation"
 bun node_modules/typescript/bin/tsc --noEmit -p fixtures/definition-replacements/tsconfig.json || fail "definition fixture types"
 lint_failed=0
 fixture_summary=$(bun --no-install lint.ts) || lint_failed=1
+bun --no-install lint.ts --linked-architecture || lint_failed=1
 
 cp -R "$here/mixed" "$work/"
 cd "$work/mixed"

@@ -26,9 +26,11 @@ const expected: {
   notices: Record<string, Notice[]>
 } = JSON.parse(readFileSync("expected.json", "utf8"))
 const mixed = process.argv.includes("--mixed")
+const linked = process.argv.includes("--linked-architecture")
 const root = realpathSync(mixed ? "." : "fixtures")
 const problems: string[] = []
 const listed = [...Object.keys(expected.mustFail), ...expected.clean]
+  .filter((file) => !linked || file.startsWith("architecture/"))
 const seen = new Set<string>()
 for (const file of listed) {
   if (listed.filter((entry) => entry === file).length !== 1) problems.push(`listed twice: ${file}`)
@@ -45,12 +47,12 @@ for (const [file, reports] of Object.entries(expected.mustFail)) {
     }
   }
 }
-const projects = mixed ? [root] : readdirSync(root, { withFileTypes: true })
+const projects = mixed ? [root] : linked ? [join(root, "linked-architecture")] : readdirSync(root, { withFileTypes: true })
   .filter((entry) => entry.isDirectory()).map((entry) => join(root, entry.name))
 for (const cwd of projects) {
   const eslint = new ESLint({ cwd })
   for (const result of await eslint.lintFiles(["**/*.ts"])) {
-    const file = relative(root, realpathSync(result.filePath))
+    const file = linked ? join("architecture", relative(cwd, result.filePath)) : relative(root, result.filePath)
     if (seen.has(file)) problems.push(`fixture linted twice: ${file}`)
     seen.add(file)
     if (!listed.includes(file)) problems.push(`fixture not in expected.json: ${file}`)
@@ -77,9 +79,10 @@ for (const file of listed) {
   if (!seen.has(file)) problems.push(`listed but not linted: ${file}`)
 }
 if (problems.length > 0) {
-  for (const problem of problems) console.error(problem)
+  for (const problem of problems) console.error(linked ? `linked ${problem}` : problem)
   process.exit(1)
 }
+if (linked) process.exit(0)
 const reports = Object.values(expected.mustFail).reduce((total, list) => total + list.length, 0)
 const notices = Object.values(expected.notices).reduce((total, list) => total + list.length, 0)
 console.log(`${Object.keys(expected.mustFail).length} must-fail fixtures (${reports} expected reports, ${notices} expected notices), ${expected.clean.length} clean controls`)

@@ -64,7 +64,7 @@ expect() {
   fi
 }
 run() { "$c/run.sh" --repo "$r" --deps "$scratch/deps" --mixed-deps "$scratch/mixed-deps"; }
-ok='^typescript-core-lint check: OK \(143 must-fail fixtures \(634 expected reports, 2 expected notices\), 50 clean controls; 106 option refusals, 4 accepted configurations; no Effect; mixed: 32 must-fail fixtures \(175 expected reports, 0 expected notices\), 14 clean controls; consumer lock\)$'
+ok='^typescript-core-lint check: OK \(144 must-fail fixtures \(636 expected reports, 2 expected notices\), 50 clean controls; 106 option refusals, 4 accepted configurations; no Effect; mixed: 32 must-fail fixtures \(175 expected reports, 0 expected notices\), 14 clean controls; consumer lock\)$'
 
 setup clean
 expect 0 "$ok" "clean (fresh install)" "$here/run.sh" --repo "$r"
@@ -332,8 +332,12 @@ import_mutant no-test-external-list "$profile" 's/\[\.\.\.testImports, \.\.\.Obj
   'architecture/test/external\.ts: unexpected rigor/imports:.*"only-test".*line 1\)'
 import_mutant no-real-path "$imports" 's/realpathSync\(result.resolvedFileName\)/result.resolvedFileName/' \
   'architecture/src/runtime/project-edge\.ts: expected rigor/imports.*line 1\)'
+import_mutant no-importer-real-path "$imports" 's/realpathSync\(context.physicalFilename\)/context.physicalFilename/' \
+  '^linked architecture/src/domain/pairs\.ts: expected rigor/imports.*line 2\)'
+import_mutant no-outside-importer-report "$imports" 's/context.report\(\{ node, message: "File resolves outside the project.*?\}\)//' \
+  '^architecture/src/domain/outside-importer\.ts: expected rigor/imports.*line 1\)'
 import_mutant core-builtin "$profile" 's/if \(coreLayers.includes\(name\) \&\& builtinName\(value\)\)/if (false)/' \
-  'expected refusal for externalImports\.domain\[0\]: cannot name a builtin'
+  'expected refusal for externalImports\.domain\[0\]: buildTypeScriptConfig: externalImports\.domain\[0\] cannot name a builtin in a core layer \('
 import_mutant bare-process-module "$runtime" 's/ \|\| name === "process"//' \
   'src/program/process-import\.ts: expected rigor/program-runs.*line 3\)'
 import_mutant global-this-process "$runtime" 's/if \(memberName\(node.object\) === "process"/if (false \&\& memberName(node.object) === "process"/' \

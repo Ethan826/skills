@@ -66,6 +66,18 @@
         1
       ]
     ],
+    "architecture/src/domain/outside-importer.ts": [
+      [
+        "rigor/imports",
+        "File resolves outside the project. Place it inside the project.",
+        1
+      ],
+      [
+        "rigor/no-unbounded-recursion",
+        "{\"ruleId\":\"rigor/no-unbounded-recursion\",\"category\":\"source-scope\",\"severity\":2,\"site\":{\"start\":0,\"end\":0},\"line\":1,\"column\":1,\"reason\":\"unexpected physical file\"}",
+        1
+      ]
+    ],
     "architecture/src/domain/package-alias.ts": [
       [
         "rigor/imports",
