@@ -38,4 +38,4 @@ jobs:
     uses: ./.github/workflows/lint-suite.yml
     with:
       directory: checks/typescript-core-lint
-      parts: 4
+      parts: 1
