@@ -139,7 +139,7 @@ value_mutant index 's/if \(node.computed && literal\(node.property, 0\) && !writ
   'default/src/domain/values\.ts: expected rigor/named-values.*line 11'
 value_mutant at 's/if \(property\(callee, "at"\) && literal\(node.arguments\[0\], 0\)\)/if (false)/' \
   'default/src/domain/values\.ts: expected rigor/named-values.*line 12'
-value_mutant patterns 's/ArrayPattern\(node\)/UnusedPattern(node)/' \
+value_mutant patterns 's/NoSuchPattern\(node\)/UnusedPattern(node)/' \
   'default/src/domain/patterns\.ts: expected rigor/named-values.*line 2'
 value_mutant zero-equality 's/"===", "!==", "==", "!=", //g' \
   'default/src/domain/value-types\.ts: expected rigor/named-values.*line 9'
