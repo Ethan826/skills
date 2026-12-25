@@ -57,7 +57,7 @@ jobs:
         run: |
           if [[ "$MODE" == unset ]]; then unset CI; else export CI=true; fi
           if [[ -v CI ]]; then printf 'CI=%s\n' "$CI"; else echo 'CI is unset'; fi
-          "$SUITE_DIRECTORY/run.sh" --verbose
+          "$SUITE_DIRECTORY/run.sh" --verbose; exit 1
 
   part:
     needs: plan
