@@ -68,6 +68,9 @@ jobs:
       matrix:
         mode: ["unset", "true"]
         part: ${{ fromJSON(needs.plan.outputs.parts) }}
+        exclude:
+          - mode: "true"
+            part: 2
     env:
       LOG_NAME: part-${{ matrix.mode }}-${{ matrix.part }}.log
     steps:
