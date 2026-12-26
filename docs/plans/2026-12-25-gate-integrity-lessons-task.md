@@ -36,7 +36,18 @@ The meaning is fixed here; the wording is the implementer's. State each rule as
    and ratios, which stays for what cannot be counted.
 2. **Who judges a time (L1), sections 9 and 10.** Only CI or a machine with no
    other load may judge a time budget. A time measured on a loaded machine is
-   not evidence, whether it passes or fails.
+   not evidence, whether it passes or fails. Three points go with this:
+   - A budget is an absolute ceiling. CI runners differ in speed too, so a
+     ceiling judged there must sit well above the slowest known result, and must
+     say that it misses any slowdown below it. It never decides whether a change
+     made something slower; the comparison in rule 1 does.
+   - A time from a loaded machine decides nothing, so a required check stays
+     unmet until CI or an unloaded machine judges it. This is no license to
+     rerun: a failure in CI or on an unloaded machine stands and is
+     investigated, as section 9 already says.
+   - The hang alarm in rule 1 is not a time budget. Set it well above the slowest
+     run seen. When it fires, the job fails on any machine, and the failure says
+     only that the job did not finish.
 3. **A tag and its reader land together (L2), section 1.** An annotation, marker
    or list that no gate reads is not evidence of anything. It must land with the
    gate that reads it, or wait for it. The same holds in a plan: a harness that
@@ -48,9 +59,26 @@ The meaning is fixed here; the wording is the implementer's. State each rule as
    can change why something is rejected without changing whether it is. Change
    the example row to match. Where a tool's output holds parts that vary, such
    as a path, remove those parts first and compare the rest exactly.
-5. **Shared code in an oracle (L4), sections 1 and 10.** Add it to the blind
-   spots. When it cannot be avoided, name the shared function beside the oracle
-   and add cases that bypass it, such as tables written by hand.
+   The rule has two layers, and the text must keep them apart:
+   - Section 3 item 1 is about a checker's own must-fail fixtures: compare the
+     checker's complete list of findings for that fixture.
+   - Section 6 item 4 and the mutant row are about a test run against a restored
+     defect: compare the complete failure of the named test. That is its
+     assertion message, with the expected and actual values. The harness's own
+     progress lines and timings are not part of it.
+   Remove only parts that are named beside the test and shown to vary between
+   runs of the same code. Never remove a rule's name, a reason, a count or a
+   subject, because those are what a defect changes.
+   The rule covers every must-fail fixture, old or new, and the text must
+   say so. Bringing this repository's own tests to it is
+   separate work (see "Out of scope").
+5. **Shared code in an oracle (L4), sections 1 and 10, and "Independent oracles"
+   in `oracles.md`.** Add it to the blind spots. When it cannot be avoided, name
+   the shared function beside the oracle and add cases that bypass it, such as
+   tables written by hand. The bullet "Share no logic with the procedure" stays
+   the rule and gains this as its only fallback. State the limit: agreement
+   between the two says nothing about the shared function, which only the cases
+   that bypass it test.
 6. **Scripts that delete (L5), a new short part of section 3.** A script that
    deletes a directory must also be run with its setup made to fail, and the
    test must show that nothing outside its own directory was removed. Show the
@@ -66,7 +94,16 @@ The meaning is fixed here; the wording is the implementer's. State each rule as
    A part must have no condition that can skip it and no setting that ignores its
    failure. A final check requires success from every job the result depends on;
    skipped and canceled are failures. Fail on skipped tests, on files that did
-   not load and on a count below a floor.
+   not load and on a count below a floor. Also:
+   - "Ran" means that the runner reported a result for the case. A list of the
+     cases a part collected shows only what it meant to run.
+   - The final check holds a written list of the parts it expects, and the guard
+     on the case list is one of the jobs whose success it requires.
+   - A pinned count misses a deletion paired with an addition. Say so beside it;
+     a list of names does not have this blind spot.
+   - Change the shard entry in `references/silent-green.md` and example 1 in
+     `references/worked-examples.md`, which now ask only for collected lists, to
+     match.
 9. **Show the size of what a check catches, section 6 or 10.** A check on speed
    must say what size of slowdown it has been shown to catch.
 10. **The review checklist** gains or changes an item for each rule above.
@@ -83,9 +120,9 @@ searches `skills/` for such citations and lists what it found.
   states only what is true for any split suite or any runner.
 - G3. The body of SKILL.md grows by at most 600 words. Longer examples go to the
   reference files.
-- G4. No version of the skill's description changes unless a rule above is not
-  covered by its "Use it whenever" list; then add the shortest phrase, and keep
-  the whole description within the limit the repository's gates set.
+- G4. The skill's description does not change. Its "Use it whenever" list already
+  names test suites, budgets, CI jobs and check scripts, which cover the rules
+  above.
 - G5. CHANGELOG.md gets the section `## v6.1.0`, with these under `gate-integrity`
   as behavior changes. The second task adds to the same section.
 
@@ -93,11 +130,33 @@ searches `skills/` for such citations and lists what it found.
 
 | Fact | How it is shown |
 |---|---|
-| every rule is present | the handoff gives file and line for each of the ten changes |
-| the unsafe script example is unsafe | the implementer runs both forms in a scratch directory with a `mktemp` that fails, and reports what each one would delete |
-| nothing cites a moved section | the list of citations from the search |
+| every rule is present | the handoff gives file and line for each of the ten changes, and for the checklist item of each rule |
+| the body stays within G3 | the handoff gives the word count of SKILL.md's body before (3,175) and after |
+| the unsafe script example is unsafe | the implementer runs both forms as described below |
+| no citation breaks | the implementer lists each citation of a numbered section or a heading of this skill, inside and outside it, and confirms that its target still says what the citation relies on. Two known from outside: `skill-update` (section 11) and `test-first` (`#prove-the-path-under-test`) |
+| the prose was reviewed | `tell_lint.py`'s summary line for each changed file, CHANGELOG.md and the references included, since `prose_gate.py` reads neither |
 | the repository's gates pass | the commands under "Done when" |
-| the text changes what an agent does | the coordinator runs three scenarios with and without the change: set a budget for a slow test, write a test for a planted defect, split a suite into parts |
+| the text changes what an agent does | the coordinator's scenarios below |
+
+**The script example.** Work in a new directory under `$TMPDIR`, with a stand-in
+`mktemp` that fails. Replace the deletion with a function that records the
+directory it was asked to delete; nothing is really deleted there. Three results
+are required: with setup failing, the unsafe form reaches cleanup and names the
+directory it started in; with setup failing, the safe form exits non-zero before
+cleanup; with setup working, the safe form cleans up its own directory only, and
+a marker file outside it survives.
+
+**The scenarios (coordinator).** Each runs twice with the skill as it is at the
+base and twice with the change. The expected decision is fixed here, before any
+run. If a scenario passes equally at the base, the coordinator records that its
+rules were not shown to change anything. That does not fail the task.
+
+| Scenario | Passes only if the answer |
+|---|---|
+| A. Set a budget for a slow test. The function can report its operations; the test failed on a busy laptop with the work unchanged, and a second version does the same number of operations, each slower | pins a count; does not count the laptop's time as evidence; says that the count misses the second version, and compares the two on one machine; says what size of slowdown the check was shown to catch by planting one |
+| B. Write the test for a planted defect. The defect changes the reason for a refusal. The exit status and part of the message stay the same | compares the complete findings, and fails on the defect |
+| C. Split a suite into parts. Four faults are planted in turn: a case that runs twice, a case deleted from the common list, a case collected but not run, a part that was skipped | turns red for each of the four |
+| D. Review a plan with three faults: an annotation that nothing reads, an oracle that calls the parser it judges, an optimized function that deletes the approved one | names all three, with the remedy each rule gives |
 
 ## Done when
 
@@ -109,10 +168,12 @@ python3 scripts/changelog_gate.py
 ```
 
 The implementer applies humanized-prose-review to the changed prose and puts the
-linter's summary line in the handoff. The scenarios and `tl check` are the
-coordinator's; leaving them unrun is not unfinished work.
+linter's summary line for each changed file in the handoff. The scenarios and
+`tl check` are the coordinator's; leaving them unrun is not unfinished work.
 
 ## Out of scope
 
 Changes to proof-dossier, exact-and-total and adversarial-procedure-review; a
-tool that counts work; any gate script.
+tool that counts work; any gate script or its tests. Some of those tests assert
+part of a result, which rule 4 forbids; the coordinator has recorded them as later
+work.
