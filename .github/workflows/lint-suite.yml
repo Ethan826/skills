@@ -84,7 +84,7 @@ jobs:
           else
             command=("$SUITE_DIRECTORY/run.sh" --verbose)
           fi
-          "${command[@]}" 2>&1 | tee "$RUNNER_TEMP/$LOG_NAME"
+          "${command[@]}" 2>&1 | tee "$RUNNER_TEMP/${LOG_NAME/full-/other-}"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
