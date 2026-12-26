@@ -105,6 +105,7 @@ Original skills for how an agent works in any project.
 |---|---|---|
 | [`agent-baseline`](skills/agent-baseline/SKILL.md) | Broad | Rules every session must follow, as a block for the always-loaded instruction file, with a script to install it and check it for drift. |
 | [`gate-integrity`](skills/gate-integrity/SKILL.md) | Broad | Make checks trustworthy: gates that are seen to fail, checkers with their own tests, every exemption inventoried, and stated limits. |
+| [`hosted-ci`](skills/hosted-ci/SKILL.md) | Situational | Move checks to GitHub's hosted runners, split suites, compare timings, and verify that a run counts for landing. |
 | [`dependency-intake`](skills/dependency-intake/SKILL.md) | Broad | Decide whether to take on a library, vendored file, agent skill or service, and how; review upgrades. |
 | [`decisions-as-issues`](skills/decisions-as-issues/SKILL.md) | Situational | Keep decisions, findings and handoff state in records a reader with no memory of the conversation can trust. |
 | [`skill-update`](skills/skill-update/SKILL.md) | Niche | Act on approved items from this repository's skill-drift issue (port upstream changes into forks, bump checked tool versions, upgrade installed skills) and register every new skill in `anchors.json`. Needs this repository's anchor setup. |

@@ -43,6 +43,7 @@
     {"id": "dependency-intake", "skill": "dependency-intake", "kind": "none", "reason": "Original skill; states no tool versions."},
     {"id": "exact-and-total", "skill": "exact-and-total", "kind": "none", "reason": "Original skill; states no tool versions."},
     {"id": "gate-integrity", "skill": "gate-integrity", "kind": "none", "reason": "Original skill; states no tool versions."},
+    {"id": "hosted-ci", "skill": "hosted-ci", "kind": "none", "reason": "Original skill. It states no tool version and cites GitHub's documentation by date."},
     {"id": "launch-readiness-audit", "skill": "launch-readiness-audit", "kind": "none", "reason": "Original skill; states no tool versions."},
     {"id": "multi-tenant-security-review", "skill": "multi-tenant-security-review", "kind": "none", "reason": "Original skill; states no tool versions."},
     {"id": "pandoc-markdown-reflow", "skill": "pandoc-markdown-reflow", "kind": "none", "reason": "Original skill; one prose note says it was checked with pandoc 3.0.1; no Versions section or check."},

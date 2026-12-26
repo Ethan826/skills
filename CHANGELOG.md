@@ -42,6 +42,17 @@ Behavior changes:
   job and every expected part. Fail on skips, cancellations, load
   failures and counts below the floor.
 
+### hosted-ci
+
+Behavior changes:
+
+- Check what a GitHub Actions run actually tested before using it to
+  land a branch. Step 1 of `landing-a-branch` links to the evidence rules.
+- Compare versions on one runner, balance split jobs by measured time,
+  and cap the jobs that can run together across workflows from one push.
+- Skip a repeat of a hosted suite on the default branch only after the
+  same commit passed the full suite in an earlier run of the same workflow.
+
 ## v6.0.0
 
 ### agent-baseline

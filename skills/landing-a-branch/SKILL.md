@@ -18,6 +18,8 @@ Two rules run through every step. History stays linear, so the base only ever fa
 
 Run the project's full check for every platform it targets: tests, type-check, lint and build, whatever the project defines as its check (`npm test` / `cargo test` / `pytest` / `go test ./...`). A green suite on one platform says nothing about another.
 
+A hosted run counts as the full check only if it completed with `success`, ran the full suite on the content you will land, and meets the [hosted-ci rules for evidence](../hosted-ci/SKILL.md#use-a-run-as-evidence). A skipped, canceled, or unstarted run cannot count.
+
 **If the check fails**, report the failures and stop. The menu comes after a green check:
 
 ```
