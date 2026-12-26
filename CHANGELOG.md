@@ -17,6 +17,31 @@ Under "Behavior changes" are the changes that make an agent following the
 skill act differently. Under "Other changes" are changes to wording,
 records or checks only.
 
+## v6.1.0
+
+### gate-integrity
+
+Behavior changes:
+
+- Pin operation ceilings where work can be counted. Judge time budgets
+  only in CI or on an unloaded machine, and use one coarse hang alarm
+  per job. Compare versions on the same machine for speed and report
+  the size of slowdown the check has caught.
+- Land annotations with the gates that read them and schedule checking
+  harnesses beside the code they govern. Name any function an oracle
+  must share with the code under test and add cases that bypass it in
+  the oracle. Keep the approved definition beside an optimization and
+  prove or test equality.
+- Compare complete checker findings for every must-fail fixture and the
+  complete named assertion failure in a mutant run. Remove only
+  documented parts shown to vary across runs of the same code.
+- Force setup to fail when testing scripts that delete directories.
+  Confirm that files outside the script's own directory survive.
+- Require one runner-reported result per listed case in a split suite.
+  Guard the case list in a separate job and require success from that
+  job and every expected part. Fail on skips, cancellations, load
+  failures and counts below the floor.
+
 ## v6.0.0
 
 ### agent-baseline
