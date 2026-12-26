@@ -14,6 +14,11 @@ checks/effect-v4-lint/run.sh        # the check; needs bun 1.5.0 on PATH
 checks/effect-v4-lint/test-run.sh   # the check's own tests (planted defects)
 ```
 
+Run `checks/effect-v4-lint/test-run.sh --part 0/4` from the repository
+root to run cases whose numbers are divisible by four. Omit `--part`
+to run every case. GitHub Actions runs all four parts with `CI` unset
+and again with `CI=true`.
+
 `run.sh` installs into a temporary directory, with bun's cache inside it, and
 removes the directory on exit. `fixtures/eslint.config.js` calls
 `buildConfig` with an example layer table and five example vocabularies. The
@@ -233,22 +238,18 @@ regression suite first.
 - `--admission-case NAME` selects a named admission twin.
 - `--depth-mutant` runs the extra-activation runtime mutant.
 
-Use the ordinary commands without a dispatch switch for full evidence.
-The coordinator's Bun 1.5.0 logs on tree `f607d07` give approximate
-elapsed times from log creation to last write.
+On v6.0.0, the Effect lint job took 62 minutes in GitHub Actions run
+51741274598. The check took 14.5 minutes and the planted-defect suite
+took 47 minutes. The trial workflow ran both lint suites in four parts
+and both modes. Runs 51838279868 and 51842312155 took 28 and 24 minutes
+including queue time. The slowest part took about 18 minutes. Those runs
+had no six-job limit. A run now takes longer.
 
-| Tree | run.sh | test-run.sh |
-| --- | ---: | ---: |
-| `f607d07` (passing) | 126 s | 553 s |
-| S01d candidate (`750bd56`, mode variables unset) | 458 s | 1117 s |
-| S01d candidate (`750bd56`, `CI=true`) | 344 s | 1255 s |
+A push can run up to six jobs at once. The Effect lint suite can run two
+jobs at a time, and the TypeScript core lint suite can run one. That leaves
+one job each for `gates`, `prose` and `check-effect-v4`.
 
-The job budgets are 5 minutes for the ordinary check and 15 minutes
-for the mutation suite.
-The coordinator measured both S01d commands under Bun 1.5.0 on Apple
-silicon. Both the 5-minute check budget and the 15-minute mutation
-suite budget are exceeded in both environments. The budgets remain
-unchanged.
+The reusable `lint-suite.yml` workflow gives each job 45 minutes.
 Individual audit and type-check subprocesses have a 120-second timeout,
 and graph pressure has a 300-second timeout.
 

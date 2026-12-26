@@ -1,0 +1,138 @@
+name: lint-suite
+
+on:
+  workflow_call:
+    inputs:
+      directory:
+        required: true
+        type: string
+      parts:
+        required: true
+        type: number
+      max-parallel:
+        required: true
+        type: number
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - id: matrix
+        env:
+          PART_COUNT: ${{ inputs.parts }}
+          MAX_PARALLEL: ${{ inputs.max-parallel }}
+        shell: bash
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          import os
+          import re
+
+          count = os.environ["PART_COUNT"]
+          if not re.fullmatch(r"[1-9]|1[0-6]", count):
+              raise SystemExit("parts must be an integer from 1 to 16")
+          if not re.fullmatch(r"[1-6]", os.environ["MAX_PARALLEL"]):
+              raise SystemExit("max-parallel must be an integer from 1 to 6")
+
+          jobs = []
+          for mode in ("unset", "true"):
+              jobs.append({"mode": mode, "part": "", "log": f"full-{mode}.log"})
+              for part in range(int(count)):
+                  jobs.append({
+                      "mode": mode,
+                      "part": f"{part}/{count}",
+                      "log": f"part-{mode}-{part}.log",
+                  })
+          print(f"matrix={json.dumps({'include': jobs})}")
+          PY
+
+  suite:
+    name: ${{ matrix.log }}
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ inputs.max-parallel }}
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      LOG_NAME: ${{ matrix.log }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.5.0
+          no-cache: true
+      - name: Run lint check
+        env:
+          SUITE_DIRECTORY: ${{ inputs.directory }}
+          MODE: ${{ matrix.mode }}
+          PART: ${{ matrix.part }}
+        shell: bash
+        run: |
+          set -o pipefail
+          if [[ "$MODE" == unset ]]; then unset CI; else export CI=true; fi
+          if [[ -v CI ]]; then printf 'CI=%s\n' "$CI"; else echo 'CI is unset'; fi
+          if [[ -n "$PART" ]]; then
+            command=("$SUITE_DIRECTORY/test-run.sh" --part "$PART")
+          else
+            command=("$SUITE_DIRECTORY/run.sh" --verbose)
+          fi
+          "${command[@]}" 2>&1 | tee "$RUNNER_TEMP/$LOG_NAME"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: ${{ env.LOG_NAME }}
+          path: ${{ runner.temp }}/${{ env.LOG_NAME }}
+          if-no-files-found: error
+
+  verify:
+    if: always()
+    needs: [plan, suite]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: always()
+        with:
+          pattern: '*.log'
+          path: logs
+          merge-multiple: true
+      - name: Verify both modes and job results
+        if: always()
+        env:
+          PART_COUNT: ${{ inputs.parts }}
+          PLAN_RESULT: ${{ needs.plan.result }}
+          SUITE_RESULT: ${{ needs.suite.result }}
+        shell: bash
+        run: |
+          shopt -s nullglob
+          status=0
+          for mode in unset true; do
+            if [[ "$mode" == unset ]]; then label='CI is unset'; else label='CI=true'; fi
+            full_log="logs/full-$mode.log"
+            if [[ ! -f "$full_log" ]]; then
+              printf '%s: missing %s\n' "$label" "$full_log" | tee -a "$GITHUB_STEP_SUMMARY"
+              status=1
+            fi
+            if count=$(python3 scripts/suite_parts.py "$PART_COUNT" logs/part-"$mode"-*.log 2>&1); then
+              report="$label: $count cases passed"
+            else
+              report="$label: $count"
+              status=1
+            fi
+            printf '%s\n' "$report" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+          if [[ "$PLAN_RESULT" != success || "$SUITE_RESULT" != success ]]; then
+            printf 'Job results: plan=%s suite=%s\n' \
+              "$PLAN_RESULT" "$SUITE_RESULT" | tee -a "$GITHUB_STEP_SUMMARY"
+            status=1
+          fi
+          exit "$status"
