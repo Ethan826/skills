@@ -4,16 +4,32 @@
 # this directory, plants one defect, and runs run.sh against them. Every
 # failing case shares its setup with "clean (reused deps)" and differs from it
 # only by the planted defect, so that passing case is the reverted mutant of
-# each of them. Usage: test-run.sh  (exit 0 when every case behaves as named)
-set -uo pipefail
+# each of them. Exit 0 when every selected case behaves as named.
+set -euo pipefail
+
+part=0
+parts=1
+part_pattern='^(0|[1-9]|1[0-5])/([1-9]|1[0-6])$'
+if [ "$#" -ne 0 ]; then
+  if [ "$#" -eq 2 ] && [ "$1" = --part ] && [[ $2 =~ $part_pattern ]] &&
+     (( ${BASH_REMATCH[1]} < ${BASH_REMATCH[2]} )); then
+    part=${BASH_REMATCH[1]}
+    parts=${BASH_REMATCH[2]}
+  else
+    echo "Usage: test-run.sh [--part K/N]" >&2
+    exit 2
+  fi
+fi
 
 here=$(cd "$(dirname "$0")" && pwd)
 repo=$(cd "$here/../.." && pwd)
 scratch=$(mktemp -d "${TMPDIR:-/tmp}/effect-v4-lint-test.XXXXXX")
 trap 'rm -rf "$scratch"' EXIT
 
+cases=0
 passed=0
 failed=0
+skipped=0
 
 # One shared install for the cases that pass --deps; its cache is removed as
 # soon as the install finishes.
@@ -21,7 +37,7 @@ mkdir -p "$scratch/deps"
 cp "$here/package.json" "$here/bun.lock" "$scratch/deps/"
 if ! (cd "$scratch/deps" && BUN_INSTALL_CACHE_DIR="$scratch/deps/cache" \
       bun install --frozen-lockfile >"$scratch/deps/install.log" 2>&1); then
-  cat "$scratch/deps/install.log"
+  sed 's/^/      /' "$scratch/deps/install.log"
   echo "FAIL  shared dependency install"
   exit 1
 fi
@@ -64,22 +80,34 @@ plant() {
   esac
 }
 
-# expect WANT REGEX NAME CMD...: run CMD; WANT is 0 or "fail" (any non-zero);
+fail_case() {
+  printf 'CASE %d FAIL %s\n' "$cases" "$case_name"
+  printf '      %s\n' "$1"
+  sed 's/^/      /' "$scratch/out"
+  failed=$((failed + 1))
+}
+
+# expect WANT REGEX NAME CMD...: run CMD in its part; WANT is 0 or "fail";
 # the combined output must match the extended regex REGEX.
 expect() {
-  local want=$1 re=$2 name=$3 got ok=1
+  local want=$1 re=$2 got=0 ok=1
+  case_name=$3
   shift 3
-  "$@" >"$scratch/out" 2>&1
-  got=$?
+  cases=$((cases + 1))
+  if (( cases % parts != part )); then
+    printf 'CASE %d SKIP %s\n' "$cases" "$case_name"
+    skipped=$((skipped + 1))
+    return
+  fi
+  printf 'CASE %d RUN %s\n' "$cases" "$case_name"
+  "$@" >"$scratch/out" 2>&1 || got=$?
   if [ "$want" = 0 ]; then [ "$got" -eq 0 ] || ok=0; else [ "$got" -ne 0 ] || ok=0; fi
   grep -Eq -- "$re" "$scratch/out" || ok=0
   if [ "$ok" -eq 1 ]; then
-    echo "PASS  $name (exit $got)"
+    printf 'CASE %d PASS %s\n' "$cases" "$case_name"
     passed=$((passed + 1))
   else
-    echo "FAIL  $name (wanted exit $want and /$re/, got exit $got)"
-    sed 's/^/      /' "$scratch/out"
-    failed=$((failed + 1))
+    fail_case "Wanted exit $want and /$re/, got exit $got"
   fi
 }
 
@@ -103,10 +131,10 @@ setup legacy-message-changed
 plant "$r/$common" 's/Use Effect.fail with a tagged error, not throw\./Use Effect.fail with a domain error, not throw./'
 expect fail 'FAIL: legacy effective config differs' \
   "legacy message changed in shared rules" run
-if ! grep -Eq 'effective config differs: .*: no-restricted-syntax' "$scratch/out" ||
-   ! grep -Eq 'src/domain/throw\.ts: expected no-restricted-syntax "Use Effect.fail with a tagged error, not throw"' "$scratch/out"; then
-  echo "FAIL  legacy message change did not also fail the legacy fixture"
-  failed=$((failed + 1))
+if (( cases % parts == part )) &&
+   { ! grep -Eq 'effective config differs: .*: no-restricted-syntax' "$scratch/out" ||
+     ! grep -Eq 'src/domain/throw\.ts: expected no-restricted-syntax "Use Effect.fail with a tagged error, not throw"' "$scratch/out"; }; then
+  fail_case "Legacy message change did not also fail the legacy fixture"
 fi
 
 # Mutants of the reference config: each removes one rule or one entry.
@@ -617,7 +645,7 @@ expect fail 'parse error in src/domain/directive-disable-file\.ts' \
 # claim it. The first run reads the parse error; the second expects it.
 setup notice-claims-parse-error
 printf '/* eslint-disable */\nexport const = \n' >"$c/fixtures/src/domain/directive-disable-file.ts"
-run >"$scratch/pre" 2>&1
+run >"$scratch/pre" 2>&1 || :
 fatal=$(perl -ne 'print "$2\t$1" if m{^parse error in src/domain/directive-disable-file\.ts: (.*) \(line (\d+)\)$}' "$scratch/pre")
 if [ -z "$fatal" ]; then
   echo "FAIL  notice-claims-parse-error: no parse error to copy"
@@ -902,5 +930,6 @@ setup consumer-producer-rewrite
 plant "$r/$bundle/recursion.graph.js" 's/\z/\n\/\/ Consistent producer rewrite\n/' keep-lock
 expect fail 'consumer-lock-mismatch' "consistent producer rewrite rejected by independent lock" run_commands
 
-echo "$passed passed, $failed failed"
+printf 'SUITE part=%d/%d cases=%d passed=%d failed=%d skipped=%d\n' \
+  "$part" "$parts" "$cases" "$passed" "$failed" "$skipped"
 [ "$failed" -eq 0 ]

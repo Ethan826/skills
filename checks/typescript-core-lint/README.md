@@ -33,14 +33,17 @@ managed-runtime helper together as two entries.
 The mixed project checks dependency pins and runs `tsc --noEmit` before
 lint. Its reports all match by line.
 
-The generic summary expects 112 must-fail fixtures with 583 reports and
-two notices, 35 clean controls, 102 rejected option inputs and four
-accepted configurations. The mixed summary expects 27 must-fail fixtures
-with 170 reports and 13 clean controls. `--deps DIR` and
-`--mixed-deps DIR` reuse the respective `DIR/node_modules` installs.
+The pinned `ok` summary in [test-run.sh](test-run.sh) lists the fixture
+counts for both projects. `--deps DIR` and `--mixed-deps DIR` reuse the
+respective `DIR/node_modules` installs.
 `--repo DIR` selects the producer bundle, anchors and independent lock.
 
-`test-run.sh` expects 82 passing cases. It changes a generic message,
+Run `checks/typescript-core-lint/test-run.sh --part 0/4` from the
+repository root to run cases whose numbers are divisible by four.
+Omit `--part` to run every case. GitHub Actions runs all four parts
+with `CI` unset and again with `CI=true`.
+
+`test-run.sh` changes a generic message,
 removes a validation check, adds an Effect import with refreshed hashes,
 corrupts each new runtime module and rewrites a module and manifest
 without refreshing the independent lock. It also disables value detection

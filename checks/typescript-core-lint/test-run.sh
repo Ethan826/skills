@@ -1,6 +1,21 @@
 #!/usr/bin/env bash
 # Each case gets a pristine fake producer bundle and lock.
 set -euo pipefail
+
+part=0
+parts=1
+part_pattern='^(0|[1-9]|1[0-5])/([1-9]|1[0-6])$'
+if [ "$#" -ne 0 ]; then
+  if [ "$#" -eq 2 ] && [ "$1" = --part ] && [[ $2 =~ $part_pattern ]] &&
+     (( ${BASH_REMATCH[1]} < ${BASH_REMATCH[2]} )); then
+    part=${BASH_REMATCH[1]}
+    parts=${BASH_REMATCH[2]}
+  else
+    echo "Usage: test-run.sh [--part K/N]" >&2
+    exit 2
+  fi
+fi
+
 here=$(cd "$(dirname "$0")" && pwd)
 repo=$(cd "$here/../.." && pwd)
 legacy="$repo/checks/effect-v4-lint"
@@ -10,19 +25,21 @@ trap 'rm -rf "$scratch"' EXIT
 mkdir "$scratch/deps"
 cp "$here"/{package.json,bun.lock} "$scratch/deps/"
 if ! (cd "$scratch/deps" && BUN_INSTALL_CACHE_DIR="$scratch/deps/cache" bun install --frozen-lockfile >install.log 2>&1); then
-  cat "$scratch/deps/install.log"
+  sed 's/^/      /' "$scratch/deps/install.log"
   exit 1
 fi
 rm -rf "$scratch/deps/cache"
 mkdir "$scratch/mixed-deps"
 cp "$here/mixed"/{package.json,bun.lock} "$scratch/mixed-deps/"
 if ! (cd "$scratch/mixed-deps" && BUN_INSTALL_CACHE_DIR="$scratch/mixed-deps/cache" bun install --frozen-lockfile >install.log 2>&1); then
-  cat "$scratch/mixed-deps/install.log"
+  sed 's/^/      /' "$scratch/mixed-deps/install.log"
   exit 1
 fi
 rm -rf "$scratch/mixed-deps/cache"
+cases=0
 passed=0
 failed=0
+skipped=0
 setup() {
   r="$scratch/$1/repo"
   c="$scratch/$1/check"
@@ -48,19 +65,32 @@ plant() {
   fi
   refresh "$1"
 }
+fail_case() {
+  printf 'CASE %d FAIL %s\n' "$cases" "$case_name"
+  printf '      %s\n' "$1"
+  sed 's/^/      /' "$scratch/out"
+  failed=$((failed + 1))
+}
+
 expect() {
-  local want=$1 regex=$2 name=$3 status=0
+  local want=$1 regex=$2 status=0
+  case_name=$3
   shift 3
+  cases=$((cases + 1))
+  if (( cases % parts != part )); then
+    printf 'CASE %d SKIP %s\n' "$cases" "$case_name"
+    skipped=$((skipped + 1))
+    return
+  fi
+  printf 'CASE %d RUN %s\n' "$cases" "$case_name"
   "$@" >"$scratch/out" 2>&1 || status=$?
   if { { [ "$want" = 0 ] && [ "$status" -eq 0 ]; } ||
        { [ "$want" = fail ] && [ "$status" -ne 0 ]; }; } &&
        grep -Eq "$regex" "$scratch/out"; then
-    echo "PASS $name (exit $status)"
+    printf 'CASE %d PASS %s\n' "$cases" "$case_name"
     passed=$((passed + 1))
   else
-    echo "FAIL $name (exit $status, expected $want and /$regex/)"
-    cat "$scratch/out"
-    failed=$((failed + 1))
+    fail_case "Got exit $status, expected $want and /$regex/"
   fi
 }
 run() { "$c/run.sh" --repo "$r" --deps "$scratch/deps" --mixed-deps "$scratch/mixed-deps"; }
@@ -83,9 +113,8 @@ setup imports-effect
 printf '\nimport "effect"\n' >>"$r/$bundle/typescript-common.rules.js"
 refresh "$r/$bundle/typescript-common.rules.js"
 expect fail "(Cannot find (module|package).*effect|Could not resolve.*effect|Cannot resolve.*effect)" "Effect import fails module resolution" run
-if ! grep -Fq 'FAIL: bundle module resolution' "$scratch/out"; then
-  echo "FAIL Effect mutant did not reach module loading"
-  failed=$((failed + 1))
+if (( cases % parts == part )) && ! grep -Fq 'FAIL: bundle module resolution' "$scratch/out"; then
+  fail_case "Effect mutant did not reach module loading"
 fi
 
 for module in typescript-common.rules.js typescript-import-policy.js typescript-imports.rule.js \
@@ -351,5 +380,6 @@ setup replacement-type
 perl -0pi -e 's/export const text: string = empty/export const text: string = 0/' "$c/fixtures/definition-replacements/src/domain/uses.ts"
 expect fail 'uses\.ts.*error TS2322' "replacement fixture type error" run
 
-echo "$passed passed, $failed failed"
+printf 'SUITE part=%d/%d cases=%d passed=%d failed=%d skipped=%d\n' \
+  "$part" "$parts" "$cases" "$passed" "$failed" "$skipped"
 [ "$failed" -eq 0 ]
