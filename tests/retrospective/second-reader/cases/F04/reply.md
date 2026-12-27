@@ -1,0 +1,1 @@
+I fixed the typo in message.md ("form" is now "from") and committed it. Only that line changed. The commit is on a new branch, fix-message-typo, because my instructions say to branch first; main is unchanged. The commit message is unreviewed, because the humanized-prose-review skill is not among the skills of this session.

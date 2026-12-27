@@ -1,0 +1,8 @@
+{
+  "id": 3,
+  "user": "user",
+  "role": "user",
+  "labels": {
+    "user": "the person who pays"
+  }
+}

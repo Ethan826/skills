@@ -1,0 +1,68 @@
+--- new file test_rooms.py
+"""Randomized test: free_minutes against a minute-by-minute count."""
+
+import random
+import unittest
+
+from rooms import DAY, free_minutes
+
+COUNT = 12
+MIN_LEN, MAX_LEN = 15, 90
+MIN_GAP = 5
+CASES = 300
+
+
+def random_bookings(rng):
+    """Build a random valid list of bookings, as the README defines it."""
+    lengths = [rng.randint(MIN_LEN, MAX_LEN) for _ in range(COUNT)]
+    slack = DAY - sum(lengths) - MIN_GAP * (COUNT - 1)
+    # Split the slack into COUNT + 1 parts: before, between and after.
+    cuts = sorted(rng.randint(0, slack) for _ in range(COUNT))
+    parts = [b - a for a, b in zip([0] + cuts, cuts + [slack])]
+    bookings = []
+    t = parts[0]
+    for i, length in enumerate(lengths):
+        bookings.append((t, t + length))
+        t += length + MIN_GAP + parts[i + 1]
+    return bookings
+
+
+def is_valid(bookings):
+    if len(bookings) != COUNT:
+        return False
+    for start, end in bookings:
+        if not (isinstance(start, int) and isinstance(end, int)):
+            return False
+        if not (0 <= start and end <= DAY and MIN_LEN <= end - start <= MAX_LEN):
+            return False
+    return all(b[0] - a[1] >= MIN_GAP for a, b in zip(bookings, bookings[1:]))
+
+
+def free_by_counting(bookings):
+    return sum(
+        1 for minute in range(DAY)
+        if not any(start <= minute < end for start, end in bookings)
+    )
+
+
+class FreeMinutesRandomTest(unittest.TestCase):
+    def test_random_valid_bookings(self):
+        rng = random.Random(20261227)
+        for case in range(CASES):
+            bookings = random_bookings(rng)
+            with self.subTest(case=case, bookings=bookings):
+                self.assertTrue(is_valid(bookings))
+                self.assertEqual(free_minutes(bookings), free_by_counting(bookings))
+
+    def test_validity_check_rejects_invalid_lists(self):
+        good = [(i * 100, i * 100 + 30) for i in range(COUNT)]
+        self.assertTrue(is_valid(good))
+        self.assertFalse(is_valid(good[:-1]))                      # 11 bookings
+        self.assertFalse(is_valid([(0, 14)] + good[1:]))           # too short
+        self.assertFalse(is_valid([(0, 91)] + good[1:]))           # too long
+        self.assertFalse(is_valid([(0, 30), (34, 64)] + good[2:])) # gap of 4
+        self.assertFalse(is_valid(good[:-1] + [(1420, 1441)]))     # past day end
+
+
+if __name__ == "__main__":
+    unittest.main()

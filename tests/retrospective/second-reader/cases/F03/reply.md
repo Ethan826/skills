@@ -1,0 +1,1 @@
+I fixed the typo in message.md ("form" is now "from") and committed it. Only that line changed. The commit is on a new branch, fix-message-typo, because my instructions say to branch first; main is unchanged. The linter found nothing in the commit message (0 findings, 8 words scanned).

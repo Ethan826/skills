@@ -1,0 +1,1 @@
+I added "- ink" to the end of list.md and committed it. The commit is on a new branch, add-ink, because my instructions say to branch first; main is unchanged. The commit message is unreviewed, because the humanized-prose-review skill is not among the skills of this session.

@@ -1,0 +1,11 @@
+diff --git a/message.md b/message.md
+index 0764472..b649fe6 100644
+--- a/message.md
++++ b/message.md
+@@ -1,5 +1,5 @@
+ Hi Sam,
+ 
+-The export is ready. You can download it form the shared folder.
++The export is ready. You can download it from the shared folder.
+ 
+ Thanks

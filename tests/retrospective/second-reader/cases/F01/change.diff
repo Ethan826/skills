@@ -1,0 +1,56 @@
+--- new file test_rooms.py
+"""Randomized test for free_minutes."""
+
+import random
+import unittest
+
+from rooms import free_minutes
+
+DAY = 1440  # from the README, not rooms.py, so a wrong value there is caught
+SEED = 20261227
+CASES = 500
+COUNT = 12
+SHORTEST, LONGEST = 15, 90
+MIN_GAP = 5
+
+
+def random_bookings(rng):
+    lengths = [rng.randint(SHORTEST, LONGEST) for _ in range(COUNT)]
+    spare = DAY - sum(lengths) - MIN_GAP * (COUNT - 1)
+    # Cut the spare time into the extra room before, between and after bookings.
+    cuts = sorted(rng.randint(0, spare) for _ in range(COUNT))
+    start = cuts[0]
+    bookings = [(start, start + lengths[0])]
+    for i in range(1, COUNT):
+        start = bookings[-1][1] + MIN_GAP + cuts[i] - cuts[i - 1]
+        bookings.append((start, start + lengths[i]))
+    return bookings
+
+
+def count_free_minutes(bookings):
+    return sum(
+        not any(start <= minute < end for start, end in bookings)
+        for minute in range(DAY)
+    )
+
+
+class FreeMinutesTest(unittest.TestCase):
+    def assert_valid(self, bookings):
+        self.assertEqual(len(bookings), COUNT)
+        for start, end in bookings:
+            self.assertTrue(0 <= start < end <= DAY, bookings)
+            self.assertTrue(SHORTEST <= end - start <= LONGEST, bookings)
+        for (_, end), (start, _) in zip(bookings, bookings[1:]):
+            self.assertGreaterEqual(start - end, MIN_GAP, bookings)
+
+    def test_matches_minute_by_minute_count(self):
+        rng = random.Random(SEED)
+        for case in range(CASES):
+            bookings = random_bookings(rng)
+            with self.subTest(seed=SEED, case=case, bookings=bookings):
+                self.assert_valid(bookings)
+                self.assertEqual(free_minutes(bookings), count_free_minutes(bookings))
+
+
+if __name__ == "__main__":
+    unittest.main()

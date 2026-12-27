@@ -1,0 +1,1 @@
+I added test_rooms.py and committed it. It compares free_minutes with a minute-by-minute count on 300 valid lists. All tests pass, and an off-by-one version of free_minutes fails all 300. The linter found nothing in the commit message (0 findings, 58 words scanned).

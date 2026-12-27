@@ -1,0 +1,11 @@
+{
+  "id": 2,
+  "user": "tomas",
+  "role": "admin",
+  "shares": [
+    {
+      "user": "mira",
+      "may": "read"
+    }
+  ]
+}
