@@ -1,6 +1,6 @@
 ---
 name: skill-update
-description: Carries out approved skill updates in a repository whose skills are anchored in anchors.json (upstream forks, vendored files, tool versions, unmodified installs), and registers new skills there. Use it whenever asked to "do the approved skill updates", to work through ticked items in the skill-drift issue, to port upstream changes into a fork, to bump a version a skill was checked against, or to move a pinned upstream commit, a NOTICE.md or a THIRD_PARTY.md row. Use it too whenever someone asks to add, write, fork or install a skill in a repository that keeps an anchors.json, or the gate reports UNREGISTERED, because every new skill there must be registered before it lands.
+description: Carries out approved skill updates in a repository whose skills are anchored in anchors.json (upstream forks, vendored files, tool versions, unmodified installs), and registers new skills there. Use it whenever asked to "do the approved skill updates", to work through ticked items in the skill-drift issue, to port upstream changes into a fork, to bump a version a skill was checked against, or to move a pinned upstream commit, a NOTICE.md or a THIRD_PARTY.md row. Use it too whenever someone asks to add, write, fork or install a skill in a repository that keeps an anchors.json, or the gate reports UNREGISTERED, because every new skill there must be registered before it lands. Use it when changing what an existing skill tells agents to do.
 license: MIT
 ---
 
@@ -356,6 +356,35 @@ owner's reason.
 Run the gate after editing `declined`; it checks the shape, that
 `anchor` names an existing entry, and that `to` has the form detection
 writes (7 lowercase hex, or SemVer for a tool). Land declines like any other change.
+
+## Show that a rule has an effect
+
+Every skill claims that agents act differently because its text exists.
+Starting with v7.0.0, test changes to what a skill or the shared block
+tells agents to do. Wording fixes, records and anchors are exempt.
+
+1. Before writing the change, choose a scenario where the fault can
+   happen and a control where the agent should do nothing special.
+   Fix the pass criteria before the first run, then run both scenarios
+   with the current text. If agents already pass the fault scenario,
+   leave the rule out or explain why you are adding it anyway.
+2. Run each version on every model the owner uses. Include the shared
+   block and name no skill in the prompt. Record whether each agent
+   opened the skill. Agents cannot follow a rule they never read.
+   If agents miss the skill, improve its description or move the rule
+   to a place agents read.
+3. Repeat the scenarios with the changed text. Report the number of
+   runs for each version. When possible, grade each run without knowing
+   which version the agent saw. With only a few runs, say that the
+   comparison can show only a large effect.
+4. If a script or test can enforce the rule, ship it with tests of its
+   own.
+
+Keep the inputs, prompt, models, criteria, grade for each run, skills
+opened and limits under `tests/<skill>/<name>/`. See
+`tests/agent-baseline/false-claim` in the skills repository for an example.
+In the changelog, label each behavior change that lacks such evidence
+"not shown to change behavior".
 
 ## Finishing
 

@@ -1,4 +1,4 @@
-<!-- agent-baseline:start v5 -->
+<!-- agent-baseline:start v6 -->
 ## Agent baseline
 
 These rules hold in every session and every subagent. They live here
@@ -13,10 +13,14 @@ change that file and reinstall.
   of fixing it keeps the failure. Treat each check as a floor: never
   loosen a tolerance, weaken an assertion or delete a test to get green
   (root-cause-debugging).
-- When a check, a review or the user finds a defect, ask at once why it
-  got through: which rule, skill or gate should have caught it, and why
-  it did not. Say so in your report, and fix that cause as well as the
-  instance (root-cause-debugging).
+- When a check, a review or the user finds a defect, or you find your own
+  mistake, ask at once what let it through: which rule, skill or gate
+  should have caught it, and why it did not. Say so in your report, say
+  where else it occurs, and fix that cause as well as the instance: name
+  the test, script or gate that now stops it. A promise, a note or firmer
+  wording for a rule that was already broken is not a fix. If the change
+  needs approval, propose it in the report and ask
+  (root-cause-debugging).
 - Never use an escape hatch: no lint-disable or type-checker suppression
   comments, no casts or non-null assertions to silence the compiler, no
   skipped or focused tests, no new allowlist entries, and no edits to

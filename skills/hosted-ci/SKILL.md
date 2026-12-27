@@ -26,7 +26,7 @@ Name the checks the hosted run leaves out and say where they run. Get your human
 
 ## Split a suite across jobs
 
-Follow [gate-integrity's split-suite rules](../gate-integrity/SKILL.md#split-suites). In GitHub Actions, omit `if` and `continue-on-error` on each part. Set `if: always()` on the final job and check that each required `needs.<job>.result` is exactly `success`.
+Follow [gate-integrity's split-suite rules](../gate-integrity/SKILL.md#split-suites). In GitHub Actions, omit `if` and `continue-on-error` on each part. Set `if: always()` on the final job and check that every `needs.<job>.result` is exactly `success`, including the list guard's result.
 
 If the split workflow repeats another workflow's commands, test that the two agree. Measure each part's time over several runs and use those times to balance the parts. [Measurements](references/measurements.md)
 

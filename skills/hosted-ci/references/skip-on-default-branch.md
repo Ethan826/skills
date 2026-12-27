@@ -1,12 +1,17 @@
 # Skip a repeat on the default branch
 
-When the default branch receives a commit, skip the repeat of its hosted full suite only if the suite does the same work on every branch and an earlier run proves this exact commit passed it in full. Follow every step of [landing-a-branch](../../landing-a-branch/SKILL.md), including the checks after a rebase and on the base. Skipping that repeat provides no lighter check under [gate-integrity](../../gate-integrity/SKILL.md).
+When the default branch receives a commit, skip the repeat of its hosted full suite only if the suite does the same work on every branch and an earlier run proves this exact commit passed it in full. Follow every step of [landing-a-branch](../../landing-a-branch/SKILL.md), including the checks after a rebase and on the base. Under [gate-integrity](../../gate-integrity/SKILL.md), skipping the repeat preserves the level of checking because this commit has already passed the full suite.
 
 ## Find the earlier pass
 
 Require all of the following of one run before skipping the repeat.
 
-1. It ran the same workflow, triggered by a `push` to another branch.
+1. It ran the same workflow with event `push`, and its `head_branch`
+   differs from the default branch. A tag push also has event `push`
+   and puts the tag's name in `head_branch`. At lookup time, verify
+   that the repository has a branch with that name and no tag with
+   the same name. Run the full suite if the branch is missing, a tag
+   shares its name, or either lookup fails.
 2. Its run ID differs from the current run's ID.
 3. Its `headSha` matches the commit received on the default branch.
 4. It is complete on its first attempt and its conclusion is `success`.
@@ -26,6 +31,9 @@ Show one commit whose earlier run meets every condition and whose repeat job is 
 - The run used another workflow.
 - Another event started the run.
 - The push was to the default branch.
+- The push was to a tag.
+- The branch named in `head_branch` no longer exists.
+- A branch and a tag share the name in `head_branch`.
 - The run is the current run.
 - The run tested another commit.
 - The run is still in progress.

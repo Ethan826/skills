@@ -43,7 +43,7 @@ outside the markers, where the project can edit them freely.
 
 | File | What it is |
 |---|---|
-| `baseline.md` | The block, between `<!-- agent-baseline:start v5 -->` and `<!-- agent-baseline:end -->`. The single source. |
+| `baseline.md` | The block, between `<!-- agent-baseline:start v6 -->` and `<!-- agent-baseline:end -->`. The single source. |
 | `personal.example.md` | An optional second block for one owner's preferences, with each item's default and how to change it. |
 | `scripts/baseline.sh` | `install`, `check`, `sync` and `check-sync`. Bash and POSIX tools only. |
 | `scripts/test-baseline.sh` | The script's tests, run in a throwaway directory. |
@@ -248,12 +248,12 @@ change, never a side effect of another commit:
 
 ## Versioning the Block
 
-The start marker records the version, as in `<!-- agent-baseline:start v5 -->`.
+The start marker records the version, as in `<!-- agent-baseline:start v6 -->`.
 When you change the block:
 
 1. Edit `baseline.md` in the skill, and only there. Keep each bullet a
    complete rule that can be followed without the skill it names.
-2. Bump the version from `v5` to `v6`.
+2. Bump the version from `v6` to `v7`.
 3. Say what changed and why in the commit message, and in the skill's
    changelog if the repository keeps one. Projects pick up the change by
    reinstalling, and a human reviews the diff, so the message should

@@ -17,6 +17,55 @@ Under "Behavior changes" are the changes that make an agent following the
 skill act differently. Under "Other changes" are changes to wording,
 records or checks only.
 
+## v7.0.0
+
+### agent-baseline
+
+Behavior changes:
+
+- The shared block moves to v6. The new wording tells agents to report
+  what let a mistake through and where else it occurs, and to name the
+  test, script or gate that will prevent it from recurring. In the
+  [false-claim scenario](tests/agent-baseline/false-claim/README.md), 12 of
+  12 answers named a concrete prevention mechanism and made or proposed
+  the change, up from 0 of 12 with v5. Every answer in the typo control
+  fixed only the typo.
+- Every project that uses the shared block must reinstall it. Set
+  `SKILL` to the installed agent-baseline skill directory. Then run
+  `"$SKILL/scripts/baseline.sh" install AGENTS.md` in the project.
+
+### skill-update
+
+Behavior changes:
+
+- Test what agents do with the old and new rules and record the runs.
+  The skill description now calls for this skill when editing an
+  existing skill's instructions (not shown to change behavior).
+
+### gate-integrity
+
+Behavior changes:
+
+- Compare versions on one machine because a ceiling on operation count
+  misses slower operations at the same count
+  (not shown to change behavior).
+- When reviewing a split suite, check that each listed case ran in
+  exactly one part and that a separate job guards the list. If the job
+  pins a count, state what it misses (not shown to change behavior).
+
+### hosted-ci
+
+Behavior changes:
+
+- Check every dependency's result in the final job, including the
+  list guard's (not shown to change behavior).
+- Look up the earlier push's `head_branch` in the repository. Run the
+  full suite if the branch is missing, a tag shares the name, or either
+  lookup fails. Test tag pushes, deleted branches, and names shared by
+  a branch and a tag (not shown to change behavior).
+- Skipping a repeat preserves the level of checking because the commit
+  already passed the full suite (not shown to change behavior).
+
 ## v6.1.0
 
 ### gate-integrity
