@@ -105,6 +105,7 @@ Original skills for how an agent works in any project.
 |---|---|---|
 | [`agent-baseline`](skills/agent-baseline/SKILL.md) | Broad | Rules every session must follow, as a block for the always-loaded instruction file, with a script to install it and check it for drift. |
 | [`gate-integrity`](skills/gate-integrity/SKILL.md) | Broad | Make checks trustworthy: gates that are seen to fail, checkers with their own tests, every exemption inventoried, and stated limits. |
+| [`retrospective`](skills/retrospective/SKILL.md) | Broad | Look back after each piece of work, say whether a failure is present, and propose a change to how the work is done. Before a branch lands, a second reader judges the work before it sees the agent's own account. |
 | [`hosted-ci`](skills/hosted-ci/SKILL.md) | Situational | Move checks to GitHub's hosted runners, split suites, compare timings, and verify that a run counts for landing. |
 | [`dependency-intake`](skills/dependency-intake/SKILL.md) | Broad | Decide whether to take on a library, vendored file, agent skill or service, and how; review upgrades. |
 | [`decisions-as-issues`](skills/decisions-as-issues/SKILL.md) | Situational | Keep decisions, findings and handoff state in records a reader with no memory of the conversation can trust. |

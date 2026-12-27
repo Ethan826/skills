@@ -148,6 +148,13 @@ before trusting a report of it. Then state:
   the agent must not edit.
 - Done when: the checks the agent can run, the owner's check after, and
   what the handoff must hold.
+- Who runs each required test: the implementer, `tl check`, or you. Check
+  this against the configuration and the project's instruction file
+  before `session open`. If nobody in the session can run a test, do not
+  open the session: ask the owner how to show that fact. A ruling that
+  tells the implementer to report the test as not run does not replace
+  the owner's answer. One task required two tests that nobody in its
+  session ran, which cost a correction and a review finding.
 
 Before putting prose into a task for the implementer to copy, run
 humanized-prose-review on the prose and put the linter's summary line
@@ -155,6 +162,11 @@ beside it. The task tells the implementer to copy the text, so nobody
 reviews it as prose later. For a commit message, run only
 `tell_lint.py --plain` on the message itself. If humanized-prose-review is
 unavailable, say so in the task and label the affected text unreviewed.
+
+When a task holds text to be copied word for word, or files that the
+implementer must not edit, put them in a scratch clone and run every gate
+of `tl check` there before you commit the task. The implementer cannot
+mend a word that a gate rejects.
 
 Keep a task small enough to converge in two corrections. Split a slice
 whose parts can be tested apart (a pure function first, the command

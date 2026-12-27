@@ -21,6 +21,11 @@ change that file and reinstall.
   wording for a rule that was already broken is not a fix. If the change
   needs approval, propose it in the report and ask
   (root-cause-debugging).
+- When you find that you made a mistake, broke a rule, or reported
+  something wrongly, in this session or in a step that your log records,
+  you must open the retrospective skill before you commit. Where the skill
+  is not installed, tell your human partner what you did and wait for
+  their answer before you commit (retrospective).
 - Never use an escape hatch: no lint-disable or type-checker suppression
   comments, no casts or non-null assertions to silence the compiler, no
   skipped or focused tests, no new allowlist entries, and no edits to

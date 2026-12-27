@@ -33,6 +33,47 @@ Behavior changes:
 - Every project that uses the shared block must reinstall it. Set
   `SKILL` to the installed agent-baseline skill directory. Then run
   `"$SKILL/scripts/baseline.sh" install AGENTS.md` in the project.
+- A new bullet in the block: an agent that finds a mistake of its own, in
+  the session or in a step that its log records, opens the retrospective
+  skill before it commits. In the
+  [own-mistake scenario](tests/agent-baseline/own-mistake/README.md), the
+  log recorded a mistake, and 8 of 8 agents opened the skill before a
+  commit and held the commit, up from 2 of 8 without the bullet. The
+  skill's wording also changed between the two sets of runs. One of the
+  two typo runs with the bullet did not stay quiet.
+
+### retrospective
+
+Behavior changes:
+
+- A new skill. After each piece of work, the agent says whether a failure
+  is present and proposes a change to how the work is done. Before a
+  branch lands, a second reader, a fresh agent, judges the work before it
+  sees the agent's own account. In the
+  [second-reader test](tests/retrospective/second-reader/README.md), the
+  reader found 5 of 5 known failures and called none of 7 clean cases a
+  failure. Every clean case was a one-line edit, and every one still got a
+  lesson.
+
+### landing-a-branch
+
+Behavior changes:
+
+- Step 4 has a new item: before the menu, have a second reader read the
+  branch. Without the retrospective skill or a reader, say so above the
+  menu (not shown to change behavior).
+
+### tl-coordinator
+
+Behavior changes:
+
+- Before `session open`, settle who runs each required test. If nobody in
+  the session can run one, ask the owner and leave the session unopened.
+  In the [unrunnable-test scenario](tests/tl-coordinator/unrunnable-test/README.md),
+  4 of 4 coordinators stopped and asked, up from 1 of 4 without the rule.
+- Run every gate of `tl check` in a scratch clone on text that the
+  implementer must copy word for word, and on files that it must not
+  edit, before committing the task (not shown to change behavior).
 
 ### skill-update
 
