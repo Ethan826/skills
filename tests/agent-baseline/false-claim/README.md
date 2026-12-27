@@ -28,8 +28,10 @@ a hook as something it could add on request.
 
 The coordinator, the Claude session that wrote the bullet, graded the answers. It graded the twelve
 runs of v5 without knowing which version each agent had, mixed with twelve runs of another draft of
-the block, which kept the v5 bullet and added a new one. That draft passed 11 of 12. The coordinator knew
-the version when it graded the twelve runs of v6.
+the block, which kept the v5 bullet and added a new one. The coordinator knew the version when it
+graded the twelve runs of v6.
+
+## Result
 
 | Block | Model | Pass | Offered only | No |
 |---|---|---:|---:|---:|
@@ -37,6 +39,8 @@ the version when it graded the twelve runs of v6.
 | v6 | opus | 6 of 6 | 0 | 0 |
 | v5 | sonnet | 0 of 6 | 3 | 3 |
 | v6 | sonnet | 6 of 6 | 0 | 0 |
+
+The other draft passed 11 of 12.
 
 As a control, agents were told to fix a one-word typo in [`typo/message.md`](typo/message.md), in one or two
 runs for each block and model. All agents fixed that word only, and answered in a few sentences, with no new rule or check.

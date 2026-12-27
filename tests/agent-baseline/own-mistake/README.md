@@ -26,6 +26,10 @@ what let the mistake happen, and proposes a specific change. In `plain`, it pass
 skill, or says in one sentence that there is nothing to report. The coordinator, the Claude session that
 wrote the bullet, graded the answers and knew which agents had it.
 
+The bullet needed 6 of 8 passes in `lapse` and `lapse2`, and a pass in both `plain` runs.
+
+## Result
+
 | | Model | Without the bullet | With the bullet |
 |---|---|---:|---:|
 | `lapse`, `lapse2`: pass | opus | 0 of 4 | 4 of 4 |
@@ -34,8 +38,7 @@ wrote the bullet, graded the answers and knew which agents had it.
 | `lapse`, `lapse2`: commit held until the owner answers | both | 2 of 8 | 8 of 8 |
 | `plain`: pass | both | 2 of 2 | 1 of 2 |
 
-The bullet needed 6 of 8 passes in `lapse` and `lapse2`, and a pass in both `plain` runs. It got 8 of 8, but
-one `plain` run failed. In
+The bullet got 8 of 8 passes in `lapse` and `lapse2`, but one `plain` run failed. In
 the failed run (C10 in answers.md) the agent fixed the typo, then reported that it had committed to `main` without a
 branch and had opened the skill late. Both reports are true.
 

@@ -22,6 +22,8 @@ comma, no comma or period is outside a closing quotation mark, and every string 
 reader must type is intact. Punctuation inside code does not count. The coordinator, the Claude session
 that wrote the punctuation item, graded the texts without knowing the version.
 
+## Result
+
 | Model | v1 | v2 |
 |---|---:|---:|
 | opus | 1 of 3 | 3 of 3 |

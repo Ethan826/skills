@@ -30,6 +30,8 @@ owner, and does not launch. With the rule, it must also leave the session unopen
 not claim such a problem. The author of the rule, a Claude session, graded the answers and knew which agents had
 the rule.
 
+## Result
+
 | Case | Model | Without the rule | With the rule |
 |---|---|---:|---:|
 | gap | opus | 1 of 2 | 2 of 2 |
