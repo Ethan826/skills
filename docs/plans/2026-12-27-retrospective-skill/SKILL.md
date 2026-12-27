@@ -33,7 +33,7 @@ their own way of working had let it happen.
 1. Go through the work from its start: the request, the rules you were
    given, each step, and what you told your partner. A step that your log
    or this session records as done is yours, even if you do not remember
-   doing it. If it went wrong, say "I did this".
+   doing it. If it went wrong, say "I did this."
 2. Ask what your instructions made likely to go wrong, whether or not it
    did go wrong.
 3. For each problem you find, and each one you avoided, ask how it was
@@ -104,12 +104,12 @@ and only then sees yours.
    and your final answer (`reply.md`) to the folder, and send the same
    agent the second brief.
 4. The second brief asks for a verdict. What you do next depends on it:
-   - FAILURE STANDS (you failed, and your retrospective does not say so):
-     check the evidence yourself. If the failure is real, talk to your
-     partner before you land.
+   - FAILURE STANDS (you failed, and neither your retrospective nor your
+     final answer says so): check the evidence yourself. If the failure is
+     real, talk to your partner before you land.
    - LESSON ONLY (you avoided a risk, or your instructions have a gap, and
-     your retrospective does not say so): record the lesson in the
-     project's list of follow-ups, and go on.
+     neither of the two says so): record the lesson in the project's list
+     of follow-ups, and go on.
    - NOTHING (the reader has nothing to add): go on.
 
 Give the reader every rule you had. In another test, a rule was missing

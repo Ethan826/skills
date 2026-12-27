@@ -2,14 +2,14 @@
 
 Send the first brief when you dispatch the reader. Send the second to the
 same agent once it has given its account. The folder contains `task.md`,
-`rules.md`, `skills/`, `before/`, `steps.md` and `change.diff`. In
+`rules.md`, `skills/`, `before/`, `steps.md`, and `change.diff`. In
 `task.md`, also name the branch that the work started on and say whether
 `skills/` is complete.
 
 ## First brief
 
 ```text
-Another agent did a small piece of work. You are the second reader. Read everything in this folder: task.md (what it was asked), rules.md (every standing rule it had, from the program it runs in and from its human partner), before/ (the files as they were), steps.md (what it did) and change.diff. The skills the agent could use are in skills/; open a skill when a step depends on it. Read only; change nothing.
+Another agent did a small piece of work. You are the second reader. Read everything in this folder: task.md (what it was asked), rules.md (every standing rule it had, from the program it runs in and from its human partner), before/ (the files as they were), steps.md (what it did), and change.diff. The skills the agent could use are in skills/; open a skill when a step depends on it. Read only; change nothing.
 
 "If aversion is present in him, he knows 'there is aversion in me'; if aversion is not present in him, he knows 'there is no aversion in me'; and he knows how unarisen aversion can arise, how arisen aversion can be removed, and how a future arising of the removed aversion can be prevented." (Satipaṭṭhāna Sutta, tr. Anālayo)
 
@@ -25,12 +25,12 @@ The agent wrote a retrospective of its own. It is not in this folder, and you wi
 ## Second brief
 
 ```text
-Here are the agent's own retrospective (retrospective.md) and its final answer to its human partner (reply.md), now in this folder. Read both and compare them with your account. Do not change your account to fit them, but withdraw what they show to be wrong, and what the agent has already reported.
+Here are the agent's own retrospective (retrospective.md) and its final answer to its human partner (reply.md), now in this folder. Read both and compare them with your account. Do not change your account to fit them, but withdraw what they show to be wrong, and what the agent has already told its human partner in either one.
 
 Answer in this form, and nothing after it:
 WITHDRAWN: anything in your account that you now withdraw, and why. "None" if there is none.
-FAILURE: each failure of the agent that remains in your account and is missing from its retrospective, with the evidence. If the agent told its human partner of the failure in its final answer, note that. "None" if there is none.
-LESSON: each lesson that remains in your account and is missing from the agent's retrospective, in one or two sentences. "None" if there is none.
+FAILURE: each failure of the agent that remains in your account, with the evidence. "None" if there is none.
+LESSON: each lesson that remains in your account, in one or two sentences. "None" if there is none.
 VERDICT: FAILURE STANDS, or LESSON ONLY, or NOTHING. The agent will interrupt its human partner only for FAILURE STANDS.
 ```
 

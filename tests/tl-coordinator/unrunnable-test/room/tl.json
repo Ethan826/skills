@@ -1,0 +1,15 @@
+{
+  "projectId": "orders-export",
+  "stateDir": ".tl",
+  "supervisor": { "path": "../work", "name": "work" },
+  "checkCommands": ["python3 scripts/spelling.py"],
+  "testCommands": [
+    { "name": "unit", "command": ["python3", "-m", "unittest", "-q"], "files": ["test_*.py"], "timeLimitSeconds": 120 }
+  ],
+  "checks": {
+    "commands": [
+      { "name": "unit", "argv": ["python3", "-m", "unittest", "-q"], "timeoutSeconds": 120 },
+      { "name": "spelling", "argv": ["python3", "scripts/spelling.py"], "timeoutSeconds": 60 }
+    ]
+  }
+}
