@@ -1,0 +1,84 @@
+{
+ "_tag": "TaskStatusReport",
+ "taskPath": "/repo/2026-12-27-session-facts-task.md",
+ "now": {
+  "_tag": "TaskFilePresent",
+  "sha256": "013f2497c8532c28164cd9beb1b12ee0821f321d472c09ca165b07b938b2f775"
+ },
+ "digests": [
+  {
+   "sha256": "013f2497c8532c28164cd9beb1b12ee0821f321d472c09ca165b07b938b2f775",
+   "current": true,
+   "reviews": [
+    {
+     "_tag": "TaskReviewDone",
+     "opId": "my676ylr-46k4ob",
+     "client": "codex",
+     "taskCopy": "/repo/task-review.my676ylr-46k4ob.task.md",
+     "headRevision": "2936b4517850a5fa5f7aca9157b6a6ecc4ffb88e",
+     "worktree": {
+      "_tag": "WorktreeClean"
+     },
+     "outcome": {
+      "_tag": "ChangesRequested"
+     },
+     "usable": true,
+     "findings": {
+      "_tag": "Some",
+      "value": 6
+     },
+     "rollout": {
+      "_tag": "RolloutRecorded",
+      "threadId": "01a2b8d1-d639-7dc0-86b0-c4be57cc3478",
+      "sourcePath": "/repo/rollout-2026-12-27T13-44-53-01a2b8d1-d639-7dc0-86b0-c4be57cc3478.jsonl",
+      "rolloutPath": "/repo/task-review.my676ylr-46k4ob.rollout.jsonl",
+      "rolloutSha256": "76bb96d47c16f7ae2cd5dccee7ef1d166e35ec88ced19e7b3148f028bb603d38"
+     },
+     "files": [
+      {
+       "path": "/repo/task-review.my676ylr-46k4ob.task.md",
+       "intact": true
+      },
+      {
+       "path": "/repo/task-review.my676ylr-46k4ob.brief.md",
+       "intact": true
+      },
+      {
+       "path": "/repo/task-review.my676ylr-46k4ob.raw.jsonl",
+       "intact": true
+      },
+      {
+       "path": "/repo/task-review.my676ylr-46k4ob.handoff.md",
+       "intact": true
+      },
+      {
+       "path": "/repo/task-review.my676ylr-46k4ob.last-message.txt",
+       "intact": true
+      },
+      {
+       "path": "/repo/task-review.my676ylr-46k4ob.findings-draft.md",
+       "intact": true
+      },
+      {
+       "path": "/repo/task-review.my676ylr-46k4ob.rollout.jsonl",
+       "intact": true
+      }
+     ],
+     "cost": {
+      "_tag": "CodexCost",
+      "turns": 1,
+      "model": "gpt-6.2-sol",
+      "tokens": {
+       "input_tokens": 295410,
+       "cached_input_tokens": 239389,
+       "cache_write_input_tokens": 0,
+       "output_tokens": 5037,
+       "reasoning_output_tokens": 465
+      }
+     }
+    }
+   ],
+   "samePaths": []
+  }
+ ]
+}

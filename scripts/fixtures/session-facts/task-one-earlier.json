@@ -1,0 +1,102 @@
+{
+ "_tag": "TaskStatusReport",
+ "taskPath": "/repo/2026-12-27-retrospective-skill-task.md",
+ "now": {
+  "_tag": "TaskFilePresent",
+  "sha256": "46eba8afe13127fb14077b3d68f8d9ce51c372bfda57ef4004b117a8ec41b6f8"
+ },
+ "digests": [
+  {
+   "sha256": "46eba8afe13127fb14077b3d68f8d9ce51c372bfda57ef4004b117a8ec41b6f8",
+   "current": true,
+   "reviews": [],
+   "samePaths": []
+  },
+  {
+   "sha256": "294b3eb6c9a3685f5c44b1c403980ce5cb6cbfb6a4ad67c84a646d9869a3ad49",
+   "current": false,
+   "reviews": [
+    {
+     "_tag": "TaskReviewDone",
+     "opId": "my62dxzf-y7cf98",
+     "client": "codex",
+     "taskCopy": "/repo/task-review.my62dxzf-y7cf98.task.md",
+     "headRevision": "adff6a4815702830b20d7d6c111fbac804018e53",
+     "worktree": {
+      "_tag": "WorktreeClean"
+     },
+     "outcome": {
+      "_tag": "ChangesRequested"
+     },
+     "usable": true,
+     "findings": {
+      "_tag": "Some",
+      "value": 7
+     },
+     "rollout": {
+      "_tag": "RolloutRecorded",
+      "threadId": "01a2b856-a8f8-7320-835b-a02d3ea7b960",
+      "sourcePath": "/repo/rollout-2026-12-27T11-30-19-01a2b856-a8f8-7320-835b-a02d3ea7b960.jsonl",
+      "rolloutPath": "/repo/task-review.my62dxzf-y7cf98.rollout.jsonl",
+      "rolloutSha256": "9e69707e16f7ba850bd1cb97268f0ed3d02922fc4f5927276439cdc487c4dc56"
+     },
+     "files": [
+      {
+       "path": "/repo/task-review.my62dxzf-y7cf98.task.md",
+       "intact": true
+      },
+      {
+       "path": "/repo/task-review.my62dxzf-y7cf98.include-1",
+       "intact": true
+      },
+      {
+       "path": "/repo/task-review.my62dxzf-y7cf98.include-2",
+       "intact": true
+      },
+      {
+       "path": "/repo/task-review.my62dxzf-y7cf98.include-3",
+       "intact": true
+      },
+      {
+       "path": "/repo/task-review.my62dxzf-y7cf98.brief.md",
+       "intact": true
+      },
+      {
+       "path": "/repo/task-review.my62dxzf-y7cf98.raw.jsonl",
+       "intact": true
+      },
+      {
+       "path": "/repo/task-review.my62dxzf-y7cf98.handoff.md",
+       "intact": true
+      },
+      {
+       "path": "/repo/task-review.my62dxzf-y7cf98.last-message.txt",
+       "intact": true
+      },
+      {
+       "path": "/repo/task-review.my62dxzf-y7cf98.findings-draft.md",
+       "intact": true
+      },
+      {
+       "path": "/repo/task-review.my62dxzf-y7cf98.rollout.jsonl",
+       "intact": true
+      }
+     ],
+     "cost": {
+      "_tag": "CodexCost",
+      "turns": 1,
+      "model": "gpt-6.2-sol",
+      "tokens": {
+       "input_tokens": 5093454,
+       "cached_input_tokens": 4987650,
+       "cache_write_input_tokens": 0,
+       "output_tokens": 16271,
+       "reasoning_output_tokens": 5871
+      }
+     }
+    }
+   ],
+   "samePaths": []
+  }
+ ]
+}
