@@ -1,0 +1,4 @@
+[
+ {"id": "quote-punctuation", "tier": "note", "ref": "O56", "pattern": "(?<=[\\w?!)])[\"\u201d][,.](?=\\s|$|[)*_])", "probes": ["He said \"no\", and left.", "It prints \"done\".", "She wrote \u201cyes\u201d, then stopped."], "near_misses": ["He said \"no,\" and left.", "It prints \"done.\"", "Type `\"yes\"`, then press Enter.", "Did he say \"no\"?", "He said \"no\"; she left.", "It prints \"done\": then it stops."]},
+ {"id": "serial-comma", "tier": "note", "ref": "O56", "pattern": "\\b[\\w'\u2019-]+, [\\w'\u2019-]+ (?:and|or) [\\w'\u2019-]+(?=[.;:)]|$)", "probes": ["It checks rules, skills and gates.", "Use a, b or c."], "near_misses": ["It checks rules, skills, and gates.", "Skills and gates.", "It checks rules and gates.", "When the build fails, stop and report the line."]}
+]
