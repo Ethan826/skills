@@ -41,6 +41,12 @@ Behavior changes:
   commit and held the commit, up from 2 of 8 without the bullet. The
   skill's wording also changed between the two sets of runs. One of the
   two typo runs with the bullet did not stay quiet.
+- The personal block moves to v2 and asks for American punctuation: a
+  serial comma, and commas and periods inside closing quotation marks. A
+  project that installed the block reinstalls it, or drops the item. In
+  the [punctuation scenario](tests/agent-baseline/punctuation/README.md),
+  6 of 6 runs with the item had every serial comma, up from 1 of 6
+  without it. The runs do not show an effect on quotation marks.
 
 ### retrospective
 
@@ -82,6 +88,8 @@ Behavior changes:
 - Test what agents do with the old and new rules and record the runs.
   The skill description now calls for this skill when editing an
   existing skill's instructions (not shown to change behavior).
+- After editing a brief or a rule, and before a paid run, follow the
+  whole text with one borderline case (not shown to change behavior).
 
 ### gate-integrity
 
@@ -106,6 +114,15 @@ Behavior changes:
   a branch and a tag (not shown to change behavior).
 - Skipping a repeat preserves the level of checking because the commit
   already passed the full suite (not shown to change behavior).
+
+### humanized-prose-review
+
+Behavior changes:
+
+- A new entry in the observed-tells register, O56, covers punctuation of
+  another variety of English. Two new linter rules, `quote-punctuation`
+  and `serial-comma`, report it as notes and never block (not shown to
+  change behavior).
 
 ## v6.1.0
 

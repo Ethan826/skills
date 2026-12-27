@@ -223,6 +223,18 @@ class ObservedExamples(unittest.TestCase):
                 self.assertNotIn(rule, [f["rule"] for f in result["blocking"]])
                 self.assertNotIn(rule, ids(lint.scan(good)))
 
+    def test_punctuation_example_is_found_by_both_rules_and_rewrite_by_neither(self):
+        bad = ('It checks rules, skills and gates. The label is "not shown to change\n'
+               'behavior", which a reader may miss.')
+        good = ('It checks rules, skills, and gates. The label is "not shown to change\n'
+                'behavior," which a reader may miss.')
+        result = lint.scan(bad)
+        for rule in ("quote-punctuation", "serial-comma"):
+            with self.subTest(rule=rule):
+                self.assertIn(rule, ids(result))
+                self.assertNotIn(rule, [f["rule"] for f in result["blocking"]])
+                self.assertNotIn(rule, ids(lint.scan(good)))
+
     def test_domain_noun_hold_is_not_the_tell(self):
         text = ("Foreman creates a hold when a step fails. `foreman release` clears"
                 " that hold, and `src/domain/hold.ts` defines it.")

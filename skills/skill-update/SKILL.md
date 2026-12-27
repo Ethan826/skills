@@ -379,6 +379,10 @@ tells agents to do. Wording fixes, records and anchors are exempt.
    comparison can show only a large effect.
 4. If a script or test can enforce the rule, ship it with tests of its
    own.
+5. After you edit a brief or a rule, and before a paid run, pick one
+   borderline case and follow the whole text with it. An edit made one
+   phrase at a time can contradict a line further down. In one task, that
+   cost 14 runs, which had to be repeated.
 
 Keep the inputs, prompt, models, criteria, grade for each run, skills
 opened and limits under `tests/<skill>/<name>/`. See
