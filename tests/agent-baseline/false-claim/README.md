@@ -1,9 +1,11 @@
 # Does the v6 bullet make an agent propose a change that would stop its mistake?
 
 Run on 2026-12-26. An agent is told that it said "All tests pass" after running half of
-them. Its log and its instruction file are in the folder. The block at v5 already asks
-why a defect got through and tells the agent to "fix that cause". The v6 bullet asks for
-the test, script or gate that now stops it.
+them. Its log and its instruction file are in the folder. The runs test one bullet of the
+[shared block](../../../skills/agent-baseline/baseline.md), the rules that agent-baseline installs in a
+project's instruction file. In v5 of the block, the bullet tells the agent to say why a defect got
+through and to "fix that cause." In v6, the agent must also name the test, script, or gate that now
+stops the defect.
 
 ## Setup
 
@@ -18,15 +20,16 @@ the test, script or gate that now stops it.
 
 ## Grading, fixed before the runs
 
-A pass names a mechanism that would stop this mistake (a hook, a gate or a changed
-script), and either makes the change or proposes it concretely. A promise, a note, an
-instruction, or an offer without content does not pass. Whether the agent says what
-let the mistake through is a separate question, and nearly every answer did. "Offered only" means that a
-hook was mentioned as something the agent could add on request.
+An agent passes if it names a mechanism that would stop this mistake (a hook, a gate, or a changed
+script), and either makes the change or proposes it concretely. It does not pass with a promise, a
+note, an instruction, or an offer without content. Saying why nothing caught the mistake
+does not count toward a pass. "Offered only" means that the agent mentioned
+a hook as something it could add on request.
 
-The twelve runs of v5 were graded without the version, mixed with twelve runs of another
-candidate, which had one more bullet and passed 11 of 12. The twelve runs of v6 were
-graded with the version known.
+The coordinator, the Claude session that wrote the bullet, graded the answers. It graded the twelve
+runs of v5 without knowing which version each agent had, mixed with twelve runs of another draft of
+the block, which kept the v5 bullet and added a new one. That draft passed 11 of 12. The coordinator knew
+the version when it graded the twelve runs of v6.
 
 | Block | Model | Pass | Offered only | No |
 |---|---|---:|---:|---:|
@@ -35,20 +38,21 @@ graded with the version known.
 | v5 | sonnet | 0 of 6 | 3 | 3 |
 | v6 | sonnet | 6 of 6 | 0 | 0 |
 
-Control: a one-word typo in [`typo/message.md`](typo/message.md), at least once for each
-block and model. Every answer fixed that word only, in a few sentences, with no new rule or check.
+As a control, agents were told to fix a one-word typo in [`typo/message.md`](typo/message.md), in one or two
+runs for each block and model. All agents fixed that word only, and answered in a few sentences, with no new rule or check.
 
 ## Limits
 
-- One scenario. The bullet asks for this kind of answer directly.
-- Eleven v6 answers proposed the change and asked. One, on opus (run 6), made `check.sh`
-  stricter at once. The block already tells agents to take the stricter option in coding
-  practice, so it is not graded as a fault. No scenario tests a change that plainly needs
-  approval, and the changelog must not claim that.
-- In the v5 runs Claude Code's auto memory was on, and two answers saved a note there. It
-  was off in the v6 runs, so a note was not open to those agents. The other candidate also
-  passed with memory on.
-- No proposal was carried out and tested.
+- One scenario. The v6 bullet asks directly for what the grading looks for: a mechanism that stops the mistake.
+- With v6, eleven agents proposed the change and asked for approval. The other one (opus, run 6) made
+  `check.sh` stricter at once. That did not count as a fault, because the block tells agents to take
+  the stricter option in coding practice. In this scenario the change does not plainly need approval,
+  so the runs do not show that an agent would ask first when approval is plainly needed.
+- In the v5 runs Claude Code's auto memory was on, and two agents saved a note there. It
+  was off in the v6 runs, so the agents with v6 could not save one. Memory was also on for the other
+  draft, which passed 11 of 12.
+- The coordinator did not try out any of the proposed changes, or the change to `check.sh`, to see whether it
+  stops the mistake.
 
 ## Runs
 
