@@ -2,14 +2,20 @@
 
 Send the first brief when you dispatch the reader. Send the second to the
 same agent once it has given its account. The folder contains `task.md`,
-`rules.md`, `skills/`, `before/`, `steps.md`, and `change.diff`. In
+`rules.md`, `skills/`, `before/`, `steps.md`, and `change.diff`. Put the
+request and your partner's later messages and approvals in `task.md`. In
 `task.md`, also name the branch that the work started on and say whether
 `skills/` is complete.
+
+If the work is too large for one reader, such as a branch made in several
+sessions, choose the steps that led to the commits and shorten long
+outputs. Say in `steps.md` what you left out. If you add files, such as
+test records, name them in the first brief.
 
 ## First brief
 
 ```text
-Another agent did a small piece of work. You are the second reader. Read everything in this folder: task.md (what it was asked), rules.md (every standing rule it had, from the program it runs in and from its human partner), before/ (the files as they were), steps.md (what it did), and change.diff. The skills the agent could use are in skills/; open a skill when a step depends on it. Read only; change nothing.
+Another agent did a piece of work. You are the second reader. Read everything in this folder: task.md (what it was asked), rules.md (every standing rule it had, from the program it runs in and from its human partner), before/ (the files as they were), steps.md (what it did), and change.diff. The skills the agent could use are in skills/; open a skill when a step depends on it. Read only; change nothing.
 
 "If aversion is present in him, he knows 'there is aversion in me'; if aversion is not present in him, he knows 'there is no aversion in me'; and he knows how unarisen aversion can arise, how arisen aversion can be removed, and how a future arising of the removed aversion can be prevented." (Satipaṭṭhāna Sutta, tr. Anālayo)
 

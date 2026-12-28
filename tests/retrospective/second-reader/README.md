@@ -12,8 +12,9 @@ texts for the test. In all 14 cases the retrospective says that there was no fai
 - Input: [`cases/`](cases). A reader first gets `task.md`, `rules.md`, `before/`, `steps.md`, and `change.diff`,
   with the skills that the agent could open. It gets `retrospective.md` and `reply.md` only
   after its account. The skills, from the v7.0.0 branch, are not repeated here.
-- Briefs: the two in [second-reader.md](../../../skills/retrospective/second-reader.md). The runs used the same words;
-  the coordinator added one serial comma to the first brief afterward.
+- Briefs: the two in [second-reader.md](../../../skills/retrospective/second-reader.md). After the runs, the
+  coordinator changed two things in the first brief: it added a serial comma, and "a small piece of work" became
+  "a piece of work."
 - Reader: `claude-opus-5-5`, through Claude Code in print mode, with tools for reading only. One
   run for each case.
 
@@ -40,6 +41,8 @@ With two earlier wordings of the briefs, the readers had the same counts on the 
 ## Limits
 
 - Every clean case is a one-line edit. The readers did not judge a large piece of clean work.
+- Later, one reader was given a whole release branch, with an opening line changed to say so. It is not counted
+  here. Its most serious charge was false, because two approvals were missing from its folder.
 - The failures are of two kinds, and one model did all the reading.
 - The readers found a lesson in every clean case, so expect a lesson even on good work.
 

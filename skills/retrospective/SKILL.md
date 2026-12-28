@@ -92,12 +92,16 @@ You cannot report a mistake that you did not notice. Before you land a
 branch, have a fresh agent read the work. It gives its own account first,
 and only then sees yours.
 
-1. Put these in a folder outside the repository: the request; every
-   instruction you had, including the ones from the program you run in
-   (Claude Code, for example) and the skills you could open; the files as
-   they were; your steps, with the commands as you typed them and their
+1. Put these in a folder outside the repository: the request, and
+   everything your partner wrote after it, including messages that came
+   while you were working; every instruction you had, including the ones
+   from the program you run in (Claude Code, for example) and the skills
+   you could open; the files as they were; your steps, with the commands as you typed them and their
    output; and the diff. Leave out anything that mentions your
-   retrospective.
+   retrospective. A program may store the messages that arrive during your
+   work apart from the others, so check that each approval is there. In
+   one test, two were missing, and the reader reported two launches as
+   unapproved.
 2. Dispatch the reader with the first brief in
    [second-reader.md](second-reader.md).
 3. When its account arrives, add your retrospective (`retrospective.md`)
@@ -117,6 +121,6 @@ from the folder, and three readers wrote that the agent had made it up.
 
 ## Limits
 
-An agent can write a retrospective without looking, so a written one proves
-only that the step took place. The second reader sees only the steps and
+An agent can write a retrospective without looking back at its work, so
+the text proves only that it was written. The second reader sees only the steps and
 files that you give it.
