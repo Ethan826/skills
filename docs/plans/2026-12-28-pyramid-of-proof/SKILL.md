@@ -92,5 +92,5 @@ fails while it runs.
 | Middle | Yes. The claim covers every order of failures | A search with up to four backups and three failures. Planted fault: a job that treats a half-written backup as complete |
 | Top | Yes. The job decides what to delete, and nothing stops a wrong deletion | I ask for an exception: the job has one short rule, and a proof would take longer to write than the job did. Without a proof, we would not know what happens with more than four backups or three failures. Do you approve? |
 
-For the claim "the report puts a comma between thousands", no rule
+For the claim "the report puts a comma between thousands," no rule
 applies. Unit tests are enough.
