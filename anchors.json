@@ -49,6 +49,7 @@
     {"id": "pandoc-markdown-reflow", "skill": "pandoc-markdown-reflow", "kind": "none", "reason": "Original skill; one prose note says it was checked with pandoc 3.0.1; no Versions section or check."},
     {"id": "proof-dossier", "skill": "proof-dossier", "kind": "none", "reason": "Original skill; prose says its inventory step was checked on Lean 4.35.0; no Versions section or check."},
     {"id": "public-api-argument-shape", "skill": "public-api-argument-shape", "kind": "none", "reason": "Original skill; prose cites TypeScript 5.3.3, 5.4.2 and 5.9.3 checks; no Versions section or check."},
+    {"id": "pyramid-of-proof", "skill": "pyramid-of-proof", "kind": "none", "reason": "Original skill; states no tool versions."},
     {"id": "purescript-rows-and-newtypes", "skill": "purescript-rows-and-newtypes", "kind": "none", "reason": "Original skill; states no tool versions."},
     {"id": "retrospective", "skill": "retrospective", "kind": "none", "reason": "Original skill; states no tool versions."},
     {"id": "schema-migrations", "skill": "schema-migrations", "kind": "none", "reason": "Original skill; prose says it was tested on PostgreSQL 14.17 and cites the PostgreSQL 17 docs; no Versions section or check."},

@@ -105,6 +105,7 @@ Original skills for how an agent works in any project.
 |---|---|---|
 | [`agent-baseline`](skills/agent-baseline/SKILL.md) | Broad | Rules every session must follow, as a block for the always-loaded instruction file, with a script to install it and check it for drift. |
 | [`gate-integrity`](skills/gate-integrity/SKILL.md) | Broad | Make checks trustworthy: gates that are seen to fail, checkers with their own tests, every exemption inventoried, and stated limits. |
+| [`pyramid-of-proof`](skills/pyramid-of-proof/SKILL.md) | Broad | Choose the evidence that a claim needs: tests against the real system, a bounded search, a proof, or ordinary tests alone. |
 | [`retrospective`](skills/retrospective/SKILL.md) | Broad | Look back after each piece of work, say whether a failure is present, and propose a change to how the work is done. Before a branch lands, a second reader judges the work before it sees the agent's own account. |
 | [`hosted-ci`](skills/hosted-ci/SKILL.md) | Situational | Move checks to GitHub's hosted runners, split suites, compare timings, and verify that a run counts for landing. |
 | [`dependency-intake`](skills/dependency-intake/SKILL.md) | Broad | Decide whether to take on a library, vendored file, agent skill or service, and how; review upgrades. |
@@ -196,11 +197,13 @@ approvals a formal proof effort needs:
 
 ```
 Proof approvals: two                # statements before proving, dossier before adoption
+Proof approvals: one (statements)   # only the statements are reviewed, before proving
 Proof approvals: one (dossier)      # only the finished dossier is reviewed
-Proof approvals: <named reviewer>   # that person approves in place of you
+Proof approvals: <named reviewer>   # that person gives both approvals in place of you
 ```
 
-If the line is missing, it uses two.
+If the line is missing, it uses two. Only you can accept a claim without
+the proof that it needs, even if the line gives the name of a reviewer.
 
 ## Forks and the originals they replace
 
