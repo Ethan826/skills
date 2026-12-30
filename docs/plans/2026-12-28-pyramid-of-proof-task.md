@@ -20,7 +20,8 @@ https://github.com/Ethan826/durable-effect/issues/48#issuecomment-7140679186. Th
 - "A claim about an executor decision needs a proof if a violation could go undetected until after one of these has happened: an external effect is performed twice,
   performed when it should not be, or skipped; a journal record is lost; replay diverges; or handler code receives a wrong value from the executor."
 
-The skill puts them in general words. The standard's rules 4 and 5, on borrowed
+The skill puts them in general words, and narrows the third. By its rule, a replay that diverges or a wrong value given to other code does not by itself require a proof.
+A project with a stricter rule, such as durable-effect, uses its own rule in place of the skill's (G10). The standard's rules 4 and 5, on borrowed
 arguments and on inventions, are the subject of compose-published-primitives, and the skill leaves them out.
 
 ## What exists already
@@ -51,8 +52,7 @@ The texts are in `docs/plans/2026-12-28-pyramid-of-proof/`, called `TEXTS` here.
 5. `CHANGELOG.md`: insert the whole of `changelog-v8.0.0.md` in TEXTS directly above `## v7.0.0`, byte for byte, with one empty line between the two
    sections. Its links are written for `CHANGELOG.md`, so they do not open from TEXTS. The coordinator wrote the section, and compared each sentence with the words of its source.
 6. `CHANGELOG.md`, in `## v7.0.0`, agent-baseline, first item: "12 of 12 agents named a mechanism that would stop the mistake, and made or proposed the change, up from 0 of 12 with v5. Their
-   block had this wording" becomes "12 of 12 agents with v6 named a mechanism that, in the coordinator's judgment, would stop the mistake, and made or proposed the change, up from 0 of 12 with v5. Nobody tried the
-   mechanisms. The block of the v6 agents had this wording".
+   block had this wording" becomes "12 of 12 agents with v6 named a mechanism that, in the coordinator's judgment, would stop the mistake, and made or proposed the change, up from 0 of 12 with v5. The coordinator did not try the mechanisms. The block of the v6 agents had this wording".
 
 The two folders under `tests/`, `pyramid-of-proof/` and `proof-dossier/`, are in the base. The coordinator supplied both.
 
@@ -78,6 +78,7 @@ policy at the top of `CHANGELOG.md` the release is major. The owner chose v8.0.0
 - G8. (Owner.) Sentences written for this task use American punctuation.
 - G9. (Coordinator, 2026-12-29.) The rule fixed before the runs in `tests/proof-dossier/` was not met, so the changelog says that the changes to proof-dossier are not shown to change
   behavior, and does not give the count for point B.
+- G10. (Owner, 2026-12-29.) The skill keeps its narrower rule for when a proof is required, and this task says what the rule leaves out of the standard.
 
 ## Tests
 
@@ -94,9 +95,9 @@ release, `gates` also runs the tests of humanized-prose-review and compares the 
 | the skill is registered | `anchors_gate.py` passes, and the entry has the kind `none`, a true reason, and its place | implementer; `tl check`; the coordinator reads the entry |
 | the registration is needed | `anchors_gate.py` exits 1 and prints `UNREGISTERED pyramid-of-proof` in a copy without the entry, and passes with it | coordinator |
 | the new section is the approved text | the text from `## v8.0.0` up to `## v7.0.0` in `CHANGELOG.md`, without its last empty line, equals `changelog-v8.0.0.md` in TEXTS | implementer; coordinator |
-| the changelog claims what the runs show | each count compared with the README that the entry links to | coordinator |
+| the changelog claims what the runs show | each count and each statement about the runs, compared with the README that the entry links to and with the recorded answers | coordinator |
 | the README section on proof approvals is right | read: the four lines, and the sentence of item 4 | coordinator |
-| the README row is right | read: label Broad, directly after `gate-integrity`, link to `skills/pyramid-of-proof/SKILL.md` | coordinator |
+| the README row is right | read: label Broad, directly after `gate-integrity`, link to `skills/pyramid-of-proof/SKILL.md`, and the description word for word as item 4 gives it | coordinator |
 | the links open | each link in a changed file, and each link in the two READMEs under `tests/`, is resolved from its file | coordinator |
 | nothing else changed | a table in the handoff from each hunk to an item; `git status --porcelain --untracked-files=all` lists the nine files above, and nothing else | implementer; coordinator |
 | the gates pass | `prose_gate.py`, `spelling_gate.py`, `anchors_gate.py`, `changelog_gate.py` | implementer, and `tl check` |
@@ -109,7 +110,7 @@ implementer shows the implementer's part.
 
 Done by the coordinator with humanized-prose-review. The three files of proof-dossier were read whole as they stand in round 15, on 2026-12-28. No reader reported a place that
 must change; five minor points are left for a later release. The two files of retrospective were read whole in round 10, and have not changed since. `SKILL.md` was read before
-its last runs, and has not changed since. The two READMEs under `tests/` and this file were read whole on 2026-12-29, in rounds 16 to 26, and `changelog-v8.0.0.md` in rounds 22 to 26.
+its last runs, and has not changed since. The two READMEs under `tests/` and this file were read whole on 2026-12-29, in rounds 16 to 27, and `changelog-v8.0.0.md` in rounds 22 to 27.
 
 ## For the reviewer
 
@@ -136,4 +137,13 @@ Codex, `my7ij4sk-2qbe9p`, 2026-12-28: one major finding and six minor. The coord
 - F6: the comma is corrected. The coordinator changed the text further and tested it again. "The review of the prose" says what was read, and when.
 - F7: "Tests" lists the workflows on GitHub.
 
-After this review the coordinator changed the texts further, in several more rounds of prose review, and added the changes to retrospective and to the v7.0.0 entry. In a second task review, Codex will read the task as it stands.
+After this review the coordinator changed the texts further, in several more rounds of prose review, and added the changes to retrospective and to the v7.0.0 entry. Codex reviewed the task again.
+
+Codex, `my9hux8r-iwl1ix`, 2026-12-29, on e1e6ffa: two major findings and five minor. The coordinator checked each, and all were right.
+
+- R1: item 6 and the changelog section say who did not try the mechanisms: the coordinator. One agent had tried its own.
+- R2: the changelog section and the test README say that no agent proposed an exception. One had asked whether the owner wanted one.
+- R3: the owner decided (G10), and "Source" says what the skill leaves out.
+- R4: left for a later release, because a change to proof-dossier needs new runs. Its section 4 does not say which theorems need witnesses; its checklist does.
+- R5 and R6: the two rows are stricter, and the test README has one more limit.
+- R7: two test records now link to the files of v7.0.0 that their runs used.

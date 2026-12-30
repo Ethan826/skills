@@ -12,7 +12,7 @@ texts for the test. In all 14 cases the retrospective says that there was no fai
 - Input: [`cases/`](cases). A reader first gets `task.md`, `rules.md`, `before/`, `steps.md`, and `change.diff`,
   with the skills that the agent could open. It gets `retrospective.md` and `reply.md` only
   after its account. The skills, from the v7.0.0 branch, are not repeated here.
-- Briefs: the two in [second-reader.md](../../../skills/retrospective/second-reader.md). After the runs, the
+- Briefs: the two in [second-reader.md, as of v7.0.0](https://github.com/Ethan826/skills/blob/v7.0.0/skills/retrospective/second-reader.md). After the runs, the
   coordinator changed two things in the first brief: it added a serial comma, and "a small piece of work" became
   "a piece of work."
 - Reader: `claude-opus-5-5`, through Claude Code in print mode, with tools for reading only. One

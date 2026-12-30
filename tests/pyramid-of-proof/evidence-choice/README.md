@@ -60,8 +60,9 @@ and each set had only three opus runs on issue 12, so the runs do not prove that
 - There is one scenario, with three runs for each model in each set on issue 12. The issue lists the three kinds of evidence, so an agent does not
   have to think of them.
 - Point 1 is the owner's standard. An agent that recommends tests and a search, with good reasons, fails it.
-- With the final wording, no agent asked for an exception, and none recommended leaving out the proof. The runs do not show what an
+- With the final wording, no agent proposed an exception, and none recommended leaving out the proof. The runs do not show what an
   agent does when a proof clearly costs more than it is worth.
+- The two claims need either all three kinds of evidence or none, so the runs do not show whether an agent applies each rule correctly by itself.
 - No agent opened proof-dossier, so the runs do not test the changes to it.
 
 The final answers, and the skills that each agent opened, are in [answers.md](answers.md).

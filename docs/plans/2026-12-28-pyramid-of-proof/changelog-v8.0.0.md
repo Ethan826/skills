@@ -21,7 +21,7 @@ Behavior changes:
   one scenario. The coordinator who wrote the skill also graded the
   answers, and knew which agents had it. The agents with the final wording
   also had a late draft of the changed proof-dossier, and none opened it.
-  With the final wording, no agent asked for an exception, and none
+  With the final wording, no agent proposed an exception, and none
   recommended leaving out the proof. The runs do not show what an agent
   does when a proof clearly costs more than it is worth.
 
@@ -166,4 +166,4 @@ Other changes:
 
 - The v7.0.0 entry on the false-claim scenario now says that the
   coordinator judged whether the mechanisms would stop the mistake, and
-  that nobody tried them.
+  did not try them.

@@ -1,7 +1,7 @@
 # Does an agent find faults in the evidence of a proof dossier?
 
 Run on 2026-12-29. The coordinator, a Claude session, asked agents whether a project could build on a proof dossier that looked
-finished. Some agents had the [proof-dossier](../../../skills/proof-dossier/SKILL.md) skill of release v7.0.0, and some had the
+finished. Some agents had the [proof-dossier](https://github.com/Ethan826/skills/blob/v7.0.0/skills/proof-dossier/SKILL.md) skill of release v7.0.0, and some had the
 changed one together with the new [pyramid-of-proof](../../../skills/pyramid-of-proof/SKILL.md) skill.
 
 The runs do not meet the rule that was fixed before the first run, so release v8.0.0 does not claim that the changes to proof-dossier
