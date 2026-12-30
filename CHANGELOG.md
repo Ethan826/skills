@@ -3,19 +3,20 @@
 Each release is a Semantic Versioning 2.0.0 version of the whole
 repository, tagged `vX.Y.Z`. The number to raise:
 
-- Major: a project that uses the skills must act. A skill is renamed or
-  removed, or one of these changes: a settings line the skills read from
-  AGENTS.md, the agent-baseline block version, a script's flags or exit
-  codes, a format another skill or a project reads.
+- Major: a project that uses the skills must act, for example because a
+  skill is renamed or removed, or one of these changes: a settings line
+  the skills read from AGENTS.md, the agent-baseline block version, a
+  script's flags or exit codes, a format another skill or a project
+  reads.
 - Minor: an agent behaves differently, or a skill is added.
 - Patch: neither an agent nor a project does anything differently, as
   with a wording fix.
 
-Every push to main is a release, and its section here goes out with its
-tag, so main has no unreleased section. Entries are grouped by skill.
-Under "Behavior changes" are the changes that make an agent following the
-skill act differently. Under "Other changes" are changes to wording,
-records or checks only.
+Every push to main is a release, so main has no unreleased section. My
+agent tags the commit once the workflows have passed on it. Entries are
+grouped by skill. Under "Behavior changes" are the changes that make an
+agent following the skill act differently. Under "Other changes" are
+changes to wording, records or checks only.
 
 ## v8.0.0
 
