@@ -1,0 +1,5 @@
+name = "dedupe"
+defaultTargets = ["Dedupe"]
+
+[[lean_lib]]
+name = "Dedupe"

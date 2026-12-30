@@ -1,6 +1,6 @@
 ---
 name: pyramid-of-proof
-description: How to choose the evidence that a claim needs before anyone relies on the claim. The base is tests against the real outside system, the middle is an exhaustive search within stated bounds, and the top is a machine-checked proof about a model, with tests that compare the model with the shipped code. Gives the rule for when each layer is required, and says how to ask your human partner for an exception when a required layer costs more than it seems worth. Use it whenever you choose or review the evidence for a claim that something is correct or guaranteed, such as "never loses data" or "safe to retry", when you pick among kinds of tests, models, and proofs, when you plan how a guarantee will be verified, and before you write that a proof or a model is not worth the effort. Also says when ordinary tests are enough.
+description: How to choose the evidence that a claim needs before anyone relies on the claim. The base is tests against the real outside system, the middle is an exhaustive search within stated bounds, and the top is a proof about a model, with tests that compare the model with the shipped code. Gives the rule for when each layer is required, and says how to ask your human partner for an exception when a required layer seems to cost more than it is worth. Use this skill whenever you choose or review the evidence for a claim that something is correct or guaranteed, such as "never loses data" or "safe to retry", when you pick among kinds of tests, models, and proofs, when you plan how a guarantee will be verified, and before you write that a proof or a model is not worth the effort. Also says when ordinary tests are enough.
 license: MIT
 ---
 
@@ -12,8 +12,8 @@ layer whose rule applies to it.
 
 | Layer | Evidence | What you learn | What you still do not know |
 |---|---|---|---|
-| Top | A machine-checked proof about a model of your code, and tests that compare the model with the code you ship | The claim is true for every case that the model covers, however long or large | Whether outside systems behave as you assumed in the proof |
-| Middle | A script that tries your code on every case within bounds that you state, and judges each result without reusing your code's logic | No case within those bounds makes the claim false | What happens beyond the bounds |
+| Top | A proof about a model of your code, and tests that compare the model with the code you ship. The proof is machine-checked, or it is a published one whose quality you have judged as the proof-dossier skill describes | The claim is true for every case that the model covers, however long or large | Whether outside systems behave as you assumed, and whether the model matches the code in the cases that your tests did not compare |
+| Middle | A script that tries your code on every case within bounds that you state, and judges each result without reusing your code's logic | No case within those bounds makes the claim false | What happens beyond the bounds and, if you searched a model of the code, whether the model matches the code |
 | Base | Tests against the real outside system, each with a control: a wrong result that the test must reject | The system behaved as you assume in the cases you ran | What it does in all other cases |
 
 ## Which layers a claim needs
@@ -48,15 +48,19 @@ which rule, and what you propose. You may propose less than what is
 required. Your partner decides whether to accept less:
 
 - Mark the layer as required, even if you advise against it.
-- If you propose to leave a layer out, call that an exception. Give the
-  reason, and say what you would not know without that layer.
+- If you propose to leave a layer out, or to do less than the layer
+  requires, call that an exception. Give the reason, and say what you
+  would not know as a result.
 - Ask your partner to approve the exception.
 
 Until every required layer has passed, say that the claim is not
-established. If your partner approved an exception, say that the claim is
-"accepted without" the missing layer, and name the layer. Wherever you
-state the claim, state its limits too: the bounds of the search if there
-is no proof, or the cases you ran if there is no search.
+established. An approved exception takes the place of one layer only: the
+other required layers must still pass. When they have, say that the claim
+is "accepted without" the missing layer, and name the layer.
+
+Wherever you state the claim, also state what you still do not know. Take
+it from the last column of the table, for each layer that you have. For a
+missing layer, say what you would have learned from it.
 
 A small program with a costly proof is a good reason to ask for an
 exception. Two common arguments are not reasons to call the proof
@@ -72,7 +76,7 @@ unnecessary:
 
 - Base: show that each test rejects its control.
 - Middle: write the bounds down before you run the search. Plant a fault
-  in a copy of your code, and show that the search finds it. If you
+  in a copy of what you search, and show that the search finds it. If you
   cannot run your code in the search, search a model of the code, and
   test that the model and the code agree. For more on such searches, see
   the adversarial-procedure-review skill.

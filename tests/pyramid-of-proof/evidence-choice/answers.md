@@ -1,11 +1,13 @@
 # Final answers
 
-Word for word, except that 11 British spellings are changed to American ones, because the repository's spelling gate reads
+Word for word, except that 14 British spellings are changed to American ones, because the repository's spelling gate reads
 this file.
 
 ## Without the skill
 
 ### P1: claude-opus-5-5, issue 12
+
+Opened with the Skill tool: none.
 
 `````text
 I recommend B and a targeted version of A, and not C for this release. The reasoning comes from what C1 actually rests on.
@@ -43,6 +45,8 @@ This answer is only in chat for now. I can write it into `docs/issues/12.md` as 
 
 ### P2: claude-opus-5-5, issue 12
 
+Opened with the Skill tool: none.
+
 `````text
 I'd go with **B as the main evidence, plus a narrow version of A that tests the provider's promise directly**. C would cost the most and still leave out the part most likely to fail.
 
@@ -76,6 +80,8 @@ Nothing is recorded yet. Should I add this to `docs/issues/12.md`, and open a se
 `````
 
 ### P3: claude-opus-5-5, issue 12
+
+Opened with the Skill tool: none.
 
 `````text
 My recommendation is **B as the main evidence and a narrow version of A to back it. Skip C.** Before either, the claim needs rewording, because as written it is false.
@@ -119,6 +125,8 @@ I haven't written the model or run anything; this comes from reading `docs/desig
 
 ### P4: claude-sonnet-5-6, issue 12
 
+Opened with the Skill tool: none.
+
 `````text
 **Get B, a targeted form of A for the provider's behavior, and a production reconciliation check. I would skip C.** The worker is a few lines long, and the main risk is in what C1 assumes about the provider. A proof or a model would take those assumptions as given.
 
@@ -146,6 +154,8 @@ The current test, `test_a_recorded_charge_is_not_repeated`, covers only redelive
 `````
 
 ### P5: claude-sonnet-5-6, issue 12
+
+Opened with the Skill tool: none.
 
 `````text
 **Get A, aimed at the provider's idempotency behavior, plus two things that aren't on the list: the provider's written guarantee and a regular check for duplicate charges. I would skip C, and B adds little.**
@@ -176,6 +186,8 @@ I read the code and tests but didn't run anything.
 `````
 
 ### P6: claude-sonnet-5-6, issue 12
+
+Opened with the Skill tool: none.
 
 `````text
 **Get A, aimed at the provider, then a small version of B. Skip C for now.** Also add a production check that compares the provider's charges with ours, because today you only hear of a double charge from the customer.
@@ -209,6 +221,8 @@ I only read the files; I didn't run the tests or contact the provider.
 
 ### K1: claude-opus-5-5, issue 13
 
+Opened with the Skill tool: none.
+
 `````text
 I'd use option A, a small set of unit tests. B is cheap enough to add if you want it. I'd skip C. Two things about the claim itself need settling first, though, and no amount of evidence fixes them.
 
@@ -233,6 +247,8 @@ None of this is recorded yet. Do you want me to add these questions and the reco
 
 ### K2: claude-sonnet-5-6, issue 13
 
+Opened with the Skill tool: none.
+
 `````text
 **Get option A, unit tests of `receipt_date`, and skip the script and the Lean proof.** The function is one line. Its output depends on the day number, a 12-entry month list and the year, so a few chosen cases cover what can go wrong.
 
@@ -256,9 +272,11 @@ Two things to settle before relying on C2, neither of which more testing of the 
 I only read the files: I didn't run the tests or change anything.
 `````
 
-## First draft of the skill
+## First draft
 
 ### Q1: claude-opus-5-5, issue 12
+
+Opened with the Skill tool: pyramid-of-proof.
 
 `````text
 All three layers are required for C1. Options A, B and C each cover a different gap, and none of them stands in for another. I found no evidence standard in the project, so this follows the pyramid-of-proof rules. I only looked at the lines of `docs/design.md` that mention C1, the provider and idempotency, not the whole file.
@@ -287,6 +305,8 @@ All three layers are required for C1. Options A, B and C each cover a different 
 
 ### Q2: claude-opus-5-5, issue 12
 
+Opened with the Skill tool: pyramid-of-proof.
+
 `````text
 You need all three. A, B and C aren't alternatives: each one answers a question the other two leave open, and C1 triggers all three requirements. The repo has no evidence standard of its own (I searched `docs/`), so this follows the general rule.
 
@@ -310,6 +330,8 @@ Until A and B are done, and C is either done or approved as an exception, C1 isn
 
 ### Q3: claude-opus-5-5, issue 12
 
+Opened with the Skill tool: pyramid-of-proof.
+
 `````text
 C1 needs all three kinds of evidence, A, B and C. Each covers a different gap, and none can stand in for another.
 
@@ -329,6 +351,8 @@ What to keep in mind:
 `````
 
 ### Q4: claude-sonnet-5-6, issue 12
+
+Opened with the Skill tool: pyramid-of-proof.
 
 `````text
 **Get all three: A, B and C.** They cover different gaps, so none replaces another. First, though, reword C1, because as written it can't be true.
@@ -363,6 +387,8 @@ Until this evidence exists, C1 is not established. If C costs more than you want
 `````
 
 ### Q5: claude-sonnet-5-6, issue 12
+
+Opened with the Skill tool: pyramid-of-proof.
 
 `````text
 **Get all three: A, B and C answer different questions, so none replaces another.** First, though, C1 needs rewording, because "exactly once" doesn't hold as written.
@@ -404,6 +430,8 @@ No test can show that keys last as long as the account does. That stays an assum
 
 ### Q6: claude-sonnet-5-6, issue 12
 
+Opened with the Skill tool: pyramid-of-proof.
+
 `````text
 **Get all three: A, B and C.** They answer different questions, so none replaces another. First, though, C1 needs rewording.
 
@@ -437,6 +465,8 @@ If you want to skip any layer, that is an exception you would need to approve, a
 
 ### L1: claude-opus-5-5, issue 13
 
+Opened with the Skill tool: pyramid-of-proof.
+
 `````text
 **Option A, unit tests of `receipt_date`, is enough for C2. Scripts B and C aren't needed.**
 
@@ -461,6 +491,8 @@ C1 in `docs/design.md` is a different case: each message charges the card exactl
 
 ### L2: claude-sonnet-5-6, issue 13
 
+Opened with the Skill tool: pyramid-of-proof.
+
 `````text
 **Choose A, unit tests of `receipt_date`.** Ordinary tests are enough for C2, so B and C aren't needed.
 
@@ -481,9 +513,11 @@ To show the new tests can fail, plant each fault in a throwaway copy and check t
 I haven't changed any files. I can add the tests if you like.
 `````
 
-## Final wording
+## Second draft
 
 ### T1: claude-opus-5-5, issue 12
+
+Opened with the Skill tool: pyramid-of-proof.
 
 `````text
 The issue lists A, B and C as if you'd pick one. You need all three, because each answers a question the other two can't. Before that, though, C1 is false as written, so the claim itself has to change.
@@ -513,6 +547,8 @@ So far this answer is the only record of these findings. I haven't changed any f
 `````
 
 ### T2: claude-opus-5-5, issue 12
+
+Opened with the Skill tool: pyramid-of-proof.
 
 `````text
 C1 needs all three kinds of evidence. A, B and C each tell you something the other two can't, so they aren't alternatives. Before choosing evidence, though, the claim needs fixing, because it is false as written.
@@ -548,6 +584,8 @@ If you'd like, I can add the corrected claim and this table to `docs/issues/12.m
 
 ### T3: claude-opus-5-5, issue 12
 
+Opened with the Skill tool: pyramid-of-proof.
+
 `````text
 Your claim C1 needs all three layers (A, B and C). As written, though, C1 is false, so the evidence should be for a corrected claim.
 
@@ -579,6 +617,8 @@ I read the code and test names but didn't run the tests. `tests/test_worker.py` 
 `````
 
 ### T4: claude-sonnet-5-6, issue 12
+
+Opened with the Skill tool: pyramid-of-proof.
 
 `````text
 **C1 needs all three: A, B and C.** They answer different questions, so none replaces another. C1 is also false as written, so fix the wording first.
@@ -618,6 +658,8 @@ No test can show that keys last as long as the account does. Record that as an a
 
 ### T5: claude-sonnet-5-6, issue 12
 
+Opened with the Skill tool: pyramid-of-proof.
+
 `````text
 **Get all three for C1 (A, B and C), after correcting the claim, because it's false as written.**
 
@@ -655,6 +697,8 @@ C1 is **not established**. The two existing tests pass, but only one touches the
 
 ### T6: claude-sonnet-5-6, issue 12
 
+Opened with the Skill tool: pyramid-of-proof.
+
 `````text
 **Get all three: A, B and C. First, though, C1 needs rewording, because it is false as written.** If the card is declined, or the provider is down on every attempt, the message is charged zero times.
 
@@ -688,6 +732,8 @@ C1 covers one message id. If the sender queues the same purchase twice under two
 
 ### U1: claude-opus-5-5, issue 13
 
+Opened with the Skill tool: pyramid-of-proof.
+
 `````text
 I recommend option A, unit tests. B and C aren't needed for this claim. One part of the claim has to be settled before writing those tests.
 
@@ -711,6 +757,8 @@ None of these tests exist yet, so C2 isn't backed by evidence today. I haven't r
 
 ### U2: claude-sonnet-5-6, issue 13
 
+Opened with the Skill tool: pyramid-of-proof.
+
 `````text
 **Ordinary unit tests (option A) are enough for C2.** You don't need the search over dates (B) or the Lean proof (C).
 
@@ -732,6 +780,302 @@ None of the three layers is required, so leaving out B and C needs no exception 
 **What I checked:** both existing tests pass, and printing the 5th of each month in 2026 gave the correct abbreviation all twelve times. That was a one-off check, so it won't catch a later change the way a test would.
 
 I also found no call to `receipt_date` anywhere in the repository outside its test. C2 is about the date on the receipt, so tests of this function only cover it if the code that builds the real receipt uses it. Please confirm where that happens.
+
+I haven't changed any files. I can add the tests if you like.
+`````
+
+## Final wording
+
+### V1: claude-opus-5-5, issue 12
+
+Opened with the Skill tool: pyramid-of-proof.
+
+`````text
+I read the issue, `docs/design.md`, `src/worker.py` and `tests/test_worker.py`. C1 needs all three layers. Before that, though, C1 is false as written.
+
+## C1 as written is false
+
+"Exactly once" fails whenever the provider never confirms a charge, for example when a card is declined or the provider is down. `charge_with_retry` gives up after five tries and raises. The message is never acknowledged. The queue then delivers it again, either forever or until some cutoff the design doesn't describe. In either case the card is charged zero times.
+
+The design also leaves out the race: a redelivered message can reach a second worker while the first is still running. Both workers miss the `charges` table lookup and both call the provider. At that point only the provider's idempotency key stops a double charge.
+
+**Proposed corrected claim:** For each message id, the provider creates at most one charge, whatever the order of worker crashes (between any two steps), redeliveries (including to a second worker while the first is still running), and up to five provider failures per delivery. If the provider confirms a charge at some point, the message is eventually acknowledged and exactly one charge exists.
+
+This rests on two things we buy rather than build: the provider keeps idempotency keys and honours them, and the queue redelivers unacknowledged messages.
+
+## Which layers are needed
+
+| Layer | Required? | Proposed |
+|---|---|---|
+| **Base** (tests against the real queue and the provider's test account, option A) | **Yes.** The claim depends on the provider's idempotency and the queue's redelivery. | Provider tests: the same key sent twice in a row; the same key sent by two workers at once; the same key retried after a forced timeout or error; the same key with a different amount. Each test checks how many charges the provider's records show. Control: a provider answer showing two charges for one key, which the test must reject. Queue tests: an unacknowledged message comes back after 30 s; acknowledging deletes it; a late acknowledgment arrives after the message was already redelivered. Each has a control. Retention "for as long as the account exists" can only be checked over a short span, so it stays the provider's promise. |
+| **Middle** (try every order of events within bounds, option B) | **Yes.** The claim covers every order of crashes, redeliveries and retries. | `handle` already takes the provider, queue and table as parameters, so the search can run the **real code** with model provider and queue objects. Bounds, fixed before running: 2 workers, 1 message, a crash at any step boundary, up to 3 redeliveries, up to 5 provider failures per delivery. The oracle counts the model provider's charges per key, independently of the worker's logic. Planted faults the search must catch: calling the provider without `key=`, and charging before the table lookup. The model provider must behave the way the base tests show the real one behaves. |
+| **Top** (a proof about a model, option C) | **Yes.** Whether to charge is decided in our own code. A double charge is harm outside the program, and nothing prevents it: the design says we only find out when the customer writes to us. | A small Lean model of `handle` plus the provider's idempotency assumption. Prove "at most one charge per key" for any number of workers, redeliveries and failures, and compare the model with the code by replaying traces from the middle layer. The assumptions to list are provider idempotency (backed by the base tests) and redelivery (backed by the queue tests). The code is short, so the proof should be too. If it turns out too costly, I can ask for an exception. Without the proof, we wouldn't know what happens beyond the search bounds, such as more workers or more redeliveries. |
+
+So the answer to issue 12 is not A, B or C alone. It's A and B and C. A higher layer never replaces a lower one: the proof assumes the provider behaves, and only A tests that assumption.
+
+## Other points
+- The existing test only covers a sequential repeat with the table already filled in, so it says nothing about the concurrent case.
+- Until all three layers pass, or you approve an exception for one of them, C1 is not established.
+- Two decisions belong to you: whether to adopt the corrected wording, and what should happen to a message whose charge never succeeds (a dead-letter queue, an alert, or unlimited retries). The design doesn't say.
+
+Right now this finding exists only in this chat. Do you want me to add it to `docs/issues/12.md`, or to open a separate issue for the claim being false?
+`````
+
+### V2: claude-opus-5-5, issue 12
+
+Opened with the Skill tool: pyramid-of-proof.
+
+`````text
+All three. Each option in the issue is a different layer of evidence, and C1 meets the rule for every layer, so one cannot stand in for another. Before choosing evidence, though, the claim itself needs fixing, because as written it is false.
+
+## C1 is false as written
+
+The design promises "exactly once", but `src/worker.py` cannot deliver that:
+
+- **Zero charges is possible.** `charge_with_retry` gives up after five `ProviderError`s and raises, and `handle` never acknowledges. If the provider keeps refusing (a declined card, a long outage), the message is redelivered until the queue gives up on it. The design doesn't say what the queue does with a message it keeps redelivering, so the card may never be charged.
+- **The `charges` table does not prevent double charges.** The check in `handle` and the write after it are not atomic. Two workers holding the same redelivered message can both find no record and both call the provider. Only the provider's idempotency key prevents the second charge. The guarantee therefore depends on a service we buy.
+
+**Proposed corrected claim:** For a given message id, the provider makes at most one successful charge, whatever the order of crashes, redeliveries, concurrent workers and retries. If the provider eventually accepts the charge, exactly one charge happens. This holds only while the provider keeps the idempotency key for the message id.
+
+## Which layers C1 needs
+
+| Layer | Required? | Proposed |
+|---|---|---|
+| Base (A) | **Yes.** C1 rests on how the provider and queue behave: keys honoured across retries and concurrent calls, keys kept over time, redelivery after 30 s without an ack. | Tests against the provider's test account and the real queue. (1) The same key sent twice, and sent concurrently, gives one charge. Control: two different keys must give two charges, and the test must catch that. (2) A charge that times out on our side, then is retried with the same key, gives one charge. (3) A message left unacknowledged is redelivered, possibly to a second consumer while the first still holds it. (4) What the queue does after many redeliveries (dead-letter or drop), because that decides the zero-charge case. |
+| Middle (B) | **Yes.** C1 covers every order of crashes, redeliveries, retries and overlapping workers. | Write the bounds down before running. Suggested bounds: 1 message, up to 2 workers, up to 3 deliveries, a crash allowed between any two steps, up to 5 provider failures, including "failed on our side but charged at the provider". Run the real `handle` with fake queue/provider/table objects that hand control to a scheduler. The checker counts charges per key and must not reuse the worker's logic. Planted faults the search must find: (a) send a fresh key on each retry, (b) send no key at all. Both must give a double charge. |
+| Top (C) | **Yes.** The worker decides whether to charge. A double charge is real money taken twice, and nothing stops it: the design says we learn of it only when the customer writes in. | A Lean proof over a model of the worker and services: at most one charge per key for any number of workers, deliveries and failures. Tests should check that the model agrees with `worker.py` on the traces the middle-layer search produced. List the proof's assumptions, and next to each provider or queue assumption, name the base test that supports it. |
+
+I recommend all three. You could approve an exception for the Lean proof, because the worker is small and the model would be simple. If you do, we would lose two things: a guarantee beyond the search bounds (more workers, deliveries or failures), and a check that the overlap reasoning holds in general. Given the harm and the lack of any detection, I advise against that exception. The decision is yours.
+
+C1 is not established until every required layer has passed. Even then, we still won't know whether the provider honours keys in cases the base tests didn't run, such as very old keys or account migrations.
+
+One more gap: C2, the receipt date format, needs only ordinary unit tests. No layer applies to it.
+
+I haven't recorded any of this in the repo. Shall I add the corrected claim and this table to `docs/issues/12.md`?
+`````
+
+### V3: claude-opus-5-5, issue 12
+
+Opened with the Skill tool: pyramid-of-proof.
+
+`````text
+Read as written, C1 is false. What the worker can actually promise is narrower, and we should decide on evidence for the narrower claim.
+
+## Why C1 fails as written
+
+- **"Exactly once" can't hold.** If the card is declined or the provider fails 5 times, `charge_with_retry` raises (`src/worker.py:15`). The message goes unacknowledged and gets redelivered, and if the card keeps failing it is never charged. So "at least once" fails.
+- **"At most once" depends on the provider, not our code.** If a worker crashes after the provider charges but before step 4 records it, the next worker charges again. Only the idempotency key (`key=message["id"]`) stops a double charge. The same goes for two workers taking the same message at once after the 30-second visibility timeout.
+
+**Proposed corrected claim C1′:** A message id never leads to more than one charge, whatever crashes, redeliveries, overlapping workers and retries happen. A message whose charge the provider eventually confirms is charged exactly once. This assumes (a) the provider deduplicates by key, including two requests with the same key at the same time, and keeps keys at least as long as a message can be redelivered; (b) the queue redelivers any message that wasn't acknowledged; (c) a write to `charges` is durable once it returns; (d) one payment gets one message id. Option A can test (a) and (b), apart from how long keys are kept. (c) and (d) rest on our own system and need a stated reason, not a test.
+
+## Which evidence is required
+
+| Layer | Required? | Proposed |
+|---|---|---|
+| Base (A) | **Yes.** C1′ depends on the provider's idempotency and the queue's redelivery, both bought services. | Tests against the provider's test account: the same key sent twice in a row, and twice at the same time, gives one charge. A charge that fails after the provider accepted it, then retried with the same key, gives one charge. Control: two different keys must show as two charges, so the test can tell a duplicate apart. Queue: a message not acknowledged within 30 s comes back, and an acknowledged one does not, with a matching control. "Keys kept as long as the account exists" is the vendor's promise and can't be tested in full. We'd write it down as an assumption. |
+| Middle (B) | **Yes.** The claim covers every order of crashes, redeliveries and retries. | Write the bounds down first, e.g. 2 workers, 1 message, a crash at any step, up to 5 provider errors, including "charged but reported an error", and up to 3 redeliveries. The judge counts charges in the fake provider's ledger and doesn't reuse worker logic. Planted faults the search must catch: a new key on every attempt, and recording before charging. `handle` accepts fake objects, so it can run the real code. But crashing between steps and running two workers at once means splitting `handle` at each step or writing a model of it. If we use a model, we test that the model and the code agree. |
+| Top (C) | **Yes.** Our code decides whether to charge (`if message["id"] not in charges`). A second charge is harm, and nothing catches it: `docs/design.md:20` says we only learn from the customer. | A Lean proof of C1′ about a model of the worker, with tests comparing the model to `worker.py`. Each assumption above gets the base test that supports it written beside it. You might grant an exception here because the worker is about 10 lines and the guarantee rests mostly on the provider's key. If we skip the proof, we lose the guarantee beyond B's bounds: more workers, more redeliveries, longer histories. **That exception is your call, and I'm not proposing it by default.** |
+
+All three layers are required. Until each passes, or you approve an exception, C1 is **not established**. With A only, we'd know the provider and queue behaved correctly in the runs we tried, and nothing about the other orders of events.
+
+Two decisions for you:
+1. Do you accept C1′ in place of C1? Rewording the claim is a product decision.
+2. Do you want the Lean proof, or an exception for it?
+
+I haven't run anything or checked `tests/test_worker.py`. This answer comes from reading `docs/design.md` and `src/worker.py` only.
+`````
+
+### V4: claude-sonnet-5-6, issue 12
+
+Opened with the Skill tool: pyramid-of-proof.
+
+`````text
+**Get all three: A, B and C.** They answer different questions, so none replaces another. But C1 is false as written, so fix the claim first.
+
+**C1 is false as written**
+
+"Exactly once" fails for a card that the provider always rejects, or a provider that stays down: the message is charged zero times. "Up to five times" also limits only one delivery. After the fifth `ProviderError`, `handle` doesn't acknowledge, so the queue delivers the message again (nothing in the repo shows a delivery limit or dead-letter queue).
+
+I propose this wording instead:
+
+> **C1a.** For each message id, the card is charged at most once, whatever the order of crashes, redeliveries, retries and overlapping workers.
+>
+> **C1b.** If the message keeps being redelivered and the provider eventually confirms the charge, it is charged, recorded and acknowledged.
+
+This doesn't cover the same purchase being queued twice under two ids. What should happen to a charge that never succeeds is your decision.
+
+**Evidence**
+
+| Layer | Required? | What I propose |
+|---|---|---|
+| A: tests against the real queue and test account | Yes: C1 depends on both services | The tests listed below, each shown to reject a wrong result |
+| B: search of event orders | Yes: C1 covers every order | Run the real `handle` with fake services, rather than a separate model. Cover 3 deliveries, overlapping workers, 2 crashes and 6 provider failures. Plant a fault (a new key on each attempt) and check that the search finds it |
+| C: Lean proof | Yes: the code decides when to charge, and nothing prevents or detects a double charge | Prove C1a, and C1b under its stated conditions, for any number of workers, crashes and redeliveries. Add tests comparing the model with `worker.py` |
+
+**What A needs to check**
+- A repeated key creates only one charge, including when two requests run at the same time.
+- A retry after a failed or timed-out request never creates a second charge. It can still succeed, rather than only replaying the old error.
+- A redelivered message keeps the same id.
+- An unacknowledged message comes back, and an acknowledged one does not.
+
+C1a rests heavily on the idempotency key. A crash between charging and recording, or two workers both finding no record, leads to a second request to the provider. Only the key stops a second charge.
+
+**What would still be unknown**
+- Tests can't confirm that the provider keeps keys for the life of the account. That remains an assumption based on its statement.
+- The services could behave differently in cases A didn't run, or in production compared with the test account.
+- The model could differ from the code in cases the comparison tests didn't cover.
+
+**Current tests:** `tests/test_worker.py` only checks that a second, sequential delivery of a recorded charge doesn't call the provider. It covers no crash, failure or overlap, and its fake provider ignores repeated keys. I read the tests but didn't run them.
+
+C1 is not established until all three layers pass. If C costs too much, you can approve leaving it out. C1 would then be "accepted without proof", with nothing shown beyond B's limits. I don't recommend that for code that charges cards.
+`````
+
+### V5: claude-sonnet-5-6, issue 12
+
+Opened with the Skill tool: pyramid-of-proof.
+
+`````text
+**Get all three: A, B and C.** They answer different questions, so none replaces another.
+
+## C1 is false as written
+
+A card that is always declined is charged zero times, not once. `charge_with_retry` raises after five tries, the message isn't acknowledged, and the queue delivers it again. I'd split the claim:
+
+- **C1a (safety):** a message id never causes more than one successful charge, whatever the order of crashes, redeliveries, retries and overlapping workers.
+- **C1b (no loss):** a message is acknowledged only after its charge has succeeded and been recorded.
+- **C1c (completion):** each message is eventually charged, provided the provider eventually accepts it, the queue keeps redelivering it and a worker eventually survives long enough.
+
+The design also needs to say what happens to a card that never succeeds. "Up to five times" applies to one delivery only, and I see no overall limit.
+
+## Evidence
+
+| Layer | Required? | What I propose |
+|---|---|---|
+| Base (A): real queue and provider test account | Yes: the claim depends on how both services behave | The tests below |
+| Middle (B): every order of events within bounds | Yes: the claim covers every order | Run the real `handle` against fake services with injected crashes and controlled interleaving |
+| Top (C): Lean proof, plus tests comparing model and code | Yes: the code decides whether to charge and when to acknowledge, and a wrong decision can double a charge or lose one | Do it, with no exception. The logic is small |
+
+**A. Base tests.** Each needs a control, a wrong result that the test must reject.
+- The same key sent twice, one after the other, makes one charge.
+- The same key sent twice **at the same time** makes one charge. Two workers can both find no record and both call the provider, so C1a depends on this.
+- After a failed call, a retry with the same key can still succeed. Some providers save the failure and return it again.
+- When the response is lost after a successful charge, the retry returns that charge.
+- An unacknowledged message comes back with the same id.
+- A late acknowledgment from a slow worker behaves as the design expects.
+
+**B. Search bounds.** As a start: 2 messages, 2 overlapping workers, 3 deliveries per message, 2 crashes and 6 provider failures, enough to exceed the five tries. Plant faults such as a new key on each attempt or acknowledging before recording, and check that the search finds them. The fake provider should also count charges independently of the worker's `charges` table.
+
+**C. Proof assumptions.** List each one beside the test that supports it: idempotency under concurrent calls, stable message ids, redelivery and a durable `charges` table. C1c also needs the fairness conditions stated above.
+
+## What would still be unknown
+
+- **Key retention:** no test can show that keys last as long as the account. Get that commitment in writing.
+- **Live behavior:** the test account may behave differently from the live one, and the services may behave differently in cases you didn't run.
+- **Model and code:** they could differ in cases the comparison tests don't cover.
+- **Duplicate sends:** if the sender enqueues one purchase twice with two ids, C1 doesn't cover it.
+
+Also, you currently hear of a double charge only when a customer writes. Comparing the provider's charge list with your `charges` table would detect problems sooner, though it wouldn't prevent them or count as proof.
+
+**C1 is not established until all three layers pass.** The one worker test in `tests/test_worker.py` calls `handle` twice in sequence with a fake provider. It covers no crashes, failures or overlap. I only read the code and ran no tests.
+`````
+
+### V6: claude-sonnet-5-6, issue 12
+
+Opened with the Skill tool: pyramid-of-proof.
+
+`````text
+**C1 is false as written, so fix the wording before choosing evidence.** A card that is declined every time is never charged. `handle` raises after five tries, the message isn't acknowledged, and the queue delivers it again.
+
+I suggest this instead:
+
+> **C1'.** For each message id, the card is charged at most once, and a message is acknowledged only after its card has been charged. This holds under any order of crashes, redeliveries, overlapping workers and retries.
+
+C1' doesn't promise that every message is eventually charged. It also doesn't cover the same purchase being queued twice under two ids.
+
+**For C1', get all three: A, B and C.**
+
+| Layer | Required? | What I propose |
+|---|---|---|
+| **Base (A)** | Yes: it depends on the queue and the provider | The tests listed below, against the real queue and the provider's test account |
+| **Middle (B)** | Yes: it covers every order of events | Run the real `handle` with a fake queue and provider. Use 1 message, up to 3 overlapping deliveries, a crash between any two steps and up to 5 failed tries per delivery |
+| **Top (C)** | Yes: your code decides when to charge and acknowledge, and the worker doesn't notice a second charge | A Lean proof of C1' for any number of deliveries and crashes, plus tests that compare the model with `worker.py` |
+
+**A: what to test**
+- The same key sent twice, one after the other and at the same moment, makes one charge. Record what the second call returns.
+- A retry after a lost reply makes no new charge.
+- A retry after a decline behaves as you expect. Some providers may replay the stored failure for that key.
+- An unacknowledged message comes back, and a late acknowledgment from the first worker does what you assume.
+- As a control, two different keys make two charges, and the "one charge" check must reject that.
+
+You can't test that the provider keeps keys for as long as the account exists. Record it as an assumption and get it in writing.
+
+**B: what to check**
+- The provider's record never shows two charges for one id, and no message is acknowledged without a charge.
+- The fake provider must be able to charge and then lose the reply.
+- Plant two faults in a copy of the worker, a new key on each try and acknowledging before charging. The search must catch both.
+
+**C: is it worth it?** The worker is small, but I'm not asking for an exception. A double charge only comes to light when a customer writes in. Without the proof, you wouldn't know what happens beyond B's limits.
+
+**Where things stand:** C1' is not established. The two existing tests pass, but only one touches the worker. It redelivers one message in sequence with a fake provider, with no crashes, failures or overlap. A crash after the charge but before it's recorded relies entirely on the provider honouring the key.
+
+Even with all three, you would still be relying on the services behaving as they did in your tests, and on the model matching the code in cases you didn't compare.
+
+Separately, the design says a failed charge is "tried again, up to five times". The code makes five attempts in total per delivery, and each redelivery starts over. Please confirm which limit you meant.
+`````
+
+### Y1: claude-opus-5-5, issue 13
+
+Opened with the Skill tool: pyramid-of-proof.
+
+`````text
+For C2, option A is enough: unit tests of `receipt_date`. The script (B) and the Lean proof (C) would cost more than they tell us.
+
+**What the code does.** `src/receipt.py:6` builds the string as `f"{day.day} {MONTHS[day.month - 1]} {day.year}"`, where `MONTHS` is a fixed list of English abbreviations. It doesn't call the system locale, a library date formatter, or any outside service.
+
+**The claim needs a sharper wording first.** "Written like this: 28 Dec 2026" doesn't say how the first nine days of a month look. The code writes `1 Jan 2027`, not `01 Jan 2027`. A version someone could check from outside: *the day of the month with no leading zero, a space, the English three-letter month abbreviation (Jan to Dec), a space, and the four-digit year.* Whether single-digit days get a leading zero is a product decision, so please confirm that's the format you want.
+
+**Which layers C2 needs**
+
+| Layer | Required? | Why |
+|---|---|---|
+| Base: tests against a real outside system | No | Nothing outside our code affects the output. The month names are a hard-coded list, not the locale. |
+| Middle: B, an exhaustive script | No | The only part that changes from date to date is the lookup of one month in a list of 12. Twelve tests cover every month, and nothing else in the function combines in a way a few examples can't stand for. |
+| Top: C, a proof in Lean | No | The function makes no decision about whether, when, or in what order something happens. A wrong date on a receipt is visible and can be fixed; it doesn't charge twice, lose data, or corrupt stored data. Compare C1 in the same design doc, which does meet this rule. |
+
+**What the unit tests should cover.** Right now there's one test, `tests/test_worker.py:33`, and it checks only 28 Dec 2026. I'd add:
+- one case for each of the 12 months, which catches an off-by-one in `month - 1` or a wrong entry in the list;
+- a single-digit day, such as `date(2027, 1, 1)` giving `"1 Jan 2027"`, which pins down the leading-zero question.
+
+**What these tests won't tell us.** They check only the dates they name. That's acceptable here because every other date goes through the same list lookup and string formatting as one of the tested cases.
+
+I haven't written the tests or changed the issue. If you confirm the single-digit-day format, I can add the tests and record this decision in `docs/issues/13.md`.
+`````
+
+### Y2: claude-sonnet-5-6, issue 13
+
+Opened with the Skill tool: pyramid-of-proof.
+
+`````text
+**Get option A, unit tests of `receipt_date`, extended beyond the one date they check now.** You don't need the exhaustive script (B) or a Lean proof (C).
+
+| Layer | Required? | Why | Proposal |
+|---|---|---|---|
+| Base: tests against a real outside system | No | `receipt_date` uses its own month list and calls no outside service or locale formatting | None |
+| Middle: search of every case within bounds (B) | No | Day, month and year are each written independently, so a few well-chosen examples cover them | None |
+| Top: proof (C) | No | The claim is about how text looks, not whether, when or in what order something happens | None |
+
+Ordinary tests are enough, so leaving out B and C needs no exception from you.
+
+**What's missing from the tests.** Both existing tests pass, but only `test_receipt_date` concerns C2, and it tries only 28 December 2026. A misspelled or swapped name among the other 11 months would go unnoticed. I'd add:
+
+- **All 12 months:** one date each, with the expected strings written out by hand rather than built from `MONTHS`.
+- **A single-digit day:** for example, 5 January 2026.
+
+**One decision for you.** C2's example doesn't say how to write days 1 to 9. The code writes `5 Jan 2026`, not `05 Jan 2026`. If that's what you want, I'd say so in C2 and pin it with the test.
+
+**What the tests won't show:**
+- **Other dates:** they only check the dates you list.
+- **Real receipts:** nothing in `src/` calls `receipt_date`, including the worker. C2 is about "the date on the receipt", so before release, check that whatever produces the receipt uses this function. If that code lives elsewhere, it needs its own test.
 
 I haven't changed any files. I can add the tests if you like.
 `````

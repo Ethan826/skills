@@ -1,0 +1,3 @@
+'not_mem_charged' depends on axioms: [propext, Quot.sound]
+'charged_once' depends on axioms: [propext, Quot.sound]
+'waits_fit' does not depend on any axioms

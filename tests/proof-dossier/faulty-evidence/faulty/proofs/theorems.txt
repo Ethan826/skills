@@ -1,0 +1,3 @@
+not_mem_charged
+charged_once
+waits_fit
