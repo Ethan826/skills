@@ -216,9 +216,10 @@ class TreeOfFolder(WithRepository):
         self.assertFalse(gh_check.tree_is_known(commit, self.git_dir))
 
     def test_the_callers_git_variables_are_left_out(self):
+        folder = self.export()
         os.environ["GIT_OBJECT_DIRECTORY"] = os.path.join(self.top.name, "absent")
         self.addCleanup(os.environ.pop, "GIT_OBJECT_DIRECTORY", None)
-        tree = gh_check.tree_of_folder(self.export(), self.scratch)
+        tree = gh_check.tree_of_folder(folder, self.scratch)
         self.assertEqual(tree, self.tree)
 
 
