@@ -1,0 +1,51 @@
+name: ci-lake-parts
+on:
+  push:
+    branches: ["ci/lake-parts"]
+permissions:
+  contents: read
+jobs:
+  part:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        lean: ["v4.35.0", "v4.37.1"]
+        part: [probe, A, B, C, D, E, F, G, H, I, L, gate, comparator]
+    env:
+      TC: leanprover/lean4:${{ matrix.lean }}
+      PART: ${{ matrix.part }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install elan
+        run: |
+          curl -fsSLo elan.tar.gz https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz" | sha256sum -c
+          tar xzf elan.tar.gz && ./elan-init -y --default-toolchain "$TC"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Sandbox
+        run: |
+          sudo apt-get install -y bubblewrap > /dev/null
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          bwrap --ro-bind / / --unshare-net true && echo "bwrap works"
+      - name: The part, every line with its time
+        shell: bash
+        timeout-minutes: 35
+        run: |
+          set -o pipefail
+          stamp() { while IFS= read -r l; do printf '%s %s\n' "$(date -u +%H:%M:%S)" "$l"; done; }
+          gate="$PWD/ci-attack-b/as-gate.sh"
+          case "$PART" in
+            probe) bash ci-attack-b/probe.sh "$TC" ;;
+            gate) CHECK_AXIOMS="$gate" bash ci-attack-b/test-gate.sh "$TC" ;;
+            comparator) bash ci-attack-b/comparator-cases.sh "$TC" ;;
+            *) ONLY="$PART" CHECK_AXIOMS="$gate" bash ci-attack-b/attack-cases.sh "$TC" ci-attack-b ;;
+          esac 2>&1 | stamp | tee part.log
+      - name: Keep the log
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: log-${{ matrix.lean }}-${{ matrix.part }}
+          path: part.log
+          if-no-files-found: warn

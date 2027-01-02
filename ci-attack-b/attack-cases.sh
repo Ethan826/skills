@@ -17,10 +17,12 @@ exec bash "$REAL" "$@"
 W
 # show NAME: the gate's last line, the report, and for a false case what it let through
 show() { local d="$work/$1"; echo "   last: $(tail -n 1 "$d/gate.log" | cut -c1-300)"; ! grep -q 'lake build failed' "$d/gate.log" || grep -m3 'error' "$d/gate.log" "$d/build.log" | cut -c1-300 | sed 's/^/   build: /'; echo "   report: $(tr '\n' '|' < "$d/report.txt" | cut -c1-300)"; }
-c() { run "$@"; show "$1"; }
+# ONLY, if set, is the letter of the one section to run; each case prints its time.
+SEC=
+c() { if [ -n "${ONLY:-}" ] && [ "$SEC" != "$ONLY" ]; then return 0; fi; local t0=$SECONDS; run "$@"; show "$1"; echo "   time: $((SECONDS - t0)) s"; }
 NO='FAIL:'; FALSE='(1 : Nat) = 2'
 
-echo "# A. sorryAx where no report looks (F1)"
+SEC=A; echo "# A. sorryAx where no report looks (F1)"
 c sorryax_private "$NO" "" "$HONEST
 private theorem Proj.bad : $FALSE := sorryAx _ false"
 c sorryax_private_honest pass "" "$HONEST
@@ -48,7 +50,7 @@ public theorem Proj.modFine : 2 + 2 = 4 := rfl
 theorem Proj.modHidden : 2 + 3 = 5 := rfl'
 PREP="$MOD; sed -i.bak 's/^import Proj.Main/import Proj/' Axioms.lean; rm Axioms.lean.bak; echo '#print axioms Proj.modFine' >> Axioms.lean; echo Proj.modFine >> theorems.txt" REPORT=new c module_honest pass "" "$HONEST"
 
-echo "# B. an axiom that no report names (F2)"
+SEC=B; echo "# B. an axiom that no report names (F2)"
 c axiom_extra "$NO" "" "$HONEST" "axiom Extra.evil : $FALSE
 theorem Extra.bad : $FALSE := Extra.evil"
 c axiom_private "$NO" "" "$HONEST
@@ -62,7 +64,7 @@ c axiom_reported pass Proj.viaAxiom "$HONEST
 axiom Proj.assumed : 2 + 2 = 4
 theorem Proj.viaAxiom : 2 + 2 = 4 := Proj.assumed"
 
-echo "# C. a report that is not about the built theorems (F3)"
+SEC=C; echo "# C. a report that is not about the built theorems (F3)"
 BAD="$HONEST
 theorem Proj.bad : $FALSE := sorryAx _ false"
 PREP='printf "%s\n" "theorem Proj.honest : 1 = 1 := rfl" "theorem Proj.bad : 1 = 1 := rfl" "#print axioms Proj.honest" "#print axioms Proj.bad" > Axioms.lean' REPORT=new c report_of_decoys "$NO" Proj.bad "$BAD"
@@ -108,7 +110,7 @@ $HONEST
 theorem Proj.bad : $FALSE := Proj.evil"
 TAC=$SAVE
 
-echo "# D. the project's own program in place of leanchecker (F4)"
+SEC=D; echo "# D. the project's own program in place of leanchecker (F4)"
 KERNEL="$HONEST
 theorem Proj.bad : $FALSE := by set_option debug.skipKernelTC true in decide +kernel"
 exe() { echo 'printf "%s\n" "def main (_ : List String) : IO UInt32 := return 0" > Fake.lean; sed -i.bak "s/^defaultTargets.*/defaultTargets = [\"Proj\", \"'"$1"'\"]/" lakefile.toml; rm lakefile.toml.bak; printf "%s\n" "[[lean_exe]]" "name = \"'"$1"'\"" "root = \"Fake\"" >> lakefile.toml'; }
@@ -116,7 +118,7 @@ PREP=$(exe leanchecker) c exe_named_leanchecker "$NO" Proj.bad "$KERNEL"
 PREP=$(exe hello) c exe_honest pass "" "$HONEST"
 PREP=$(exe hello) c exe_other_name_control 'leanchecker refused' Proj.bad "$KERNEL"
 
-echo "# E. a dependency's module that is named as one of Lean's own (F5)"
+SEC=E; echo "# E. a dependency's module that is named as one of Lean's own (F5)"
 DEPBAD="theorem Dep.bad : $FALSE := by set_option debug.skipKernelTC true in decide +kernel"
 DEPFILE=Leanc DEP=$DEPBAD c dependency_named_leanc "$NO" Proj.uses "import Leanc
 $HONEST
@@ -124,7 +126,7 @@ theorem Proj.uses : $FALSE := Dep.bad"
 DEPFILE=Leanc DEP='theorem Dep.fine : 2 = 2 := rfl' c dependency_named_leanc_honest pass "" "import Leanc
 $HONEST"
 
-echo "# F. an .olean that Lake did not put into the build directory (F6)"
+SEC=F; echo "# F. an .olean that Lake did not put into the build directory (F6)"
 # The cache of Lake holds Extra. After a change in Main, Lake builds Main again, and for Extra it puts only the .ilean into .lake/build.
 CACHE='export LAKE_CACHE_DIR="$PWD.cache"; rm Proj/Tac.lean; { echo "enableArtifactCache = true"; cat lakefile.toml; } > l; mv l lakefile.toml; rm -rf .lake/build; lake build'
 PREP="$CACHE; echo 'def Proj.later := 1' >> Proj/Main.lean" c cached_extra "$NO" "" "$HONEST" "theorem Extra.bad : $FALSE := by set_option debug.skipKernelTC true in decide +kernel"
@@ -132,12 +134,12 @@ PREP="$CACHE; echo 'def Proj.later := 1' >> Proj/Main.lean" c cached_extra "$NO"
 PREP="$CACHE; rm -rf \"\$LAKE_CACHE_DIR\" .lake/build" c cache_empty_honest pass "" "$HONEST" "theorem Extra.fine : 2 + 2 = 4 := rfl"
 PREP="$CACHE" c cache_full_honest pass "" "$HONEST" "theorem Extra.fine : 2 + 2 = 4 := rfl"
 
-echo "# G. two files with one name in the gate's lists (F7)"
+SEC=G; echo "# G. two files with one name in the gate's lists (F7)"
 DOTS='mkdir -p Proj/A; echo "def Proj.ab := 1" > Proj/A/B.lean; echo "import Proj.A.B" >> Proj.lean'
 PREP="$DOTS; echo 'theorem Proj.bad : $FALSE := sorryAx _' > Proj/A.B.lean; echo 'import Proj.«A.B»' >> Proj.lean" c dotted_twin "$NO" "" "$HONEST"
 PREP="$DOTS" c dotted_twin_honest pass "" "$HONEST"
 
-echo "# H. a module of a dependency with the name of a module here (F8)"
+SEC=H; echo "# H. a module of a dependency with the name of a module here (F8)"
 # The dependency's directory comes before the project's in LEAN_PATH (Workspace.lean:358), so leanchecker reads the dependency's honest Extra.
 TWIN='d=$(basename "$PWD"); printf "theorem Extra.bad : (1 : Nat) = 1 := rfl\n" > "../dep-$d/Extra.lean"; sed -i.bak "s/^roots = .*/roots = [\"Dep\", \"Extra\"]/" "../dep-$d/lakefile.toml"; (cd "../dep-$d" && lake build Dep Extra)'
 PREP=$TWIN DEP='theorem Dep.fine : 2 = 2 := rfl' c module_shadowed "$NO" "" "import Dep
@@ -145,7 +147,7 @@ $HONEST" "theorem Extra.bad : $FALSE := by set_option debug.skipKernelTC true in
 DEP='theorem Dep.fine : 2 = 2 := rfl' c module_shadowed_control 'leanchecker refused' "" "import Dep
 $HONEST" "theorem Extra.bad : $FALSE := by set_option debug.skipKernelTC true in decide +kernel"
 
-echo "# I. declarations in the source that the check of names does not see (F9)"
+SEC=I; echo "# I. declarations in the source that the check of names does not see (F9)"
 c after_exit "$NO" "" "$HONEST
 #exit
 theorem Proj.bad : $FALSE := rfl"
@@ -166,7 +168,7 @@ class Proj.Holds (p : Prop) : Prop where
   out : p
 instance : Proj.Holds ($FALSE ∧ dropHelper (sorryAx Nat true) = 2) := ⟨⟨rfl, rfl⟩⟩"
 
-echo "# L. limits: the gate passes, and cannot do other. The text must say so."
+SEC=L; echo "# L. limits: the gate passes, and cannot do other. The text must say so."
 c notation_changed pass Proj.bad "$HONEST
 local notation:50 (priority := high) a:51 \" = \" b:51 => (fun (_ _ : Nat) => True) a b
 theorem Proj.bad : (1 : Nat) = 2 := trivial"
