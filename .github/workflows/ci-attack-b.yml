@@ -20,8 +20,17 @@ jobs:
           echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz" | sha256sum -c
           tar xzf elan.tar.gz && ./elan-init -y --default-toolchain leanprover/lean4:${{ matrix.lean }}
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: The attacks
-        run: bash ci-attack-b/attack-cases.sh leanprover/lean4:${{ matrix.lean }} ci-attack-b
-      - name: The cases of the gate
+      - name: Sandbox
+        run: |
+          sudo apt-get install -y bubblewrap > /dev/null
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          bwrap --ro-bind / / --unshare-net true && echo "bwrap works"
+      - name: The attacks, against lake check
         if: always()
-        run: bash ci-attack-b/test-gate.sh leanprover/lean4:${{ matrix.lean }}
+        run: CHECK_AXIOMS="$PWD/ci-attack-b/as-gate.sh" bash ci-attack-b/attack-cases.sh leanprover/lean4:${{ matrix.lean }} ci-attack-b
+      - name: The cases of our gate, against lake check
+        if: always()
+        run: CHECK_AXIOMS="$PWD/ci-attack-b/as-gate.sh" bash ci-attack-b/test-gate.sh leanprover/lean4:${{ matrix.lean }}
+      - name: lake comparator
+        if: always()
+        run: bash ci-attack-b/comparator-cases.sh leanprover/lean4:${{ matrix.lean }}
