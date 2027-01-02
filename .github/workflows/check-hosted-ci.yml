@@ -1,0 +1,47 @@
+name: check-hosted-ci
+
+on:
+  push:
+    paths:
+      - "skills/hosted-ci/scripts/**"
+      - ".github/workflows/check-hosted-ci.yml"
+  pull_request:
+    paths:
+      - "skills/hosted-ci/scripts/**"
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Versions
+        run: python3 --version && git --version
+      - name: gh_check tests
+        run: cd skills/hosted-ci/scripts && python3 -m unittest -v test_gh_check
+
+  # The tests were written with the script, so nobody watched them fail.
+  # This job plants faults with mutmut, an existing tool, and lists the
+  # ones that no test caught. It reports and does not block: read its log.
+  planted-faults:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install mutmut and pytest
+        run: python3 -m pip install --user --quiet mutmut pytest && python3 -m mutmut --version
+      - name: Plant faults in gh_check.py
+        working-directory: skills/hosted-ci/scripts
+        run: |
+          printf '%s\n' '[mutmut]' 'paths_to_mutate=gh_check.py' 'tests_dir=.' > setup.cfg
+          python3 -m mutmut run 2>&1 | tail -n 40 || true
+          echo "---- results ----"
+          python3 -m mutmut results 2>&1 | tail -n 200 || true
