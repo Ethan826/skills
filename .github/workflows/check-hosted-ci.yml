@@ -42,6 +42,21 @@ jobs:
         working-directory: skills/hosted-ci/scripts
         run: |
           printf '%s\n' '[mutmut]' 'paths_to_mutate=gh_check.py' 'tests_dir=.' > setup.cfg
-          python3 -m mutmut run 2>&1 | tail -n 40 || true
-          echo "---- results ----"
-          python3 -m mutmut results 2>&1 | tail -n 200 || true
+          python3 -m mutmut run 2>&1 | tail -n 5 || true
+          python3 -m mutmut results > results.txt 2>&1 || true
+          echo "by outcome:"; sed -E 's/.*: //' results.txt | sort | uniq -c
+          : > survivors.txt
+          grep -E ': (survived|timeout|suspicious)$' results.txt | sed -E 's/^ *//; s/: .*//' | while read -r name; do
+            echo "==== $name" >> survivors.txt
+            python3 -m mutmut show "$name" >> survivors.txt 2>&1 || true
+          done
+          wc -l results.txt survivors.txt
+      - name: Keep the survivors
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: planted-faults
+          path: |
+            skills/hosted-ci/scripts/results.txt
+            skills/hosted-ci/scripts/survivors.txt
+          if-no-files-found: warn

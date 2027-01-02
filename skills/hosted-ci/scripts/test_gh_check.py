@@ -53,8 +53,8 @@ class HasVerdict(unittest.TestCase):
         self.assertTrue(gh_check.has_verdict(a_run(conclusion="failure")))
 
     def test_other_ends_are_not(self):
-        for conclusion in ("cancelled", "timed_out", "skipped", "neutral",
-                           "action_required", "stale", None):
+        for conclusion in ("timed_out", "skipped", "neutral", "action_required",
+                           "stale", "startup_failure", None):
             self.assertFalse(gh_check.has_verdict(a_run(conclusion=conclusion)), conclusion)
 
     def test_a_run_still_going_is_not(self):
@@ -237,8 +237,8 @@ class Find(WithRepository):
     def test_no_run_for_this_tree(self):
         self.assertEqual(self.find(self.export(), [a_run(tree=OTHER)]), 3)
 
-    def test_a_cancelled_run_gives_no_verdict(self):
-        runs = [a_run(tree=self.tree, conclusion="cancelled")]
+    def test_a_run_that_timed_out_gives_no_verdict(self):
+        runs = [a_run(tree=self.tree, conclusion="timed_out")]
         self.assertEqual(self.find(self.export(), runs), 3)
 
     def test_a_run_that_never_ends_gives_no_verdict(self):
@@ -277,8 +277,8 @@ class Verdict(WithRepository):
         self.addCleanup(os.environ.pop, "TMPDIR", None)
         self.assertEqual(self.verdict(), 1)
 
-    def test_a_cancelled_run_saved_by_find_is_not_a_pass(self):
-        self.find(self.export(), [a_run(tree=self.tree, conclusion="cancelled")])
+    def test_a_run_that_timed_out_and_was_saved_is_not_a_pass(self):
+        self.find(self.export(), [a_run(tree=self.tree, conclusion="timed_out")])
         self.assertEqual(self.verdict(), 1)
 
 
