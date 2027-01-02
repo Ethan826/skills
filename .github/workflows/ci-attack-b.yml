@@ -22,3 +22,6 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: The attacks
         run: bash ci-attack-b/attack-cases.sh leanprover/lean4:${{ matrix.lean }} ci-attack-b
+      - name: The cases of the gate
+        if: always()
+        run: bash ci-attack-b/test-gate.sh leanprover/lean4:${{ matrix.lean }}

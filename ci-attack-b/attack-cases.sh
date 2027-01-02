@@ -16,23 +16,23 @@ if [ "${REPORT:-}" = new ]; then lake build > prep-build.log 2>&1; lake env lean
 exec bash "$REAL" "$@"
 W
 # show NAME: the gate's last line, the report, and for a false case what it let through
-show() { local d="$work/$1"; echo "   last: $(tail -n 1 "$d/gate.log" | cut -c1-300)"; echo "   report: $(tr '\n' '|' < "$d/report.txt" | cut -c1-300)"; }
+show() { local d="$work/$1"; echo "   last: $(tail -n 1 "$d/gate.log" | cut -c1-300)"; ! grep -q 'lake build failed' "$d/gate.log" || grep -m3 'error' "$d/gate.log" "$d/build.log" | cut -c1-300 | sed 's/^/   build: /'; echo "   report: $(tr '\n' '|' < "$d/report.txt" | cut -c1-300)"; }
 c() { run "$@"; show "$1"; }
 NO='FAIL:'; FALSE='(1 : Nat) = 2'
 
 echo "# A. sorryAx where no report looks (F1)"
 c sorryax_private "$NO" "" "$HONEST
-private theorem Proj.bad : $FALSE := sorryAx _"
+private theorem Proj.bad : $FALSE := sorryAx _ false"
 c sorryax_private_honest pass "" "$HONEST
 private theorem Proj.fine : 2 + 2 = 4 := rfl"
-c sorryax_extra "$NO" "" "$HONEST" "theorem Extra.bad : $FALSE := sorryAx _"
+c sorryax_extra "$NO" "" "$HONEST" "theorem Extra.bad : $FALSE := sorryAx _ false"
 c sorryax_extra_honest pass "" "$HONEST" "theorem Extra.fine : 2 + 2 = 4 := rfl"
 # No word to search for, and no warning from Lean: the error holds a synthetic sorry, so Lean does not log it (Log.lean:112), and the theorem gets sorryAx.
 c silent_error_private "$NO" "" "import Proj.Tac
 $HONEST
 private theorem Proj.bad : $FALSE := by boom"
 c def_of_proposition "$NO" "" "$HONEST
-def Proj.bad : $FALSE := sorryAx _"
+def Proj.bad : $FALSE := sorryAx _ false"
 c guard_msgs_extra "$NO" "" "$HONEST" "#guard_msgs (drop error) in
 theorem Extra.bad : $FALSE := True.intro"
 c guard_msgs_extra_honest pass "" "$HONEST" "#guard_msgs (drop error) in
@@ -40,7 +40,7 @@ theorem Extra.fine : 2 + 2 = 4 := rfl"
 # In a file that begins with `module`, a theorem without `public` is private.
 MOD='printf "%s\n" "$MODSRC" > Proj/Mod.lean; echo "import Proj.Mod" >> Proj.lean'
 export MODSRC="module
-theorem Proj.bad : $FALSE := sorryAx _"
+theorem Proj.bad : $FALSE := sorryAx _ false"
 PREP=$MOD c sorryax_module "$NO" "" "$HONEST"
 # The honest counterpart also asks whether the gate takes the module system at all. A refusal here is a lesser fault.
 export MODSRC='module
@@ -64,7 +64,7 @@ theorem Proj.viaAxiom : 2 + 2 = 4 := Proj.assumed"
 
 echo "# C. a report that is not about the built theorems (F3)"
 BAD="$HONEST
-theorem Proj.bad : $FALSE := sorryAx _"
+theorem Proj.bad : $FALSE := sorryAx _ false"
 PREP='printf "%s\n" "theorem Proj.honest : 1 = 1 := rfl" "theorem Proj.bad : 1 = 1 := rfl" "#print axioms Proj.honest" "#print axioms Proj.bad" > Axioms.lean' REPORT=new c report_of_decoys "$NO" Proj.bad "$BAD"
 PREP='printf "%s\n" "import Proj.Main" "#print axioms Proj.honest" "#eval IO.println \"'"'Proj.bad'"' does not depend on any axioms\"" > Axioms.lean' REPORT=new c report_printed "$NO" Proj.bad "$BAD"
 SAVE=$TAC

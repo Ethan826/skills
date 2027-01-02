@@ -4,7 +4,7 @@ open Lean Elab Command
 
 /-- The places of the declared names in a command. Quoted syntax declares nothing. -/
 partial def declaredNames (stx : Syntax) : Array Syntax :=
-  if stx.getKind.toString.endsWith "quot" then #[]
+  if (`Lean.Parser).isPrefixOf stx.getKind && stx.getKind.toString.endsWith "quot" then #[]
   else
     let inner := stx.getArgs.foldl (fun found arg => found ++ declaredNames arg) #[]
     if stx.isOfKind ``Parser.Command.declId then inner.push stx[0] else inner
@@ -62,7 +62,8 @@ def defineAgain (stx : Syntax) : CommandElabM Unit := do
         let at_ := ctx.fileMap.toPosition pos
         unless places.contains (at_.line, at_.column) do
           missing := missing.push s!"{at_.line}:{at_.column} {name.getId}"
-    if Parser.isTerminalCommand stx then break
+    if stx.isOfKind ``Parser.Command.eoi then break
+    if Parser.isTerminalCommand stx then throwError "the source goes on after a command that ends it, such as #exit: {path}"
     if changesParsing stx.getKind then elabCommand stx
     if isLocalNotation stx then defineAgain stx
   if log.hasErrors then throwError "the source does not parse outside its own build: {path}"

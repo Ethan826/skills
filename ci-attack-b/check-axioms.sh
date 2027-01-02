@@ -39,6 +39,15 @@ trap 'rm -rf "$WORK"' EXIT
 
 fail() { echo "FAIL: $*" >&2; exit 1; }
 
+# Lean's own programs, by their full paths: `lake env` puts the programs that
+# the project builds before all others.
+PREFIX=$(lean --print-prefix) || fail "lean --print-prefix failed"
+LEAN=$PREFIX/bin/lean LEANCHECKER=$PREFIX/bin/leanchecker CORE=$PREFIX/lib/lean
+[ -x "$LEAN" ] && [ -x "$LEANCHECKER" ] || fail "no lean or leanchecker in $PREFIX/bin"
+PRINTENV=$(command -v printenv) || fail "no printenv"
+# A cache would keep built modules outside the build folder.
+export LAKE_ARTIFACT_CACHE=false
+
 # grep exits 0 on a match, 1 on none and 2 on an error. errexit cannot
 # enforce "must not match", so each status is handled here.
 must_not_match() {
@@ -89,7 +98,7 @@ quoted() {
     printf "%s%s", (i > 1 ? "." : ""), ($i ~ /^[A-Za-z_][A-Za-z0-9_]*$/ ? $i : "«" $i "»"); print "" }'
 }
 # Replay the modules named on standard input, one a line, in batches.
-replay() { while IFS= read -r module; do quoted "$module"; done | tr '\n' '\0' | xargs -0 -n 300 lake env leanchecker > "$WORK/leanchecker.log" 2>&1; }
+replay() { while IFS= read -r module; do quoted "$module"; done | tr '\n' '\0' | xargs -0 -n 300 lake env "$LEANCHECKER" > "$WORK/leanchecker.log" 2>&1; }
 
 # Module names: <source-dir>.lean, then every .lean file under it. If the
 # library has a srcDir, such as src for src/Resolver, that part of the path
@@ -98,6 +107,9 @@ replay() { while IFS= read -r module; do quoted "$module"; done | tr '\n' '\0' |
 { if [ -f "$SRC.lean" ]; then echo "$SRC.lean"; fi
   find "$SRC" -name '*.lean' | LC_ALL=C sort; } > "$WORK/files"
 [ -s "$WORK/files" ] || fail "no .lean files under $SRC"
+# A dot in a file name would give two files one name in the lists below.
+DOTTED=$(find . -name .lake -prune -o -type f -name '*.lean' -print | awk -F/ '{ n = $NF; sub(/\.lean$/, "", n); if (n ~ /\./) print }' | grep -v '^\./lakefile\.' | head -n 1 || true)
+[ -z "$DOTTED" ] || fail "a dot in the name of a source file: $DOTTED"
 FIRST=$(head -n 1 "$WORK/files")
 FIRST_REAL=$(cd "$(dirname "$FIRST")" && pwd -P)/$(basename "$FIRST")
 REST=$FIRST SRCDIR="" SRCDIR_KNOWN=0
@@ -152,7 +164,10 @@ esac
 # <source-dir> included. The build directory was removed above, so nothing
 # stale is in it.
 BUILT=$(cd .lake/build/lib/lean && find . -name '*.olean' | LC_ALL=C sort | sed -e 's#^\./##' -e 's/\.olean$//' -e 's#/#.#g')
-[ -n "$BUILT" ] || fail "no built modules under .lake/build/lib/lean"
+[ -n "$BUILT" ] || fail "no built modules under .lake/build/lib/lean; if the project uses Lake's artifact cache, turn it off"
+# Each module that Lake finished has an .ilean. One without an .olean is in a cache, where the checks below would miss it.
+ILEANS=$(cd .lake/build/lib/lean && find . -name '*.ilean' | LC_ALL=C sort | sed -e 's#^\./##' -e 's/\.ilean$//' -e 's#/#.#g')
+[ "$ILEANS" = "$BUILT" ] || fail "some built modules are not in the build folder; turn off Lake's artifact cache (enableArtifactCache)"
 BUILT_ARGS=()
 while IFS= read -r module; do BUILT_ARGS+=("$module"); done <<< "$BUILT"
 
@@ -164,27 +179,25 @@ if ! printf '%s\n' "${BUILT_ARGS[@]}" | replay; then
   fail "leanchecker refused the built modules, or could not run"
 fi
 
-# The same for each module of a dependency that the built modules import: a
-# theorem here can rest on one there that the kernel never saw. The modules
-# of Lean itself are left out. CHECK_AXIOMS_TRUST may name roots, such as
-# "Mathlib Batteries", that are too large to replay; the last line of the
+# 2b'. Read the compiled files with a program of ours: what does each proof
+# rest on, and which modules of dependencies are imported?
+LEAN_PATH_OF_PROJECT=$(lake env "$PRINTENV" LEAN_PATH) || fail "lake env gives no LEAN_PATH"
+if ! LEAN_PATH=$LEAN_PATH_OF_PROJECT "$LEAN" --run "$HERE/audit.lean" .lake/build/lib/lean "$CORE" "$REPORT" "${BUILT_ARGS[@]}" \
+  > "$WORK/audit.txt" 2> "$WORK/audit.err"; then
+  head -n 20 "$WORK/audit.err" >&2
+  fail "the compiled proofs rest on something that the committed report does not name, or could not be read"
+fi
+# Replay the modules of dependencies too: a theorem here can rest on one there
+# that the kernel never saw. CHECK_AXIOMS_TRUST may name roots, such as
+# "Mathlib Batteries", that are too large to replay. The last line of the
 # output then says that they were not replayed.
-{
-  echo "import Lean"
-  for module in "${BUILT_ARGS[@]}"; do echo "import $(quoted "$module")"; done
-  echo '#eval show Lean.CoreM Unit from do for m in (← Lean.getEnv).header.moduleNames do IO.println (m.toString (escape := false))'
-} > "$WORK/Imports.lean"
-lake env lean "$WORK/Imports.lean" > "$WORK/imports.txt" 2>&1 || { cat "$WORK/imports.txt" >&2; fail "could not list the imported modules"; }
-CORE=$(lake env lean --print-prefix)/lib/lean
 DEPENDENCIES=() TRUSTED=""
-while IFS= read -r module; do
-  file="${module//.//}.olean"
-  if [ -f "$CORE/$file" ] || [ -f ".lake/build/lib/lean/$file" ]; then continue; fi
+while read -r _ module; do
   case " ${CHECK_AXIOMS_TRUST:-} " in
     *" ${module%%.*} "*) case " $TRUSTED " in *" ${module%%.*} "*) ;; *) TRUSTED="$TRUSTED ${module%%.*}" ;; esac ;;
     *) DEPENDENCIES+=("$module") ;;
   esac
-done < "$WORK/imports.txt"
+done < <(grep '^dependency ' "$WORK/audit.txt" || true)
 if [ "${#DEPENDENCIES[@]}" -gt 0 ] &&
   ! printf '%s\n' "${DEPENDENCIES[@]}" | replay; then
   tail -n 20 "$WORK/leanchecker.log" >&2
@@ -210,7 +223,7 @@ for module in "${BUILT_ARGS[@]}"; do
   source_file=$(source_of "$module")
   [ -n "$source_file" ] || fail "Lake names no source file below the project root for the built module $module"
   { echo "import $(quoted "$module")"; cat "$HERE/declared.lean"; } > "$WORK/Declared.lean"
-  if ! DECLARED_MODULE=$module DECLARED_FILE=$source_file lake env lean "$WORK/Declared.lean" > "$WORK/declared.log" 2>&1; then
+  if ! DECLARED_MODULE=$module DECLARED_FILE=$source_file lake env "$LEAN" "$WORK/Declared.lean" > "$WORK/declared.log" 2>&1; then
     cat "$WORK/declared.log" >&2
     fail "a declaration in $source_file is not in the built module, or the source could not be read"
   fi
@@ -220,7 +233,7 @@ done
 # 3. Regenerate the axioms report. A placeholder anywhere it reaches, a
 # dependency's included, shows up there as sorryAx, which fails the gate
 # whatever the committed report says.
-if ! lake env lean "$AXIOMS" > "$WORK/axioms.new" 2>&1; then
+if ! lake env "$LEAN" "$AXIOMS" > "$WORK/axioms.new" 2>&1; then
   cat "$WORK/axioms.new" >&2
   fail "lake env lean $AXIOMS failed"
 fi
@@ -246,7 +259,7 @@ must_not_match "sorryAx in the regenerated axioms report" -nF sorryAx "$WORK/axi
   echo '          if !isPrivateName n && (← findDeclarationRanges? n).isSome then'
   echo '            IO.println n'
 } > "$WORK/Inventory.lean"
-if ! lake env lean "$WORK/Inventory.lean" > "$WORK/inventory.raw" 2>&1; then
+if ! lake env "$LEAN" "$WORK/Inventory.lean" > "$WORK/inventory.raw" 2>&1; then
   cat "$WORK/inventory.raw" >&2
   fail "could not read the theorem inventory from the built project"
 fi
