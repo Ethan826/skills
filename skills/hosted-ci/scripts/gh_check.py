@@ -125,25 +125,21 @@ def ask(call, argv, tries=5, pause=10, sleep=time.sleep):
     return None
 
 
-def tree_of_folder(folder, git_dir, scratch):
+def tree_of_folder(folder, scratch):
     """The git tree id of the files in `folder`, written nowhere but `scratch`.
 
-    A scratch repository borrows the objects of `git_dir`, so the owner's
-    repository is only read. Every file is added, ignored or not, since an
-    export holds exactly the files of the tree."""
+    A scratch repository does the hashing, so the owner's repository is not
+    touched, and the caller's GIT_* variables are left out. Every file is
+    added, ignored or not, since an export holds exactly the files of the
+    tree."""
     repo = os.path.join(scratch, "tree-repo")
     code, _, err = run_command(["git", "init", "--quiet", repo])
     if code != 0:
         raise RuntimeError(f"git init failed: {err}")
-    objects = os.path.join(os.path.abspath(git_dir), "objects")
-    if not os.path.isdir(objects):
-        raise RuntimeError(f"no objects folder in {git_dir}")
-    own = os.path.join(repo, ".git")
-    with open(os.path.join(own, "objects", "info", "alternates"), "w") as handle:
-        handle.write(objects + "\n")
     env = {key: value for key, value in os.environ.items()
            if not key.startswith("GIT_")}
-    env.update({"GIT_DIR": own, "GIT_WORK_TREE": os.path.abspath(folder),
+    env.update({"GIT_DIR": os.path.join(repo, ".git"),
+                "GIT_WORK_TREE": os.path.abspath(folder),
                 "GIT_INDEX_FILE": os.path.join(scratch, "tree-index"),
                 "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"})
     base = ["git", "-c", "core.autocrlf=false", "-c", "core.fileMode=true",
@@ -185,8 +181,8 @@ def find(args, call=gh, sleep=time.sleep, clock=time.monotonic):
     save = os.path.join(scratch, SAVE_DIR)
     os.makedirs(save, exist_ok=True)
     try:
-        tree = tree_of_folder(args.folder, args.git_dir, save)
-    except RuntimeError as problem:
+        tree = tree_of_folder(args.folder, save)
+    except (RuntimeError, OSError) as problem:
         print(f"NO VERDICT: {problem}")
         return 3
     if not tree_is_known(tree, args.git_dir):

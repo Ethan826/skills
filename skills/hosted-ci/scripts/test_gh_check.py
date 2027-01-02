@@ -1,5 +1,7 @@
 """Tests for gh_check.py. They start no run on GitHub: `gh` is a stand-in.
 The tree tests use a real git repository made in a temporary folder."""
+import contextlib
+import io
 import json
 import os
 import subprocess
@@ -74,7 +76,7 @@ class Judge(unittest.TestCase):
 
     def test_a_skipped_job_is_not_a_pass(self):
         passed, _ = gh_check.judge(a_run(), {1: [a_job("check", "skipped")]}, [])
-        self.assertFalse(passed)
+        self.assertIs(passed, False)
 
     def test_a_failure_before_a_rerun_still_counts(self):
         jobs = {1: [a_job("check", "failure")], 2: [a_job("check", "success")]}
@@ -96,9 +98,10 @@ class Judge(unittest.TestCase):
         self.assertFalse(gh_check.judge(a_run(), {1: []}, [])[0])
 
     def test_all_jobs_pass_but_the_run_did_not(self):
-        passed, _ = gh_check.judge(a_run(conclusion="failure"),
-                                   {1: [a_job("check", "success")]}, [])
-        self.assertFalse(passed)
+        passed, lines = gh_check.judge(a_run(conclusion="failure"),
+                                       {1: [a_job("check", "success")]}, [])
+        self.assertIs(passed, False)
+        self.assertIn("the run as a whole concluded failure", lines)
 
 
 class Ask(unittest.TestCase):
@@ -183,7 +186,7 @@ class WithRepository(unittest.TestCase):
 
 class TreeOfFolder(WithRepository):
     def test_an_export_gives_the_commits_own_tree(self):
-        tree = gh_check.tree_of_folder(self.export(), self.git_dir, self.scratch)
+        tree = gh_check.tree_of_folder(self.export(), self.scratch)
         self.assertEqual(tree, self.tree)
 
     def test_it_writes_nothing_into_the_repository(self):
@@ -191,7 +194,7 @@ class TreeOfFolder(WithRepository):
         folder = self.export()
         with open(os.path.join(folder, "new.txt"), "w") as handle:
             handle.write("not in the repository\n")
-        gh_check.tree_of_folder(folder, self.git_dir, self.scratch)
+        gh_check.tree_of_folder(folder, self.scratch)
         self.assertEqual(git(self.repo, "count-objects", "-v"), before)
         self.assertEqual(git(self.repo, "status", "--porcelain"), "")
 
@@ -199,25 +202,37 @@ class TreeOfFolder(WithRepository):
         folder = self.export()
         with open(os.path.join(folder, "a.txt"), "w") as handle:
             handle.write("two\n")
-        tree = gh_check.tree_of_folder(folder, self.git_dir, self.scratch)
+        tree = gh_check.tree_of_folder(folder, self.scratch)
         self.assertNotEqual(tree, self.tree)
         self.assertFalse(gh_check.tree_is_known(tree, self.git_dir))
 
     def test_the_real_tree_is_known(self):
         self.assertTrue(gh_check.tree_is_known(self.tree, self.git_dir))
 
+    def test_a_file_or_a_commit_is_not_a_tree(self):
+        blob = git(self.repo, "rev-parse", "HEAD:a.txt")
+        commit = git(self.repo, "rev-parse", "HEAD")
+        self.assertFalse(gh_check.tree_is_known(blob, self.git_dir))
+        self.assertFalse(gh_check.tree_is_known(commit, self.git_dir))
+
+    def test_the_callers_git_variables_are_left_out(self):
+        os.environ["GIT_OBJECT_DIRECTORY"] = os.path.join(self.top.name, "absent")
+        self.addCleanup(os.environ.pop, "GIT_OBJECT_DIRECTORY", None)
+        tree = gh_check.tree_of_folder(self.export(), self.scratch)
+        self.assertEqual(tree, self.tree)
+
 
 class WorkflowDiffers(WithRepository):
     def test_same_workflow(self):
-        self.assertFalse(gh_check.workflow_differs(self.tree, self.git_dir,
-                                                   "check.yml", "origin/main"))
+        self.assertIs(gh_check.workflow_differs(self.tree, self.git_dir,
+                                                "check.yml", "origin/main"), False)
 
     def test_changed_workflow(self):
         self.write(".github/workflows/check.yml", "name: Check\n# tests nothing\n")
         git(self.repo, "commit", "--quiet", "-am", "weaken")
         tree = git(self.repo, "rev-parse", "HEAD^{tree}")
-        self.assertTrue(gh_check.workflow_differs(tree, self.git_dir,
-                                                  "check.yml", "origin/main"))
+        self.assertIs(gh_check.workflow_differs(tree, self.git_dir,
+                                                "check.yml", "origin/main"), True)
 
     def test_unknown_when_the_workflow_is_missing(self):
         self.assertIsNone(gh_check.workflow_differs(self.tree, self.git_dir,
@@ -280,6 +295,133 @@ class Verdict(WithRepository):
     def test_a_run_that_timed_out_and_was_saved_is_not_a_pass(self):
         self.find(self.export(), [a_run(tree=self.tree, conclusion="timed_out")])
         self.assertEqual(self.verdict(), 1)
+
+
+class Summary(unittest.TestCase):
+    def test_a_pass_is_called_passed_and_names_what_was_checked(self):
+        lines = gh_check.summary(a_run(), "o/n", TREE, True)
+        self.assertEqual(lines[0], "Checked on GitHub, passed: run 107, "
+                                   "attempt 1, repository o/n")
+        text = "\n".join(lines)
+        for part in (".github/workflows/check.yml", "event push", "commit " + "c" * 40,
+                     "tree " + TREE, "started t0", "updated t1", "https://x/1"):
+            self.assertIn(part, text)
+
+    def test_a_failure_is_never_called_passed(self):
+        lines = gh_check.summary(a_run(conclusion="failure"), "o/n", TREE, False)
+        self.assertEqual(lines[0], "Checked on GitHub, FAILED: run 107, "
+                                   "attempt 1, repository o/n")
+        self.assertNotIn("passed", "\n".join(lines))
+
+
+class Waiting(WithRepository):
+    """`find` with a clock that only the stand-in sleep moves."""
+
+    def wait(self, answers, **more):
+        state = {"now": 0.0, "asked": 0}
+
+        def call(argv):
+            if argv[0] == "api" and argv[3].endswith("/runs"):
+                runs = answers[min(state["asked"], len(answers) - 1)]
+                state["asked"] += 1
+                return 0, json.dumps({"workflow_runs": runs}), ""
+            if argv[0] == "api":
+                return 0, json.dumps({"jobs": [a_job("check", "success")]}), ""
+            return 0, "", ""
+
+        def sleep(seconds):
+            state["now"] += seconds
+
+        os.environ["TMPDIR"] = self.scratch
+        self.addCleanup(os.environ.pop, "TMPDIR", None)
+        values = dict(wait_minutes=10, appear_minutes=3, poll_seconds=30)
+        values.update(more)
+        code = gh_check.find(self.arguments(self.export(), **values), call=call,
+                             sleep=sleep, clock=lambda: state["now"])
+        return code, state
+
+    def test_it_waits_for_a_run_to_appear_and_then_to_end(self):
+        going = a_run(tree=self.tree, status="in_progress", conclusion=None)
+        code, state = self.wait([[], [], [going], [going], [a_run(tree=self.tree)]])
+        self.assertEqual(code, 0)
+        self.assertEqual(state["asked"], 5)
+        self.assertEqual(state["now"], 120)
+
+    def test_it_stops_asking_when_no_run_appears(self):
+        code, state = self.wait([[]], appear_minutes=1)
+        self.assertEqual(code, 3)
+        self.assertEqual(state["asked"], 4)
+
+    def test_it_stops_waiting_for_a_run_that_does_not_end(self):
+        going = a_run(tree=self.tree, status="in_progress", conclusion=None)
+        code, state = self.wait([[going]], wait_minutes=2)
+        self.assertEqual(code, 3)
+        self.assertEqual(state["asked"], 6)
+
+
+class FindMore(WithRepository):
+    def test_every_attempt_is_read_and_an_early_failure_fails_the_check(self):
+        def call(argv):
+            if argv[0] == "api" and argv[3].endswith("/runs"):
+                return 0, json.dumps({"workflow_runs": [a_run(tree=self.tree, attempt=2)]}), ""
+            if argv[0] == "api" and argv[3].endswith("/attempts/1/jobs"):
+                return 0, json.dumps({"jobs": [a_job("check", "failure")]}), ""
+            if argv[0] == "api" and argv[3].endswith("/attempts/2/jobs"):
+                return 0, json.dumps({"jobs": [a_job("check", "success")]}), ""
+            return 0, "", ""
+        os.environ["TMPDIR"] = self.scratch
+        self.addCleanup(os.environ.pop, "TMPDIR", None)
+        code = gh_check.find(self.arguments(self.export()), call=call,
+                             sleep=lambda s: None)
+        self.assertEqual(code, 0)
+        saved = json.load(open(os.path.join(self.scratch, "gh-check", "result.json")))
+        self.assertEqual(sorted(saved["jobs_by_attempt"]), ["1", "2"])
+        self.assertEqual(saved["jobs_by_attempt"]["1"][0]["conclusion"], "failure")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            result = gh_check.verdict(types.SimpleNamespace(job=None))
+        self.assertEqual(result, 1)
+        self.assertIn("Checked on GitHub, FAILED: run 107", out.getvalue())
+        self.assertIn("attempt 1: check = failure", out.getvalue())
+
+    def test_jobs_that_cannot_be_read_give_no_verdict(self):
+        def call(argv):
+            if argv[0] == "api" and argv[3].endswith("/runs"):
+                return 0, json.dumps({"workflow_runs": [a_run(tree=self.tree)]}), ""
+            return 1, "", "down"
+        os.environ["TMPDIR"] = self.scratch
+        self.addCleanup(os.environ.pop, "TMPDIR", None)
+        self.assertEqual(gh_check.find(self.arguments(self.export()), call=call,
+                                       sleep=lambda s: None), 3)
+
+    def test_a_folder_that_does_not_exist_gives_no_verdict(self):
+        missing = os.path.join(self.top.name, "no-such-folder")
+        self.assertEqual(self.find(missing, [a_run(tree=self.tree)]), 3)
+
+    def test_it_warns_when_the_tree_changes_its_own_workflow(self):
+        self.write(".github/workflows/check.yml", "name: Check\n# tests nothing\n")
+        git(self.repo, "commit", "--quiet", "-am", "weaken")
+        tree = git(self.repo, "rev-parse", "HEAD^{tree}")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = self.find(self.export(), [a_run(tree=tree)])
+        self.assertEqual(code, 0)
+        self.assertIn("WARNING: this tree changes check.yml itself", out.getvalue())
+
+    def test_it_does_not_warn_about_an_unchanged_workflow(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.find(self.export(), [a_run(tree=self.tree)])
+        self.assertNotIn("WARNING", out.getvalue())
+
+    def test_a_green_check_says_passed_with_its_run(self):
+        self.find(self.export(), [a_run(tree=self.tree)])
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            result = gh_check.verdict(types.SimpleNamespace(job=None))
+        self.assertEqual(result, 0)
+        self.assertIn("Checked on GitHub, passed: run 107", out.getvalue())
+        self.assertIn("tree " + self.tree, out.getvalue())
 
 
 if __name__ == "__main__":
