@@ -29,11 +29,11 @@ jobs:
 
   # The tests were written with the script, so nobody watched them fail.
   # This job plants faults with mutmut, an existing tool, and lists the
-  # ones that no test caught. It reports and does not block: read its log.
+  # ones that no test caught. Uncaught faults do not fail it: read its log.
+  # It fails only when the tests themselves fail, so that no fault was tried.
   planted-faults:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
-    continue-on-error: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install mutmut and pytest
@@ -51,6 +51,10 @@ jobs:
             python3 -m mutmut show "$name" >> survivors.txt 2>&1 || true
           done
           wc -l results.txt survivors.txt
+          # A run that checked no fault shows nothing, and must not look like a pass.
+          checked=$(grep -c -E ': (killed|survived|timeout|suspicious)$' results.txt || true)
+          echo "faults with an outcome that is listed: $checked"
+          if grep -q ': not checked$' results.txt; then echo "the tests failed before any fault was planted"; exit 1; fi
       - name: Keep the survivors
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

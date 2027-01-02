@@ -125,6 +125,16 @@ def ask(call, argv, tries=5, pause=10, sleep=time.sleep):
     return None
 
 
+def clean_environment():
+    """The environment without the caller's GIT_* variables, and with no
+    user or system git configuration, so that git answers for the paths it
+    is given and for nothing the caller happened to have set."""
+    env = {key: value for key, value in os.environ.items()
+           if not key.startswith("GIT_")}
+    env.update({"GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"})
+    return env
+
+
 def tree_of_folder(folder, scratch):
     """The git tree id of the files in `folder`, written nowhere but `scratch`.
 
@@ -133,15 +143,13 @@ def tree_of_folder(folder, scratch):
     added, ignored or not, since an export holds exactly the files of the
     tree."""
     repo = os.path.join(scratch, "tree-repo")
-    code, _, err = run_command(["git", "init", "--quiet", repo])
+    env = clean_environment()
+    code, _, err = run_command(["git", "init", "--quiet", repo], env=env)
     if code != 0:
         raise RuntimeError(f"git init failed: {err}")
-    env = {key: value for key, value in os.environ.items()
-           if not key.startswith("GIT_")}
     env.update({"GIT_DIR": os.path.join(repo, ".git"),
                 "GIT_WORK_TREE": os.path.abspath(folder),
-                "GIT_INDEX_FILE": os.path.join(scratch, "tree-index"),
-                "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"})
+                "GIT_INDEX_FILE": os.path.join(scratch, "tree-index")})
     base = ["git", "-c", "core.autocrlf=false", "-c", "core.fileMode=true",
             "-c", "core.excludesFile="]
     code, _, err = run_command(base + ["add", "--all", "--force", "."],
@@ -155,7 +163,8 @@ def tree_of_folder(folder, scratch):
 
 
 def tree_is_known(tree, git_dir):
-    code, out, _ = run_command(["git", "--git-dir", git_dir, "cat-file", "-t", tree])
+    code, out, _ = run_command(["git", "--git-dir", git_dir, "cat-file", "-t", tree],
+                               env=clean_environment())
     return code == 0 and out.strip() == "tree"
 
 
@@ -165,7 +174,8 @@ def workflow_differs(tree, git_dir, workflow, base):
     ids = []
     for rev in (f"{tree}:{path}", f"{base}:{path}"):
         code, out, _ = run_command(["git", "--git-dir", git_dir, "rev-parse",
-                                    "--verify", "--quiet", rev])
+                                    "--verify", "--quiet", rev],
+                                   env=clean_environment())
         if code != 0:
             return None
         ids.append(out.strip())

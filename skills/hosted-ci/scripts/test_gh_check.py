@@ -221,6 +221,9 @@ class TreeOfFolder(WithRepository):
         self.addCleanup(os.environ.pop, "GIT_OBJECT_DIRECTORY", None)
         tree = gh_check.tree_of_folder(folder, self.scratch)
         self.assertEqual(tree, self.tree)
+        self.assertTrue(gh_check.tree_is_known(self.tree, self.git_dir))
+        self.assertIs(gh_check.workflow_differs(self.tree, self.git_dir,
+                                                "check.yml", "origin/main"), False)
 
 
 class WorkflowDiffers(WithRepository):
