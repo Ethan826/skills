@@ -1,0 +1,19 @@
+name: ci-plan-folders
+on:
+  push:
+    branches: ["ci/plan-folders"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ["ubuntu-24.04", "ubuntu-26.04", "macos-15"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: bash --version | head -1; awk --version 2>/dev/null | head -1 || true
+      - run: bash skills/inline-plan-execution/scripts/test-helpers.sh
+      - if: always()
+        run: bash skills/subagent-plan-execution/scripts/test-helpers.sh

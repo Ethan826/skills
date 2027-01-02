@@ -4,7 +4,7 @@
 # caller that means a different working tree says so with the scripts'
 # -C DIR, which they apply (cd) before calling this.
 #
-# The plan file's location never picks the repository. An executor working
+# The plan's location never picks the repository. An executor working
 # in a linked worktree commonly holds an absolute path to the plan in the
 # main checkout, and its workspace and commits belong to the worktree it is
 # working in. And a caller standing outside any repository, such as the
@@ -26,7 +26,8 @@
 # both copies together.
 #
 # Usage: sdd-repo [--with-commit]
-# Exit: 0 prints the top-level directory; 2 usage, or no usable working tree.
+# Exit: 0 prints the top-level directory; 2 usage, no usable working tree, or
+# one whose path holds a line break, which no caller could read from $(...).
 set -euo pipefail
 
 with_commit=false
@@ -40,7 +41,12 @@ if [ $# -ne 0 ]; then
   exit 2
 fi
 
-if root=$(git rev-parse --show-toplevel 2>/dev/null); then
+# The x keeps $(...) from removing a line break at the end.
+if root=$(git rev-parse --show-toplevel 2>/dev/null && printf x); then
+  root=${root%?x}
+  case "$root" in
+    *$'\n'*) echo "sdd-repo: the path of the working tree holds a line break: $(printf %q "$root")" >&2; exit 2 ;;
+  esac
   if [ "$with_commit" = false ] || git -C "$root" rev-parse --verify --quiet HEAD >/dev/null; then
     printf '%s\n' "$root"
     exit 0

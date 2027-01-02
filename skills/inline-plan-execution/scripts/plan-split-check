@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Pass only if the files of a plan folder, joined in order, are the old single
+# file byte for byte. Run it after a split, before any other change.
+#
+# This file ships identically in subagent-plan-execution/scripts and
+# inline-plan-execution/scripts. Change both copies together.
+#
+# Usage: plan-split-check OLD_FILE FOLDER
+# Exit: 0 the same; 1 not the same, with the first place where they differ;
+# 2 usage; 2 or 4 from plan-files, when the folder is not right.
+set -euo pipefail
+unset CDPATH
+
+here=$(cd "$(dirname "$0")" && pwd)
+[ $# -eq 2 ] || { echo "usage: plan-split-check OLD_FILE FOLDER" >&2; exit 2; }
+[ -f "$1" ] && [ -r "$1" ] || { echo "plan-split-check: no such file, or it cannot be read: $1" >&2; exit 2; }
+list=$("${BASH:-bash}" "$here/plan-files" "$2")
+files=()
+while IFS= read -r f; do files+=("$f"); done <<<"$list"
+if ! said=$(cat "${files[@]}" | cmp - "$1" 2>&1); then
+  echo "plan-split-check: the files of $2 are not $1: $said" >&2
+  exit 1
+fi
+echo "the ${#files[@]} files of $2 are $1, byte for byte"

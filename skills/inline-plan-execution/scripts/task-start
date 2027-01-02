@@ -1,37 +1,18 @@
 #!/usr/bin/env bash
-# Begin one task of an inline plan execution in a single call: extract the
-# task's brief (via this skill's copy of task-brief, identical to
-# subagent-plan-execution's, so both skills share one workspace) and record
-# BASE, the commit the task's review range is cut from. One tool call
-# instead of two, because every call in an inline session is a turn that
-# re-reads the whole context.
+# Begin one task of an inline plan execution in a single call: write its
+# brief, and print BASE, the commit that the task's review range is cut from.
+# One call and not two, because each call in an inline session reads the whole
+# context again.
 #
-# Usage: task-start PLAN_FILE TASK_NUMBER
-# Prints:
-#   brief: <path to the task's brief file>
-#   base:  <full SHA of HEAD>
-# Exit: 0 printed both; 2 usage, or no git working tree with a commit (see
-# sdd-repo); otherwise task-brief's exit status.
+# Usage: task-start FOLDER NN
+# Prints task-brief's two lines, and "base: <full SHA of HEAD>".
+# Exit: 2 usage, or no git working tree with a commit (see sdd-repo);
+# otherwise that of task-brief.
 set -euo pipefail
+unset CDPATH
 
-if [ $# -ne 2 ]; then
-  echo "usage: task-start PLAN_FILE TASK_NUMBER" >&2
-  exit 2
-fi
-
-plan=$1
-n=$2
-here="$(cd "$(dirname "$0")" && pwd)"
-
-# BASE comes from the same repository the brief is written into (sdd-repo
-# also refuses one with no commit yet), not from the bare cwd.
-# Invoke via bash rather than direct exec: some extractors (Python zipfile)
-# strip Unix exec bits when unpacking packaged skills.
+[ $# -eq 2 ] || { echo "usage: task-start FOLDER NN" >&2; exit 2; }
+here=$(cd "$(dirname "$0")" && pwd)
 repo=$("${BASH:-bash}" "$here/sdd-repo" --with-commit)
-out=$("${BASH:-bash}" "$here/task-brief" "$plan" "$n")
-brief=$(printf '%s\n' "$out" | sed -n 's/^wrote \(.*\): [0-9][0-9]* lines$/\1/p')
-[ -n "$brief" ] || { echo "task-brief did not report a path: $out" >&2; exit 1; }
-base=$(git -C "$repo" rev-parse --verify HEAD)
-
-echo "brief: $brief"
-echo "base: $base"
+"${BASH:-bash}" "$here/task-brief" "$1" "$2"
+echo "base: $(git -C "$repo" rev-parse --verify HEAD)"

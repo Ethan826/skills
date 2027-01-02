@@ -2,42 +2,54 @@
 # Generate a review package: commit list, stat summary, and the net
 # diff with extended context, written to a file the reviewer reads in one
 # call. Using the recorded per-task BASE (not HEAD~1) keeps multi-commit
-# tasks intact.
+# tasks intact. The commit list carries each full message, body included,
+# because a body often holds the reason a reviewer needs.
 #
 # This file ships identically in subagent-plan-execution/scripts and
 # inline-plan-execution/scripts, so each skill installs on its own. Change
 # both copies together.
 #
-# Usage: review-package [-C DIR] PLAN_FILE BASE HEAD [OUTFILE]
-# Default OUTFILE: <repo-root>/.superpowers/sdd/<plan-basename>/review-<base7>..<head7>.diff
-# (named per range, so a re-review after fixes gets a distinct fresh file).
-# The repository is the one sdd-repo names; -C DIR runs as if started in DIR,
-# as in sdd-workspace.
+# The user's Git settings do not change the diff: no external diff program, no
+# color, no text conversion, and the usual a/ and b/.
+#
+# Usage: review-package [-C DIR] FOLDER BASE HEAD [OUTPUT]
+# OUTPUT, if not given: <workspace>/review-<base7>..<head7>.diff, named for the
+# range, so a second review after fixes gets a file of its own. A plan folder
+# that is gone still has its workspace (see sdd-workspace).
+# Exit: 2 usage, bad BASE or HEAD, or from sdd-repo and sdd-workspace; 3 an
+# empty range, or a HEAD that does not follow BASE.
 set -euo pipefail
+unset CDPATH
 
 here=$(cd "$(dirname "$0")" && pwd)
 if [ "${1:-}" = "-C" ]; then
   [ -d "${2:-}" ] || { echo "bad -C directory: ${2:-}" >&2; exit 2; }
-  cd "$2"
+  cd -- "$2"
   shift 2
 fi
 
 if [ $# -lt 3 ] || [ $# -gt 4 ]; then
-  echo "usage: review-package [-C DIR] PLAN_FILE BASE HEAD [OUTFILE]" >&2
+  echo "usage: review-package [-C DIR] FOLDER BASE HEAD [OUTPUT]" >&2
   exit 2
 fi
 
 plan=$1
 base=$2
 head=$3
-[ -f "$plan" ] || { echo "no such plan file: $plan" >&2; exit 2; }
+case "${4:-}" in
+  *$'\n'*) echo "review-package: the output path holds a line break: $(printf %q "$4")" >&2; exit 2 ;;
+esac
 
 # Invoke via bash rather than direct exec: some extractors (Python zipfile)
 # strip Unix exec bits when unpacking packaged skills.
 repo=$("${BASH:-bash}" "$here/sdd-repo" --with-commit)
 
-git -C "$repo" rev-parse --verify --quiet "$base" >/dev/null || { echo "bad BASE: $base" >&2; exit 2; }
-git -C "$repo" rev-parse --verify --quiet "$head" >/dev/null || { echo "bad HEAD: $head" >&2; exit 2; }
+# With an OUTPUT too: a plan that never was is refused.
+dir=$("${BASH:-bash}" "$here/sdd-workspace" "$plan")
+
+# ^{commit}: a blob or tree id is a bad BASE or HEAD, not a range to test.
+git -C "$repo" rev-parse --verify --quiet "${base}^{commit}" >/dev/null || { echo "bad BASE: $base" >&2; exit 2; }
+git -C "$repo" rev-parse --verify --quiet "${head}^{commit}" >/dev/null || { echo "bad HEAD: $head" >&2; exit 2; }
 
 # Range guards (exit 3): a wrong-branch HEAD yields a range that is empty or
 # not rooted at BASE; either would silently produce a bogus review package.
@@ -47,21 +59,21 @@ git -C "$repo" merge-base --is-ancestor "$base" "$head" || { echo "HEAD is not a
 if [ $# -eq 4 ]; then
   out=$4
 else
-  dir=$("${BASH:-bash}" "$here/sdd-workspace" "$plan")
   out="$dir/review-$(git -C "$repo" rev-parse --short "$base")..$(git -C "$repo" rev-parse --short "$head").diff"
 fi
 
+plain=(--no-ext-diff --no-textconv --no-color --src-prefix=a/ --dst-prefix=b/)
 {
   echo "# Review package: ${base}..${head}"
   echo
   echo "## Commits"
-  git -C "$repo" log --oneline "${base}..${head}"
+  git -C "$repo" log --no-color --no-show-signature --format=medium "${base}..${head}"
   echo
   echo "## Files changed"
-  git -C "$repo" diff --stat "${base}..${head}"
+  git -C "$repo" diff "${plain[@]}" --stat "${base}..${head}"
   echo
   echo "## Diff"
-  git -C "$repo" diff -U10 "${base}..${head}"
+  git -C "$repo" diff "${plain[@]}" -U10 "${base}..${head}"
 } > "$out"
 
 commits=$(git -C "$repo" rev-list --count "${base}..${head}")

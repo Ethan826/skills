@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# Check the form of a plan folder, and print the path of each of its files:
+# 00-header.md, then the tasks in order (03-<name>.md, 03a-<name>.md, 04-...).
+# Folders inside, and names that start with a dot, are passed over.
+#
+# This file ships identically in subagent-plan-execution/scripts and
+# inline-plan-execution/scripts. Change both copies together.
+#
+# Usage: plan-files FOLDER
+# Exit: 2 usage, no such folder, or a single file; 4 the form is broken. The
+# message names the file, and nothing is printed for a folder that is not right.
+set -euo pipefail
+unset CDPATH
+# For the order of the names, and for [a-z] to mean just that.
+LC_ALL=C
+
+stop() { echo "plan-files: $2" >&2; exit "$1"; }
+
+[ $# -eq 1 ] && [ -n "$1" ] || { echo "usage: plan-files FOLDER" >&2; exit 2; }
+case "$1" in
+  *$'\n'*) stop 2 "the plan path holds a line break: $(printf %q "$1")" ;;
+  -*) plan=./$1 ;;
+  *) plan=$1 ;;
+esac
+if [ -e "$plan" ] && [ ! -d "$plan" ]; then
+  stop 2 "$1 is a single file. A plan is a folder now. To split it:
+1. Make a folder beside it, named as the file without .md.
+2. Put all the text before the first task into 00-header.md, and each task into a file of its own, in order: 01-<name>.md, 02-<name>.md. Change no byte, and leave nothing out.
+3. Run plan-split-check $1 <folder>, and go on only if it passes.
+4. Then tidy the headings, and delete the single file."
+fi
+[ -d "$plan" ] || stop 2 "no such plan folder: $1"
+
+files=()
+last=""
+for f in "$plan"/*; do
+  [ ! -L "$f" ] || stop 4 "a link, where only files are allowed: $f"
+  [ -e "$f" ] && [ ! -d "$f" ] || continue
+  name=${f##*/}
+  case "$name" in
+    00-header.md | 0[1-9]-[A-Za-z0-9]*.md | [1-9][0-9]-[A-Za-z0-9]*.md) ;;
+    0[1-9][a-z]-[A-Za-z0-9]*.md | [1-9][0-9][a-z]-[A-Za-z0-9]*.md) ;;
+    *) stop 4 "not the name of a task file (NN-<name>.md or NNa-<name>.md): $f" ;;
+  esac
+  [ -z "${name//[A-Za-z0-9._-]/}" ] || stop 4 "only ASCII letters, digits, '.', '_', and '-' are allowed in a name: $f"
+  [ -f "$f" ] && LC_ALL=C grep -q '[^[:space:]]' "$f" 2>/dev/null || stop 4 "empty, or cannot be read: $f"
+  # Two files with one number stand side by side in this order.
+  [ "${name%%-*}" != "${last%%-*}" ] || stop 4 "two files have the number ${name%%-*}: $plan/$last and $f"
+  last=$name
+  files+=("$f")
+done
+[ -e "$plan/00-header.md" ] || stop 4 "no 00-header.md in $1"
+[ "${#files[@]}" -gt 1 ] || stop 4 "no task file in $1"
+printf '%s\n' "${files[@]}"

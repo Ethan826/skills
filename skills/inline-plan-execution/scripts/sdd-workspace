@@ -1,115 +1,72 @@
 #!/usr/bin/env bash
-# Resolve and ensure the working-tree directory SDD uses for one plan's
-# short-lived artifacts: task briefs, implementer reports, review packages,
-# and the progress ledger. Print the plan directory's absolute path.
+# Print the workspace of a plan, and make it if it is not there: the folder in
+# the working tree for its ledger, briefs, test logs, and review packages. It
+# is <repo-root>/.superpowers/sdd/<plan folder's name>-<8 digits>/. The digits
+# are a hash of the plan folder's path (from the repository, or absolute when
+# it lies outside), so two plans never share a workspace.
 #
-# One directory per plan (.superpowers/sdd/<plan-basename>/) so a follow-up
-# plan in the same working tree can never read or overwrite another plan's
-# artifacts. A stale ledger misread as current progress makes controllers
-# skip whole task sequences — plan-scoping removes that failure structurally.
+# The path is the one where the system finds the folder, so each spelling of
+# it, a symlink too, leads to one workspace. A plan folder that is gone still
+# leads to its workspace, by a path without "..", and not through a symlink to
+# it. A plan that was never there gets none.
 #
-# Basename slugs collide when two plans share a filename (docs/alpha/plan.md
-# vs docs/beta/plan.md), so each workspace records its owning plan's path in
-# a plan-path marker (repo-relative in-repo, absolute outside). A workspace
-# owned by a different plan is skipped and the slug disambiguated with the
-# plan's parent-directory name, then a counter. A workspace with no marker
-# predates the marker scheme and is adopted for the current plan so in-flight
-# workspaces keep resolving — which means the first collision on such a
-# legacy workspace adopts instead of detecting; acceptable, marker-less
-# workspaces age out as plans finish.
-#
-# The workspace lives in the working tree (not under .git/) because some
-# harnesses protect .git/ from agent writes, and the controller writes the
-# ledger, briefs, reports and review packages here. A self-ignoring
-# .gitignore at .superpowers/sdd/ keeps every plan's workspace out of
-# `git status` and out of accidental commits without modifying any tracked file.
-#
-# Single source of truth for the workspace location, so task-brief and
-# review-package cannot drift to different directories.
+# The workspace is not under .git/, because some harnesses protect that from
+# agents. A .gitignore keeps it out of git status and out of commits.
 #
 # This file ships identically in subagent-plan-execution/scripts and
-# inline-plan-execution/scripts, so each skill installs on its own. Change
-# both copies together: identical copies resolve the same directory, which
-# is what lets a plan switch executors midway and keep one ledger.
+# inline-plan-execution/scripts. Change both copies together.
 #
-# The repository is the current directory's (see sdd-repo). -C DIR runs as
-# if started in DIR, the way git -C does: a caller working on another
-# checkout or worktree needs no `cd DIR ;` prefix, a compound that harnesses
-# cannot allowlist because DIR differs on every run.
-#
-# Usage: sdd-workspace [-C DIR] PLAN_FILE
+# Usage: sdd-workspace [-C DIR] [--there] FOLDER
+# -C DIR: as if started in DIR. --there: make nothing; exit 2 if it is not there.
+# Exit: 2 usage, a path with a line break, no git working tree, no such plan,
+# a single file (see plan-files), or a workspace that cannot be made.
 set -euo pipefail
+unset CDPATH
 
 here=$(cd "$(dirname "$0")" && pwd)
 if [ "${1:-}" = "-C" ]; then
   [ -d "${2:-}" ] || { echo "bad -C directory: ${2:-}" >&2; exit 2; }
-  cd "$2"
+  cd -- "$2"
   shift 2
 fi
+there=""
+if [ "${1:-}" = "--there" ]; then there=true; shift; fi
+[ $# -eq 1 ] && [ -n "$1" ] || { echo "usage: sdd-workspace [-C DIR] [--there] FOLDER" >&2; exit 2; }
 
-if [ $# -ne 1 ]; then
-  echo "usage: sdd-workspace [-C DIR] PLAN_FILE" >&2
-  exit 2
-fi
-
-plan=$1
-[ -f "$plan" ] || { echo "no such plan file: $plan" >&2; exit 2; }
-
-slug=$(basename "$plan" .md)
-[ -n "$slug" ] && [ "$slug" != "." ] && [ "$slug" != ".." ] \
-  || { echo "cannot derive a workspace name from: $plan" >&2; exit 2; }
-
-# Physical path, spelled the way pwd -P spells the plan path below: on Git
-# Bash, rev-parse prints C:/Users/... while pwd prints /c/Users/..., and the
-# repo-relative marker check needs both in the same form. Two steps, so a
-# failing sdd-repo stops the script instead of handing cd an empty path.
-# Invoke via bash rather than direct exec: some extractors (Python zipfile)
-# strip Unix exec bits when unpacking packaged skills.
-toplevel=$("${BASH:-bash}" "$here/sdd-repo")
-root=$(CDPATH='' cd -- "$toplevel" && pwd -P)
-base="$root/.superpowers/sdd"
-
-# Normalize the plan path (physical directory, so relative/absolute/../
-# spellings of one plan compare equal) and express it as the marker value:
-# repo-relative when the plan lives under the repo root, absolute otherwise.
-plan_dir=$(CDPATH='' cd -- "$(dirname "$plan")" && pwd -P)
-plan_abs="$plan_dir/$(basename "$plan")"
-case "$plan_abs" in
-  "$root"/*) plan_id=${plan_abs#"$root"/} ;;
-  *)         plan_id=$plan_abs ;;
-esac
-
-# True when the workspace at $1 is (or becomes) this plan's: an existing
-# marker must name this plan; a missing marker means a new workspace or a
-# pre-marker legacy one, and either way the plan claims it by writing one.
-owns() {
-  if [ -e "$1/plan-path" ]; then
-    [ "$(cat "$1/plan-path")" = "$plan_id" ]
-  else
-    mkdir -p "$1"
-    printf '%s\n' "$plan_id" > "$1/plan-path"
-  fi
+stop() { echo "sdd-workspace: $1" >&2; exit 2; }
+no_break() {
+  case "$1" in *$'\n'*) stop "the plan path holds a line break: $(printf %q "$1")" ;; esac
 }
-
-dir="$base/$slug"
-if ! owns "$dir"; then
-  parent=$(basename "$plan_dir")
-  dir="$base/$slug-$parent"
-  if ! owns "$dir"; then
-    n=2
-    while ! owns "$base/$slug-$parent-$n"; do n=$((n + 1)); done
-    dir="$base/$slug-$parent-$n"
-  fi
+no_break "$1"
+case "$1" in
+  -*) plan=./$1 ;;
+  *) plan=$1 ;;
+esac
+if [ -e "$plan" ] && [ ! -d "$plan" ]; then
+  "${BASH:-bash}" "$here/plan-files" "$plan"
 fi
 
-# Create-only: a repo may commit its own .gitignore here (e.g. to version
-# progress.md ledgers); overwriting it would revert that on every run.
-[ -e "$base/.gitignore" ] || printf '*\n' > "$base/.gitignore"
+# Where the folder is gone, go up to the nearest one that is there.
+found=$plan
+gone=""
+while [ ! -d "$found" ]; do
+  gone=/$(basename -- "$found")$gone
+  found=$(dirname -- "$found")
+done
+# env pwd, because the one in bash keeps the capitals as typed. The x keeps
+# $(...) from removing a line break at the end.
+found=$(cd -P -- "$found" && env pwd -P && printf x)
+found=${found%?x}
+no_break "$found"
+path=${found%/}$gone
 
-# On Windows (Git Bash, MSYS2, Cygwin) print C:/Users/... rather than
-# /c/Users/... or /tmp/...: the caller may be PowerShell or another native
-# tool, which can't resolve MSYS paths, and bash accepts this form too.
-# Only the printed path changes; the plan-path markers above keep pwd -P's
-# spelling, so existing workspaces still match their plans.
-CDPATH='' cd -- "$dir"
-if command -v cygpath >/dev/null 2>&1; then cygpath -m "$PWD"; else pwd; fi
+root=$("${BASH:-bash}" "$here/sdd-repo")
+root=$(cd -P -- "$root" && env pwd -P)
+base=$root/.superpowers/sdd
+dir=$base/$(basename -- "$path")-$(printf %s "${path#"$root"/}" | git hash-object --stdin | cut -c1-8)
+[ -z "$gone$there" ] || [ -d "$dir" ] || stop "no such plan folder: $1"
+mkdir -p "$dir" 2>/dev/null && [ -w "$dir" ] || stop "cannot make or write the workspace $dir"
+# A repository may have a .gitignore of its own here, to keep its ledgers.
+[ -e "$base/.gitignore" ] || printf '*\n' >"$base/.gitignore"
+# On Windows, C:/Users/... and not /c/Users/..., which PowerShell cannot read.
+if command -v cygpath >/dev/null 2>&1; then cygpath -m "$dir"; else printf '%s\n' "$dir"; fi

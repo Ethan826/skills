@@ -1,34 +1,36 @@
 #!/usr/bin/env bash
 # Close one task of an inline plan execution in a single call: run the task's
-# test command, keep its full output in the workspace, print the tail, and —
-# only if the command succeeded — append the completion line to the ledger.
-# A failing command records nothing: the task is not complete.
+# test command, keep its full output in the workspace, print the tail, and,
+# only if the command succeeded, add the completion line to the ledger. That
+# line is always one line, and holds the hash of the header in the task's
+# saved brief.
 #
-# Usage: task-done PLAN_FILE TASK_NUMBER BASE -- TEST_COMMAND [ARGS...]
-#   BASE is the SHA task-start printed; the completion line records BASE..HEAD.
+# Usage: task-done FOLDER NN BASE -- TEST_COMMAND [ARGS...]
+#   BASE is the SHA that task-start printed.
 # Exit: 2 usage, bad BASE, or no git working tree with a commit (see
-# sdd-repo); otherwise the test command's exit status.
+# sdd-repo); 3 the task has no saved brief, or BASE is no ancestor of HEAD;
+# otherwise the test command's exit status.
 set -euo pipefail
+unset CDPATH
 
 if [ $# -lt 5 ] || [ "$4" != "--" ]; then
-  echo "usage: task-done PLAN_FILE TASK_NUMBER BASE -- TEST_COMMAND [ARGS...]" >&2
+  echo "usage: task-done FOLDER NN BASE -- TEST_COMMAND [ARGS...]" >&2
   exit 2
 fi
-
 plan=$1
 n=$2
 base=$3
 shift 4
-here="$(cd "$(dirname "$0")" && pwd)"
+here=$(cd "$(dirname "$0")" && pwd)
 
-# The repository the workspace and ledger belong to (see sdd-repo); BASE and
-# HEAD are read there, not in the bare cwd.
 repo=$("${BASH:-bash}" "$here/sdd-repo" --with-commit)
-git -C "$repo" rev-parse --verify --quiet "$base" >/dev/null || { echo "bad BASE: $base" >&2; exit 2; }
-
 dir=$("${BASH:-bash}" "$here/sdd-workspace" "$plan")
-log="$dir/task-${n}-tests.log"
-ledger="$dir/progress.md"
+# A task of the plan has a brief, so this check covers a wrong NN as well.
+header=$(sed -n '2s/^Header: .* SHA-256 \([0-9a-f]\{12\}\).*/\1/p' "$dir/task-$n-brief.md" 2>/dev/null) || header=""
+[ -n "$header" ] || { echo "task-done: task $(printf %q "$n") has no brief in $dir, so it was not started. Run task-start first" >&2; exit 3; }
+# ^{commit}: a blob or tree id is a bad BASE, not a range to record.
+git -C "$repo" rev-parse --verify --quiet "${base}^{commit}" >/dev/null || { echo "bad BASE: $base" >&2; exit 2; }
+git -C "$repo" merge-base --is-ancestor "$base" HEAD || { echo "HEAD is not a descendant of BASE: $base" >&2; exit 3; }
 
 # Render the command the way a person would type it, for the ledger line.
 cmd=""
@@ -39,18 +41,33 @@ for a in "$@"; do
   esac
 done
 cmd=${cmd# }
+cmd=${cmd//$'\n'/\\n}
 
+log=$dir/task-$n-tests.log
+ledger=$dir/progress.md
 rc=0
-"$@" > "$log" 2>&1 || rc=$?
-
+"$@" >"$log" 2>&1 || rc=$?
 tail -n 5 "$log"
 if [ "$rc" -ne 0 ]; then
   echo "task-done: test command exited $rc; Task $n NOT recorded (full output: $log)" >&2
   exit "$rc"
 fi
 
-last=$(grep -v '^[[:space:]]*$' "$log" | tail -n 1) || last="(no output)"
-[ -f "$ledger" ] || printf '# SDD ledger — plan: %s\n' "$plan" > "$ledger"
-line="Task $n: complete (commits $(git -C "$repo" rev-parse --short=7 "$base")..$(git -C "$repo" rev-parse --short=7 HEAD), tests: $cmd → $last)"
-printf '%s\n' "$line" >> "$ledger"
+# The last line that is not blank. LC_ALL=C, because on macOS these tools stop
+# at a byte that is not UTF-8.
+last=$(LC_ALL=C tr -d '\r' <"$log" | LC_ALL=C sed -n '/[^[:space:]]/h;${g;p;}')
+if [ -n "$last" ]; then
+  result="exit 0 — $last (log: task-$n-tests.log)"
+else
+  result="exit 0 (no output), log: task-$n-tests.log"
+fi
+from=$(git -C "$repo" rev-parse --short=7 "$base")
+to=$(git -C "$repo" rev-parse --short=7 HEAD)
+range="commits $from..$to"
+[ "$from" != "$to" ] || range="no commit since $from"
+line=$(printf '%s' "Task $n: complete ($range, header $header, tests: $cmd → $result)" | LC_ALL=C tr '\000-\037\177' ' ')
+[ -f "$ledger" ] || printf '# SDD ledger — plan: %s\n' "$plan" >"$ledger"
+# An entry starts on a line of its own, also below a last line without an end.
+[ -z "$(tail -c 1 "$ledger")" ] || echo >>"$ledger"
+printf '%s\n' "$line" >>"$ledger"
 echo "ledger: $line"
