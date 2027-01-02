@@ -435,6 +435,12 @@ class WaitByCommit(unittest.TestCase):
 
     def wait(self, runs, jobs=None, fail_jobs=False, **more):
         def call(argv):
+            if argv[0] == "api":
+                self.assertTrue(argv[3].startswith("repos/o/n/actions/"), argv[3])
+            else:
+                self.assertEqual(argv[:2], ["run", "view"])
+                self.assertRegex(argv[2], r"^10[0-9]$")
+                self.assertEqual(argv[3:5], ["-R", "o/n"])
             if argv[0] == "api" and argv[3].endswith("/runs"):
                 return 0, json.dumps({"workflow_runs": runs}), ""
             if argv[0] == "api" and "/attempts/" in argv[3]:
@@ -456,14 +462,17 @@ class WaitByCommit(unittest.TestCase):
     def test_a_green_run_of_the_commit_passes(self):
         code, out = self.wait([a_run()])
         self.assertEqual(code, 0)
-        self.assertIn("Checked on GitHub, passed: run 107", out)
+        self.assertIn("Checked on GitHub, passed: run 107, attempt 1, repository o/n", out)
         self.assertIn("commit " + self.COMMIT, out)
+        self.assertIn("tree " + TREE, out)
+        self.assertNotIn("the failed log", out)
 
     def test_a_red_run_fails_and_says_so(self):
         code, out = self.wait([a_run(conclusion="failure")], jobs=[a_job("check", "failure")])
         self.assertEqual(code, 1)
         self.assertIn("Checked on GitHub, FAILED: run 107", out)
         self.assertNotIn("passed", out)
+        self.assertIn("the failed log", out)
 
     def test_a_run_of_another_commit_is_not_this_commits_run(self):
         other = a_run()
