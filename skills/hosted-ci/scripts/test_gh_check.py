@@ -428,5 +428,85 @@ class FindMore(WithRepository):
         self.assertIn("tree " + self.tree, out.getvalue())
 
 
+class WaitByCommit(unittest.TestCase):
+    """`wait`: the run of one exact commit, with no export and no repository."""
+
+    COMMIT = "c" * 40
+
+    def wait(self, runs, jobs=None, fail_jobs=False, **more):
+        def call(argv):
+            if argv[0] == "api" and argv[3].endswith("/runs"):
+                return 0, json.dumps({"workflow_runs": runs}), ""
+            if argv[0] == "api" and "/attempts/" in argv[3]:
+                if fail_jobs:
+                    return 1, "", "down"
+                attempt = int(argv[3].split("/attempts/")[1].split("/")[0])
+                chosen = jobs[attempt] if isinstance(jobs, dict) else (jobs or [a_job("check", "success")])
+                return 0, json.dumps({"jobs": chosen}), ""
+            return 0, "the failed log", ""
+        values = dict(repo="o/n", workflow="check.yml", commit=self.COMMIT, job=None,
+                      wait_minutes=1, appear_minutes=0, poll_seconds=0)
+        values.update(more)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = gh_check.wait(types.SimpleNamespace(**values), call=call,
+                                 sleep=lambda s: None)
+        return code, out.getvalue()
+
+    def test_a_green_run_of_the_commit_passes(self):
+        code, out = self.wait([a_run()])
+        self.assertEqual(code, 0)
+        self.assertIn("Checked on GitHub, passed: run 107", out)
+        self.assertIn("commit " + self.COMMIT, out)
+
+    def test_a_red_run_fails_and_says_so(self):
+        code, out = self.wait([a_run(conclusion="failure")], jobs=[a_job("check", "failure")])
+        self.assertEqual(code, 1)
+        self.assertIn("Checked on GitHub, FAILED: run 107", out)
+        self.assertNotIn("passed", out)
+
+    def test_a_run_of_another_commit_is_not_this_commits_run(self):
+        other = a_run()
+        other["head_sha"] = "d" * 40
+        code, out = self.wait([other])
+        self.assertEqual(code, 3)
+        self.assertIn("NO VERDICT", out)
+
+    def test_a_pull_request_run_does_not_count(self):
+        code, _ = self.wait([a_run(event="pull_request")])
+        self.assertEqual(code, 3)
+
+    def test_a_run_still_going_at_the_limit_is_unknown(self):
+        code, out = self.wait([a_run(status="in_progress", conclusion=None)], wait_minutes=0)
+        self.assertEqual(code, 3)
+        self.assertNotIn("Checked on GitHub", out)
+
+    def test_a_run_that_timed_out_is_unknown_and_never_a_pass(self):
+        code, out = self.wait([a_run(conclusion="timed_out")])
+        self.assertEqual(code, 3)
+        self.assertNotIn("passed", out)
+
+    def test_unreadable_jobs_are_unknown(self):
+        code, _ = self.wait([a_run()], fail_jobs=True)
+        self.assertEqual(code, 3)
+
+    def test_a_failure_before_a_rerun_still_fails(self):
+        jobs = {1: [a_job("check", "failure")], 2: [a_job("check", "success")]}
+        code, out = self.wait([a_run(attempt=2)], jobs=jobs)
+        self.assertEqual(code, 1)
+        self.assertIn("attempt 1: check = failure", out)
+
+    def test_a_named_job_decides_alone(self):
+        jobs = [a_job("check", "success"), a_job("extra", "failure")]
+        code, _ = self.wait([a_run(conclusion="failure")], jobs=jobs, job=["check"])
+        self.assertEqual(code, 0)
+
+    def test_the_newest_run_of_the_commit_is_the_one_judged(self):
+        old = a_run(number=3, conclusion="failure")
+        code, out = self.wait([old, a_run(number=9)])
+        self.assertEqual(code, 0)
+        self.assertIn("run 109", out)
+
+
 if __name__ == "__main__":
     unittest.main()
